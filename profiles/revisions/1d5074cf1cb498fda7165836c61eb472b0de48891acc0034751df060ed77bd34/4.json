@@ -1,0 +1,486 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.7",
+  "schema_version": "0.4.7",
+  "catalog_version": "0.3.6",
+  "profile_id": "cve-2026-78661:go:golang.org/x/net",
+  "revision": 4,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "CVE-2026-78661",
+    "aliases": [
+      "GO-2026-6860"
+    ]
+  },
+  "components": [
+    {
+      "id": "net",
+      "ecosystem": "Go",
+      "name": "golang.org/x/net",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.62.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.62.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go database identifies this module and records an unbounded introduced sentinel of 0 and an exclusive fixed boundary of 0.62.0.",
+          "evidence": [
+            {
+              "source": "go_2026_6860",
+              "locator": "fragment:go_2026_6860.5"
+            },
+            {
+              "source": "go_2026_6860",
+              "locator": "fragment:go_2026_6860.6"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "cve_2026_78661",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-78661",
+      "title": "CVE-2026-78661",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_2026_6860",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-6860.json",
+      "title": "GO-2026-6860",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://go.dev/cl/849365",
+      "title": "html: avoid quadratic complexity when coalescing text nodes",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/golang/net/commit/4af4fce62e93c5621a316363718b9dc78fbb0355",
+      "title": "HTML parser coalescing fix metadata",
+      "retrieved_on": "2026-11-23",
+      "revision": "4af4fce62e93c5621a316363718b9dc78fbb0355"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "Covers the published quadratic text-coalescing work in golang.org/x/net/html. Complete absence of this package from the selected build excludes this documented behavior. The selected consequence ends at the component operation; its potential downstream resource impact remains documented in the scenario gaps.",
+    "component_refs": [
+      "net"
+    ],
+    "support": {
+      "basis": "derived",
+      "rationale": "The advisory identifies the html package and describes its parser's coalescing defect; the fix metadata places the affected implementation in html/parse.go.",
+      "evidence": [
+        {
+          "source": "go_2026_6860",
+          "locator": "fragment:go_2026_6860.4"
+        },
+        {
+          "source": "go_2026_6860",
+          "locator": "fragment:go_2026_6860.7"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.1"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The supplied fragments do not establish a complete public-entry-point inventory for any exact release. No exclusion depends on enumerating the database's symbols.",
+      "The supplied fix fragments contain function locations rather than the implementation patch or substantive regression assertions."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "coalescing_copy_cost",
+      "title": "Repeated copying of accumulated text inside the HTML parser",
+      "effect": "source_described",
+      "component_refs": [
+        "net"
+      ],
+      "manual_question": "During this parse, are successive appends extending the same accumulated text node, and is its existing string copied during the next append?",
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build and its complete dependency package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected process or observation scope."
+        },
+        {
+          "id": "html_parse",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.parse",
+            "context": "runtime"
+          },
+          "description": "One HTML parsing operation in golang.org/x/net/html, including its specific input and resulting tree. Binding this object does not assert that parsing occurred."
+        },
+        {
+          "id": "html_node",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.node",
+            "context": "html_parse"
+          },
+          "description": "One node or tag in the input or result of the enclosing HTML parse or render observation."
+        },
+        {
+          "id": "op_parser_addtext",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "net",
+            "package": "golang.org/x/net/html",
+            "names": [
+              "(*parser).addText"
+            ]
+          },
+          "description": "Go operation golang.org/x/net/html.(*parser).addText."
+        },
+        {
+          "id": "html_parse_at_op_parser_addtext",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.parse",
+            "context": "op_parser_addtext"
+          },
+          "description": "One HTML parsing operation in golang.org/x/net/html, including its specific input and resulting tree. Binding this object does not assert that parsing occurred."
+        },
+        {
+          "id": "html_node_at_html_parse_at_op_parser_addtext",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.node",
+            "context": "html_parse_at_op_parser_addtext"
+          },
+          "description": "One node or tag in the input or result of the enclosing HTML parse or render observation."
+        },
+        {
+          "id": "op_parser_fosterparent",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "net",
+            "package": "golang.org/x/net/html",
+            "names": [
+              "(*parser).fosterParent"
+            ]
+          },
+          "description": "Go operation golang.org/x/net/html.(*parser).fosterParent."
+        },
+        {
+          "id": "html_parse_at_op_parser_fosterparent",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.parse",
+            "context": "op_parser_fosterparent"
+          },
+          "description": "One HTML parsing operation in golang.org/x/net/html, including its specific input and resulting tree. Binding this object does not assert that parsing occurred."
+        },
+        {
+          "id": "html_node_at_html_parse_at_op_parser_fosterparent",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.node",
+            "context": "html_parse_at_op_parser_fosterparent"
+          },
+          "description": "One node or tag in the input or result of the enclosing HTML parse or render observation."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "html_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/net/html"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The documented defect belongs to this exact package, so its code must be included for the selected build to exhibit the behavior. Inclusion alone does not establish execution.",
+            "evidence": [
+              {
+                "source": "go_2026_6860",
+                "locator": "fragment:go_2026_6860.7"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "repeated_text_coalescing_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "parse_html"
+            }
+          },
+          "manual_question": "For html_parse within runtime, what evidence establishes whether processing.action equals \"parse_html\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "During HTML parsing, adjacent text is coalesced by repeatedly appending to an existing TextNode's Data. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_6860",
+                "locator": "fragment:go_2026_6860.4"
+              },
+              {
+                "source": "cve_2026_78661",
+                "locator": "fragment:cve_2026_78661.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "repeated_text_coalescing_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node",
+            "property": "web.html.coalescing_appends",
+            "operator": "gt",
+            "expected": {
+              "literal": 1
+            }
+          },
+          "manual_question": "For html_node within html_parse, what evidence establishes whether html.coalescing_appends exceeds 1? Inspect this fact: Number of successive appends to this existing TextNode.Data during coalescing of adjacent text.",
+          "support": {
+            "basis": "stated",
+            "rationale": "During HTML parsing, adjacent text is coalesced by repeatedly appending to an existing TextNode's Data. Number of successive appends to this existing TextNode.Data during coalescing of adjacent text. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_6860",
+                "locator": "fragment:go_2026_6860.4"
+              },
+              {
+                "source": "cve_2026_78661",
+                "locator": "fragment:cve_2026_78661.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "op_parser_addtext_called",
+          "kind": "operation",
+          "parameters": {
+            "subject": "op_parser_addtext",
+            "state": "present"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "A source-identified typed call in this particular named route. Its absence alone does not exclude another applicable route.",
+            "evidence": [
+              {
+                "source": "go_2026_6860",
+                "locator": "fragment:go_2026_6860.4"
+              },
+              {
+                "source": "cve_2026_78661",
+                "locator": "fragment:cve_2026_78661.4"
+              },
+              {
+                "source": "go_2026_6860",
+                "locator": "fragment:go_2026_6860.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "repeated_appends_at_op_parser_addtext",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node_at_html_parse_at_op_parser_addtext",
+            "property": "web.html.coalescing_appends",
+            "operator": "gt",
+            "expected": {
+              "literal": 1
+            }
+          },
+          "manual_question": "For html_node_at_html_parse_at_op_parser_addtext within html_parse_at_op_parser_addtext, what evidence establishes whether html.coalescing_appends exceeds 1? Inspect this fact: Number of successive appends to this existing TextNode.Data during coalescing of adjacent text.",
+          "support": {
+            "basis": "stated",
+            "rationale": "During HTML parsing, adjacent text is coalesced by repeatedly appending to an existing TextNode's Data. Number of successive appends to this existing TextNode.Data during coalescing of adjacent text. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_6860",
+                "locator": "fragment:go_2026_6860.4"
+              },
+              {
+                "source": "cve_2026_78661",
+                "locator": "fragment:cve_2026_78661.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "op_parser_fosterparent_called",
+          "kind": "operation",
+          "parameters": {
+            "subject": "op_parser_fosterparent",
+            "state": "present"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "A source-identified typed call in this particular named route. Its absence alone does not exclude another applicable route.",
+            "evidence": [
+              {
+                "source": "go_2026_6860",
+                "locator": "fragment:go_2026_6860.4"
+              },
+              {
+                "source": "cve_2026_78661",
+                "locator": "fragment:cve_2026_78661.4"
+              },
+              {
+                "source": "go_2026_6860",
+                "locator": "fragment:go_2026_6860.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "repeated_appends_at_op_parser_fosterparent",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node_at_html_parse_at_op_parser_fosterparent",
+            "property": "web.html.coalescing_appends",
+            "operator": "gt",
+            "expected": {
+              "literal": 1
+            }
+          },
+          "manual_question": "For html_node_at_html_parse_at_op_parser_fosterparent within html_parse_at_op_parser_fosterparent, what evidence establishes whether html.coalescing_appends exceeds 1? Inspect this fact: Number of successive appends to this existing TextNode.Data during coalescing of adjacent text.",
+          "support": {
+            "basis": "stated",
+            "rationale": "During HTML parsing, adjacent text is coalesced by repeatedly appending to an existing TextNode's Data. Number of successive appends to this existing TextNode.Data during coalescing of adjacent text. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_6860",
+                "locator": "fragment:go_2026_6860.4"
+              },
+              {
+                "source": "cve_2026_78661",
+                "locator": "fragment:cve_2026_78661.4"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "html_in_build"
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "condition": "repeated_text_coalescing_1"
+                  },
+                  {
+                    "condition": "repeated_text_coalescing_2"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "op_parser_addtext_called"
+                  },
+                  {
+                    "condition": "repeated_appends_at_op_parser_addtext"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "op_parser_fosterparent_called"
+                  },
+                  {
+                    "condition": "repeated_appends_at_op_parser_fosterparent"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "When successive appends extend one accumulating text node in the affected coalescer, the already accumulated string can be allocated and copied again. This component-local cost is measurable even for a short sequence. Its magnitude in the entire application remains a separate question.",
+        "evidence": [
+          {
+            "source": "go_2026_6860",
+            "locator": "fragment:go_2026_6860.4"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The magnitude of the downstream resource impact in a particular application depends on its workload and independent controls.",
+        "The advisory's downstream excessive cpu consumption depends on the application's permitted workload; the earlier local effect is selected for this assessment."
+      ],
+      "effect_detail": {
+        "statement": "When successive appends extend one accumulating text node in the affected coalescer, the already accumulated string can be allocated and copied again. This component-local cost is measurable even for a short sequence. Its magnitude in the entire application remains a separate question.",
+        "support": {
+          "basis": "derived",
+          "rationale": "When successive appends extend one accumulating text node in the affected coalescer, the already accumulated string can be allocated and copied again. This component-local cost is measurable even for a short sequence. Its magnitude in the entire application remains a separate question.",
+          "evidence": [
+            {
+              "source": "go_2026_6860",
+              "locator": "fragment:go_2026_6860.4"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

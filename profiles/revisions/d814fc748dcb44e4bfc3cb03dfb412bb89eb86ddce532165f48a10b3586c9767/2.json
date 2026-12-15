@@ -1,0 +1,404 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.7",
+  "schema_version": "0.4.7",
+  "catalog_version": "0.3.6",
+  "profile_id": "cve-2021-38561:go:golang.org/x/text",
+  "revision": 2,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "CVE-2021-38561",
+    "aliases": [
+      "GHSA-ppp9-7jff-5vj2",
+      "GO-2021-0113"
+    ]
+  },
+  "components": [
+    {
+      "id": "text",
+      "ecosystem": "Go",
+      "name": "golang.org/x/text",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.3.7",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.3.7"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go advisory identifies golang.org/x/text and records an unbounded introduced sentinel of 0 with a fixed boundary at 0.3.7. The CVE independently describes versions before 0.3.7.",
+          "evidence": [
+            {
+              "source": "go_2021_0113",
+              "locator": "fragment:go_2021_0113.5"
+            },
+            {
+              "source": "go_2021_0113",
+              "locator": "fragment:go_2021_0113.6"
+            },
+            {
+              "source": "cve_2021_38561",
+              "locator": "fragment:cve_2021_38561.3"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "cve_2021_38561",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2021-38561",
+      "title": "CVE-2021-38561",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_2021_0113",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2021-0113.json",
+      "title": "GO-2021-0113",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_2",
+      "kind": "fix",
+      "url": "https://go.googlesource.com/text/+/383b2e75a7a4198c42f8f87833eefb772868a56f",
+      "title": "language: turn parsing panics into ErrSyntax",
+      "retrieved_on": "2026-11-23",
+      "revision": "383b2e75a7a4198c42f8f87833eefb772868a56f"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "Covers the published language-tag parsing panic in golang.org/x/text/language across the advisory's affected range. Package absence in a complete selected build graph supports exclusion of this scenario; package presence alone does not establish execution or a panic.",
+    "component_refs": [
+      "text"
+    ],
+    "support": {
+      "basis": "stated",
+      "rationale": "The CVE identifies BCP 47 parsing in golang.org/x/text/language, and the Go advisory identifies the same package and an incorrectly formatted tag causing a parsing panic.",
+      "evidence": [
+        {
+          "source": "cve_2021_38561",
+          "locator": "fragment:cve_2021_38561.3"
+        },
+        {
+          "source": "go_2021_0113",
+          "locator": "fragment:go_2021_0113.4"
+        },
+        {
+          "source": "go_2021_0113",
+          "locator": "fragment:go_2021_0113.7"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The supplied fragments do not establish an exhaustive public-entry-point inventory for any release. The metadata's symbol list is used only as an inspection lead, not as an exhaustive operation-based exclusion rule.",
+      "The upstream change message describes recurring parser panics and converting them to syntax errors, but the supplied fragments do not enumerate each underlying defect."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "language_tag_parsing_panic",
+      "title": "Incorrectly formatted language-tag parsing panics instead of returning normally",
+      "effect": "panic_or_crash",
+      "component_refs": [
+        "text"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected application's Go build and its complete dependency package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected process or observation scope."
+        },
+        {
+          "id": "text_input",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.text.input",
+            "context": "runtime"
+          },
+          "description": "One input of the specified Go text transformation, with its selected transform, syntax and origin."
+        },
+        {
+          "id": "op_parse",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "text",
+            "package": "golang.org/x/text/language",
+            "names": [
+              "Parse"
+            ]
+          },
+          "description": "Go operation golang.org/x/text/language.Parse."
+        },
+        {
+          "id": "text_input_at_op_parse",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.text.input",
+            "context": "op_parse"
+          },
+          "description": "One input of the specified Go text transformation, with its selected transform, syntax and origin."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "language_package_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/text/language"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The published scenario is parsing in golang.org/x/text/language. Execution of that package's affected parsing behavior requires its inclusion in the selected build, including through dependencies.",
+            "evidence": [
+              {
+                "source": "cve_2021_38561",
+                "locator": "fragment:cve_2021_38561.3"
+              },
+              {
+                "source": "go_2021_0113",
+                "locator": "fragment:go_2021_0113.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "malformed_tag_parsed_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "text_input",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "parse_language_tag"
+            }
+          },
+          "manual_question": "For text_input within runtime, what evidence establishes whether processing.action equals \"parse_language_tag\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The application parses an incorrectly formatted BCP 47 language tag using golang.org/x/text/language. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2021_0113",
+                "locator": "fragment:go_2021_0113.4"
+              },
+              {
+                "source": "cve_2021_38561",
+                "locator": "fragment:cve_2021_38561.3"
+              }
+            ]
+          }
+        },
+        {
+          "id": "malformed_tag_parsed_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "text_input",
+            "property": "web.text.bcp47_wellformed",
+            "operator": "eq",
+            "expected": {
+              "literal": false
+            }
+          },
+          "manual_question": "For text_input within runtime, what evidence establishes whether text.bcp47_wellformed equals false? Inspect this fact: Whether the selected tag is well formed under the BCP 47 syntax.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The application parses an incorrectly formatted BCP 47 language tag using golang.org/x/text/language. Whether the selected tag is well formed under the BCP 47 syntax. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2021_0113",
+                "locator": "fragment:go_2021_0113.4"
+              },
+              {
+                "source": "cve_2021_38561",
+                "locator": "fragment:cve_2021_38561.3"
+              }
+            ]
+          }
+        },
+        {
+          "id": "op_parse_called",
+          "kind": "operation",
+          "parameters": {
+            "subject": "op_parse",
+            "state": "present"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "A source-identified typed call in this particular named route. Its absence alone does not exclude another applicable route.",
+            "evidence": [
+              {
+                "source": "go_2021_0113",
+                "locator": "fragment:go_2021_0113.4"
+              },
+              {
+                "source": "cve_2021_38561",
+                "locator": "fragment:cve_2021_38561.3"
+              },
+              {
+                "source": "go_2021_0113",
+                "locator": "fragment:go_2021_0113.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "malformed_tag_parsed_at_1_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "text_input_at_op_parse",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "parse_language_tag"
+            }
+          },
+          "manual_question": "For text_input_at_op_parse within op_parse, what evidence establishes whether processing.action equals \"parse_language_tag\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The application parses an incorrectly formatted BCP 47 language tag using golang.org/x/text/language. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2021_0113",
+                "locator": "fragment:go_2021_0113.4"
+              },
+              {
+                "source": "cve_2021_38561",
+                "locator": "fragment:cve_2021_38561.3"
+              }
+            ]
+          }
+        },
+        {
+          "id": "malformed_tag_parsed_at_1_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "text_input_at_op_parse",
+            "property": "web.text.bcp47_wellformed",
+            "operator": "eq",
+            "expected": {
+              "literal": false
+            }
+          },
+          "manual_question": "For text_input_at_op_parse within op_parse, what evidence establishes whether text.bcp47_wellformed equals false? Inspect this fact: Whether the selected tag is well formed under the BCP 47 syntax.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The application parses an incorrectly formatted BCP 47 language tag using golang.org/x/text/language. Whether the selected tag is well formed under the BCP 47 syntax. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2021_0113",
+                "locator": "fragment:go_2021_0113.4"
+              },
+              {
+                "source": "cve_2021_38561",
+                "locator": "fragment:cve_2021_38561.3"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "language_package_in_build"
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "condition": "op_parse_called"
+                  },
+                  {
+                    "all": [
+                      {
+                        "condition": "malformed_tag_parsed_at_1_1"
+                      },
+                      {
+                        "condition": "malformed_tag_parsed_at_1_2"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "malformed_tag_parsed_1"
+                  },
+                  {
+                    "condition": "malformed_tag_parsed_2"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "manual_question": "Which application paths reach language-tag parsing, and do they accept untrusted user input or have existing panic observations? Inspect Parse, MustParse, ParseAcceptLanguage and MatchStrings as published leads, including their callers, and inspect how those callers handle panics.",
+      "support": {
+        "basis": "stated",
+        "rationale": "Improper index calculation can cause an out-of-bounds-read panic during language-tag parsing. The affected parsing invocation stops normal execution, and its caller encounters a panic rather than a normal return. The upstream fix describes reporting these inputs as syntax errors. The sources describe untrusted input as a possible denial-of-service vector, but do not establish whole-process or service termination; untrusted origin is not required for the parser-panic effect itself.",
+        "evidence": [
+          {
+            "source": "go_2021_0113",
+            "locator": "fragment:go_2021_0113.4"
+          },
+          {
+            "source": "cve_2021_38561",
+            "locator": "fragment:cve_2021_38561.3"
+          },
+          {
+            "source": "upstream_2",
+            "locator": "fragment:upstream_2.2"
+          },
+          {
+            "source": "go_2021_0113",
+            "locator": "fragment:go_2021_0113.7"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The conditions are necessary for this documented scenario but are not jointly sufficient: the advisory does not say every incorrectly formatted tag causes a panic.",
+        "The supplied fragments do not define the precise malformed-input subset or establish which application paths encounter it.",
+        "The symbol metadata does not prove that any particular public wrapper is necessary across the affected range; no such operation is imposed by the formula.",
+        "Application recovery behavior and any resulting request, process or service interruption are not established. The effect is limited to the published parsing panic.",
+        "The upstream message states the syntax-error mitigation, but supplied fragments contain no regression assertions establishing its detailed return-value contract."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+[
+  {
+    "id": "valid_features",
+    "profile": "features-profile.json",
+    "valid": true
+  },
+  {
+    "id": "valid_complex",
+    "profile": "complex-profile.json",
+    "valid": true
+  },
+  {
+    "id": "boolean_type",
+    "profile": "features-profile.json",
+    "valid": false,
+    "edit": {
+      "path": "/scenarios/0/conditions/0/parameters/expected",
+      "value": {
+        "literal": 1
+      }
+    },
+    "code": "LITERAL_TYPE",
+    "pointer": "/scenarios/0/conditions/0/parameters/expected/literal"
+  },
+  {
+    "id": "undefined_class",
+    "profile": "features-profile.json",
+    "valid": false,
+    "edit": {
+      "path": "/scenarios/0/conditions/2/parameters/expected",
+      "value": {
+        "literal": "label_only"
+      }
+    },
+    "code": "UNKNOWN_CLASS",
+    "pointer": "/scenarios/0/conditions/2/parameters/expected/literal"
+  },
+  {
+    "id": "overlapping_decisions",
+    "profile": "complex-profile.json",
+    "valid": false,
+    "edit": {
+      "path": "/scenarios/0/conditions/6/parameters/decision_source/denied",
+      "value": [
+        "deny",
+        "allow"
+      ]
+    },
+    "code": "DECISION_OVERLAP",
+    "pointer": "/scenarios/0/conditions/6/parameters/decision_source/denied/1"
+  },
+  {
+    "id": "ambiguous_argument",
+    "profile": "complex-profile.json",
+    "valid": false,
+    "edit": {
+      "path": "/scenarios/0/conditions/6/parameters/decision_source/action_argument",
+      "value": 1
+    },
+    "code": "DECISION_ARGUMENT",
+    "pointer": "/scenarios/0/conditions/6/parameters/decision_source/action_argument"
+  },
+  {
+    "id": "unrelated_guard_result",
+    "profile": "complex-profile.json",
+    "valid": false,
+    "edit": {
+      "path": "/scenarios/0/conditions/8/parameters/predicate/binding",
+      "value": "access_result"
+    },
+    "code": "CHECK_RESULT",
+    "pointer": "/scenarios/0/conditions/8/parameters/predicate/binding"
+  },
+  {
+    "id": "wrong_protected_input",
+    "profile": "complex-profile.json",
+    "valid": false,
+    "edit": {
+      "path": "/scenarios/0/conditions/8/parameters/protects",
+      "value": [
+        "option"
+      ]
+    },
+    "code": "INPUT_PROPERTY_SCOPE",
+    "pointer": "/scenarios/0/conditions/8/parameters/input_property"
+  },
+  {
+    "id": "event_outside_stream",
+    "profile": "complex-profile.json",
+    "valid": false,
+    "edit": {
+      "path": "/scenarios/0/conditions/7/parameters/stream/events",
+      "value": [
+        "start",
+        "finish"
+      ]
+    },
+    "code": "STREAM_EVENT",
+    "pointer": "/scenarios/0/conditions/7/parameters/stream/intermediate/events/0"
+  }
+]

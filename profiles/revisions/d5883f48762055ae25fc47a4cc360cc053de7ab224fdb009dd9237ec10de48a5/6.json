@@ -1,0 +1,766 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.9",
+  "schema_version": "0.4.9",
+  "catalog_version": "0.3.8",
+  "profile_id": "cve-2026-56854:go:golang.org/x/crypto",
+  "revision": 6,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "CVE-2026-56854",
+    "aliases": [
+      "GO-2026-6303"
+    ]
+  },
+  "components": [
+    {
+      "id": "crypto",
+      "ecosystem": "Go",
+      "name": "golang.org/x/crypto",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.55.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.55.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go advisory identifies this module and records introduced:0 and fixed:0.55.0. The sentinel supplies no lower bound; the fixed release is excluded.",
+          "evidence": [
+            {
+              "source": "go_2026_6303",
+              "locator": "fragment:go_2026_6303.5"
+            },
+            {
+              "source": "go_2026_6303",
+              "locator": "fragment:go_2026_6303.6"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "cve_2026_56854",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-56854",
+      "title": "CVE-2026-56854",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_2026_6303",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-6303.json",
+      "title": "GO-2026-6303",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://go.dev/cl/797040",
+      "title": "ssh: enforce the source-address critical option for all auth callbacks",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_2",
+      "kind": "advisory",
+      "url": "https://go.dev/issue/80213",
+      "title": "x/crypto/ssh: source-address restriction bypassed in 5 callback families",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/golang/crypto/commit/e557b08ec2b4f5dd00f38356919fc7b051dd88f8",
+      "title": "SSH server fix metadata",
+      "retrieved_on": "2026-11-23",
+      "revision": "e557b08ec2b4f5dd00f38356919fc7b051dd88f8"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "The four published callback fields are typed explicitly. A residual field branch preserves additional concrete identities without treating either the four names or a reported count as an exhaustive inventory. All cases refer to the same result of one authentication callback. The general scenario remains in scope. The named subset is also assessed separately on the same evidence.",
+    "component_refs": [
+      "crypto"
+    ],
+    "support": {
+      "basis": "derived",
+      "rationale": "The databases state that validation was confined to PublicKeyCallback and VerifiedPublicKeyCallback and now applies to any authentication callback. They name four affected callbacks without expressly asserting an exhaustive count. The maintainer issue reports five other families. All described paths share SSH package membership and a callback returning Permissions with a source-address restriction.",
+      "evidence": [
+        {
+          "source": "cve_2026_56854",
+          "locator": "fragment:cve_2026_56854.4"
+        },
+        {
+          "source": "go_2026_6303",
+          "locator": "fragment:go_2026_6303.4"
+        },
+        {
+          "source": "go_2026_6303",
+          "locator": "fragment:go_2026_6303.7"
+        },
+        {
+          "source": "upstream_2",
+          "locator": "fragment:upstream_2.2"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The issue reports five affected families, while GoDB and the CNA explicitly name four fields. The count does not identify an additional field. The residual comparison includes all concrete identities beyond the four named fields and the two separately protected public-key categories. An unobserved field retains UNKNOWN.",
+      "The identity and behavior of an additional family cannot be inferred from the count. The residual branch requires inspection of the actual field and selected library version before the omission itself can be confirmed.",
+      "The issue reports five additional families without naming the fifth. The published Go/CNA description names four. Their counting difference remains unresolved (upstream_2.1, upstream_2.2, go_2026_6303.4). This profile asserts no fifth identity or exact count. Its scope is an actual restriction-bearing callback return, classified by field; the Go record states where the restriction was enforced."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "ignored_source_address",
+      "title": "SSH authentication ignores a returned source-address restriction",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "On affected SSH server authentication callback paths, the library silently ignores a source-address restriction in returned Permissions instead of validating it against the same client's remote address. The published correction applies this validation to Permissions returned by any authentication callback; validation had been confined to PublicKeyCallback and VerifiedPublicKeyCallback paths.",
+        "support": {
+          "basis": "stated",
+          "rationale": "The published consequence is omitted enforcement at the library authentication boundary. The supplied fragments do not establish application admission contrary to an authorization decision. No named catalog effect precisely captures this validation omission alone.",
+          "evidence": [
+            {
+              "source": "cve_2026_56854",
+              "locator": "fragment:cve_2026_56854.4"
+            },
+            {
+              "source": "go_2026_6303",
+              "locator": "fragment:go_2026_6303.4"
+            },
+            {
+              "source": "upstream_1",
+              "locator": "fragment:upstream_1.3"
+            }
+          ]
+        }
+      },
+      "manual_question": "Which concrete callback field returned this Permissions object, and did the library enforce its source-address option in this authentication attempt? For the residual category, identify the actual field and its validation point. A missing field observation is UNKNOWN.",
+      "component_refs": [
+        "crypto"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build's complete package graph, including dependencies."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected application runtime."
+        },
+        {
+          "id": "connection",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "ssh.connection",
+            "context": "runtime"
+          },
+          "description": "One golang.org/x/crypto/ssh connection in the selected process. Nested observations refer to this exact connection."
+        },
+        {
+          "id": "returned",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "ssh.auth_callback_return",
+            "context": "connection"
+          },
+          "description": "One invocation and return of a server authentication callback on its parent SSH connection."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "ssh_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/crypto/ssh"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The advisory identifies this exact SSH package, and the described authentication dispatch and callback behavior belong to it. Absence from a complete selected build graph excludes the documented behavior without enumerating callbacks or wrappers.",
+            "evidence": [
+              {
+                "source": "go_2026_6303",
+                "locator": "fragment:go_2026_6303.7"
+              },
+              {
+                "source": "go_2026_6303",
+                "locator": "fragment:go_2026_6303.4"
+              },
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "callback_returned_restriction",
+          "support": {
+            "basis": "stated",
+            "rationale": "An SSH server authentication callback returns Permissions containing a source-address critical option for the client being authenticated. ",
+            "evidence": [
+              {
+                "source": "cve_2026_56854",
+                "locator": "fragment:cve_2026_56854.4"
+              },
+              {
+                "source": "go_2026_6303",
+                "locator": "fragment:go_2026_6303.4"
+              },
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "returned",
+            "property": "ssh.auth_callback.source_address_present",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "manual_question": "For this exact returned observation, is ssh.auth_callback.source_address_present eq true? Check the same object's state. Whether the Permissions returned by this callback invocation contain the source-address key in CriticalOptions."
+        },
+        {
+          "id": "pwd_callback",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "returned",
+            "property": "ssh.auth_callback.field",
+            "operator": "eq",
+            "expected": {
+              "literal": "password"
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The Go and CVE records explicitly name PasswordCallback as a server authentication callback whose returned Permissions escaped the published restriction check.",
+            "evidence": [
+              {
+                "source": "go_2026_6303",
+                "locator": "fragment:go_2026_6303.4"
+              },
+              {
+                "source": "cve_2026_56854",
+                "locator": "fragment:cve_2026_56854.4"
+              },
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          },
+          "manual_question": "Was this particular Permissions result returned through PasswordCallback on this connection?"
+        },
+        {
+          "id": "keyboard_callback",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "returned",
+            "property": "ssh.auth_callback.field",
+            "operator": "eq",
+            "expected": {
+              "literal": "keyboard_interactive"
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The Go and CVE records explicitly name KeyboardInteractiveCallback as a server authentication callback whose returned Permissions escaped the published restriction check.",
+            "evidence": [
+              {
+                "source": "go_2026_6303",
+                "locator": "fragment:go_2026_6303.4"
+              },
+              {
+                "source": "cve_2026_56854",
+                "locator": "fragment:cve_2026_56854.4"
+              },
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          },
+          "manual_question": "Was this particular Permissions result returned through KeyboardInteractiveCallback on this connection?"
+        },
+        {
+          "id": "no_client_callback",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "returned",
+            "property": "ssh.auth_callback.field",
+            "operator": "eq",
+            "expected": {
+              "literal": "no_client_auth"
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The Go and CVE records explicitly name NoClientAuthCallback as a server authentication callback whose returned Permissions escaped the published restriction check.",
+            "evidence": [
+              {
+                "source": "go_2026_6303",
+                "locator": "fragment:go_2026_6303.4"
+              },
+              {
+                "source": "cve_2026_56854",
+                "locator": "fragment:cve_2026_56854.4"
+              },
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          },
+          "manual_question": "Was this particular Permissions result returned through NoClientAuthCallback on this connection?"
+        },
+        {
+          "id": "gssapi_callback",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "returned",
+            "property": "ssh.auth_callback.field",
+            "operator": "eq",
+            "expected": {
+              "literal": "gssapi_allow_login"
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The Go and CVE records explicitly name GSSAPIWithMICConfig.AllowLogin as a server authentication callback whose returned Permissions escaped the published restriction check.",
+            "evidence": [
+              {
+                "source": "go_2026_6303",
+                "locator": "fragment:go_2026_6303.4"
+              },
+              {
+                "source": "cve_2026_56854",
+                "locator": "fragment:cve_2026_56854.4"
+              },
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          },
+          "manual_question": "Was this particular Permissions result returned through GSSAPIWithMICConfig.AllowLogin on this connection?"
+        },
+        {
+          "id": "other_callback",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "returned",
+            "property": "ssh.auth_callback.field",
+            "operator": "eq",
+            "expected": {
+              "literal": "other"
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The Go advisory explicitly limits the old enforcement to the two named public-key callback paths. This alternative denotes only an identified callback outside the enumerated families that actually returned the same restriction-bearing permissions. An unknown callback identity cannot satisfy the enum other. The separate issue title is not used to identify a fifth method.",
+            "evidence": [
+              {
+                "source": "go_2026_6303",
+                "locator": "fragment:go_2026_6303.4"
+              }
+            ]
+          },
+          "manual_question": "Was this particular Permissions result returned through another concrete callback field outside the named and protected fields on this connection?"
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "ssh_in_build"
+          },
+          {
+            "condition": "callback_returned_restriction"
+          },
+          {
+            "any": [
+              {
+                "condition": "pwd_callback"
+              },
+              {
+                "condition": "keyboard_callback"
+              },
+              {
+                "condition": "no_client_callback"
+              },
+              {
+                "condition": "gssapi_callback"
+              },
+              {
+                "condition": "other_callback"
+              }
+            ]
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "The Go and CVE records place the omission on the four named non-public-key callback paths. The maintainer issue identifies the public-key dispatch branch as the prior enforcement site and reports additional affected families. Cover all named methods plus a residual actual callback field on the very same Permissions return. This is exhaustive as a field-classification partition without assuming the count is exact. This CVE concerns the extension outside the public-key dispatch; the previous VerifiedPublicKeyCallback defect is separately identified by the sources. The broader application admission outcome is outside the stated boundary. For the residual alternative the evidence is the explicit exclusivity statement about the paths enforcing this restriction in the Go record; no additional specific method is asserted.",
+        "evidence": [
+          {
+            "source": "go_2026_6303",
+            "locator": "fragment:go_2026_6303.4"
+          },
+          {
+            "source": "go_2026_6303",
+            "locator": "fragment:go_2026_6303.7"
+          },
+          {
+            "source": "upstream_2",
+            "locator": "fragment:upstream_2.2"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The identity behind the issue's count remains unspecified. An unobserved callback field in an application cannot be classified as other; an actual field outside the named families is required. The selected consequence ends at validation of the returned restriction."
+      ]
+    },
+    {
+      "id": "ignored_source_address_named",
+      "title": "SSH authentication ignores a returned source-address restriction (named routes)",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "On affected SSH server authentication callback paths, the library silently ignores a source-address restriction in returned Permissions instead of validating it against the same client's remote address. The published correction applies this validation to Permissions returned by any authentication callback; validation had been confined to PublicKeyCallback and VerifiedPublicKeyCallback paths.",
+        "support": {
+          "basis": "stated",
+          "rationale": "The published consequence is omitted enforcement at the library authentication boundary. The supplied fragments do not establish application admission contrary to an authorization decision. No named catalog effect precisely captures this validation omission alone.",
+          "evidence": [
+            {
+              "source": "cve_2026_56854",
+              "locator": "fragment:cve_2026_56854.4"
+            },
+            {
+              "source": "go_2026_6303",
+              "locator": "fragment:go_2026_6303.4"
+            },
+            {
+              "source": "upstream_1",
+              "locator": "fragment:upstream_1.3"
+            }
+          ]
+        }
+      },
+      "manual_question": "Which concrete callback field returned this Permissions object, and did the library enforce its source-address option in this authentication attempt? For the residual category, identify the actual field and its validation point. A missing field observation is UNKNOWN.",
+      "component_refs": [
+        "crypto"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build's complete package graph, including dependencies."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected application runtime."
+        },
+        {
+          "id": "connection",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "ssh.connection",
+            "context": "runtime"
+          },
+          "description": "One golang.org/x/crypto/ssh connection in the selected process. Nested observations refer to this exact connection."
+        },
+        {
+          "id": "returned",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "ssh.auth_callback_return",
+            "context": "connection"
+          },
+          "description": "One invocation and return of a server authentication callback on its parent SSH connection."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "ssh_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/crypto/ssh"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The advisory identifies this exact SSH package, and the described authentication dispatch and callback behavior belong to it. Absence from a complete selected build graph excludes the documented behavior without enumerating callbacks or wrappers.",
+            "evidence": [
+              {
+                "source": "go_2026_6303",
+                "locator": "fragment:go_2026_6303.7"
+              },
+              {
+                "source": "go_2026_6303",
+                "locator": "fragment:go_2026_6303.4"
+              },
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "callback_returned_restriction",
+          "support": {
+            "basis": "stated",
+            "rationale": "An SSH server authentication callback returns Permissions containing a source-address critical option for the client being authenticated. ",
+            "evidence": [
+              {
+                "source": "cve_2026_56854",
+                "locator": "fragment:cve_2026_56854.4"
+              },
+              {
+                "source": "go_2026_6303",
+                "locator": "fragment:go_2026_6303.4"
+              },
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "returned",
+            "property": "ssh.auth_callback.source_address_present",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "manual_question": "For this exact returned observation, is ssh.auth_callback.source_address_present eq true? Check the same object's state. Whether the Permissions returned by this callback invocation contain the source-address key in CriticalOptions."
+        },
+        {
+          "id": "pwd_callback",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "returned",
+            "property": "ssh.auth_callback.field",
+            "operator": "eq",
+            "expected": {
+              "literal": "password"
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The Go and CVE records explicitly name PasswordCallback as a server authentication callback whose returned Permissions escaped the published restriction check.",
+            "evidence": [
+              {
+                "source": "go_2026_6303",
+                "locator": "fragment:go_2026_6303.4"
+              },
+              {
+                "source": "cve_2026_56854",
+                "locator": "fragment:cve_2026_56854.4"
+              },
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          },
+          "manual_question": "Was this particular Permissions result returned through PasswordCallback on this connection?"
+        },
+        {
+          "id": "keyboard_callback",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "returned",
+            "property": "ssh.auth_callback.field",
+            "operator": "eq",
+            "expected": {
+              "literal": "keyboard_interactive"
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The Go and CVE records explicitly name KeyboardInteractiveCallback as a server authentication callback whose returned Permissions escaped the published restriction check.",
+            "evidence": [
+              {
+                "source": "go_2026_6303",
+                "locator": "fragment:go_2026_6303.4"
+              },
+              {
+                "source": "cve_2026_56854",
+                "locator": "fragment:cve_2026_56854.4"
+              },
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          },
+          "manual_question": "Was this particular Permissions result returned through KeyboardInteractiveCallback on this connection?"
+        },
+        {
+          "id": "no_client_callback",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "returned",
+            "property": "ssh.auth_callback.field",
+            "operator": "eq",
+            "expected": {
+              "literal": "no_client_auth"
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The Go and CVE records explicitly name NoClientAuthCallback as a server authentication callback whose returned Permissions escaped the published restriction check.",
+            "evidence": [
+              {
+                "source": "go_2026_6303",
+                "locator": "fragment:go_2026_6303.4"
+              },
+              {
+                "source": "cve_2026_56854",
+                "locator": "fragment:cve_2026_56854.4"
+              },
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          },
+          "manual_question": "Was this particular Permissions result returned through NoClientAuthCallback on this connection?"
+        },
+        {
+          "id": "gssapi_callback",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "returned",
+            "property": "ssh.auth_callback.field",
+            "operator": "eq",
+            "expected": {
+              "literal": "gssapi_allow_login"
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The Go and CVE records explicitly name GSSAPIWithMICConfig.AllowLogin as a server authentication callback whose returned Permissions escaped the published restriction check.",
+            "evidence": [
+              {
+                "source": "go_2026_6303",
+                "locator": "fragment:go_2026_6303.4"
+              },
+              {
+                "source": "cve_2026_56854",
+                "locator": "fragment:cve_2026_56854.4"
+              },
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          },
+          "manual_question": "Was this particular Permissions result returned through GSSAPIWithMICConfig.AllowLogin on this connection?"
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "ssh_in_build"
+          },
+          {
+            "condition": "callback_returned_restriction"
+          },
+          {
+            "any": [
+              {
+                "condition": "pwd_callback"
+              },
+              {
+                "condition": "keyboard_callback"
+              },
+              {
+                "condition": "no_client_callback"
+              },
+              {
+                "condition": "gssapi_callback"
+              }
+            ]
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "This subcase is restricted to the source-identified named alternatives. The Go and CVE records place the omission on the four named non-public-key callback paths. The maintainer issue identifies the public-key dispatch branch as the prior enforcement site and reports additional affected families. Cover all named methods plus a residual actual callback field on the very same Permissions return. This is exhaustive as a field-classification partition without assuming the count is exact. This CVE concerns the extension outside the public-key dispatch; the previous VerifiedPublicKeyCallback defect is separately identified by the sources. The broader application admission outcome is outside the stated boundary. Assessment here is limited to the individually identified routes.",
+        "evidence": [
+          {
+            "source": "go_2026_6303",
+            "locator": "fragment:go_2026_6303.4"
+          },
+          {
+            "source": "go_2026_6303",
+            "locator": "fragment:go_2026_6303.7"
+          },
+          {
+            "source": "upstream_2",
+            "locator": "fragment:upstream_2.2"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The field of an executed callback is concrete even when an observer has not identified it. An observer lacking that fact may not report a negative result for the union of field comparisons.",
+        "A residual field still requires checking that the actual library path omitted the restriction. The issue count does not warrant a positive verdict for every residual identity. Matching the callback does not establish unauthorized application admission.",
+        "If the selected source version predates the partial public-key repair, historical public-key behavior must be assessed against CVE-2026-46595. This profile addresses the extension to other callback paths described in GO-2026-6303."
+      ]
+    }
+  ]
+}

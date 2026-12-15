@@ -1,0 +1,460 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.1.2",
+  "schema_version": "0.1.2",
+  "catalog_version": "0.1.1",
+  "profile_id": "cve-2019-11254:evidence-draft",
+  "revision": 1,
+  "updated_on": "2026-11-08",
+  "vulnerability": {
+    "id": "CVE-2019-11254",
+    "aliases": [
+      "GO-2020-0036",
+      "GHSA-wxc4-f4m6-wwqv"
+    ]
+  },
+  "components": [
+    {
+      "id": "yaml_v2",
+      "ecosystem": "Go",
+      "name": "gopkg.in/yaml.v2",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v2.2.8",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v2.2.8"
+        ],
+        "support": {
+          "basis": "derived",
+          "rationale": "В Go DB для точного gopkg.in/yaml.v2 записаны SEMVER events introduced=0 и fixed=2.2.8. Перевод в Go-версии: один интервал без конкретной нижней границы, верхняя v2.2.8 исключена. introduced=0 не объявляется реальным релизом v0.0.0. Тег v2.2.8 указывает на исправление, v2.2.7 — на его родителя; go.mod связывает код с тем же модулем. Аудит всех прежних релизов отдельно не выполнялся; широкий диапазон взят из базы, а не выведен из двух тегов.",
+          "evidence": [
+            {
+              "source": "go_db",
+              "locator": "fragment:db.target.package"
+            },
+            {
+              "source": "go_db",
+              "locator": "fragment:db.target.range"
+            },
+            {
+              "source": "before_go_mod",
+              "locator": "fragment:module.before"
+            },
+            {
+              "source": "fix_go_mod",
+              "locator": "fragment:module.fix"
+            },
+            {
+              "source": "tag_227",
+              "locator": "fragment:release.v2.2.7"
+            },
+            {
+              "source": "tag_228",
+              "locator": "fragment:release.v2.2.8"
+            },
+            {
+              "source": "fix_commit",
+              "locator": "fragment:fix.sha"
+            },
+            {
+              "source": "fix_commit",
+              "locator": "fragment:fix.parent"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "advisory",
+      "kind": "advisory",
+      "url": "https://api.github.com/repos/kubernetes/kubernetes/issues/89535",
+      "title": "Official Kubernetes CVE-2019-11254 notification",
+      "retrieved_on": "2026-11-08"
+    },
+    {
+      "id": "before_decode_go",
+      "kind": "code",
+      "url": "https://raw.githubusercontent.com/go-yaml/yaml/1f64d6156d11335c3f22d9330b0ad14fc1e789ce/decode.go",
+      "title": "Upstream decode.go at v2.2.7 / fix parent",
+      "retrieved_on": "2026-11-08",
+      "revision": "1f64d6156d11335c3f22d9330b0ad14fc1e789ce"
+    },
+    {
+      "id": "before_go_mod",
+      "kind": "code",
+      "url": "https://raw.githubusercontent.com/go-yaml/yaml/1f64d6156d11335c3f22d9330b0ad14fc1e789ce/go.mod",
+      "title": "Upstream go.mod at v2.2.7 / fix parent",
+      "retrieved_on": "2026-11-08",
+      "revision": "1f64d6156d11335c3f22d9330b0ad14fc1e789ce"
+    },
+    {
+      "id": "before_scannerc_go",
+      "kind": "code",
+      "url": "https://raw.githubusercontent.com/go-yaml/yaml/1f64d6156d11335c3f22d9330b0ad14fc1e789ce/scannerc.go",
+      "title": "Upstream scannerc.go at v2.2.7 / fix parent",
+      "retrieved_on": "2026-11-08",
+      "revision": "1f64d6156d11335c3f22d9330b0ad14fc1e789ce"
+    },
+    {
+      "id": "fix_commit",
+      "kind": "fix",
+      "url": "https://api.github.com/repos/go-yaml/yaml/commits/53403b58ad1b561927d19068c655246f2db79d48",
+      "title": "Scanner correction commit metadata and patch",
+      "retrieved_on": "2026-11-08",
+      "revision": "53403b58ad1b561927d19068c655246f2db79d48"
+    },
+    {
+      "id": "fix_decode_go",
+      "kind": "code",
+      "url": "https://raw.githubusercontent.com/go-yaml/yaml/53403b58ad1b561927d19068c655246f2db79d48/decode.go",
+      "title": "Upstream decode.go at scanner fix",
+      "retrieved_on": "2026-11-08",
+      "revision": "53403b58ad1b561927d19068c655246f2db79d48"
+    },
+    {
+      "id": "fix_go_mod",
+      "kind": "code",
+      "url": "https://raw.githubusercontent.com/go-yaml/yaml/53403b58ad1b561927d19068c655246f2db79d48/go.mod",
+      "title": "Upstream go.mod at scanner fix",
+      "retrieved_on": "2026-11-08",
+      "revision": "53403b58ad1b561927d19068c655246f2db79d48"
+    },
+    {
+      "id": "fix_limit_test_go",
+      "kind": "code",
+      "url": "https://raw.githubusercontent.com/go-yaml/yaml/53403b58ad1b561927d19068c655246f2db79d48/limit_test.go",
+      "title": "Upstream limit_test.go at scanner fix",
+      "retrieved_on": "2026-11-08",
+      "revision": "53403b58ad1b561927d19068c655246f2db79d48"
+    },
+    {
+      "id": "fix_patch",
+      "kind": "fix",
+      "url": "https://github.com/go-yaml/yaml/commit/53403b58ad1b561927d19068c655246f2db79d48.patch",
+      "title": "Original patch for scanner correction",
+      "retrieved_on": "2026-11-08",
+      "revision": "53403b58ad1b561927d19068c655246f2db79d48"
+    },
+    {
+      "id": "fix_yaml_go",
+      "kind": "code",
+      "url": "https://raw.githubusercontent.com/go-yaml/yaml/53403b58ad1b561927d19068c655246f2db79d48/yaml.go",
+      "title": "Upstream yaml.go at scanner fix",
+      "retrieved_on": "2026-11-08",
+      "revision": "53403b58ad1b561927d19068c655246f2db79d48"
+    },
+    {
+      "id": "go_db",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2020-0036.json",
+      "title": "Go Vulnerability Database GO-2020-0036",
+      "retrieved_on": "2026-11-08"
+    },
+    {
+      "id": "tag_227",
+      "kind": "documentation",
+      "url": "https://api.github.com/repos/go-yaml/yaml/git/ref/tags/v2.2.7",
+      "title": "Upstream v2.2.7 tag reference",
+      "retrieved_on": "2026-11-08",
+      "revision": "1f64d6156d11335c3f22d9330b0ad14fc1e789ce"
+    },
+    {
+      "id": "tag_228",
+      "kind": "documentation",
+      "url": "https://api.github.com/repos/go-yaml/yaml/git/ref/tags/v2.2.8",
+      "title": "Upstream v2.2.8 tag reference",
+      "retrieved_on": "2026-11-08",
+      "revision": "53403b58ad1b561927d19068c655246f2db79d48"
+    },
+    {
+      "id": "upstream_pr",
+      "kind": "advisory",
+      "url": "https://api.github.com/repos/go-yaml/yaml/pulls/555",
+      "title": "Upstream pull request 555",
+      "retrieved_on": "2026-11-08"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "component_refs": [
+      "yaml_v2"
+    ],
+    "description": "Один сценарий потенциальных чрезмерных алгоритмических затрат CPU внутри Unmarshal для выбираемого недоверенным субъектом входа scanner-класса. Не утверждает фактически измеренную стоимость, завершение вызова при внешнем прекращении процесса, исчерпание ресурсов или недоступность службы.",
+    "support": {
+      "basis": "derived",
+      "rationale": "Go DB перечисляет несколько API и связывает запись с конкретным исправлением. Код/регрессионный пример подтверждают отдельный scanner-путь через Unmarshal. Из этих материалов не следует исчерпывающий перечень всех способов эксплуатации; поэтому выбирается частичный охват, без заявления полноты.",
+      "evidence": [
+        {
+          "source": "go_db",
+          "locator": "fragment:db.target.symbols"
+        },
+        {
+          "source": "go_db",
+          "locator": "fragment:db.references"
+        },
+        {
+          "source": "fix_yaml_go",
+          "locator": "fragment:api.Unmarshal"
+        },
+        {
+          "source": "fix_limit_test_go",
+          "locator": "fragment:test.assertions"
+        },
+        {
+          "source": "fix_commit",
+          "locator": "fragment:fix.message"
+        }
+      ]
+    },
+    "known_gaps": [
+      "Не построены самостоятельные сценарии UnmarshalStrict и (*Decoder).Decode; у Decode явный аргумент 0 — назначение результата, вход связан с NewDecoder/receiver.",
+      "Эквивалентность формулировки Go DB unbounded aliasing и исправленного scanner-механизма не установлена; сценарий не объявляет aliases необходимыми и не охватывает все alias-варианты.",
+      "Не описаны все случаи частичного влияния на вход, комбинации API, исторические реализации и другие механизмы CVE; отдельного доказательства полноты нет.",
+      "Service DoS, измеримый порог CPU, бюджеты, изоляция и внешнее прекращение процесса требуют иных сведений/модели; они не следуют из выбранного локального алгоритмического эффекта."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "scanner_cpu",
+      "title": "Алгоритмические затраты сканера при Unmarshal выбираемого YAML-входа",
+      "effect": "excessive_cpu_consumption",
+      "component_refs": [
+        "yaml_v2"
+      ],
+      "bindings": [
+        {
+          "id": "parse",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "yaml_v2",
+            "names": [
+              "Unmarshal"
+            ]
+          },
+          "description": "Один конкретный вызов gopkg.in/yaml.v2.Unmarshal в выбранном варианте исполнения; не имя произвольной обёртки и не множество независимых вызовов."
+        },
+        {
+          "id": "input",
+          "kind": "value",
+          "selector": {
+            "kind": "argument",
+            "of": "parse",
+            "index": 0
+          },
+          "description": "Последовательность байтов in первого явного аргумента именно parse в момент вызова, после ограничений и преобразований входного пути."
+        },
+        {
+          "id": "actor",
+          "kind": "principal",
+          "selector": {
+            "kind": "role",
+            "role": "actor.untrusted"
+          },
+          "description": "Один субъект вне границы доверия к содержимому input, способный выбирать его; не обязательно анонимный, удалённый или неавторизованный клиент."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "parse",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "Для возможности эффекта выбранный вызов Unmarshal должен быть достижим в совместимом варианте исполнения. Одна зависимость/декларация не вызывает разбор. Unmarshal передаёт байты в unmarshal и newParser, затем выполняется parse. reachable означает возможность такого выполнения, а не наблюдение executed; фактическая достижимость конкретного проекта здесь не установлена.",
+            "evidence": [
+              {
+                "source": "fix_yaml_go",
+                "locator": "fragment:api.Unmarshal"
+              },
+              {
+                "source": "fix_yaml_go",
+                "locator": "fragment:api.unmarshal_path"
+              },
+              {
+                "source": "fix_decode_go",
+                "locator": "fragment:parser.input"
+              },
+              {
+                "source": "fix_limit_test_go",
+                "locator": "fragment:test.assertions"
+              }
+            ]
+          }
+        },
+        {
+          "id": "control",
+          "kind": "data_control",
+          "parameters": {
+            "subject": "input",
+            "actor": "actor",
+            "extent": "choose",
+            "at": "parse"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "Go DB связывает DoS-вектор с user supplied input, уведомление — с отправляемым пользователем YAML; API принимает байты первым аргументом. Выбран узкий сценарий, в котором субъект вне границы доверия способен выбирать байты именно этого аргумента к моменту этого вызова. choose — достаточная специализация выбранного сценария, не утверждение, что полное управление необходимо для всех вариантов CVE; одной неуточнённой influence недостаточно для данного доказательства. Авторизованный клиент тоже может быть недоверенным относительно содержимого YAML. HTTP и права Kubernetes не являются обязательными условиями библиотеки.",
+            "evidence": [
+              {
+                "source": "go_db",
+                "locator": "fragment:db.description"
+              },
+              {
+                "source": "advisory",
+                "locator": "fragment:advisory.impact"
+              },
+              {
+                "source": "fix_yaml_go",
+                "locator": "fragment:api.Unmarshal"
+              },
+              {
+                "source": "fix_decode_go",
+                "locator": "fragment:parser.input"
+              }
+            ]
+          }
+        },
+        {
+          "id": "shape",
+          "kind": "data_property",
+          "parameters": {
+            "subject": "input",
+            "feature": "yaml.input",
+            "operator": "matches_class",
+            "expected": {
+              "literal": "yaml.scanner_pathological_nesting"
+            },
+            "at": "parse",
+            "interpretation": "feasible"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "В затронутом сканере повторно обходятся кандидаты simple_keys; исправление заменяет поиск индексом по token number. Добавленный конечный regression/benchmark использует вложенные потоковые коллекции без aliases; PR описывает лишние затраты CPU. Это обосновывает узкий зарегистрированный scanner-класс, а не любой YAML, любую вложенность или любой alias. feasible требует существования входа этого класса, который выбранный actor может подать в input того же parse после всех ограничений размера/структуры/содержимого и преобразований на том же пути. Возможность выбрать байты сама по себе этого не доказывает. Предел 10000 и размер/время из примера не превращаются в универсальную границу класса или безопасности; actual-пayload в исходниках не требуется.",
+            "evidence": [
+              {
+                "source": "upstream_pr",
+                "locator": "fragment:pr.mechanism"
+              },
+              {
+                "source": "fix_commit",
+                "locator": "fragment:fix.message"
+              },
+              {
+                "source": "before_scannerc_go",
+                "locator": "fragment:scanner.before_lookup"
+              },
+              {
+                "source": "fix_patch",
+                "locator": "fragment:fix.hunk.3"
+              },
+              {
+                "source": "fix_limit_test_go",
+                "locator": "fragment:test.new_case"
+              },
+              {
+                "source": "fix_limit_test_go",
+                "locator": "fragment:test.assertions"
+              },
+              {
+                "source": "fix_limit_test_go",
+                "locator": "fragment:test.benchmark"
+              },
+              {
+                "source": "before_scannerc_go",
+                "locator": "fragment:scanner.existing_depth_limit"
+              },
+              {
+                "source": "before_decode_go",
+                "locator": "fragment:decoder.existing_alias_guard"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "reachable"
+          },
+          {
+            "condition": "control"
+          },
+          {
+            "condition": "shape"
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "При применимой версии совместный свидетель — один достижимый parse, его input и один actor, способный выбрать допускаемый на том же пути вход scanner-класса. Такой ввод приводит к повторной обработке simple_keys в обычном исполнении разбора; исправление и добавленный benchmark связывают это с лишней алгоритмической работой. Три независимо истинных факта о разных вызовах/входах не удовлетворяют формуле. Потенциальный эффект отличается от executed, измеренного CPU и DoS всей службы. Дополнительная авторизация Kubernetes, отключение глубинной/alias-защиты или отсутствие любой защиты не вводятся как обязательные условия: пример работает в описываемом scanner-пути при уже существующих ограничениях. Входные защиты учитываются shape; фактический runtime-бюджет и внешнее прекращение процесса не моделируются как уже доказанные.",
+        "evidence": [
+          {
+            "source": "go_db",
+            "locator": "fragment:db.references"
+          },
+          {
+            "source": "go_db",
+            "locator": "fragment:db.description"
+          },
+          {
+            "source": "fix_yaml_go",
+            "locator": "fragment:api.unmarshal_path"
+          },
+          {
+            "source": "fix_decode_go",
+            "locator": "fragment:parser.input"
+          },
+          {
+            "source": "before_scannerc_go",
+            "locator": "fragment:scanner.before_lookup"
+          },
+          {
+            "source": "fix_commit",
+            "locator": "fragment:fix.message"
+          },
+          {
+            "source": "fix_patch",
+            "locator": "fragment:fix.hunk.3"
+          },
+          {
+            "source": "fix_limit_test_go",
+            "locator": "fragment:test.new_case"
+          },
+          {
+            "source": "fix_limit_test_go",
+            "locator": "fragment:test.assertions"
+          },
+          {
+            "source": "upstream_pr",
+            "locator": "fragment:pr.measurement"
+          },
+          {
+            "source": "before_scannerc_go",
+            "locator": "fragment:scanner.existing_depth_limit"
+          },
+          {
+            "source": "before_decode_go",
+            "locator": "fragment:decoder.existing_alias_guard"
+          }
+        ]
+      },
+      "known_gaps": [
+        "Нет универсального числового порога размера, глубины или времени; TestLimits проверяет error/nil, а опубликованные результаты benchmark не являются измерением этого запуска.",
+        "Не утверждается конкретный payload либо фактически достигнутый эффект проекта; ограничения входа и совместимость условий предстоит устанавливать по его коду.",
+        "Источники не задают критерий предотвращения локальной алгоритмической стоимости посредством произвольных внешних CPU-budget/kill-механизмов. Более сильный сценарий фактически накопленной стоимости или отказа службы здесь не заявлен."
+      ]
+    }
+  ]
+}

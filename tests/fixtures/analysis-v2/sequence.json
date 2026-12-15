@@ -1,0 +1,138 @@
+{
+  "request_id": "wire-sequence",
+  "protocol_version": "2.0.0",
+  "snapshot_id": "snapshot-17",
+  "project_ref": {
+    "directory": "tests/fixtures/bindings-operation",
+    "package": ".",
+    "tags": []
+  },
+  "query": "condition",
+  "components": [
+    {
+      "id": "control",
+      "ecosystem": "Go",
+      "name": "example.org/bindings-control"
+    }
+  ],
+  "bindings": [
+    {
+      "id": "target",
+      "kind": "operation",
+      "description": "A typed call to the selected top-level function.",
+      "selector": {
+        "kind": "symbol",
+        "component": "control",
+        "package": "example.org/bindings-control/lib",
+        "names": [
+          "Called"
+        ]
+      }
+    },
+    {
+      "id": "check_access",
+      "kind": "operation",
+      "selector": {
+        "kind": "symbol",
+        "component": "control",
+        "package": "example.org/bindings-control/lib",
+        "names": [
+          "CheckAccess"
+        ]
+      },
+      "description": "Synthetic binding check_access"
+    },
+    {
+      "id": "guard",
+      "kind": "operation",
+      "selector": {
+        "kind": "symbol",
+        "component": "control",
+        "package": "example.org/bindings-control/lib",
+        "names": [
+          "Validate"
+        ]
+      },
+      "description": "Synthetic binding guard"
+    },
+    {
+      "id": "env",
+      "kind": "context",
+      "selector": {
+        "kind": "root_context",
+        "name": "runtime"
+      },
+      "description": "Synthetic binding env"
+    },
+    {
+      "id": "start",
+      "kind": "event",
+      "selector": {
+        "kind": "event",
+        "of": "check_access"
+      },
+      "description": "Synthetic binding start"
+    },
+    {
+      "id": "gate",
+      "kind": "event",
+      "selector": {
+        "kind": "event",
+        "of": "guard"
+      },
+      "description": "Synthetic binding gate"
+    },
+    {
+      "id": "finish",
+      "kind": "event",
+      "selector": {
+        "kind": "event",
+        "of": "target"
+      },
+      "description": "Synthetic binding finish"
+    }
+  ],
+  "condition": {
+    "id": "ordered",
+    "kind": "sequence",
+    "parameters": {
+      "context": "env",
+      "events": [
+        "start",
+        "finish"
+      ],
+      "relation": "immediately_precedes",
+      "stream": {
+        "context": "env",
+        "events": [
+          "start",
+          "gate",
+          "finish"
+        ],
+        "intermediate": {
+          "mode": "selected",
+          "events": [
+            "gate"
+          ]
+        }
+      }
+    },
+    "support": {
+      "basis": "stated",
+      "rationale": "Only the operation is requested by this transport test.",
+      "evidence": [
+        {
+          "source": "fixture",
+          "locator": "tests/fixtures/bindings-operation/main.go"
+        }
+      ]
+    }
+  },
+  "external_refs": [
+    {
+      "kind": "trace",
+      "snapshot_id": "snapshot-17",
+      "sha256": "218a23dd4dd3c6dc2dcf9a4d7056d774137a506d5a86e926657424aba1f66ea1"
+    }
+  ]
+}

@@ -1,0 +1,332 @@
+{
+  "format_version": 1,
+  "stages": {
+    "generate": {
+      "artifacts": [
+        {
+          "path": "drafts/profile.json",
+          "file": "generate/artifacts/drafts/profile.json",
+          "sha256": "904c8243b34af9d3996a0d4890120fbd7db4e404c0114c1abf158a0f9f0f38d0"
+        },
+        {
+          "path": "drafts/generation-report.json",
+          "file": "generate/artifacts/drafts/generation-report.json",
+          "sha256": "d038df5567dde488c5e4d992cead98f00b8deddf08704b99e6f9290ee8aca7aa"
+        },
+        {
+          "path": "reports/generation-run/build_draft.py",
+          "file": "generate/artifacts/reports/generation-run/build_draft.py",
+          "sha256": "70926ad10db06b93129b6de7d300561074b5ef8725adfc6398f20a0f4ca5fdd3"
+        },
+        {
+          "path": "reports/generation-run/check_generation_outputs.py",
+          "file": "generate/artifacts/reports/generation-run/check_generation_outputs.py",
+          "sha256": "0c7830264e0b287259bc630e406ff21100d0fb2da00d3ec3a2641e5e717e9dcc"
+        },
+        {
+          "path": "reports/generation-run/metadata.json",
+          "file": "generate/artifacts/reports/generation-run/metadata.json",
+          "sha256": "59b3f67efac67dea49ad3d1afbfaf97b01934ce7bbcf3bd2f9daa4a6556986b0"
+        },
+        {
+          "path": "reports/generation-run/request.md",
+          "file": "generate/artifacts/reports/generation-run/request.md",
+          "sha256": "3a0fa608cabbfd4c2a0003d80bc0fdbb32780066a54c8af4cdeac9e2557a91ba"
+        },
+        {
+          "path": "reports/generation-run/run_checks.py",
+          "file": "generate/artifacts/reports/generation-run/run_checks.py",
+          "sha256": "2285d9178243d52434aca4c3b0056866ca3b69047be99110e52c658d05ac8efd"
+        },
+        {
+          "path": "reports/generation-run/supplementary-observations.json",
+          "file": "generate/artifacts/reports/generation-run/supplementary-observations.json",
+          "sha256": "cbc04cd19571cd38dc4ffee0374081535f7d18de308af659321054f49ca8eb5d"
+        },
+        {
+          "path": "reports/generation-run/task-prompt.md",
+          "file": "generate/artifacts/reports/generation-run/task-prompt.md",
+          "sha256": "aa6fddd82588a491caaf6e7bbaed5450fdbba5f88fade152dd0968d0ee4519a2"
+        }
+      ],
+      "path": "generate/response.md",
+      "sha256": "d0936f145079f44194cc71df126532083e46052b4f20ef108b7f48fbd6ec3ee2",
+      "model": null,
+      "model_parameters": null,
+      "archive_response_path": "evidence/CVE-2019-11254/reports/generation-run/response.md"
+    },
+    "verify": {
+      "artifacts": [
+        {
+          "path": "reports/verification.json",
+          "file": "verify/artifacts/reports/verification.json",
+          "sha256": "7c199b880f9d2858bd3009a735a32392c93ca338310de73f0050075383c1ce33"
+        }
+      ],
+      "path": "verify/response.txt",
+      "sha256": "e7ff118e0eb7af3ad11978211161a14ea0d8ca9b98705b0d31f9592661dd550f",
+      "model": null,
+      "model_parameters": null,
+      "archive_response_path": "evidence/CVE-2019-11254/reports/verification-run/reviewer-response.txt"
+    }
+  },
+  "replay_bindings": [
+    {
+      "stage": "verify",
+      "artifact": "reports/verification.json",
+      "pointer": "/inputs/51/sha256",
+      "file": "reports/package-check.json"
+    },
+    {
+      "stage": "verify",
+      "artifact": "reports/verification.json",
+      "pointer": "/inputs/52/sha256",
+      "file": "reports/structural-check.json"
+    },
+    {
+      "stage": "verify",
+      "artifact": "reports/verification.json",
+      "pointer": "/tool_reports/package_integrity/artifact/sha256",
+      "file": "reports/package-check.json"
+    },
+    {
+      "stage": "verify",
+      "artifact": "reports/verification.json",
+      "pointer": "/tool_reports/representation/artifact/sha256",
+      "file": "reports/structural-check.json"
+    },
+    {
+      "stage": "verify",
+      "artifact": "reports/verification.json",
+      "pointer": "/checks/0/context_evidence/0/sha256",
+      "file": "reports/structural-check.json"
+    },
+    {
+      "stage": "verify",
+      "artifact": "reports/verification.json",
+      "pointer": "/checks/1/context_evidence/0/sha256",
+      "file": "reports/structural-check.json"
+    },
+    {
+      "stage": "verify",
+      "artifact": "reports/verification.json",
+      "pointer": "/checks/2/context_evidence/0/sha256",
+      "file": "reports/package-check.json"
+    },
+    {
+      "stage": "verify",
+      "artifact": "reports/verification.json",
+      "pointer": "/checks/3/context_evidence/1/sha256",
+      "file": "reports/package-check.json"
+    },
+    {
+      "stage": "verify",
+      "artifact": "reports/verification.json",
+      "pointer": "/checks/4/context_evidence/1/sha256",
+      "file": "reports/package-check.json"
+    },
+    {
+      "stage": "verify",
+      "artifact": "reports/verification.json",
+      "pointer": "/checks/5/context_evidence/1/sha256",
+      "file": "reports/package-check.json"
+    },
+    {
+      "stage": "verify",
+      "artifact": "reports/verification.json",
+      "pointer": "/checks/6/context_evidence/1/sha256",
+      "file": "reports/package-check.json"
+    },
+    {
+      "stage": "verify",
+      "artifact": "reports/verification.json",
+      "pointer": "/checks/7/context_evidence/1/sha256",
+      "file": "reports/package-check.json"
+    },
+    {
+      "stage": "verify",
+      "artifact": "reports/verification.json",
+      "pointer": "/checks/8/context_evidence/1/sha256",
+      "file": "reports/package-check.json"
+    },
+    {
+      "stage": "verify",
+      "artifact": "reports/verification.json",
+      "pointer": "/checks/9/context_evidence/1/sha256",
+      "file": "reports/package-check.json"
+    },
+    {
+      "stage": "verify",
+      "artifact": "reports/verification.json",
+      "pointer": "/checks/10/context_evidence/1/sha256",
+      "file": "reports/package-check.json"
+    },
+    {
+      "stage": "verify",
+      "artifact": "reports/verification.json",
+      "pointer": "/checks/11/context_evidence/1/sha256",
+      "file": "reports/package-check.json"
+    },
+    {
+      "stage": "verify",
+      "artifact": "reports/verification.json",
+      "pointer": "/checks/12/context_evidence/1/sha256",
+      "file": "reports/package-check.json"
+    },
+    {
+      "stage": "verify",
+      "artifact": "reports/verification.json",
+      "pointer": "/checks/13/context_evidence/1/sha256",
+      "file": "reports/package-check.json"
+    },
+    {
+      "stage": "verify",
+      "artifact": "reports/verification.json",
+      "pointer": "/checks/14/context_evidence/1/sha256",
+      "file": "reports/package-check.json"
+    },
+    {
+      "stage": "verify",
+      "artifact": "reports/verification.json",
+      "pointer": "/checks/15/context_evidence/1/sha256",
+      "file": "reports/package-check.json"
+    },
+    {
+      "stage": "verify",
+      "artifact": "reports/verification.json",
+      "pointer": "/checks/16/context_evidence/1/sha256",
+      "file": "reports/package-check.json"
+    },
+    {
+      "stage": "verify",
+      "artifact": "reports/verification.json",
+      "pointer": "/checks/17/context_evidence/1/sha256",
+      "file": "reports/package-check.json"
+    },
+    {
+      "stage": "verify",
+      "artifact": "reports/verification.json",
+      "pointer": "/checks/18/context_evidence/1/sha256",
+      "file": "reports/package-check.json"
+    },
+    {
+      "stage": "verify",
+      "artifact": "reports/verification.json",
+      "pointer": "/checks/19/context_evidence/1/sha256",
+      "file": "reports/package-check.json"
+    },
+    {
+      "stage": "verify",
+      "artifact": "reports/verification.json",
+      "pointer": "/checks/20/context_evidence/1/sha256",
+      "file": "reports/package-check.json"
+    },
+    {
+      "stage": "verify",
+      "artifact": "reports/verification.json",
+      "pointer": "/checks/21/context_evidence/1/sha256",
+      "file": "reports/package-check.json"
+    },
+    {
+      "stage": "verify",
+      "artifact": "reports/verification.json",
+      "pointer": "/checks/22/context_evidence/1/sha256",
+      "file": "reports/package-check.json"
+    },
+    {
+      "stage": "verify",
+      "artifact": "reports/verification.json",
+      "pointer": "/checks/23/context_evidence/1/sha256",
+      "file": "reports/package-check.json"
+    },
+    {
+      "stage": "verify",
+      "artifact": "reports/verification.json",
+      "pointer": "/checks/24/context_evidence/1/sha256",
+      "file": "reports/package-check.json"
+    },
+    {
+      "stage": "verify",
+      "artifact": "reports/verification.json",
+      "pointer": "/checks/25/context_evidence/1/sha256",
+      "file": "reports/package-check.json"
+    },
+    {
+      "stage": "verify",
+      "artifact": "reports/verification.json",
+      "pointer": "/checks/26/context_evidence/1/sha256",
+      "file": "reports/package-check.json"
+    },
+    {
+      "stage": "verify",
+      "artifact": "reports/verification.json",
+      "pointer": "/checks/27/context_evidence/1/sha256",
+      "file": "reports/package-check.json"
+    },
+    {
+      "stage": "verify",
+      "artifact": "reports/verification.json",
+      "pointer": "/checks/28/context_evidence/1/sha256",
+      "file": "reports/package-check.json"
+    },
+    {
+      "stage": "verify",
+      "artifact": "reports/verification.json",
+      "pointer": "/checks/29/context_evidence/1/sha256",
+      "file": "reports/package-check.json"
+    },
+    {
+      "stage": "verify",
+      "artifact": "reports/verification.json",
+      "pointer": "/checks/30/context_evidence/1/sha256",
+      "file": "reports/package-check.json"
+    },
+    {
+      "stage": "verify",
+      "artifact": "reports/verification.json",
+      "pointer": "/checks/31/context_evidence/1/sha256",
+      "file": "reports/package-check.json"
+    },
+    {
+      "stage": "verify",
+      "artifact": "reports/verification.json",
+      "pointer": "/checks/32/context_evidence/1/sha256",
+      "file": "reports/package-check.json"
+    },
+    {
+      "stage": "verify",
+      "artifact": "reports/verification.json",
+      "pointer": "/checks/33/context_evidence/1/sha256",
+      "file": "reports/package-check.json"
+    },
+    {
+      "stage": "verify",
+      "artifact": "reports/verification.json",
+      "pointer": "/checks/34/context_evidence/1/sha256",
+      "file": "reports/package-check.json"
+    },
+    {
+      "stage": "verify",
+      "artifact": "reports/verification.json",
+      "pointer": "/checks/35/context_evidence/1/sha256",
+      "file": "reports/package-check.json"
+    },
+    {
+      "stage": "verify",
+      "artifact": "reports/verification.json",
+      "pointer": "/checks/218/context_evidence/1/sha256",
+      "file": "reports/structural-check.json"
+    }
+  ],
+  "origin": {
+    "kind": "archival_artifact_replay",
+    "archive": "cve-2019-11254-verification-review.zip",
+    "archive_sha256": "061b1ab08082ca699d2bb5d9c6859d114a472a79152f8f0f06a217927b849b37",
+    "archive_prefix": "evidence/CVE-2019-11254/",
+    "model": null,
+    "model_parameters": null,
+    "source_package_manifest_sha256": "bb2c74cf98557248fb1d36eb34574ce10e9afb6887553ceede01794a54f8b37d",
+    "description": "Anonymized test fixture derived from a recorded offline replay. The Office input is synthetic. Technical hashes were regenerated. This fixture is not a production admission.",
+    "source_archive_sha256": "4534d6cf2dbcbe2972988caa984f16b8d8f9a892db9eaed0ea00604816d2844e"
+  }
+}

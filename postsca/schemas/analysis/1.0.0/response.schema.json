@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:postsca:analysis:response:1.0.0",
+  "title": "One operation observation response; not a scenario verdict",
+  "type": "object", "additionalProperties": false,
+  "required": ["protocol_version", "request_id", "status", "basis"],
+  "properties": {
+    "protocol_version": {"const": "1.0.0"},
+    "request_id": {"type": "string"},
+    "status": {"enum": ["TRUE", "FALSE", "UNKNOWN", "ERROR"]},
+    "basis": {
+      "type": "object", "additionalProperties": false,
+      "required": ["code", "reason", "evidence"],
+      "properties": {
+        "code": {"$ref": "#/$defs/text"},
+        "reason": {"$ref": "#/$defs/text"},
+        "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}}
+      }
+    }
+  },
+  "$defs": {
+    "text": {"type": "string", "minLength": 1},
+    "evidence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["file", "line", "column", "function", "detail"],
+      "properties": {
+        "file": {"$ref": "#/$defs/text"},
+        "line": {"type": "integer", "minimum": 1},
+        "column": {"type": "integer", "minimum": 1},
+        "function": {"type": "string"},
+        "detail": {"$ref": "#/$defs/text"},
+        "ssa": {"type": "string"},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      }
+    }
+  }
+}

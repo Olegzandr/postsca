@@ -1,0 +1,2708 @@
+{
+  "version": "0.3.7",
+  "kinds": {
+    "operation": "Наличие / достижимость / выполнение конкретной операции или события — разные state.",
+    "data_flow": "Связь конкретных значений; content_preserved требует сохранения содержимого, derived_from только зависимости.",
+    "data_control": "Возможность указанного субъекта влиять на выбранное значение или выбирать его, в заданной точке.",
+    "data_property": "Свойство текущего значения (actual) либо допустимость требуемого значения в совместимом сценарии (feasible).",
+    "configuration": "Эффективная настройка выбранного объекта/вызова в точке at, после применимых переопределений.",
+    "environment": "Свойство выбранного контекста исполнения/развёртывания в точке at.",
+    "authorization": "Решение о допустимости action для principal и resource; не выводится из CVSS.",
+    "sequence": "Порядок связанных событий в одном context, не просто наличие операций.",
+    "protection": "Механизм действительно предотвращает effect для всех указанных protects на данном пути/в точке at.",
+    "domain_property": "Compare one catalog-defined property of the same bound object with a typed literal."
+  },
+  "operators": {
+    "eq": "Равенство типизированных значений.",
+    "ne": "Неравенство установленных значений.",
+    "in": "Скаляр принадлежит литеральному набору.",
+    "contains_all": "Множество содержит все элементы литерального набора.",
+    "contains_any": "Множество содержит хотя бы один элемент литерального набора.",
+    "lt": "Числовое меньше.",
+    "le": "Числовое меньше или равно.",
+    "gt": "Числовое больше.",
+    "ge": "Числовое больше или равно.",
+    "matches_class": "Значение удовлетворяет зарегистрированному классу данных."
+  },
+  "features": {
+    "go.build.packages": {
+      "condition_kinds": [
+        "environment"
+      ],
+      "subject_kinds": [
+        "context"
+      ],
+      "value_type": "set_string",
+      "operators": [
+        "contains_any"
+      ],
+      "meaning": "Exact import paths from the selected component in the selected Go build's package graph, including dependencies. Both subject and at select the build root. Absence requires a complete graph. Package presence alone establishes only advisory scope, never execution or exploitability."
+    },
+    "bluemonday.policy.allowed_elements": {
+      "condition_kinds": [
+        "configuration"
+      ],
+      "subject_kinds": [
+        "object"
+      ],
+      "value_type": "set_string",
+      "operators": [
+        "contains_all",
+        "contains_any"
+      ],
+      "meaning": "Элементы, эффективно разрешённые данным Policy при sanitize, с учётом всех способов изменения политики."
+    },
+    "principal.identity": {
+      "condition_kinds": [
+        "data_property"
+      ],
+      "subject_kinds": [
+        "principal"
+      ],
+      "value_type": "string",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "meaning": "Идентичность субъекта в одной модели доверия/исполнения; не сравнение отображаемых имён."
+    },
+    "html.interpretation": {
+      "condition_kinds": [
+        "environment"
+      ],
+      "subject_kinds": [
+        "context"
+      ],
+      "value_type": "string",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "meaning": "Режим использования выбранного результата: markup или text; не выводится только из наличия HTML API."
+    },
+    "javascript.falsy": {
+      "condition_kinds": [
+        "configuration"
+      ],
+      "subject_kinds": [
+        "value",
+        "object"
+      ],
+      "value_type": "boolean",
+      "operators": [
+        "eq"
+      ],
+      "meaning": "Результат !value в JavaScript; речь об эффективном key/options.algorithms, не строке исходника."
+    },
+    "http.request.host": {
+      "condition_kinds": [
+        "data_property"
+      ],
+      "subject_kinds": [
+        "object"
+      ],
+      "value_type": "string",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "meaning": "Нормализованное имя host URI данного запроса."
+    },
+    "http.request.scheme": {
+      "condition_kinds": [
+        "data_property"
+      ],
+      "subject_kinds": [
+        "object"
+      ],
+      "value_type": "string",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "meaning": "Нормализованная схема URI данного запроса."
+    },
+    "http.request.port": {
+      "condition_kinds": [
+        "data_property"
+      ],
+      "subject_kinds": [
+        "object"
+      ],
+      "value_type": "integer",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "meaning": "Эффективный порт URI, включая стандартный порт при отсутствии явного значения."
+    },
+    "http.header.name": {
+      "condition_kinds": [
+        "data_property"
+      ],
+      "subject_kinds": [
+        "value"
+      ],
+      "value_type": "string",
+      "operators": [
+        "eq",
+        "in"
+      ],
+      "meaning": "Имя выбранной записи заголовка, приведённое к lowercase."
+    },
+    "http.header.is_sensitive": {
+      "condition_kinds": [
+        "data_property"
+      ],
+      "subject_kinds": [
+        "value"
+      ],
+      "value_type": "boolean",
+      "operators": [
+        "eq"
+      ],
+      "meaning": "Значение выбранного заголовка несёт секрет/credential согласно контексту приложения."
+    },
+    "http.redirect.follow_enabled": {
+      "condition_kinds": [
+        "configuration"
+      ],
+      "subject_kinds": [
+        "object"
+      ],
+      "value_type": "boolean",
+      "operators": [
+        "eq"
+      ],
+      "meaning": "Эффективные options выбранного перехода допускают redirect, middleware активна, max/protocols не исключают переход."
+    },
+    "http.response.redirect": {
+      "condition_kinds": [
+        "data_property"
+      ],
+      "subject_kinds": [
+        "object"
+      ],
+      "value_type": "boolean",
+      "operators": [
+        "eq"
+      ],
+      "meaning": "Ответ соответствует реально обрабатываемому middleware redirect: подходящий 3xx и Location."
+    },
+    "runtime.java.major": {
+      "condition_kinds": [
+        "environment"
+      ],
+      "subject_kinds": [
+        "context"
+      ],
+      "value_type": "integer",
+      "operators": [
+        "ge",
+        "lt",
+        "eq"
+      ],
+      "meaning": "Major-версия JDK выбранного процесса; свойство для дальнейшего адаптера."
+    },
+    "value.boolean": {
+      "condition_kinds": [
+        "data_property",
+        "environment",
+        "configuration"
+      ],
+      "subject_kinds": [
+        "value"
+      ],
+      "value_type": "boolean",
+      "operators": [
+        "eq",
+        "ne",
+        "in"
+      ],
+      "meaning": "The selected Boolean value, without coercion.",
+      "operands": {
+        "eq": {
+          "forms": [
+            "literal",
+            "feature"
+          ],
+          "type": "boolean"
+        },
+        "ne": {
+          "forms": [
+            "literal",
+            "feature"
+          ],
+          "type": "boolean"
+        },
+        "in": {
+          "forms": [
+            "literal"
+          ],
+          "type": "nonempty_list",
+          "items": "boolean"
+        }
+      }
+    },
+    "value.integer": {
+      "condition_kinds": [
+        "data_property",
+        "environment",
+        "configuration"
+      ],
+      "subject_kinds": [
+        "value"
+      ],
+      "value_type": "integer",
+      "operators": [
+        "eq",
+        "ne",
+        "in",
+        "lt",
+        "le",
+        "gt",
+        "ge"
+      ],
+      "meaning": "The selected integer, excluding Boolean values.",
+      "operands": {
+        "eq": {
+          "forms": [
+            "literal",
+            "feature"
+          ],
+          "type": "integer"
+        },
+        "ne": {
+          "forms": [
+            "literal",
+            "feature"
+          ],
+          "type": "integer"
+        },
+        "in": {
+          "forms": [
+            "literal"
+          ],
+          "type": "nonempty_list",
+          "items": "integer"
+        },
+        "lt": {
+          "forms": [
+            "literal",
+            "feature"
+          ],
+          "type": "integer"
+        },
+        "le": {
+          "forms": [
+            "literal",
+            "feature"
+          ],
+          "type": "integer"
+        },
+        "gt": {
+          "forms": [
+            "literal",
+            "feature"
+          ],
+          "type": "integer"
+        },
+        "ge": {
+          "forms": [
+            "literal",
+            "feature"
+          ],
+          "type": "integer"
+        }
+      }
+    },
+    "value.string": {
+      "condition_kinds": [
+        "data_property",
+        "environment",
+        "configuration"
+      ],
+      "subject_kinds": [
+        "value"
+      ],
+      "value_type": "string",
+      "operators": [
+        "eq",
+        "ne",
+        "in",
+        "matches_class"
+      ],
+      "meaning": "The exact selected string without normalization.",
+      "operands": {
+        "eq": {
+          "forms": [
+            "literal",
+            "feature"
+          ],
+          "type": "string"
+        },
+        "ne": {
+          "forms": [
+            "literal",
+            "feature"
+          ],
+          "type": "string"
+        },
+        "in": {
+          "forms": [
+            "literal"
+          ],
+          "type": "nonempty_list",
+          "items": "string"
+        },
+        "matches_class": {
+          "forms": [
+            "literal"
+          ],
+          "type": "registered_class"
+        }
+      }
+    },
+    "value.length": {
+      "condition_kinds": [
+        "data_property",
+        "environment",
+        "configuration"
+      ],
+      "subject_kinds": [
+        "value",
+        "object"
+      ],
+      "value_type": "integer",
+      "operators": [
+        "eq",
+        "ne",
+        "in",
+        "lt",
+        "le",
+        "gt",
+        "ge"
+      ],
+      "meaning": "Go len at the observation point: byte count of a string, element count of an array or slice, entry count of a map. Other runtime types have no measurement in this contract.",
+      "operands": {
+        "eq": {
+          "forms": [
+            "literal",
+            "feature"
+          ],
+          "type": "integer"
+        },
+        "ne": {
+          "forms": [
+            "literal",
+            "feature"
+          ],
+          "type": "integer"
+        },
+        "in": {
+          "forms": [
+            "literal"
+          ],
+          "type": "nonempty_list",
+          "items": "integer"
+        },
+        "lt": {
+          "forms": [
+            "literal",
+            "feature"
+          ],
+          "type": "integer"
+        },
+        "le": {
+          "forms": [
+            "literal",
+            "feature"
+          ],
+          "type": "integer"
+        },
+        "gt": {
+          "forms": [
+            "literal",
+            "feature"
+          ],
+          "type": "integer"
+        },
+        "ge": {
+          "forms": [
+            "literal",
+            "feature"
+          ],
+          "type": "integer"
+        }
+      }
+    },
+    "value.string_set": {
+      "condition_kinds": [
+        "data_property",
+        "environment",
+        "configuration"
+      ],
+      "subject_kinds": [
+        "value",
+        "object"
+      ],
+      "value_type": "set_string",
+      "operators": [
+        "eq",
+        "ne",
+        "contains_all",
+        "contains_any"
+      ],
+      "meaning": "The set of distinct strings in the selected collection. Order does not affect equality.",
+      "operands": {
+        "eq": {
+          "forms": [
+            "literal",
+            "feature"
+          ],
+          "type": "set_string"
+        },
+        "ne": {
+          "forms": [
+            "literal",
+            "feature"
+          ],
+          "type": "set_string"
+        },
+        "contains_all": {
+          "forms": [
+            "literal"
+          ],
+          "type": "nonempty_set_string"
+        },
+        "contains_any": {
+          "forms": [
+            "literal"
+          ],
+          "type": "nonempty_set_string"
+        }
+      }
+    },
+    "go.build.os": {
+      "subject_kinds": [
+        "context"
+      ],
+      "condition_kinds": [
+        "environment"
+      ],
+      "value_type": "string",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "aix",
+        "android",
+        "darwin",
+        "dragonfly",
+        "freebsd",
+        "illumos",
+        "ios",
+        "js",
+        "linux",
+        "netbsd",
+        "openbsd",
+        "plan9",
+        "solaris",
+        "wasip1",
+        "windows"
+      ],
+      "meaning": "GOOS of the selected Go build. Subject and at must be the same build root; the host OS supplies no evidence."
+    }
+  },
+  "roles": {
+    "actor.untrusted": {
+      "kind": "principal",
+      "meaning": "Субъект вне соответствующей границы доверия приложения."
+    },
+    "html.render": {
+      "kind": "operation",
+      "meaning": "Операция потребления HTML в браузере; абстрактный аргумент0 — документ. Получатель связывается отдельным отношением html.viewer."
+    }
+  },
+  "relations": {
+    "html.viewer": {
+      "from_kind": "operation",
+      "to_kind": "principal",
+      "meaning": "Пользователь, в чьём браузерном контексте выполняется именно выбранная операция HTML-render."
+    },
+    "jwt.effective_key": {
+      "from_kind": "operation",
+      "to_kind": "value",
+      "meaning": "Эффективный ключ данного вызова verify, включая его key callback; неизвестный callback не даёт факта falsy."
+    },
+    "jwt.effective_options": {
+      "from_kind": "operation",
+      "to_kind": "object",
+      "meaning": "Нормализованные options данного вызова verify с учётом перегрузки и копирования."
+    },
+    "http.header_entry": {
+      "from_kind": "object",
+      "to_kind": "value",
+      "meaning": "Одна запись заголовка именно выбранного Request; при нескольких записях отдельная привязка на кандидата."
+    },
+    "http.recipient": {
+      "from_kind": "object",
+      "to_kind": "principal",
+      "meaning": "Получатель именно данного Request в выбранном контексте доставки."
+    },
+    "http.credential_resource": {
+      "from_kind": "value",
+      "to_kind": "resource",
+      "meaning": "Ресурс-секрет из данной записи заголовка."
+    },
+    "http.send_event": {
+      "from_kind": "object",
+      "to_kind": "event",
+      "meaning": "Событие отправки именно данного Request в той же redirect-цепочке."
+    },
+    "http.response_event": {
+      "from_kind": "object",
+      "to_kind": "event",
+      "meaning": "Событие получения именно данного Response в той же redirect-цепочке."
+    }
+  },
+  "classes": {
+    "json.array_of_strings": {
+      "feature": "value.string",
+      "meaning": "An RFC 8259 JSON text whose entire top-level value is an array and every member of that array is a string. The empty array belongs to the class. Invalid JSON and trailing non-whitespace do not.",
+      "definition": {
+        "format": "json-rfc8259",
+        "root_type": "array",
+        "items_type": "string"
+      },
+      "source_url": "https://www.rfc-editor.org/rfc/rfc8259"
+    }
+  },
+  "mechanisms": {
+    "html.execution_prevention": {
+      "subject_kinds": [
+        "context"
+      ],
+      "effect": "cross_site_scripting",
+      "meaning": "Эффективный механизм предотвращает выполнение активного содержимого данного потока в выбранном браузерном контексте, с учётом возможных обходов; присутствие CSP/экранирования по имени недостаточно."
+    },
+    "http.credential_egress_prevention": {
+      "subject_kinds": [
+        "context"
+      ],
+      "effect": "credential_disclosure",
+      "meaning": "Механизм на данной цепочке блокирует доставку выбранного credential данному получателю; наличие callback/allowlist без доказанного действия недостаточно."
+    },
+    "input.rejection": {
+      "subject_kinds": [
+        "value",
+        "object"
+      ],
+      "effects": [
+        "cross_site_scripting",
+        "signature_verification_bypass",
+        "credential_disclosure",
+        "arbitrary_file_write",
+        "resource_exhaustion",
+        "remote_code_execution",
+        "excessive_cpu_consumption"
+      ],
+      "meaning": "The profile specifies the guard result test, rejection polarity, blocked input property and protected operation. A declaration alone establishes no runtime enforcement."
+    }
+  },
+  "actions": {
+    "receive_credential": "Получение конкретного credential данным principal разрешено политикой приложения.",
+    "write": "Право процесса на запись выбранного ресурса."
+  },
+  "effects": [
+    "cross_site_scripting",
+    "signature_verification_bypass",
+    "credential_disclosure",
+    "arbitrary_file_write",
+    "resource_exhaustion",
+    "remote_code_execution",
+    "excessive_cpu_consumption",
+    "unsafe_package_use",
+    "proxy_bypass",
+    "authorization_bypass",
+    "sanitizer_output_policy_violation",
+    "panic_or_crash",
+    "source_described"
+  ],
+  "note": "Property definitions are closed and versioned. Catalog membership defines meaning independently of handler availability.",
+  "effect_definitions": {
+    "proxy_bypass": "A request is sent directly even though the configured routing policy requires a proxy.",
+    "authorization_bypass": "An application permits a principal to perform an action that its authorization policy would deny.",
+    "unsafe_package_use": "The source warns against use of the named packages as a whole. Inclusion in a build shows only potential exposure to this warning. It does not establish a particular defect, execution, or exploitability.",
+    "excessive_cpu_consumption": "Чрезмерные затраты CPU внутри разбора контролируемого входа из-за алгоритмической сложности дефекта. Этот эффект не равнозначен подтвержденной недоступности всей службы.",
+    "sanitizer_output_policy_violation": "The sanitizer emits content outside the output guaranteed by its effective policy. This effect is observable in the returned or written output of the backend operation."
+  },
+  "root_contexts": {
+    "build": {
+      "kind": "context",
+      "meaning": "External facts for the selected build configuration. Selection alone supplies no values or truth."
+    },
+    "runtime": {
+      "kind": "context",
+      "meaning": "External facts for the selected process/runtime. No process properties are inferred from naming this root."
+    },
+    "deployment": {
+      "kind": "context",
+      "meaning": "External deployment/hosting facts for the analyzed application. An absent supplied value remains unknown."
+    }
+  },
+  "selector_contracts": {
+    "symbol": {
+      "output_kinds": [
+        "operation"
+      ],
+      "meaning": "component is the exact module identity; package is the separately selected package/import path. Go function: Function. Value-receiver method: (Type).Method. Pointer-receiver method: (*Type).Method. Receiver type is declared in package; no implicit receiver or package guessing. Generic receiver instantiations are outside this notation."
+    },
+    "root_context": {
+      "output_kinds": [
+        "context"
+      ],
+      "meaning": "One named external root: build, runtime or deployment. Does not assert that observations are available."
+    },
+    "member": {
+      "parent_kinds": [
+        "value",
+        "object",
+        "context"
+      ],
+      "output_kinds": [
+        "value",
+        "object",
+        "context"
+      ],
+      "meaning": "Path selects members of the same parent. context output is allowed only from context; an actual API/member type must be established by the executor."
+    },
+    "element": {
+      "parent_kinds": [
+        "value",
+        "object"
+      ],
+      "output_kinds": [
+        "value",
+        "object"
+      ],
+      "key_binding_kinds": [
+        "value"
+      ],
+      "meaning": "Required key is exactly an opaque JSON literal or an explicit value-binding reference. Literal data is not traversed. Both of and a reference key are derivation dependencies. Actual key type compatibility is established by the executor; lack of that capability gives UNKNOWN."
+    },
+    "context": {
+      "parent_kinds": [
+        "operation",
+        "event",
+        "object"
+      ],
+      "output_kinds": [
+        "context"
+      ],
+      "meaning": "Execution context of the selected entity; distinct from an external root."
+    },
+    "domain_object": {
+      "output_kinds": [
+        "object"
+      ],
+      "meaning": "One object of the catalogued type within its named context. Reusing an identifier across leaves requires evidence of the same instance."
+    }
+  },
+  "point_contracts": {
+    "environment.at": [
+      "operation",
+      "event",
+      "context"
+    ],
+    "other_conditions.at": [
+      "operation",
+      "event"
+    ],
+    "meaning": "An environment context is the scope of externally supplied observations, not an executable operation. operation/event points retain their concrete execution meaning."
+  },
+  "binding_references": {
+    "annotation": "x-binding-ref",
+    "meaning": "Schema annotations mark binding references, allowed kinds and catalog-based signatures. Walk only selected union records and annotated leaves. Conditions consume binding dependencies; comparing two bindings does not add a derivation edge between them."
+  },
+  "complex_parameters": {
+    "authorization.decision_source": "At the check operation, the three distinct zero-based argument slots must carry respectively the outer principal, resource and action. The result is a result binding of the same call. Scalar decisions use exact JSON values (number and Boolean are distinct). Unmapped outcomes are unknown. The requested decision is satisfied only by observation of its mapped outcome.",
+    "protection": "check identifies the guard call. predicate compares a selected result of that guard against its operand. reject_when is the truth value of this predicate that triggers the rejecting branch. That branch must prevent the protected operation for an input satisfying input_property. The observed guard and operation must be on the same path. A matching function name or presence of a guard alone is insufficient.",
+    "sequence.stream": "The stream selects event bindings from one context. For consecutive requested events, all_in_stream counts any occurrence of a listed stream event strictly between the two endpoint occurrences; selected counts occurrences matching only its explicit event subset. A trusted observation scope covering this interval and these events is needed to establish adjacency."
+  },
+  "domain_objects": {
+    "web.http.exchange": {
+      "meaning": "One transaction or stream on a specific HTTP connection, including its peer, handler and message. All observations on a binding refer to that transaction.",
+      "contexts": [
+        "operation",
+        "runtime"
+      ]
+    },
+    "web.http.connection": {
+      "meaning": "One HTTP connection observed by the selected Go implementation, including its negotiated protocol and stream lifecycle.",
+      "contexts": [
+        "operation",
+        "runtime"
+      ]
+    },
+    "web.http.encoder": {
+      "meaning": "A particular header compression encoder belonging to one server connection.",
+      "contexts": [
+        "operation",
+        "runtime"
+      ]
+    },
+    "web.html.parse": {
+      "meaning": "One HTML parsing operation in golang.org/x/net/html, including its specific input and resulting tree. Binding this object does not assert that parsing occurred.",
+      "contexts": [
+        "operation",
+        "runtime",
+        "web.html.render"
+      ]
+    },
+    "web.html.render": {
+      "meaning": "One HTML serialization in application or dependency code, its input node tree, emitted document and the associated consumer.",
+      "contexts": [
+        "operation",
+        "runtime"
+      ]
+    },
+    "web.html.token": {
+      "meaning": "One token read, including the source bytes and classification returned to the consumer of that same read.",
+      "contexts": [
+        "operation",
+        "runtime"
+      ]
+    },
+    "web.html.node": {
+      "meaning": "One node or tag in the input or result of the enclosing HTML parse or render observation.",
+      "contexts": [
+        "web.html.parse",
+        "web.html.render",
+        "web.html.token"
+      ]
+    },
+    "web.text.input": {
+      "meaning": "One input of the specified Go text transformation, with its selected transform, syntax and origin.",
+      "contexts": [
+        "operation",
+        "runtime"
+      ]
+    },
+    "web.dns.record": {
+      "meaning": "One DNS resource record parsed on a specific message buffer by golang.org/x/net/dns/dnsmessage.",
+      "contexts": [
+        "operation",
+        "runtime"
+      ]
+    },
+    "web.host.conversion": {
+      "meaning": "One conversion by golang.org/x/net/idna of a particular hostname and its corresponding label.",
+      "contexts": [
+        "operation",
+        "runtime"
+      ]
+    },
+    "web.proxy.decision": {
+      "meaning": "One proxy routing decision from the effective proxy configuration and a particular request destination.",
+      "contexts": [
+        "operation",
+        "runtime"
+      ]
+    },
+    "web.token.parse": {
+      "meaning": "One token parsing observation in golang.org/x/oauth2/jws, including the input presented to the parser.",
+      "contexts": [
+        "operation",
+        "runtime"
+      ]
+    },
+    "web.policy": {
+      "meaning": "Policy used by the selected bluemonday sanitization operation, after any application customization.",
+      "contexts": [
+        "operation",
+        "runtime"
+      ]
+    },
+    "web.unix.access": {
+      "meaning": "One call of golang.org/x/sys/unix.Faccessat, including the flags formal parameter.",
+      "contexts": [
+        "operation"
+      ],
+      "operation_targets": [
+        {
+          "component": "golang.org/x/sys",
+          "package": "golang.org/x/sys/unix",
+          "names": [
+            "Faccessat"
+          ]
+        }
+      ]
+    },
+    "web.windows.ntstring": {
+      "meaning": "The input string of one golang.org/x/sys/windows.NewNTUnicodeString invocation.",
+      "contexts": [
+        "operation"
+      ],
+      "operation_targets": [
+        {
+          "component": "golang.org/x/sys",
+          "package": "golang.org/x/sys/windows",
+          "names": [
+            "NewNTUnicodeString"
+          ]
+        }
+      ]
+    },
+    "edwards.point_receiver": {
+      "meaning": "The receiver on entry to the selected Edwards25519 point method call.",
+      "contexts": [
+        "operation"
+      ],
+      "operation_targets": [
+        {
+          "component": "filippo.io/edwards25519",
+          "package": "filippo.io/edwards25519",
+          "names": [
+            "(*Point).MultiScalarMult"
+          ]
+        }
+      ]
+    },
+    "ssh.connection": {
+      "meaning": "One golang.org/x/crypto/ssh connection in the selected process. Nested observations refer to this exact connection.",
+      "contexts": [
+        "runtime"
+      ]
+    },
+    "ssh.authorization_decision": {
+      "meaning": "One application authorization decision for the parent SSH connection.",
+      "contexts": [
+        "ssh.connection"
+      ]
+    },
+    "ssh.agent_exchange": {
+      "meaning": "One request and its associated response at the affected ssh/agent client.",
+      "contexts": [
+        "runtime"
+      ]
+    },
+    "ssh.auth_callback_return": {
+      "meaning": "One invocation and return of a server authentication callback on its parent SSH connection.",
+      "contexts": [
+        "ssh.connection"
+      ]
+    },
+    "ssh.auth_request": {
+      "meaning": "One incoming authentication request being parsed by the parent SSH endpoint.",
+      "contexts": [
+        "ssh.connection"
+      ]
+    },
+    "ssh.security_key_signature": {
+      "meaning": "The signature passed to the selected security-key Verify operation; origin is the generation of that exact signature.",
+      "contexts": [
+        "operation"
+      ],
+      "operation_targets": [
+        {
+          "component": "golang.org/x/crypto",
+          "package": "golang.org/x/crypto/ssh",
+          "names": [
+            "(*skECDSAPublicKey).Verify",
+            "(*skEd25519PublicKey).Verify"
+          ]
+        }
+      ]
+    },
+    "ssh.hostkey_check": {
+      "meaning": "One revocation check performed by golang.org/x/crypto/ssh/knownhosts on a presented server host key.",
+      "contexts": [
+        "runtime"
+      ]
+    },
+    "ssh.channel": {
+      "meaning": "One SSH channel on the parent connection in the selected process.",
+      "contexts": [
+        "ssh.connection"
+      ]
+    },
+    "ssh.channel_reply": {
+      "meaning": "One peer response delivered for processing on the parent SSH channel.",
+      "contexts": [
+        "ssh.channel"
+      ]
+    },
+    "ssh.global_response_queue": {
+      "meaning": "The affected connection's internal queue for global request responses at the point of enqueue.",
+      "contexts": [
+        "ssh.connection"
+      ]
+    },
+    "ssh.registered_hostkey": {
+      "meaning": "The host-key signer passed to the selected ServerConfig.AddHostKey invocation, and a negotiation on the server configuration to which it was registered.",
+      "contexts": [
+        "operation"
+      ],
+      "operation_targets": [
+        {
+          "component": "golang.org/x/crypto",
+          "package": "golang.org/x/crypto/ssh",
+          "names": [
+            "(*ServerConfig).AddHostKey"
+          ]
+        }
+      ]
+    },
+    "ssh.certchecker_invocation": {
+      "meaning": "One invocation of a CertChecker used in an SSH server public-key callback, scoped to its parent connection.",
+      "contexts": [
+        "ssh.connection"
+      ]
+    },
+    "ssh.agent_private_key_use": {
+      "meaning": "One use of an Ed25519 private key in ssh/agent, preserving the identity of the used key and the source of its backing bytes.",
+      "contexts": [
+        "runtime"
+      ]
+    },
+    "ssh.agent_key_submission": {
+      "meaning": "One key addition by golang.org/x/crypto/ssh/agent. At an Add invocation the recipient is that invocation's receiver. At NewKeyring the recipient is that invocation's exact returned keyring. In a runtime context use the same submitted key and recipient for every property.",
+      "contexts": [
+        "runtime",
+        "operation"
+      ]
+    },
+    "ssh.packet_decode": {
+      "meaning": "One SSH incoming-packet decoding invocation and its endpoint on the associated SSH connection.",
+      "contexts": [
+        "runtime",
+        "operation"
+      ]
+    },
+    "ssh.public_key_verification": {
+      "meaning": "One signature verification using an SSH public key, including its parser provenance, algorithm and parameter lengths.",
+      "contexts": [
+        "runtime"
+      ]
+    },
+    "ssh.channel_io": {
+      "meaning": "One Go SSH channel I/O operation on the parent SSH channel.",
+      "contexts": [
+        "ssh.channel"
+      ]
+    },
+    "acme.http_cache_lookup": {
+      "meaning": "One authorization challenge cache lookup, its token origin, selected cache and filesystem target.",
+      "contexts": [
+        "runtime"
+      ]
+    },
+    "ssh.key_exchange_queue": {
+      "meaning": "The outgoing packet queue on one endpoint of the parent SSH connection during one key exchange.",
+      "contexts": [
+        "ssh.connection"
+      ]
+    },
+    "ssh.traffic_direction": {
+      "meaning": "One specific direction of the selected SSH connection.",
+      "contexts": [
+        "ssh.connection"
+      ]
+    },
+    "ssh.agent_identity_request": {
+      "meaning": "One identity-add request processed by the Go SSH agent server.",
+      "contexts": [
+        "runtime"
+      ]
+    },
+    "ssh.certchecker_user_call": {
+      "meaning": "The actual receiver and presented credential at this exact SSH (*CertChecker).Authenticate invocation in the application's server public-key callback. Observing an invocation elsewhere does not establish that server callback context.",
+      "contexts": [
+        "operation"
+      ],
+      "operation_targets": [
+        {
+          "component": "golang.org/x/crypto",
+          "package": "golang.org/x/crypto/ssh",
+          "names": [
+            "(*CertChecker).Authenticate"
+          ]
+        }
+      ]
+    },
+    "ssh.certchecker_host_call": {
+      "meaning": "The actual receiver and presented credential at this exact SSH (*CertChecker).CheckHostKey invocation in the application's server public-key callback. Observing an invocation elsewhere does not establish that server callback context.",
+      "contexts": [
+        "operation"
+      ],
+      "operation_targets": [
+        {
+          "component": "golang.org/x/crypto",
+          "package": "golang.org/x/crypto/ssh",
+          "names": [
+            "(*CertChecker).CheckHostKey"
+          ]
+        }
+      ]
+    }
+  },
+  "domain_properties": {
+    "web.http.version": {
+      "object_types": [
+        "web.http.exchange",
+        "web.http.connection"
+      ],
+      "meaning": "Negotiated major version of this observed HTTP connection or transaction.",
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "http1",
+        "http2"
+      ]
+    },
+    "web.http.endpoint_role": {
+      "object_types": [
+        "web.http.exchange",
+        "web.http.connection"
+      ],
+      "meaning": "Role actually exercised by the affected Go endpoint on this exchange or connection.",
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "server",
+        "client",
+        "reverse_proxy"
+      ]
+    },
+    "web.input.origin": {
+      "object_types": [
+        "web.http.exchange",
+        "web.http.connection",
+        "web.html.parse",
+        "web.text.input",
+        "web.token.parse"
+      ],
+      "meaning": "Who controls the data delivered to this observation, after preceding restrictions.",
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "untrusted_peer",
+        "application"
+      ]
+    },
+    "web.http.input_form": {
+      "object_types": [
+        "web.http.exchange"
+      ],
+      "meaning": "Kind of data consumed by this HTTP/2 decoding observation.",
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "hpack_headers",
+        "response"
+      ]
+    },
+    "web.http.header_size_relative_to_limit": {
+      "object_types": [
+        "web.http.exchange"
+      ],
+      "meaning": "Size of the received header block compared with the effective MaxHeaderBytes setting on this exchange.",
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "below",
+        "at",
+        "above"
+      ]
+    },
+    "web.http.parsing_after_limit": {
+      "object_types": [
+        "web.http.exchange"
+      ],
+      "meaning": "Whether this decoder continues parsing header data beyond the same configured header size limit.",
+      "value_type": "boolean",
+      "operators": [
+        "eq",
+        "ne"
+      ]
+    },
+    "web.http.body_limiter": {
+      "object_types": [
+        "web.http.exchange"
+      ],
+      "meaning": "Go mechanism limiting request-body reads for the observed handler.",
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "max_bytes_reader",
+        "max_bytes_handler"
+      ]
+    },
+    "web.http.body_read_relative_to_limit": {
+      "object_types": [
+        "web.http.exchange"
+      ],
+      "meaning": "Bytes requested during reading of this limited request body compared to the configured bound.",
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "below",
+        "at",
+        "above"
+      ]
+    },
+    "web.http.response_header_write_overlap": {
+      "object_types": [
+        "web.http.exchange"
+      ],
+      "meaning": "Whether an explicit response-header write overlaps the limited body read in the same handler on the same response.",
+      "value_type": "boolean",
+      "operators": [
+        "eq",
+        "ne"
+      ]
+    },
+    "web.http.response_framing_valid": {
+      "object_types": [
+        "web.http.exchange"
+      ],
+      "meaning": "Whether framing-related fields of the observed response conform to the applicable HTTP field requirements.",
+      "value_type": "boolean",
+      "operators": [
+        "eq",
+        "ne"
+      ]
+    },
+    "web.http.forwarded_protocol": {
+      "object_types": [
+        "web.http.exchange"
+      ],
+      "meaning": "Protocol of the downstream hop receiving this response from the same proxy.",
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "http1",
+        "http2"
+      ]
+    },
+    "web.http.downstream_rejects_malformed_framing": {
+      "object_types": [
+        "web.http.exchange"
+      ],
+      "meaning": "Whether the receiving HTTP/1 client rejects this forwarded response on malformed framing fields.",
+      "value_type": "boolean",
+      "operators": [
+        "eq",
+        "ne"
+      ]
+    },
+    "web.http.buffered_data_at_reset": {
+      "object_types": [
+        "web.http.exchange"
+      ],
+      "meaning": "Whether the stream had sent but unread buffered data when reset.",
+      "value_type": "boolean",
+      "operators": [
+        "eq",
+        "ne"
+      ]
+    },
+    "web.http.handler_reads_reset_buffer": {
+      "object_types": [
+        "web.http.exchange"
+      ],
+      "meaning": "Whether the handler subsequently reads the same data that was buffered at the reset of this stream.",
+      "value_type": "boolean",
+      "operators": [
+        "eq",
+        "ne"
+      ]
+    },
+    "web.http.shutdown_result": {
+      "object_types": [
+        "web.http.connection"
+      ],
+      "meaning": "How the observed Go connection's graceful shutdown actually ended.",
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "completed",
+        "interrupted_by_fatal_error"
+      ]
+    },
+    "web.http.setting_id": {
+      "object_types": [
+        "web.http.connection"
+      ],
+      "meaning": "Name of the peer setting actually consumed by the selected Go HTTP/2 transport on this connection.",
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "max_frame_size",
+        "initial_window_size"
+      ]
+    },
+    "web.http.setting_value": {
+      "object_types": [
+        "web.http.connection"
+      ],
+      "meaning": "Unsigned integer value in that same received setting.",
+      "value_type": "integer",
+      "operators": [
+        "eq",
+        "ne"
+      ]
+    },
+    "web.hpack.encode_frame": {
+      "object_types": [
+        "web.http.encoder"
+      ],
+      "meaning": "Kind of frame being encoded by the selected server encoder.",
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "response_headers"
+      ]
+    },
+    "web.hpack.concurrent_table_size_update": {
+      "object_types": [
+        "web.http.encoder"
+      ],
+      "meaning": "Whether a different goroutine updates this encoder's table size while the selected response is being encoded, without synchronization.",
+      "value_type": "boolean",
+      "operators": [
+        "eq",
+        "ne"
+      ]
+    },
+    "web.processing.action": {
+      "object_types": [
+        "web.html.parse",
+        "web.html.render",
+        "web.html.token",
+        "web.text.input",
+        "web.host.conversion",
+        "web.token.parse",
+        "web.dns.record"
+      ],
+      "meaning": "Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "parse_html",
+        "render_html",
+        "tokenize_html",
+        "parse_language_tag",
+        "parse_accept_language",
+        "transform_nickname",
+        "normalize_utf8",
+        "convert_ascii",
+        "convert_unicode",
+        "parse_jws",
+        "parse_dns"
+      ]
+    },
+    "web.html.input_scope": {
+      "object_types": [
+        "web.html.parse"
+      ],
+      "meaning": "Policy governing markup accepted by the observed parser.",
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "arbitrary",
+        "restricted"
+      ]
+    },
+    "web.html.attribute_value_quoting": {
+      "object_types": [
+        "web.html.node"
+      ],
+      "meaning": "Quoting on the particular attribute value in the source tag.",
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "quoted",
+        "unquoted"
+      ]
+    },
+    "web.html.attribute_final_character": {
+      "object_types": [
+        "web.html.node"
+      ],
+      "meaning": "Character category at the end of that same attribute value.",
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "solidus",
+        "other"
+      ]
+    },
+    "web.html.namespace": {
+      "object_types": [
+        "web.html.node"
+      ],
+      "meaning": "Namespace applying to this node in the enclosing HTML processing context.",
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "html",
+        "foreign"
+      ]
+    },
+    "web.html.content_follows": {
+      "object_types": [
+        "web.html.node"
+      ],
+      "meaning": "Whether the parser input contains further content following this tag.",
+      "value_type": "boolean",
+      "operators": [
+        "eq",
+        "ne"
+      ]
+    },
+    "web.html.token_recipient": {
+      "object_types": [
+        "web.html.token"
+      ],
+      "meaning": "Consumer of this token classification.",
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "direct_tokenizer_client",
+        "dom_parser"
+      ]
+    },
+    "web.html.duplicate_name_count": {
+      "object_types": [
+        "web.html.node"
+      ],
+      "meaning": "Number of attribute occurrences on this same tag beyond the first occurrence of each name.",
+      "value_type": "integer",
+      "operators": [
+        "eq",
+        "gt",
+        "ge"
+      ]
+    },
+    "web.html.node_kind": {
+      "object_types": [
+        "web.html.node"
+      ],
+      "meaning": "Node type in the selected tree or processing observation.",
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "text",
+        "doctype",
+        "element"
+      ]
+    },
+    "web.html.text_requires_escaping": {
+      "object_types": [
+        "web.html.node"
+      ],
+      "meaning": "Whether the selected text requires escaping under the output syntax.",
+      "value_type": "boolean",
+      "operators": [
+        "eq",
+        "ne"
+      ]
+    },
+    "web.html.doctype_character_reference": {
+      "object_types": [
+        "web.html.node"
+      ],
+      "meaning": "Whether the selected DOCTYPE contains a character reference.",
+      "value_type": "boolean",
+      "operators": [
+        "eq",
+        "ne"
+      ]
+    },
+    "web.html.coalescing_appends": {
+      "object_types": [
+        "web.html.node"
+      ],
+      "meaning": "Number of successive appends to this existing TextNode.Data during coalescing of adjacent text.",
+      "value_type": "integer",
+      "operators": [
+        "eq",
+        "gt",
+        "ge"
+      ]
+    },
+    "web.html.input_tree_producer": {
+      "object_types": [
+        "web.html.render"
+      ],
+      "meaning": "Origin of the specific node tree passed to this render observation.",
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "xnet_html_parse",
+        "other"
+      ]
+    },
+    "web.html.document_producer": {
+      "object_types": [
+        "web.html.render"
+      ],
+      "meaning": "Producer of the exact document passed on this presentation path.",
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "selected_render_output",
+        "affected_parse_output",
+        "other"
+      ]
+    },
+    "web.html.sanitized_before_render": {
+      "object_types": [
+        "web.html.render"
+      ],
+      "meaning": "Whether the application attempts to sanitize this parsed input before rendering it.",
+      "value_type": "boolean",
+      "operators": [
+        "eq",
+        "ne"
+      ]
+    },
+    "web.html.consumer": {
+      "object_types": [
+        "web.html.render"
+      ],
+      "meaning": "Consumer that actually receives the rendered document on this path.",
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "browser",
+        "other"
+      ]
+    },
+    "web.html.browser_interpretation": {
+      "object_types": [
+        "web.html.render"
+      ],
+      "meaning": "Whether the particular output is interpreted as markup in the receiving browser.",
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "html_markup",
+        "plain_text"
+      ]
+    },
+    "web.html.literal_text_branch": {
+      "object_types": [
+        "web.html.render"
+      ],
+      "meaning": "Whether the selected output path uses the renderer's literal-text handling.",
+      "value_type": "boolean",
+      "operators": [
+        "eq",
+        "ne"
+      ]
+    },
+    "web.html.integration_point_has_fostered_foreign_ancestor": {
+      "object_types": [
+        "web.html.node"
+      ],
+      "meaning": "Whether the nearest accepted HTML integration point for this node has an ancestor foster-parented into foreign content.",
+      "value_type": "boolean",
+      "operators": [
+        "eq",
+        "ne"
+      ]
+    },
+    "web.text.bcp47_wellformed": {
+      "object_types": [
+        "web.text.input"
+      ],
+      "meaning": "Whether the selected tag is well formed under the BCP 47 syntax.",
+      "value_type": "boolean",
+      "operators": [
+        "eq",
+        "ne"
+      ]
+    },
+    "web.text.valid_utf8": {
+      "object_types": [
+        "web.text.input"
+      ],
+      "meaning": "Whether the actual byte sequence is valid UTF-8.",
+      "value_type": "boolean",
+      "operators": [
+        "eq",
+        "ne"
+      ]
+    },
+    "web.text.destination_capacity_relative_to_output": {
+      "object_types": [
+        "web.text.input"
+      ],
+      "meaning": "Capacity of the destination buffer compared to space required by the selected transform on the same input.",
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "short",
+        "sufficient"
+      ]
+    },
+    "web.dns.record_kind": {
+      "object_types": [
+        "web.dns.record"
+      ],
+      "meaning": "Record kind selected for parsing on this input.",
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "svcb",
+        "https"
+      ]
+    },
+    "web.dns.parameter_length_relative_to_buffer": {
+      "object_types": [
+        "web.dns.record"
+      ],
+      "meaning": "Declared length of the selected parameter compared with the remaining bytes available in its message buffer.",
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "exceeds",
+        "fits"
+      ]
+    },
+    "web.idna.label_encoding": {
+      "object_types": [
+        "web.host.conversion"
+      ],
+      "meaning": "Encoding of the specific input label to this conversion.",
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "punycode",
+        "literal"
+      ]
+    },
+    "web.idna.decoded_character_set": {
+      "object_types": [
+        "web.host.conversion"
+      ],
+      "meaning": "Repertoire of the corresponding decoded label.",
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "ascii_only",
+        "contains_non_ascii"
+      ]
+    },
+    "web.idna.input_host_character_set": {
+      "object_types": [
+        "web.host.conversion"
+      ],
+      "meaning": "Character repertoire of the entire input hostname.",
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "ascii_only",
+        "contains_non_ascii"
+      ]
+    },
+    "web.idna.authorized_representation": {
+      "object_types": [
+        "web.host.conversion"
+      ],
+      "meaning": "Representation of that same host that the actual preceding privilege decision permitted.",
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "encoded",
+        "decoded"
+      ]
+    },
+    "web.idna.decoded_name_permitted": {
+      "object_types": [
+        "web.host.conversion"
+      ],
+      "meaning": "Whether the same privilege policy would permit the corresponding decoded hostname.",
+      "value_type": "boolean",
+      "operators": [
+        "eq",
+        "ne"
+      ]
+    },
+    "web.idna.access_uses_prior_decision": {
+      "object_types": [
+        "web.host.conversion"
+      ],
+      "meaning": "Whether access to the converted host uses the preceding authorization result for the encoded name.",
+      "value_type": "boolean",
+      "operators": [
+        "eq",
+        "ne"
+      ]
+    },
+    "web.proxy.destination_address_kind": {
+      "object_types": [
+        "web.proxy.decision"
+      ],
+      "meaning": "Form of the observed request destination passed to the proxy matcher.",
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "ipv6_with_zone",
+        "other"
+      ]
+    },
+    "web.proxy.host_pattern_evaluated": {
+      "object_types": [
+        "web.proxy.decision"
+      ],
+      "meaning": "Whether the effective host-pattern settings are evaluated for this request.",
+      "value_type": "boolean",
+      "operators": [
+        "eq",
+        "ne"
+      ]
+    },
+    "web.proxy.zone_changes_pattern_match": {
+      "object_types": [
+        "web.proxy.decision"
+      ],
+      "meaning": "Whether including the zone as a hostname component changes this same request's bypass-pattern match from false to true.",
+      "value_type": "boolean",
+      "operators": [
+        "eq",
+        "ne"
+      ]
+    },
+    "web.proxy.effective_route": {
+      "object_types": [
+        "web.proxy.decision"
+      ],
+      "meaning": "Route selected for the observed request.",
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "direct",
+        "proxy"
+      ]
+    },
+    "web.proxy.intended_route": {
+      "object_types": [
+        "web.proxy.decision"
+      ],
+      "meaning": "Route required for this destination by the effective proxy configuration.",
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "direct",
+        "proxy"
+      ]
+    },
+    "web.jws.wellformed": {
+      "object_types": [
+        "web.token.parse"
+      ],
+      "meaning": "Whether the token presented for parsing is well formed under the token syntax.",
+      "value_type": "boolean",
+      "operators": [
+        "eq",
+        "ne"
+      ]
+    },
+    "web.policy.origin": {
+      "object_types": [
+        "web.policy"
+      ],
+      "meaning": "Construction and effective customization of this policy instance.",
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "user_defined",
+        "default"
+      ]
+    },
+    "web.unix.flags": {
+      "object_types": [
+        "web.unix.access"
+      ],
+      "meaning": "Integer value of the flags parameter of this Faccessat call, identified by its documented formal name.",
+      "value_type": "integer",
+      "operators": [
+        "eq",
+        "ne"
+      ]
+    },
+    "web.ntstring.byte_length_fits_uint16": {
+      "object_types": [
+        "web.windows.ntstring"
+      ],
+      "meaning": "Whether the input's Windows Unicode string byte length fits the destination unsigned 16-bit byte length field.",
+      "value_type": "boolean",
+      "operators": [
+        "eq",
+        "ne"
+      ]
+    },
+    "edwards.point.state": {
+      "meaning": "On entry: uninitialized, initialized at the group identity, or initialized at a nonidentity group element.",
+      "object_types": [
+        "edwards.point_receiver"
+      ],
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "uninitialized",
+        "identity",
+        "nonidentity"
+      ]
+    },
+    "ssh.connection.role": {
+      "meaning": "Local SSH endpoint role on this connection.",
+      "object_types": [
+        "ssh.connection"
+      ],
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "client",
+        "server"
+      ]
+    },
+    "ssh.authorization.connection_phase": {
+      "meaning": "State of this connection at the instant of the authorization decision.",
+      "object_types": [
+        "ssh.authorization_decision"
+      ],
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "authenticating",
+        "established",
+        "closed"
+      ]
+    },
+    "ssh.authorization.identity_source": {
+      "meaning": "Origin of the identity material used for this access decision. The retained alternatives refer to the same connection's ServerConfig.PublicKeyCallback argument and an application value saved across that callback return.",
+      "object_types": [
+        "ssh.authorization_decision"
+      ],
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "retained_callback_key",
+        "derived_from_retained_callback_argument",
+        "verified_authentication_result",
+        "other"
+      ]
+    },
+    "ssh.authorization.credential_treatment": {
+      "meaning": "Whether the decision treats its selected identity material as the authenticated client identity or as an unauthenticated offer.",
+      "object_types": [
+        "ssh.authorization_decision"
+      ],
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "authenticated_identity",
+        "offered_identity",
+        "other"
+      ]
+    },
+    "ssh.agent_exchange.response_kind": {
+      "meaning": "Wire protocol response kind received by the client in this exchange.",
+      "object_types": [
+        "ssh.agent_exchange"
+      ],
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "success_status",
+        "failure_status",
+        "typed_reply"
+      ]
+    },
+    "ssh.agent_exchange.expected_kind": {
+      "meaning": "Response kind specified by the client operation in this same exchange.",
+      "object_types": [
+        "ssh.agent_exchange"
+      ],
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "status",
+        "typed_reply"
+      ]
+    },
+    "ssh.auth_callback.error_kind": {
+      "meaning": "Concrete error category returned by this callback invocation.",
+      "object_types": [
+        "ssh.auth_callback_return"
+      ],
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "partial_success",
+        "nil",
+        "other_error"
+      ]
+    },
+    "ssh.auth_callback.permissions_present": {
+      "meaning": "Whether the Permissions pointer returned by this same invocation is non-nil.",
+      "object_types": [
+        "ssh.auth_callback_return"
+      ],
+      "value_type": "boolean",
+      "operators": [
+        "eq",
+        "ne"
+      ]
+    },
+    "ssh.auth_callback.field": {
+      "meaning": "ServerConfig field through which this exact callback was invoked.",
+      "object_types": [
+        "ssh.auth_callback_return"
+      ],
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "verified_public_key",
+        "public_key",
+        "password",
+        "keyboard_interactive",
+        "other"
+      ]
+    },
+    "ssh.auth_callback.source_address_present": {
+      "meaning": "Whether the Permissions returned by this callback invocation contain the source-address key in CriticalOptions.",
+      "object_types": [
+        "ssh.auth_callback_return"
+      ],
+      "value_type": "boolean",
+      "operators": [
+        "eq",
+        "ne"
+      ]
+    },
+    "ssh.auth_callback.permissions_used": {
+      "meaning": "Whether this server authentication path consumes the Permissions value returned by this invocation.",
+      "object_types": [
+        "ssh.auth_callback_return"
+      ],
+      "value_type": "boolean",
+      "operators": [
+        "eq",
+        "ne"
+      ]
+    },
+    "ssh.auth_request.method": {
+      "meaning": "SSH authentication method carried by this request.",
+      "object_types": [
+        "ssh.auth_request"
+      ],
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "gssapi",
+        "password",
+        "publickey",
+        "other"
+      ]
+    },
+    "ssh.auth_request.origin": {
+      "meaning": "Party that controls the request content presented for parsing.",
+      "object_types": [
+        "ssh.auth_request"
+      ],
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "untrusted_peer",
+        "trusted_peer",
+        "local"
+      ]
+    },
+    "ssh.security_key_signature.user_presence": {
+      "meaning": "Whether physical user presence was verified when generating this exact signature.",
+      "object_types": [
+        "ssh.security_key_signature"
+      ],
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "present",
+        "absent"
+      ]
+    },
+    "ssh.hostkey_check.key_kind": {
+      "meaning": "Kind of the presented host key at this revocation check.",
+      "object_types": [
+        "ssh.hostkey_check"
+      ],
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "certificate",
+        "plain"
+      ]
+    },
+    "ssh.hostkey_check.ca_marker": {
+      "meaning": "Entry marker associated in the effective known_hosts database with this certificate's SignatureKey.",
+      "object_types": [
+        "ssh.hostkey_check"
+      ],
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "revoked",
+        "cert_authority",
+        "none"
+      ]
+    },
+    "ssh.channel.phase": {
+      "meaning": "Lifecycle state of this channel at the selected observation.",
+      "object_types": [
+        "ssh.channel"
+      ],
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "registered_pending",
+        "established",
+        "closed"
+      ]
+    },
+    "ssh.channel_reply.expected": {
+      "meaning": "Whether the channel's pending request state admits this response.",
+      "object_types": [
+        "ssh.channel_reply"
+      ],
+      "value_type": "boolean",
+      "operators": [
+        "eq",
+        "ne"
+      ]
+    },
+    "ssh.global_response_queue.full": {
+      "meaning": "Whether the queue is at capacity at this observation.",
+      "object_types": [
+        "ssh.global_response_queue"
+      ],
+      "value_type": "boolean",
+      "operators": [
+        "eq",
+        "ne"
+      ]
+    },
+    "ssh.global_response_queue.entry_origin": {
+      "meaning": "Which requests the queue-filling responses correspond to on the parent connection.",
+      "object_types": [
+        "ssh.global_response_queue"
+      ],
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "unsolicited_peer",
+        "pending_local_request",
+        "mixed"
+      ]
+    },
+    "ssh.hostkey.algorithm_signer": {
+      "meaning": "Whether the registered signer implements the ssh.AlgorithmSigner interface.",
+      "object_types": [
+        "ssh.registered_hostkey"
+      ],
+      "value_type": "boolean",
+      "operators": [
+        "eq",
+        "ne"
+      ]
+    },
+    "ssh.hostkey.public_type": {
+      "meaning": "The key algorithm returned by the registered signer's PublicKey().Type().",
+      "object_types": [
+        "ssh.registered_hostkey"
+      ],
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "ssh_rsa",
+        "other"
+      ]
+    },
+    "ssh.hostkey.negotiated_family": {
+      "meaning": "Host-key signature algorithm family negotiated by this same server configuration for this host key.",
+      "object_types": [
+        "ssh.registered_hostkey"
+      ],
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "rsa_sha2",
+        "other"
+      ]
+    },
+    "ssh.hostkey.matching_signer_available": {
+      "meaning": "Availability of a compatible signing host key in this same server configuration for this specific negotiation.",
+      "object_types": [
+        "ssh.registered_hostkey"
+      ],
+      "value_type": "boolean",
+      "operators": [
+        "eq",
+        "ne"
+      ]
+    },
+    "ssh.certchecker.presented_type": {
+      "meaning": "Kind of the client credential presented to this callback.",
+      "object_types": [
+        "ssh.certchecker_invocation",
+        "ssh.certchecker_user_call",
+        "ssh.certchecker_host_call"
+      ],
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "certificate",
+        "raw_key"
+      ]
+    },
+    "ssh.certchecker.user_authority_set": {
+      "meaning": "Whether the IsUserAuthority function field on this CertChecker is non-nil.",
+      "object_types": [
+        "ssh.certchecker_invocation",
+        "ssh.certchecker_user_call"
+      ],
+      "value_type": "boolean",
+      "operators": [
+        "eq",
+        "ne"
+      ]
+    },
+    "ssh.certchecker.host_authority_set": {
+      "meaning": "Whether the IsHostAuthority function field on this CertChecker is non-nil.",
+      "object_types": [
+        "ssh.certchecker_invocation",
+        "ssh.certchecker_host_call"
+      ],
+      "value_type": "boolean",
+      "operators": [
+        "eq",
+        "ne"
+      ]
+    },
+    "ssh.agent_private_key.origin": {
+      "meaning": "Construction step from which the used private key originated.",
+      "object_types": [
+        "ssh.agent_private_key_use"
+      ],
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "direct_wire_conversion",
+        "validated_constructor",
+        "other"
+      ]
+    },
+    "ssh.agent_private_key.length_valid": {
+      "meaning": "Whether the key backing byte length satisfies the Ed25519 private-key type's size contract at use.",
+      "object_types": [
+        "ssh.agent_private_key_use"
+      ],
+      "value_type": "boolean",
+      "operators": [
+        "eq",
+        "ne"
+      ]
+    },
+    "ssh.agent_submission.destination": {
+      "meaning": "Recipient of this exact submission.",
+      "object_types": [
+        "ssh.agent_key_submission"
+      ],
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "remote_agent",
+        "newkeyring_instance",
+        "other"
+      ]
+    },
+    "ssh.agent_submission.extension_count": {
+      "meaning": "Number of supplied constraint extensions on this submitted key.",
+      "object_types": [
+        "ssh.agent_key_submission"
+      ],
+      "value_type": "integer",
+      "operators": [
+        "eq",
+        "gt",
+        "ge",
+        "lt",
+        "le"
+      ]
+    },
+    "ssh.agent_submission.unsupported_count": {
+      "meaning": "Number of this submission's constraint extensions unsupported by the recipient keyring.",
+      "object_types": [
+        "ssh.agent_key_submission"
+      ],
+      "value_type": "integer",
+      "operators": [
+        "eq",
+        "gt",
+        "ge",
+        "lt",
+        "le"
+      ]
+    },
+    "ssh.agent_submission.confirm_before_use": {
+      "meaning": "Value of the submitted key's ConfirmBeforeUse constraint at this submission.",
+      "object_types": [
+        "ssh.agent_key_submission"
+      ],
+      "value_type": "boolean",
+      "operators": [
+        "eq",
+        "ne"
+      ]
+    },
+    "ssh.agent_submission.recipient_origin": {
+      "meaning": "How the receiver of this Add invocation was constructed.",
+      "object_types": [
+        "ssh.agent_key_submission"
+      ],
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "returned_by_newkeyring",
+        "other"
+      ]
+    },
+    "ssh.connection.authenticated": {
+      "meaning": "Whether authentication has completed on this SSH connection at the observation.",
+      "object_types": [
+        "ssh.connection"
+      ],
+      "value_type": "boolean",
+      "operators": [
+        "eq",
+        "ne"
+      ]
+    },
+    "ssh.connection.rejected_open_count": {
+      "meaning": "Number of channel-open requests by the client that were rejected by the server on this same connection after authentication.",
+      "object_types": [
+        "ssh.connection"
+      ],
+      "value_type": "integer",
+      "operators": [
+        "eq",
+        "gt",
+        "ge",
+        "lt",
+        "le"
+      ]
+    },
+    "ssh.decode.role": {
+      "meaning": "Local endpoint role receiving and decoding this packet.",
+      "object_types": [
+        "ssh.packet_decode"
+      ],
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "server",
+        "client"
+      ]
+    },
+    "ssh.decode.cipher": {
+      "meaning": "Packet protection algorithm used to decode the selected inbound packet.",
+      "object_types": [
+        "ssh.packet_decode"
+      ],
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "aes_gcm",
+        "chacha20_poly1305",
+        "other"
+      ]
+    },
+    "ssh.key.parsed_from": {
+      "meaning": "Origin of this public key used for verification.",
+      "object_types": [
+        "ssh.public_key_verification"
+      ],
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "external_by_ssh_parser",
+        "other"
+      ]
+    },
+    "ssh.channel_io.direction": {
+      "meaning": "Direction of the local application operation on this SSH channel.",
+      "object_types": [
+        "ssh.channel_io"
+      ],
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "read",
+        "write"
+      ]
+    },
+    "acme.cache.challenge": {
+      "meaning": "Challenge scheme that supplied this lookup's key.",
+      "object_types": [
+        "acme.http_cache_lookup"
+      ],
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "http_01",
+        "other"
+      ]
+    },
+    "acme.cache.implementation": {
+      "meaning": "Concrete autocert cache implementation used for this lookup.",
+      "object_types": [
+        "acme.http_cache_lookup"
+      ],
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "dircache",
+        "other"
+      ]
+    },
+    "acme.cache.key_origin": {
+      "meaning": "Source of the token used to construct the lookup key.",
+      "object_types": [
+        "acme.http_cache_lookup"
+      ],
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "client_request_path",
+        "other"
+      ]
+    },
+    "acme.cache.input_path_kind": {
+      "meaning": "Path form of the client-controlled token before directory resolution during this lookup.",
+      "object_types": [
+        "acme.http_cache_lookup"
+      ],
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "relative",
+        "absolute"
+      ]
+    },
+    "acme.cache.target_location": {
+      "meaning": "Location of the resolved target of this lookup with respect to its configured cache directory.",
+      "object_types": [
+        "acme.http_cache_lookup"
+      ],
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "inside",
+        "outside"
+      ]
+    },
+    "acme.cache.target_suffix": {
+      "meaning": "Suffix of the actual target filename after the HTTP cache key is formed.",
+      "object_types": [
+        "acme.http_cache_lookup"
+      ],
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "plus_http_01",
+        "other"
+      ]
+    },
+    "ssh.queue.waiting_for_peer": {
+      "meaning": "Whether this exchange still awaits the peer key-exchange response at the observation.",
+      "object_types": [
+        "ssh.key_exchange_queue"
+      ],
+      "value_type": "boolean",
+      "operators": [
+        "eq",
+        "ne"
+      ]
+    },
+    "ssh.queue.receives_content": {
+      "meaning": "Whether application data is being queued for transmission while this same exchange awaits its peer.",
+      "object_types": [
+        "ssh.key_exchange_queue"
+      ],
+      "value_type": "boolean",
+      "operators": [
+        "eq",
+        "ne"
+      ]
+    },
+    "ssh.queue.response_outcome": {
+      "meaning": "Whether the peer ever replies for this exchange. A finite observation of no reply establishes only pending.",
+      "object_types": [
+        "ssh.key_exchange_queue"
+      ],
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "pending",
+        "eventually_replied",
+        "never_replied"
+      ]
+    },
+    "ssh.connection.application_protocol": {
+      "meaning": "Application protocol served over this SSH connection.",
+      "object_types": [
+        "ssh.connection"
+      ],
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "file_transfer",
+        "other"
+      ]
+    },
+    "ssh.traffic.cipher": {
+      "meaning": "Negotiated cipher family in the selected traffic direction.",
+      "object_types": [
+        "ssh.traffic_direction"
+      ],
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "chacha20_poly1305_openssh",
+        "cbc",
+        "other"
+      ]
+    },
+    "ssh.traffic.mac_mode": {
+      "meaning": "Negotiated message authentication framing in this direction.",
+      "object_types": [
+        "ssh.traffic_direction"
+      ],
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "openssh_etm",
+        "other"
+      ]
+    },
+    "ssh.connection.strict_kex": {
+      "meaning": "Whether both peers negotiated and enforce strict key exchange on this connection.",
+      "object_types": [
+        "ssh.connection"
+      ],
+      "value_type": "boolean",
+      "operators": [
+        "eq",
+        "ne"
+      ]
+    },
+    "ssh.agent_request.parse_phase": {
+      "meaning": "Current processing stage of this identity request.",
+      "object_types": [
+        "ssh.agent_identity_request"
+      ],
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "constraint_decoding",
+        "other"
+      ]
+    },
+    "ssh.agent_request.read_extent": {
+      "meaning": "Relation of the byte span requested by the decoder to the bytes actually available in this same request at this parse stage.",
+      "object_types": [
+        "ssh.agent_identity_request"
+      ],
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "within_available",
+        "extends_past_end"
+      ]
+    },
+    "web.html.surrounding_content": {
+      "meaning": "HTML versus foreign content surrounding this node during the selected parsing or serialization. The containing tree or fragment establishes this context independently of the node's own namespace.",
+      "object_types": [
+        "web.html.node"
+      ],
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "html",
+        "foreign"
+      ]
+    },
+    "web.html.literal_children_decision": {
+      "meaning": "The serializer decision for children of this particular node in the observed serialization: emit literal text or apply normal escaping. Selecting a literal-capable path elsewhere does not determine this decision.",
+      "object_types": [
+        "web.html.node"
+      ],
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "literal_text",
+        "escaped_text"
+      ]
+    },
+    "web.http.body_limit_crossed": {
+      "meaning": "Whether reading this same transaction's request body crossed its configured MaxBytesReader or MaxBytesHandler limit, including an attempted over-limit read when a byte is available. Read capacity alone does not establish a crossing.",
+      "object_types": [
+        "web.http.exchange"
+      ],
+      "value_type": "boolean",
+      "operators": [
+        "eq",
+        "ne"
+      ]
+    },
+    "web.jws.partition_bound": {
+      "meaning": "Whether the maximum number of parts materialized by the token-partitioning operation in this JWS parse is fixed independently of its input or can grow with that input. This describes the partitioner in use.",
+      "object_types": [
+        "web.token.parse"
+      ],
+      "value_type": "enum",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "values": [
+        "fixed",
+        "input_dependent"
+      ]
+    }
+  }
+}

@@ -1,0 +1,907 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.25",
+  "schema_version": "0.4.25",
+  "catalog_version": "0.3.21",
+  "profile_id": "cve-2026-25934:go:github.com/go-git/go-git/v5",
+  "revision": 2,
+  "updated_on": "2026-12-10",
+  "vulnerability": {
+    "id": "CVE-2026-25934",
+    "aliases": [
+      "GHSA-37cx-329c-33x3",
+      "GO-2026-4473"
+    ]
+  },
+  "components": [
+    {
+      "id": "go_git_v5",
+      "ecosystem": "Go",
+      "name": "github.com/go-git/go-git/v5",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v5.16.5",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v5.16.5"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go Vulnerability Database identifies this exact v5 module and gives an unbounded introduction sentinel with an exclusive fixed endpoint of v5.16.5. The CNA description independently states that versions prior to 5.16.5 are affected and that 5.16.5 fixes the vulnerability. These claims agree; no range is transferred from another module.",
+          "evidence": [
+            {
+              "source": "go_2026_4473",
+              "locator": "fragment:go_2026_4473.5"
+            },
+            {
+              "source": "go_2026_4473",
+              "locator": "fragment:go_2026_4473.6"
+            },
+            {
+              "source": "cve_2026_25934",
+              "locator": "fragment:cve_2026_25934.4"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "go_2026_4473",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-4473.json",
+      "title": "GO-2026-4473",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "cve_2026_25934",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-25934",
+      "title": "CVE-2026-25934",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "go_release",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-git/go-git/v5/@v/v5.16.2.zip",
+      "title": "go_release",
+      "retrieved_on": "2026-12-10",
+      "revision": "v5.16.2"
+    },
+    {
+      "id": "release_excerpt_1",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-git/go-git/v5/@v/v5.16.2.zip",
+      "title": "release_excerpt_1",
+      "retrieved_on": "2026-12-10",
+      "revision": "v5.16.2"
+    },
+    {
+      "id": "release_excerpt_2",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-git/go-git/v5/@v/v5.16.2.zip",
+      "title": "release_excerpt_2",
+      "retrieved_on": "2026-12-10",
+      "revision": "v5.16.2"
+    },
+    {
+      "id": "release_excerpt_3",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-git/go-git/v5/@v/v5.16.2.zip",
+      "title": "release_excerpt_3",
+      "retrieved_on": "2026-12-10",
+      "revision": "v5.16.2"
+    },
+    {
+      "id": "release_excerpt_4",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-git/go-git/v5/@v/v5.16.2.zip",
+      "title": "release_excerpt_4",
+      "retrieved_on": "2026-12-10",
+      "revision": "v5.16.2"
+    },
+    {
+      "id": "release_excerpt_5",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-git/go-git/v5/@v/v5.16.2.zip",
+      "title": "release_excerpt_5",
+      "retrieved_on": "2026-12-10",
+      "revision": "v5.16.2"
+    },
+    {
+      "id": "release_excerpt_6",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-git/go-git/v5/@v/v5.16.2.zip",
+      "title": "release_excerpt_6",
+      "retrieved_on": "2026-12-10",
+      "revision": "v5.16.2"
+    },
+    {
+      "id": "release_excerpt_7",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-git/go-git/v5/@v/v5.16.2.zip",
+      "title": "release_excerpt_7",
+      "retrieved_on": "2026-12-10",
+      "revision": "v5.16.2"
+    },
+    {
+      "id": "release_excerpt_8",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-git/go-git/v5/@v/v5.16.2.zip",
+      "title": "release_excerpt_8",
+      "retrieved_on": "2026-12-10",
+      "revision": "v5.16.2"
+    },
+    {
+      "id": "release_excerpt_9",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-git/go-git/v5/@v/v5.16.2.zip",
+      "title": "release_excerpt_9",
+      "retrieved_on": "2026-12-10",
+      "revision": "v5.16.2"
+    },
+    {
+      "id": "release_excerpt_10",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-git/go-git/v5/@v/v5.16.2.zip",
+      "title": "release_excerpt_10",
+      "retrieved_on": "2026-12-10",
+      "revision": "v5.16.2"
+    },
+    {
+      "id": "release_excerpt_11",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-git/go-git/v5/@v/v5.16.2.zip",
+      "title": "release_excerpt_11",
+      "retrieved_on": "2026-12-10",
+      "revision": "v5.16.2"
+    }
+  ],
+  "coverage": {
+    "mode": "complete_for_component_scope",
+    "description": "Covers the published .pack and .idx file-processing routes and their documented consequence throughout the affected v5 module range. The publication describes upstream fetching of packfiles and local generation of indexes as usage context, without making either a mandatory entry point for all affected processing.",
+    "support": {
+      "basis": "derived",
+      "rationale": "The exact-module database record establishes applicability to v5. The CNA description identifies both file types, their integrity-check failures and the resulting possible consumption of corrupted files with unexpected errors. The supplied primary fragments describe no additional route, configuration exception or platform restriction. Missing API names affect automation, not this inventory at the published file-processing boundary.",
+      "evidence": [
+        {
+          "source": "go_2026_4473",
+          "locator": "fragment:go_2026_4473.5"
+        },
+        {
+          "source": "go_2026_4473",
+          "locator": "fragment:go_2026_4473.6"
+        },
+        {
+          "source": "cve_2026_25934",
+          "locator": "fragment:cve_2026_25934.4"
+        }
+      ]
+    },
+    "known_gaps": [],
+    "component_refs": [
+      "go_git_v5"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "corrupted_pack_processing",
+      "title": "Processing corrupted packfiles can produce unexpected errors",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "go-git can consume a corrupted .pack file because its integrity values are not properly verified, leading to unexpected errors such as object not found during library processing.",
+        "support": {
+          "basis": "stated",
+          "rationale": "The CNA describes potential consumption of corrupted files and likely unexpected errors, including object not found. It specifically includes .pack files. This is a possibility of library errors, not a claim of process termination or service unavailability.",
+          "evidence": [
+            {
+              "source": "cve_2026_25934",
+              "locator": "fragment:cve_2026_25934.4"
+            }
+          ]
+        }
+      },
+      "component_refs": [
+        "go_git_v5"
+      ],
+      "bindings": [
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "The selected application's runtime, including paths through dependencies that submit packfiles to github.com/go-git/go-git/v5."
+        },
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "Selected transitive Go build."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "pack_input_admits_corruption",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "A reachable file-processing path in this runtime presents .pack files to github.com/go-git/go-git/v5, and the files that can reach that same processing step after preceding restrictions include corrupted files."
+          },
+          "manual_question": "Does a reachable path, including through dependencies, submit .pack files to github.com/go-git/go-git/v5 whose admissible contents after preceding checks include corruption? Identify the processing step and evidence about its own input domain.",
+          "support": {
+            "basis": "derived",
+            "rationale": "The published consequence requires a corrupted packfile to reach affected go-git processing. The description explains that clients fetch packfiles from upstream Git servers and that their checksums should be verified before consumption. The observation tests the input domain at that processing boundary; merely fetching some data, having the module in the build or controlling an unrelated input does not establish it.",
+            "evidence": [
+              {
+                "source": "cve_2026_25934",
+                "locator": "fragment:cve_2026_25934.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "processing_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "github.com/go-git/go-git/v5",
+                "github.com/go-git/go-git/v5/_examples",
+                "github.com/go-git/go-git/v5/_examples/azure_devops",
+                "github.com/go-git/go-git/v5/_examples/blame",
+                "github.com/go-git/go-git/v5/_examples/branch",
+                "github.com/go-git/go-git/v5/_examples/checkout",
+                "github.com/go-git/go-git/v5/_examples/checkout-branch",
+                "github.com/go-git/go-git/v5/_examples/clone",
+                "github.com/go-git/go-git/v5/_examples/clone/auth/basic/access_token",
+                "github.com/go-git/go-git/v5/_examples/clone/auth/basic/username_password",
+                "github.com/go-git/go-git/v5/_examples/clone/auth/ssh/private_key",
+                "github.com/go-git/go-git/v5/_examples/clone/auth/ssh/ssh_agent",
+                "github.com/go-git/go-git/v5/_examples/commit",
+                "github.com/go-git/go-git/v5/_examples/context",
+                "github.com/go-git/go-git/v5/_examples/custom_http",
+                "github.com/go-git/go-git/v5/_examples/find-if-any-tag-point-head",
+                "github.com/go-git/go-git/v5/_examples/log",
+                "github.com/go-git/go-git/v5/_examples/ls",
+                "github.com/go-git/go-git/v5/_examples/ls-remote",
+                "github.com/go-git/go-git/v5/_examples/merge_base",
+                "github.com/go-git/go-git/v5/_examples/open",
+                "github.com/go-git/go-git/v5/_examples/progress",
+                "github.com/go-git/go-git/v5/_examples/pull",
+                "github.com/go-git/go-git/v5/_examples/push",
+                "github.com/go-git/go-git/v5/_examples/remotes",
+                "github.com/go-git/go-git/v5/_examples/restore",
+                "github.com/go-git/go-git/v5/_examples/revision",
+                "github.com/go-git/go-git/v5/_examples/sha256",
+                "github.com/go-git/go-git/v5/_examples/showcase",
+                "github.com/go-git/go-git/v5/_examples/sparse-checkout",
+                "github.com/go-git/go-git/v5/_examples/submodule",
+                "github.com/go-git/go-git/v5/_examples/tag",
+                "github.com/go-git/go-git/v5/_examples/tag-create-push",
+                "github.com/go-git/go-git/v5/config",
+                "github.com/go-git/go-git/v5/internal/path_util",
+                "github.com/go-git/go-git/v5/internal/reference",
+                "github.com/go-git/go-git/v5/internal/revision",
+                "github.com/go-git/go-git/v5/internal/test",
+                "github.com/go-git/go-git/v5/internal/url",
+                "github.com/go-git/go-git/v5/plumbing",
+                "github.com/go-git/go-git/v5/plumbing/cache",
+                "github.com/go-git/go-git/v5/plumbing/color",
+                "github.com/go-git/go-git/v5/plumbing/filemode",
+                "github.com/go-git/go-git/v5/plumbing/format/commitgraph",
+                "github.com/go-git/go-git/v5/plumbing/format/commitgraph/v2",
+                "github.com/go-git/go-git/v5/plumbing/format/diff",
+                "github.com/go-git/go-git/v5/plumbing/format/gitattributes",
+                "github.com/go-git/go-git/v5/plumbing/format/gitignore",
+                "github.com/go-git/go-git/v5/plumbing/format/idxfile",
+                "github.com/go-git/go-git/v5/plumbing/format/index",
+                "github.com/go-git/go-git/v5/plumbing/format/objfile",
+                "github.com/go-git/go-git/v5/plumbing/format/packfile",
+                "github.com/go-git/go-git/v5/plumbing/hash",
+                "github.com/go-git/go-git/v5/plumbing/object",
+                "github.com/go-git/go-git/v5/plumbing/object/commitgraph",
+                "github.com/go-git/go-git/v5/plumbing/protocol/packp",
+                "github.com/go-git/go-git/v5/plumbing/protocol/packp/capability",
+                "github.com/go-git/go-git/v5/plumbing/protocol/packp/sideband",
+                "github.com/go-git/go-git/v5/plumbing/revlist",
+                "github.com/go-git/go-git/v5/plumbing/serverinfo",
+                "github.com/go-git/go-git/v5/plumbing/storer",
+                "github.com/go-git/go-git/v5/plumbing/transport",
+                "github.com/go-git/go-git/v5/plumbing/transport/client",
+                "github.com/go-git/go-git/v5/plumbing/transport/file",
+                "github.com/go-git/go-git/v5/plumbing/transport/git",
+                "github.com/go-git/go-git/v5/plumbing/transport/http",
+                "github.com/go-git/go-git/v5/plumbing/transport/http/internal/test",
+                "github.com/go-git/go-git/v5/plumbing/transport/internal/common",
+                "github.com/go-git/go-git/v5/plumbing/transport/server",
+                "github.com/go-git/go-git/v5/plumbing/transport/ssh",
+                "github.com/go-git/go-git/v5/plumbing/transport/ssh/internal/test",
+                "github.com/go-git/go-git/v5/plumbing/transport/test",
+                "github.com/go-git/go-git/v5/storage",
+                "github.com/go-git/go-git/v5/storage/filesystem",
+                "github.com/go-git/go-git/v5/storage/filesystem/dotgit",
+                "github.com/go-git/go-git/v5/storage/memory",
+                "github.com/go-git/go-git/v5/storage/test",
+                "github.com/go-git/go-git/v5/storage/transactional",
+                "github.com/go-git/go-git/v5/utils/binary",
+                "github.com/go-git/go-git/v5/utils/diff",
+                "github.com/go-git/go-git/v5/utils/ioutil",
+                "github.com/go-git/go-git/v5/utils/merkletrie",
+                "github.com/go-git/go-git/v5/utils/merkletrie/filesystem",
+                "github.com/go-git/go-git/v5/utils/merkletrie/index",
+                "github.com/go-git/go-git/v5/utils/merkletrie/internal/frame",
+                "github.com/go-git/go-git/v5/utils/merkletrie/internal/fsnoder",
+                "github.com/go-git/go-git/v5/utils/merkletrie/noder",
+                "github.com/go-git/go-git/v5/utils/sync"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "At this exact release, at least one package outside the three inventoried configuration-file, pkt-line framing and trace packages must participate in the documented operation. The inventory includes every other production Go package in the module, even unrelated ones. The supplied complete sources of the three omitted packages perform only config I/O, packet-line framing and tracing; they implement neither Git object/index/pack interpretation, signing nor the SSH transport. A caller or external git executable implementing similar behavior is outside this module finding. Only a matching unmodified release with complete build evidence can refute this branch through the new inventory.",
+            "evidence": [
+              {
+                "source": "cve_2026_25934",
+                "locator": "fragment:cve_2026_25934.4"
+              },
+              {
+                "source": "go_2026_4473",
+                "locator": "fragment:go_2026_4473.5"
+              },
+              {
+                "source": "go_2026_4473",
+                "locator": "fragment:go_2026_4473.6"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.3"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.5"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.7"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.1"
+              },
+              {
+                "source": "release_excerpt_2",
+                "locator": "fragment:release_excerpt_2.1"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.1"
+              },
+              {
+                "source": "release_excerpt_4",
+                "locator": "fragment:release_excerpt_4.1"
+              },
+              {
+                "source": "release_excerpt_5",
+                "locator": "fragment:release_excerpt_5.1"
+              },
+              {
+                "source": "release_excerpt_6",
+                "locator": "fragment:release_excerpt_6.1"
+              },
+              {
+                "source": "release_excerpt_7",
+                "locator": "fragment:release_excerpt_7.1"
+              },
+              {
+                "source": "release_excerpt_8",
+                "locator": "fragment:release_excerpt_8.1"
+              },
+              {
+                "source": "release_excerpt_9",
+                "locator": "fragment:release_excerpt_9.1"
+              },
+              {
+                "source": "release_excerpt_10",
+                "locator": "fragment:release_excerpt_10.1"
+              },
+              {
+                "source": "release_excerpt_11",
+                "locator": "fragment:release_excerpt_11.1"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "pack_input_admits_corruption"
+          },
+          {
+            "any": [
+              {
+                "condition": "processing_package"
+              }
+            ],
+            "exclusion_coverage": {
+              "component": "go_git_v5",
+              "version": "v5.16.2",
+              "go_sum": "h1:fT6ZIOjE5iEnkzKyxTHK1W4HGAsPhqEqiSAssSO77hM=",
+              "entry_points": [
+                "processing_package"
+              ],
+              "support": {
+                "basis": "derived",
+                "rationale": "At this exact release, at least one package outside the three inventoried configuration-file, pkt-line framing and trace packages must participate in the documented operation. The inventory includes every other production Go package in the module, even unrelated ones. The supplied complete sources of the three omitted packages perform only config I/O, packet-line framing and tracing; they implement neither Git object/index/pack interpretation, signing nor the SSH transport. A caller or external git executable implementing similar behavior is outside this module finding. Only a matching unmodified release with complete build evidence can refute this branch through the new inventory.",
+                "evidence": [
+                  {
+                    "source": "cve_2026_25934",
+                    "locator": "fragment:cve_2026_25934.4"
+                  },
+                  {
+                    "source": "go_2026_4473",
+                    "locator": "fragment:go_2026_4473.5"
+                  },
+                  {
+                    "source": "go_2026_4473",
+                    "locator": "fragment:go_2026_4473.6"
+                  },
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.3"
+                  },
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.5"
+                  },
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.7"
+                  },
+                  {
+                    "source": "release_excerpt_1",
+                    "locator": "fragment:release_excerpt_1.1"
+                  },
+                  {
+                    "source": "release_excerpt_2",
+                    "locator": "fragment:release_excerpt_2.1"
+                  },
+                  {
+                    "source": "release_excerpt_3",
+                    "locator": "fragment:release_excerpt_3.1"
+                  },
+                  {
+                    "source": "release_excerpt_4",
+                    "locator": "fragment:release_excerpt_4.1"
+                  },
+                  {
+                    "source": "release_excerpt_5",
+                    "locator": "fragment:release_excerpt_5.1"
+                  },
+                  {
+                    "source": "release_excerpt_6",
+                    "locator": "fragment:release_excerpt_6.1"
+                  },
+                  {
+                    "source": "release_excerpt_7",
+                    "locator": "fragment:release_excerpt_7.1"
+                  },
+                  {
+                    "source": "release_excerpt_8",
+                    "locator": "fragment:release_excerpt_8.1"
+                  },
+                  {
+                    "source": "release_excerpt_9",
+                    "locator": "fragment:release_excerpt_9.1"
+                  },
+                  {
+                    "source": "release_excerpt_10",
+                    "locator": "fragment:release_excerpt_10.1"
+                  },
+                  {
+                    "source": "release_excerpt_11",
+                    "locator": "fragment:release_excerpt_11.1"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "Necessity for exclusion: this published route requires go-git processing of a packfile whose input domain permits corruption. Positive sufficiency: given an affected version and the observed admissibility of corrupted packfiles at that same processing step, the CNA's stated improper integrity verification establishes possible consumption and subsequent unexpected errors. The condition includes restricted sources when their allowed contents still include corrupted files; unrestricted external control is not required. Upstream fetching is a documented usage path covered by this condition, but the publication does not restrict the defect to a named fetch API.",
+        "evidence": [
+          {
+            "source": "cve_2026_25934",
+            "locator": "fragment:cve_2026_25934.4"
+          },
+          {
+            "source": "go_2026_4473",
+            "locator": "fragment:go_2026_4473.5"
+          },
+          {
+            "source": "go_2026_4473",
+            "locator": "fragment:go_2026_4473.6"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The supplied fragments identify no concrete Go entry point or exact affected import path below the module. The runtime observation therefore requires project evidence identifying the implementing module and the admissible input of the same processing path; module membership alone is insufficient.",
+        "The publication does not guarantee an error for every corrupted file or identify the exact caller-visible error for every operation. It supports possible unexpected library errors, not a crash or denial of service."
+      ]
+    },
+    {
+      "id": "corrupted_index_processing",
+      "title": "Processing corrupted pack indexes can produce unexpected errors",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "go-git can consume a corrupted .idx file because its integrity values are not properly verified, leading to unexpected errors such as object not found during library processing.",
+        "support": {
+          "basis": "stated",
+          "rationale": "The CNA includes .idx files in the integrity-verification defect and connects consumption of corrupted files to likely unexpected errors such as object not found. It does not claim that index generation itself crashes or that go-git necessarily generates corrupted indexes.",
+          "evidence": [
+            {
+              "source": "cve_2026_25934",
+              "locator": "fragment:cve_2026_25934.4"
+            }
+          ]
+        }
+      },
+      "component_refs": [
+        "go_git_v5"
+      ],
+      "bindings": [
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "The selected application's runtime, including paths through dependencies that submit pack indexes to github.com/go-git/go-git/v5."
+        },
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "Selected transitive Go build."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "index_input_admits_corruption",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "A reachable file-processing path in this runtime presents .idx files to github.com/go-git/go-git/v5, and the files that can reach that same processing step after preceding restrictions include corrupted files."
+          },
+          "manual_question": "Does a reachable path, including through dependencies, submit .idx files to github.com/go-git/go-git/v5 whose admissible contents after preceding checks include corruption? Identify the processing step and evidence about the indexes it can receive.",
+          "support": {
+            "basis": "derived",
+            "rationale": "The published consequence requires a corrupted index to reach affected go-git processing. The CNA explains that indexes are generated locally by go-git or the git CLI when packfiles are received and processed, and that integrity checks for indexes were incorrect. Local generation alone neither establishes nor excludes corrupted input at the later processing step.",
+            "evidence": [
+              {
+                "source": "cve_2026_25934",
+                "locator": "fragment:cve_2026_25934.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "processing_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "github.com/go-git/go-git/v5",
+                "github.com/go-git/go-git/v5/_examples",
+                "github.com/go-git/go-git/v5/_examples/azure_devops",
+                "github.com/go-git/go-git/v5/_examples/blame",
+                "github.com/go-git/go-git/v5/_examples/branch",
+                "github.com/go-git/go-git/v5/_examples/checkout",
+                "github.com/go-git/go-git/v5/_examples/checkout-branch",
+                "github.com/go-git/go-git/v5/_examples/clone",
+                "github.com/go-git/go-git/v5/_examples/clone/auth/basic/access_token",
+                "github.com/go-git/go-git/v5/_examples/clone/auth/basic/username_password",
+                "github.com/go-git/go-git/v5/_examples/clone/auth/ssh/private_key",
+                "github.com/go-git/go-git/v5/_examples/clone/auth/ssh/ssh_agent",
+                "github.com/go-git/go-git/v5/_examples/commit",
+                "github.com/go-git/go-git/v5/_examples/context",
+                "github.com/go-git/go-git/v5/_examples/custom_http",
+                "github.com/go-git/go-git/v5/_examples/find-if-any-tag-point-head",
+                "github.com/go-git/go-git/v5/_examples/log",
+                "github.com/go-git/go-git/v5/_examples/ls",
+                "github.com/go-git/go-git/v5/_examples/ls-remote",
+                "github.com/go-git/go-git/v5/_examples/merge_base",
+                "github.com/go-git/go-git/v5/_examples/open",
+                "github.com/go-git/go-git/v5/_examples/progress",
+                "github.com/go-git/go-git/v5/_examples/pull",
+                "github.com/go-git/go-git/v5/_examples/push",
+                "github.com/go-git/go-git/v5/_examples/remotes",
+                "github.com/go-git/go-git/v5/_examples/restore",
+                "github.com/go-git/go-git/v5/_examples/revision",
+                "github.com/go-git/go-git/v5/_examples/sha256",
+                "github.com/go-git/go-git/v5/_examples/showcase",
+                "github.com/go-git/go-git/v5/_examples/sparse-checkout",
+                "github.com/go-git/go-git/v5/_examples/submodule",
+                "github.com/go-git/go-git/v5/_examples/tag",
+                "github.com/go-git/go-git/v5/_examples/tag-create-push",
+                "github.com/go-git/go-git/v5/config",
+                "github.com/go-git/go-git/v5/internal/path_util",
+                "github.com/go-git/go-git/v5/internal/reference",
+                "github.com/go-git/go-git/v5/internal/revision",
+                "github.com/go-git/go-git/v5/internal/test",
+                "github.com/go-git/go-git/v5/internal/url",
+                "github.com/go-git/go-git/v5/plumbing",
+                "github.com/go-git/go-git/v5/plumbing/cache",
+                "github.com/go-git/go-git/v5/plumbing/color",
+                "github.com/go-git/go-git/v5/plumbing/filemode",
+                "github.com/go-git/go-git/v5/plumbing/format/commitgraph",
+                "github.com/go-git/go-git/v5/plumbing/format/commitgraph/v2",
+                "github.com/go-git/go-git/v5/plumbing/format/diff",
+                "github.com/go-git/go-git/v5/plumbing/format/gitattributes",
+                "github.com/go-git/go-git/v5/plumbing/format/gitignore",
+                "github.com/go-git/go-git/v5/plumbing/format/idxfile",
+                "github.com/go-git/go-git/v5/plumbing/format/index",
+                "github.com/go-git/go-git/v5/plumbing/format/objfile",
+                "github.com/go-git/go-git/v5/plumbing/format/packfile",
+                "github.com/go-git/go-git/v5/plumbing/hash",
+                "github.com/go-git/go-git/v5/plumbing/object",
+                "github.com/go-git/go-git/v5/plumbing/object/commitgraph",
+                "github.com/go-git/go-git/v5/plumbing/protocol/packp",
+                "github.com/go-git/go-git/v5/plumbing/protocol/packp/capability",
+                "github.com/go-git/go-git/v5/plumbing/protocol/packp/sideband",
+                "github.com/go-git/go-git/v5/plumbing/revlist",
+                "github.com/go-git/go-git/v5/plumbing/serverinfo",
+                "github.com/go-git/go-git/v5/plumbing/storer",
+                "github.com/go-git/go-git/v5/plumbing/transport",
+                "github.com/go-git/go-git/v5/plumbing/transport/client",
+                "github.com/go-git/go-git/v5/plumbing/transport/file",
+                "github.com/go-git/go-git/v5/plumbing/transport/git",
+                "github.com/go-git/go-git/v5/plumbing/transport/http",
+                "github.com/go-git/go-git/v5/plumbing/transport/http/internal/test",
+                "github.com/go-git/go-git/v5/plumbing/transport/internal/common",
+                "github.com/go-git/go-git/v5/plumbing/transport/server",
+                "github.com/go-git/go-git/v5/plumbing/transport/ssh",
+                "github.com/go-git/go-git/v5/plumbing/transport/ssh/internal/test",
+                "github.com/go-git/go-git/v5/plumbing/transport/test",
+                "github.com/go-git/go-git/v5/storage",
+                "github.com/go-git/go-git/v5/storage/filesystem",
+                "github.com/go-git/go-git/v5/storage/filesystem/dotgit",
+                "github.com/go-git/go-git/v5/storage/memory",
+                "github.com/go-git/go-git/v5/storage/test",
+                "github.com/go-git/go-git/v5/storage/transactional",
+                "github.com/go-git/go-git/v5/utils/binary",
+                "github.com/go-git/go-git/v5/utils/diff",
+                "github.com/go-git/go-git/v5/utils/ioutil",
+                "github.com/go-git/go-git/v5/utils/merkletrie",
+                "github.com/go-git/go-git/v5/utils/merkletrie/filesystem",
+                "github.com/go-git/go-git/v5/utils/merkletrie/index",
+                "github.com/go-git/go-git/v5/utils/merkletrie/internal/frame",
+                "github.com/go-git/go-git/v5/utils/merkletrie/internal/fsnoder",
+                "github.com/go-git/go-git/v5/utils/merkletrie/noder",
+                "github.com/go-git/go-git/v5/utils/sync"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "At this exact release, at least one package outside the three inventoried configuration-file, pkt-line framing and trace packages must participate in the documented operation. The inventory includes every other production Go package in the module, even unrelated ones. The supplied complete sources of the three omitted packages perform only config I/O, packet-line framing and tracing; they implement neither Git object/index/pack interpretation, signing nor the SSH transport. A caller or external git executable implementing similar behavior is outside this module finding. Only a matching unmodified release with complete build evidence can refute this branch through the new inventory.",
+            "evidence": [
+              {
+                "source": "cve_2026_25934",
+                "locator": "fragment:cve_2026_25934.4"
+              },
+              {
+                "source": "go_2026_4473",
+                "locator": "fragment:go_2026_4473.5"
+              },
+              {
+                "source": "go_2026_4473",
+                "locator": "fragment:go_2026_4473.6"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.3"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.5"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.7"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.1"
+              },
+              {
+                "source": "release_excerpt_2",
+                "locator": "fragment:release_excerpt_2.1"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.1"
+              },
+              {
+                "source": "release_excerpt_4",
+                "locator": "fragment:release_excerpt_4.1"
+              },
+              {
+                "source": "release_excerpt_5",
+                "locator": "fragment:release_excerpt_5.1"
+              },
+              {
+                "source": "release_excerpt_6",
+                "locator": "fragment:release_excerpt_6.1"
+              },
+              {
+                "source": "release_excerpt_7",
+                "locator": "fragment:release_excerpt_7.1"
+              },
+              {
+                "source": "release_excerpt_8",
+                "locator": "fragment:release_excerpt_8.1"
+              },
+              {
+                "source": "release_excerpt_9",
+                "locator": "fragment:release_excerpt_9.1"
+              },
+              {
+                "source": "release_excerpt_10",
+                "locator": "fragment:release_excerpt_10.1"
+              },
+              {
+                "source": "release_excerpt_11",
+                "locator": "fragment:release_excerpt_11.1"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "index_input_admits_corruption"
+          },
+          {
+            "any": [
+              {
+                "condition": "processing_package"
+              }
+            ],
+            "exclusion_coverage": {
+              "component": "go_git_v5",
+              "version": "v5.16.2",
+              "go_sum": "h1:fT6ZIOjE5iEnkzKyxTHK1W4HGAsPhqEqiSAssSO77hM=",
+              "entry_points": [
+                "processing_package"
+              ],
+              "support": {
+                "basis": "derived",
+                "rationale": "At this exact release, at least one package outside the three inventoried configuration-file, pkt-line framing and trace packages must participate in the documented operation. The inventory includes every other production Go package in the module, even unrelated ones. The supplied complete sources of the three omitted packages perform only config I/O, packet-line framing and tracing; they implement neither Git object/index/pack interpretation, signing nor the SSH transport. A caller or external git executable implementing similar behavior is outside this module finding. Only a matching unmodified release with complete build evidence can refute this branch through the new inventory.",
+                "evidence": [
+                  {
+                    "source": "cve_2026_25934",
+                    "locator": "fragment:cve_2026_25934.4"
+                  },
+                  {
+                    "source": "go_2026_4473",
+                    "locator": "fragment:go_2026_4473.5"
+                  },
+                  {
+                    "source": "go_2026_4473",
+                    "locator": "fragment:go_2026_4473.6"
+                  },
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.3"
+                  },
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.5"
+                  },
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.7"
+                  },
+                  {
+                    "source": "release_excerpt_1",
+                    "locator": "fragment:release_excerpt_1.1"
+                  },
+                  {
+                    "source": "release_excerpt_2",
+                    "locator": "fragment:release_excerpt_2.1"
+                  },
+                  {
+                    "source": "release_excerpt_3",
+                    "locator": "fragment:release_excerpt_3.1"
+                  },
+                  {
+                    "source": "release_excerpt_4",
+                    "locator": "fragment:release_excerpt_4.1"
+                  },
+                  {
+                    "source": "release_excerpt_5",
+                    "locator": "fragment:release_excerpt_5.1"
+                  },
+                  {
+                    "source": "release_excerpt_6",
+                    "locator": "fragment:release_excerpt_6.1"
+                  },
+                  {
+                    "source": "release_excerpt_7",
+                    "locator": "fragment:release_excerpt_7.1"
+                  },
+                  {
+                    "source": "release_excerpt_8",
+                    "locator": "fragment:release_excerpt_8.1"
+                  },
+                  {
+                    "source": "release_excerpt_9",
+                    "locator": "fragment:release_excerpt_9.1"
+                  },
+                  {
+                    "source": "release_excerpt_10",
+                    "locator": "fragment:release_excerpt_10.1"
+                  },
+                  {
+                    "source": "release_excerpt_11",
+                    "locator": "fragment:release_excerpt_11.1"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "Necessity for exclusion: the index route requires go-git processing with an admissible corrupted .idx input. Positive sufficiency: on an affected version, this observation places the documented corrupted input at the boundary where integrity values are improperly verified, supporting possible consumption and unexpected errors. The two documented index producers, go-git and the git CLI, are covered without requiring either particular producer. Their mention supplies context, not evidence that corruption originates in index generation or that an attacker must control it.",
+        "evidence": [
+          {
+            "source": "cve_2026_25934",
+            "locator": "fragment:cve_2026_25934.4"
+          },
+          {
+            "source": "go_2026_4473",
+            "locator": "fragment:go_2026_4473.5"
+          },
+          {
+            "source": "go_2026_4473",
+            "locator": "fragment:go_2026_4473.6"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The supplied fragments identify no concrete index-processing API or exact affected import path below the module. Project evidence must establish the implementing module and the admissible input on the same path; unrelated index generation or package presence supplies neither fact.",
+        "The publication gives a qualitative possibility of unexpected errors and does not specify which corrupted indexes yield which error. No process-wide availability consequence is established."
+      ]
+    }
+  ]
+}

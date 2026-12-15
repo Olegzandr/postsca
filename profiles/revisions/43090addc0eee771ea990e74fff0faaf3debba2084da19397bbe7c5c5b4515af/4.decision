@@ -1,0 +1,67 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "style_content_leak": {
+      "status": "passed",
+      "reason": "For the declared possibility of a backend output-policy violation, the advisory links sanitization under the specified custom policy to style-content leakage. Each alternative executes a public method reaching the same sanitizer with its own policy receiver. This supports possibility, not leakage on every invocation. Missing exact input examples and regression expected values do not negate that advisory-established possibility; downstream XSS is not the claimed effect.",
+      "evidence": [
+        {
+          "source": "go_2022_0588",
+          "locator": "fragment:go_2022_0588.4"
+        },
+        {
+          "source": "cve_2021_42576",
+          "locator": "fragment:cve_2021_42576.3"
+        },
+        {
+          "source": "go_release",
+          "locator": "fragment:go_release.6"
+        },
+        {
+          "source": "go_release",
+          "locator": "fragment:go_release.7"
+        },
+        {
+          "source": "go_release",
+          "locator": "fragment:go_release.8"
+        },
+        {
+          "source": "go_release",
+          "locator": "fragment:go_release.9"
+        },
+        {
+          "source": "go_release",
+          "locator": "fragment:go_release.10"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "495624d3295da4eeeed92744f0473ae57eb9c7c2db9fa4b3e582924e13d72282",
+  "report_sha256": "a7f53cfebb3d96618279ab63f63b51e2b86809663845cbec96d7f76cfa169dd2",
+  "manifest_sha256": "4d731e18e52a31459690fcbb0adcc6f9d412260f04468a66d2bd1bb45d39d688",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "style_content_leak",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 46
+  },
+  "profile_id": "cve-2021-42576:go:github.com/microcosm-cc/bluemonday",
+  "revision": 4,
+  "profile_path": "revisions/43090addc0eee771ea990e74fff0faaf3debba2084da19397bbe7c5c5b4515af/4.json",
+  "decision_path": "revisions/43090addc0eee771ea990e74fff0faaf3debba2084da19397bbe7c5c5b4515af/4.decision"
+}

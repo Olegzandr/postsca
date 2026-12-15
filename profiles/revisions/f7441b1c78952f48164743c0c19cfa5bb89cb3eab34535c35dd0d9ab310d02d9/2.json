@@ -1,0 +1,786 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.25",
+  "schema_version": "0.4.25",
+  "catalog_version": "0.3.21",
+  "profile_id": "ghsa-gcjh-h69q-9w9g:go:github.com/google/cel-go",
+  "revision": 2,
+  "updated_on": "2026-12-09",
+  "vulnerability": {
+    "id": "GHSA-gcjh-h69q-9w9g",
+    "aliases": [
+      "GO-2026-6094"
+    ]
+  },
+  "components": [
+    {
+      "id": "cel_go",
+      "ecosystem": "Go",
+      "name": "github.com/google/cel-go",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "lower": {
+              "value": "v0.22.0",
+              "inclusive": true
+            },
+            "upper": {
+              "value": "v0.29.2",
+              "inclusive": true
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.30.0"
+        ],
+        "support": {
+          "basis": "derived",
+          "rationale": "The direct maintainer advisory, published by TristonianJones, identifies this exact module and publishes v0.22.0 through v0.29.2 inclusively, patched in v0.30.0. These explicit endpoints take precedence over the Go database's [v0.22.0,v0.30.0) interval and the global GitHub database's [v0.22.0,v0.28.1] interval. The global database's v0.29.0 patch claim lies inside the maintainer's affected interval and is superseded, rather than retained as an applicable fix. Release excerpts corroborate behavior at their named versions without establishing neighbouring-version boundaries. The repository location does not change the Go module identity.",
+          "evidence": [
+            {
+              "source": "maintainer_card_1",
+              "locator": "fragment:maintainer_card_1.1"
+            },
+            {
+              "source": "maintainer_card_1",
+              "locator": "fragment:maintainer_card_1.2"
+            },
+            {
+              "source": "maintainer_card_1",
+              "locator": "fragment:maintainer_card_1.3"
+            },
+            {
+              "source": "maintainer_card_1",
+              "locator": "fragment:maintainer_card_1.4"
+            },
+            {
+              "source": "maintainer_card_1",
+              "locator": "fragment:maintainer_card_1.5"
+            },
+            {
+              "source": "go_2026_6094",
+              "locator": "fragment:go_2026_6094.6"
+            },
+            {
+              "source": "ghsa_gcjh_h69q_9w9g",
+              "locator": "fragment:ghsa_gcjh_h69q_9w9g.5"
+            },
+            {
+              "source": "ghsa_gcjh_h69q_9w9g",
+              "locator": "fragment:ghsa_gcjh_h69q_9w9g.6"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghsa_gcjh_h69q_9w9g",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-gcjh-h69q-9w9g",
+      "title": "cel-go: JSON Private Fields Exposed via NativeTypes and ParseStructTag",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "go_2026_6094",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-6094.json",
+      "title": "GO-2026-6094",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "release_excerpt_1",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/google/cel-go/@v/v0.22.0.zip",
+      "title": "cel-go v0.22.0 native type implementation excerpts",
+      "retrieved_on": "2026-12-09",
+      "revision": "v0.22.0"
+    },
+    {
+      "id": "release_excerpt_2",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/google/cel-go/@v/v0.28.1.zip",
+      "title": "cel-go v0.28.1 native type implementation excerpts",
+      "retrieved_on": "2026-12-09",
+      "revision": "v0.28.1"
+    },
+    {
+      "id": "release_excerpt_3",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/google/cel-go/@v/v0.29.2.zip",
+      "title": "cel-go v0.29.2 native type implementation excerpts",
+      "retrieved_on": "2026-12-09",
+      "revision": "v0.29.2"
+    },
+    {
+      "id": "release_excerpt_4",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/google/cel-go/@v/v0.30.0.zip",
+      "title": "cel-go v0.30.0 native type implementation excerpts",
+      "retrieved_on": "2026-12-09",
+      "revision": "v0.30.0"
+    },
+    {
+      "id": "maintainer_card_1",
+      "kind": "advisory",
+      "url": "https://github.com/cel-expr/cel-go/security/advisories/GHSA-gcjh-h69q-9w9g",
+      "title": "Maintainer advisory GHSA-gcjh-h69q-9w9g",
+      "retrieved_on": "2026-12-09"
+    }
+  ],
+  "coverage": {
+    "mode": "complete_for_component_scope",
+    "description": "Covers the maintainer's two documented exposure paths, CEL indexing and native-object JSON conversion, throughout v0.22.0 through v0.29.2. The new primary evidence resolves the previous open question about API relationships, field eligibility and effect boundaries. The remediation checklist identifies places requiring consistent omission handling; it does not independently publish additional exposure scenarios for enumeration, type lookup, construction or duplicate-name validation.",
+    "support": {
+      "basis": "derived",
+      "rationale": "The explicit path headings establish the scenario inventory. ParseStructTag supplies NativeTypes field mapping; the code establishes successful registration, indexing eligibility and conversion completion requirements. Those project-dependent facts are retained in scenario logic. The checklist's enumeration and construction entries explain coordinated remediation rather than establishing separately documented consequences. Accordingly the prior broad open area is closed, and the last candidate's speculative additional-boundaries area and standalone enumeration scenario are not retained. Missing application observations and an omitted conversion method declaration limit automation, not the published component scope.",
+      "evidence": [
+        {
+          "source": "maintainer_card_1",
+          "locator": "fragment:maintainer_card_1.2"
+        },
+        {
+          "source": "maintainer_card_1",
+          "locator": "fragment:maintainer_card_1.16"
+        },
+        {
+          "source": "maintainer_card_1",
+          "locator": "fragment:maintainer_card_1.17"
+        },
+        {
+          "source": "maintainer_card_1",
+          "locator": "fragment:maintainer_card_1.8"
+        },
+        {
+          "source": "maintainer_card_1",
+          "locator": "fragment:maintainer_card_1.9"
+        },
+        {
+          "source": "maintainer_card_1",
+          "locator": "fragment:maintainer_card_1.10"
+        },
+        {
+          "source": "maintainer_card_1",
+          "locator": "fragment:maintainer_card_1.11"
+        },
+        {
+          "source": "maintainer_card_1",
+          "locator": "fragment:maintainer_card_1.13"
+        },
+        {
+          "source": "release_excerpt_3",
+          "locator": "fragment:release_excerpt_3.3"
+        },
+        {
+          "source": "release_excerpt_3",
+          "locator": "fragment:release_excerpt_3.6"
+        },
+        {
+          "source": "release_excerpt_3",
+          "locator": "fragment:release_excerpt_3.7"
+        },
+        {
+          "source": "release_excerpt_3",
+          "locator": "fragment:release_excerpt_3.9"
+        },
+        {
+          "source": "release_excerpt_3",
+          "locator": "fragment:release_excerpt_3.10"
+        }
+      ]
+    },
+    "known_gaps": [],
+    "component_refs": [
+      "cel_go"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "private_field_runtime_lookup",
+      "title": "Omitted native field value exposed through CEL indexing",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "CEL indexing of a native object can expose the value of a field marked for omission by that object's effective JSON, XML, YAML or BSON struct-tag mapping.",
+        "support": {
+          "basis": "derived",
+          "rationale": "The advisory publishes private-field exposure and explicitly names CEL indexing. Its omission contract includes the four named tag formats. Get resolves a field through hasField and adapts its value; affected fieldByName does not reject omission names. The boundary is the value available to the CEL caller, without a claim about credentials or downstream authorization.",
+          "evidence": [
+            {
+              "source": "ghsa_gcjh_h69q_9w9g",
+              "locator": "fragment:ghsa_gcjh_h69q_9w9g.2"
+            },
+            {
+              "source": "maintainer_card_1",
+              "locator": "fragment:maintainer_card_1.6"
+            },
+            {
+              "source": "maintainer_card_1",
+              "locator": "fragment:maintainer_card_1.15"
+            },
+            {
+              "source": "maintainer_card_1",
+              "locator": "fragment:maintainer_card_1.16"
+            },
+            {
+              "source": "release_excerpt_3",
+              "locator": "fragment:release_excerpt_3.7"
+            },
+            {
+              "source": "release_excerpt_3",
+              "locator": "fragment:release_excerpt_3.10"
+            }
+          ]
+        }
+      },
+      "component_refs": [
+        "cel_go"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "Selected Go build, including dependency packages."
+        },
+        {
+          "id": "get",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "cel_go",
+            "package": "github.com/google/cel-go/ext",
+            "names": [
+              "(*nativeObj).Get"
+            ]
+          },
+          "description": "One native-object indexing invocation, including interface dispatch through application or dependency code."
+        },
+        {
+          "id": "receiver",
+          "kind": "object",
+          "selector": {
+            "kind": "receiver",
+            "of": "get"
+          },
+          "description": "The native object used by this indexing invocation."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "ext_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "github.com/google/cel-go/ext"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "Both the advisory functionality and the native indexing implementation belong to this exact import path. Absence requires a complete selected build graph.",
+            "evidence": [
+              {
+                "source": "go_2026_6094",
+                "locator": "fragment:go_2026_6094.7"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "get_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "get",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The documented CEL indexing path is implemented by this native-object field access. This condition includes indirect calls and does not require the application to name the internal receiver type.",
+            "evidence": [
+              {
+                "source": "maintainer_card_1",
+                "locator": "fragment:maintainer_card_1.16"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.7"
+              }
+            ]
+          },
+          "manual_question": "Can a selected entry point reach this native-object indexing call, including through dependencies and interface dispatch?"
+        },
+        {
+          "id": "effective_tag_mapping",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "receiver",
+            "fact": "At this Get invocation, the receiver uses a successfully applied NativeTypes registration whose effective field-name handler was supplied by ParseStructTag for json, xml, yaml or bson."
+          },
+          "manual_question": "Which successful NativeTypes registration and effective ParseStructTag option supply this receiver's mapping at this Get invocation?",
+          "support": {
+            "basis": "derived",
+            "rationale": "NativeTypes applies options, ParseStructTag installs the handler, and registration can reject unsupported types or duplicate mapped names. These observations must identify this receiver's actual configuration.",
+            "evidence": [
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.1"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.3"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.9"
+              },
+              {
+                "source": "maintainer_card_1",
+                "locator": "fragment:maintainer_card_1.15"
+              }
+            ]
+          }
+        },
+        {
+          "id": "eligible_omitted_field",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "receiver",
+            "fact": "The receiver at this Get invocation has a readable exported field of a CEL-supported type whose exact tag value for its effective selected tag key is the format's omission marker."
+          },
+          "manual_question": "Does this receiver contain a readable exported, CEL-supported field with the exact omission tag for its effective selected format?",
+          "support": {
+            "basis": "derived",
+            "rationale": "hasField requires an exported field of a supported type. The maintainer distinguishes an exact omission tag from a tag denoting a literal field name. Format privacy does not mean Go unexported visibility.",
+            "evidence": [
+              {
+                "source": "maintainer_card_1",
+                "locator": "fragment:maintainer_card_1.6"
+              },
+              {
+                "source": "maintainer_card_1",
+                "locator": "fragment:maintainer_card_1.7"
+              },
+              {
+                "source": "maintainer_card_1",
+                "locator": "fragment:maintainer_card_1.15"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.10"
+              }
+            ]
+          }
+        },
+        {
+          "id": "selection_admits_same_field",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "get",
+            "fact": "After application restrictions, the permitted field-selection values at this Get invocation include a CEL string identifying the same eligible omitted field on this receiver under its effective field-name mapping."
+          },
+          "manual_question": "Do permitted field selections at this invocation include the same omitted field on this receiver after all applicable restrictions?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The selected invocation requires a CEL string and resolves its own field argument through hasField. A field present on an unrelated object or a selection admitted only at another call cannot satisfy this condition.",
+            "evidence": [
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.7"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.10"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "ext_in_build"
+          },
+          {
+            "condition": "get_reachable"
+          },
+          {
+            "condition": "effective_tag_mapping"
+          },
+          {
+            "condition": "eligible_omitted_field"
+          },
+          {
+            "condition": "selection_admits_same_field"
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "The publication's CEL indexing path requires access to the configured native object and selection of an eligible omitted field. The formula retains those prerequisites at one invocation. Given an affected version and their joint truth, the affected handler maps the omission tag as a field name, hasField accepts the exported supported field, and Get adapts the reflected value. This supports possibility of the stated value exposure, not a guarantee for every indexing expression. Unrestricted selection can establish the selection premise; restricted selection can also establish it when the allowed domain includes the same field. The maintainer's range applies to this path, with matching implementation evidence at the three supplied affected releases.",
+        "evidence": [
+          {
+            "source": "maintainer_card_1",
+            "locator": "fragment:maintainer_card_1.2"
+          },
+          {
+            "source": "maintainer_card_1",
+            "locator": "fragment:maintainer_card_1.16"
+          },
+          {
+            "source": "release_excerpt_1",
+            "locator": "fragment:release_excerpt_1.7"
+          },
+          {
+            "source": "release_excerpt_1",
+            "locator": "fragment:release_excerpt_1.10"
+          },
+          {
+            "source": "release_excerpt_2",
+            "locator": "fragment:release_excerpt_2.7"
+          },
+          {
+            "source": "release_excerpt_2",
+            "locator": "fragment:release_excerpt_2.10"
+          },
+          {
+            "source": "release_excerpt_3",
+            "locator": "fragment:release_excerpt_3.2"
+          },
+          {
+            "source": "release_excerpt_3",
+            "locator": "fragment:release_excerpt_3.7"
+          },
+          {
+            "source": "release_excerpt_3",
+            "locator": "fragment:release_excerpt_3.10"
+          }
+        ]
+      },
+      "known_gaps": [
+        "No external recipient, credential content or downstream authorization consequence is established.",
+        "The manual configuration and field-selection observations require compatible evidence for this invocation and receiver. Missing provenance remains UNKNOWN."
+      ]
+    },
+    {
+      "id": "private_field_json_conversion",
+      "title": "Omitted native field value included in returned JSON structure",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "Native-object JSON conversion can return a structpb.Struct containing a field value marked for omission by that object's effective JSON, XML, YAML or BSON struct-tag mapping.",
+        "support": {
+          "basis": "derived",
+          "rationale": "The maintainer explicitly identifies ConvertToNative(jsonStructType) as the second exposure path. The affected implementation skips invalid or zero values but assigns other converted field values to the returned structure without checking omission.",
+          "evidence": [
+            {
+              "source": "maintainer_card_1",
+              "locator": "fragment:maintainer_card_1.6"
+            },
+            {
+              "source": "maintainer_card_1",
+              "locator": "fragment:maintainer_card_1.15"
+            },
+            {
+              "source": "maintainer_card_1",
+              "locator": "fragment:maintainer_card_1.17"
+            },
+            {
+              "source": "release_excerpt_3",
+              "locator": "fragment:release_excerpt_3.6"
+            }
+          ]
+        }
+      },
+      "component_refs": [
+        "cel_go"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "Selected Go build, including dependency packages."
+        },
+        {
+          "id": "registration",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "cel_go",
+            "package": "github.com/google/cel-go/ext",
+            "names": [
+              "NativeTypes"
+            ]
+          },
+          "description": "One NativeTypes configuration operation associated with the selected conversion candidate."
+        },
+        {
+          "id": "conversion_context",
+          "kind": "context",
+          "selector": {
+            "kind": "context",
+            "of": "registration"
+          },
+          "description": "Execution context of the selected registration. Manual observations identify one associated native object, one conversion invocation and one jointly admissible object state."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "ext_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "github.com/google/cel-go/ext"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The named functionality and conversion implementation are in this exact import path. Package membership supplies no conversion or object provenance.",
+            "evidence": [
+              {
+                "source": "go_2026_6094",
+                "locator": "fragment:go_2026_6094.7"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.6"
+              }
+            ]
+          }
+        },
+        {
+          "id": "registration_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "registration",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The documented exposure uses native types configured through NativeTypes. This condition includes calls through dependencies and is separate from successful application of its returned option.",
+            "evidence": [
+              {
+                "source": "go_2026_6094",
+                "locator": "fragment:go_2026_6094.4"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.1"
+              }
+            ]
+          },
+          "manual_question": "Can a selected entry point reach the NativeTypes call associated with this conversion candidate?"
+        },
+        {
+          "id": "associated_conversion",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "conversion_context",
+            "fact": "One native object associated with this successfully applied NativeTypes registration can reach github.com/google/cel-go/ext's ConvertToNative JSON-structure branch; all conversion observations below refer to that one object and invocation."
+          },
+          "manual_question": "Identify one native object from this successful registration and its reachable conversion in the affected module's JSON-structure branch, including dependency callers.",
+          "support": {
+            "basis": "derived",
+            "rationale": "The publication names the conversion route and the excerpt supplies its branch body. Registration can fail. The excerpt omits the enclosing conversion method declaration, so the exact conversion and module attribution are explicitly observed rather than inferred from a fabricated receiver-qualified selector.",
+            "evidence": [
+              {
+                "source": "maintainer_card_1",
+                "locator": "fragment:maintainer_card_1.17"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.6"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.9"
+              }
+            ]
+          }
+        },
+        {
+          "id": "conversion_tag_mapping",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "conversion_context",
+            "fact": "At the selected associated conversion, the object's effective field-name handler comes from ParseStructTag for json, xml, yaml or bson applied by this NativeTypes registration."
+          },
+          "manual_question": "Which effective ParseStructTag option supplies the mapping used by this exact object at its selected conversion?",
+          "support": {
+            "basis": "derived",
+            "rationale": "ParseStructTag installs the handler, and conversion uses the object's own valType.fieldNameHandler. An option used elsewhere supplies no evidence for this object.",
+            "evidence": [
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.3"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.6"
+              },
+              {
+                "source": "maintainer_card_1",
+                "locator": "fragment:maintainer_card_1.15"
+              }
+            ]
+          }
+        },
+        {
+          "id": "conversion_eligible_field",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "conversion_context",
+            "fact": "Allowed states of this same object at the selected conversion include a state with a valid, nonzero, reflectively readable field whose exact tag value for the effective selected tag key is the format's omission marker."
+          },
+          "manual_question": "Can this conversion receive such a state of its own object, with a valid, nonzero, readable field marked for omission by its effective tag format?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The conversion skips invalid and zero values and accesses processed values through reflection. The maintainer distinguishes exact omission tags from literal-name tags.",
+            "evidence": [
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.6"
+              },
+              {
+                "source": "maintainer_card_1",
+                "locator": "fragment:maintainer_card_1.7"
+              },
+              {
+                "source": "maintainer_card_1",
+                "locator": "fragment:maintainer_card_1.15"
+              }
+            ]
+          }
+        },
+        {
+          "id": "all_processed_fields_convertible",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "conversion_context",
+            "fact": "In that same admissible object state, every field processed by this conversion is reflectively accessible and compatible with adaptation and conversion to the required protobuf JSON value type, without an error or invalid result type."
+          },
+          "manual_question": "For that same object state, are all processed fields accessible and compatible with the adapter and protobuf JSON conversion so that none prevents completion?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The loop accesses each processed field, returns immediately on conversion error and asserts the protobuf value type before assignment. Eligibility of one omitted field alone cannot establish possibility of a returned structure.",
+            "evidence": [
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.6"
+              },
+              {
+                "source": "release_excerpt_2",
+                "locator": "fragment:release_excerpt_2.6"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.6"
+              }
+            ]
+          }
+        },
+        {
+          "id": "omitted_value_retained",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "conversion_context",
+            "fact": "In that same admissible object state, the last processed field in declaration order with the selected omitted field's effective mapped name is itself marked for omission under the same selected tag key."
+          },
+          "manual_question": "For this same state and effective mapping, is the last processed field assigned to the relevant mapped name an omission-tagged field?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The loop assigns entries by mapped name in declaration order. This condition keeps the final entry associated with an omitted field rather than relying on an intermediate assignment that could be replaced.",
+            "evidence": [
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.6"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "ext_in_build"
+          },
+          {
+            "condition": "registration_reachable"
+          },
+          {
+            "condition": "associated_conversion"
+          },
+          {
+            "condition": "conversion_tag_mapping"
+          },
+          {
+            "condition": "conversion_eligible_field"
+          },
+          {
+            "condition": "all_processed_fields_convertible"
+          },
+          {
+            "condition": "omitted_value_retained"
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "The publication's second path concerns a returned JSON structure. For that effect, the formula requires successful native configuration, an associated reachable conversion, the object's effective tag mapping and a compatible state containing a processed omitted field. Completion eligibility and final-assignment identity concern that same state. Their joint truth with an affected version supports possibility of the exact effect: the affected loop converts the fields, retains an omitted field's value at its mapped key and returns the structure without an omission check. These prerequisites are necessary for the represented returned-value exposure and sufficient for its possibility at the component boundary. They do not require downstream serialization or an external recipient. The explicit maintainer range applies to this route; code at the three supplied affected releases corroborates the behavior.",
+        "evidence": [
+          {
+            "source": "maintainer_card_1",
+            "locator": "fragment:maintainer_card_1.2"
+          },
+          {
+            "source": "maintainer_card_1",
+            "locator": "fragment:maintainer_card_1.17"
+          },
+          {
+            "source": "release_excerpt_1",
+            "locator": "fragment:release_excerpt_1.6"
+          },
+          {
+            "source": "release_excerpt_2",
+            "locator": "fragment:release_excerpt_2.6"
+          },
+          {
+            "source": "release_excerpt_3",
+            "locator": "fragment:release_excerpt_3.6"
+          },
+          {
+            "source": "release_excerpt_4",
+            "locator": "fragment:release_excerpt_4.7"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The conversion excerpt omits its enclosing method declaration. Conversion identity and its relation to the registered object are explicit manual observations; no receiver-qualified ConvertToNative selector is invented.",
+        "All conversion observations must be jointly confirmed for one invocation and compatible object state. Separately possible states or unrelated native objects cannot satisfy the formula.",
+        "The effect ends at the returned protobuf JSON structure. It establishes neither credential disclosure nor downstream authorization bypass."
+      ]
+    }
+  ]
+}

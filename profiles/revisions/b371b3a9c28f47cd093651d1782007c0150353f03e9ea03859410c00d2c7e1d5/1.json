@@ -1,0 +1,220 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.25",
+  "schema_version": "0.4.25",
+  "catalog_version": "0.3.21",
+  "profile_id": "cve-2026-116586:go:github.com/go-jose/go-jose/v4",
+  "revision": 1,
+  "updated_on": "2026-12-09",
+  "vulnerability": {
+    "id": "CVE-2026-116586",
+    "aliases": [
+      "GHSA-vvm8-gf78-28g4"
+    ]
+  },
+  "components": [
+    {
+      "id": "go_jose_v4",
+      "ecosystem": "Go",
+      "name": "github.com/go-jose/go-jose/v4",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v4.1.5",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v4.1.5"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The go-jose repository advisory, published by inahga, explicitly identifies github.com/go-jose/go-jose/v4 as affected below 4.1.5 and patched in 4.1.5. The GitHub database and CVE description agree. Preserve the unspecified lower bound and exclusive upper bound, normalized to Go tags. The separately listed v3 module and its range are outside this component.",
+          "evidence": [
+            {
+              "source": "upstream_4",
+              "locator": "fragment:upstream_4.5"
+            },
+            {
+              "source": "upstream_4",
+              "locator": "fragment:upstream_4.6"
+            },
+            {
+              "source": "upstream_4",
+              "locator": "fragment:upstream_4.7"
+            },
+            {
+              "source": "upstream_4",
+              "locator": "fragment:upstream_4.8"
+            },
+            {
+              "source": "ghsa_vvm8_gf78_28g4",
+              "locator": "fragment:ghsa_vvm8_gf78_28g4.6"
+            },
+            {
+              "source": "ghsa_vvm8_gf78_28g4",
+              "locator": "fragment:ghsa_vvm8_gf78_28g4.7"
+            },
+            {
+              "source": "cve_2026_116586",
+              "locator": "fragment:cve_2026_116586.4"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghsa_vvm8_gf78_28g4",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-vvm8-gf78-28g4",
+      "title": "Go JOSE: Panics in JSON parsing",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "cve_2026_116586",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-116586",
+      "title": "CVE-2026-116586: Go JOSE: Panics in JSON parsing",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/go-jose/go-jose/commit/a31af25836222f4c45d366d6e8f9b1049dd9935a",
+      "title": "json: limit stack depth (#290)",
+      "retrieved_on": "2026-12-09",
+      "revision": "a31af25836222f4c45d366d6e8f9b1049dd9935a"
+    },
+    {
+      "id": "upstream_2",
+      "kind": "advisory",
+      "url": "https://github.com/go-jose/go-jose/pull/290",
+      "title": "json: limit stack depth",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "upstream_3",
+      "kind": "documentation",
+      "url": "https://github.com/go-jose/go-jose/releases/tag/v4.1.5",
+      "title": "Go JOSE v4.1.5 tag",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "upstream_4",
+      "kind": "advisory",
+      "url": "https://github.com/go-jose/go-jose/security/advisories/GHSA-vvm8-gf78-28g4",
+      "title": "Crash when JSON parsing",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/go-jose/go-jose/commit/a31af25836222f4c45d366d6e8f9b1049dd9935a",
+      "title": "JSON scanner stack-depth fix fragments",
+      "retrieved_on": "2026-12-09",
+      "revision": "a31af25836222f4c45d366d6e8f9b1049dd9935a"
+    }
+  ],
+  "coverage": {
+    "mode": "complete_for_component_scope",
+    "description": "The supplied primary publications describe one route for this exact module: parsing untrusted, deeply nested JSON can overflow the Go stack and crash the application. The scenario preserves that parsing boundary and assesses the input domain after effective restrictions, including the published workaround of rejecting large inputs. No separate operation route or configuration exception is described for the covered releases.",
+    "support": {
+      "basis": "derived",
+      "rationale": "The repository advisory and CVE description establish the same parsing route and application-crash consequence. Their descriptions support this inventory without enumerating public entry points. The exact-module range is supplied by the repository advisory. A manual observation represents the documented application usage because the catalog has no corresponding go-jose JSON observation or published API selector in these fragments.",
+      "evidence": [
+        {
+          "source": "upstream_4",
+          "locator": "fragment:upstream_4.2"
+        },
+        {
+          "source": "upstream_4",
+          "locator": "fragment:upstream_4.6"
+        },
+        {
+          "source": "upstream_4",
+          "locator": "fragment:upstream_4.7"
+        },
+        {
+          "source": "cve_2026_116586",
+          "locator": "fragment:cve_2026_116586.4"
+        }
+      ]
+    },
+    "known_gaps": [],
+    "component_refs": [
+      "go_jose_v4"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "untrusted_json_stack_overflow",
+      "title": "Application crash while go-jose parses deeply nested untrusted JSON",
+      "effect": "panic_or_crash",
+      "component_refs": [
+        "go_jose_v4"
+      ],
+      "bindings": [
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "The selected application runtime, within which evidence must identify one reachable JSON parsing invocation implemented by github.com/go-jose/go-jose/v4 and the untrusted input domain delivered to that same invocation."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "deep_untrusted_json_reaches_parser",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "The application has a reachable JSON parsing invocation implemented by github.com/go-jose/go-jose/v4 whose accepted untrusted input domain, after all preceding validation and size or structural restrictions, includes the deeply nested JSON arrays or objects described by the advisory."
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The advisory concerns applications parsing untrusted JSON through go-jose; the CVE description identifies deeply nested arrays or objects as the relevant input. The workaround operates before parsing. Accordingly, the observation concerns the input actually admissible at one reachable parsing invocation, including calls through dependencies. Unrestricted choice of the entire JSON delivered to that invocation covers the published input class. Restricted input can also qualify when its allowed values retain that class. Merely having a finite input limit does not establish exclusion. No catalogued predicate represents this same go-jose parsing use and accepted input domain, and the supplied fragments do not identify a necessary public API.",
+            "evidence": [
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.2"
+              },
+              {
+                "source": "cve_2026_116586",
+                "locator": "fragment:cve_2026_116586.4"
+              }
+            ]
+          },
+          "manual_question": "In the selected runtime, is there a reachable JSON parsing invocation implemented by github.com/go-jose/go-jose/v4, directly or through a dependency, whose untrusted input can still contain the advisory's deeply nested arrays or objects after effective validation, size limits and structural restrictions? Identify the invocation and its associated input restrictions; leave the observation unknown when that provenance or accepted domain is unestablished."
+        }
+      ],
+      "logic": {
+        "condition": "deep_untrusted_json_reaches_parser"
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "For an affected module version, the formula identifies the published route at its actual component boundary: a reachable go-jose JSON parsing invocation can receive the documented deeply nested untrusted input. The publications state that processing this input can exceed Go's stack limit and crash the application, producing denial of service. The calling application process stops during parsing; this is the published application crash, not an inference that any recoverable panic terminates a service. Necessity for exclusion follows because the documented route requires this parsing use and admissible input at the same invocation. Positive sufficiency follows from the source's conditional behavior when that input domain is confirmed: it includes the published case, making the crash possible without requiring every parse to crash. Full input choice is a sufficient witness for the input qualifier but is not mandatory for restricted sources. No specific wrapper, numeric nesting threshold, platform or argument value is added.",
+        "evidence": [
+          {
+            "source": "upstream_4",
+            "locator": "fragment:upstream_4.2"
+          },
+          {
+            "source": "cve_2026_116586",
+            "locator": "fragment:cve_2026_116586.4"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The publications give a qualitative deeply nested input prerequisite and recommend rejecting large inputs, but do not establish a universally safe byte threshold. A finite limit alone cannot decide the manual observation.",
+        "The supplied fragments do not enumerate public JSON parsing entry points. The scenario therefore does not exclude exposure by absence of a particular wrapper or symbol. Project evidence must establish the parsing implementation and accepted input domain for the same invocation; missing evidence remains UNKNOWN."
+      ]
+    }
+  ]
+}

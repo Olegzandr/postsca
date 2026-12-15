@@ -1,0 +1,66 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "host_file_overwrite": {
+      "status": "unverified",
+      "reason": "Assuming the affected version and daemon package presence does not establish invocation through any of the three documented paths or the same container's qualifying writable-volume configuration and concurrent filesystem-control context. A build can include this package without using archive functionality. No existing predicate binds those runtime premises, and the supplied catalog provides no matching Docker observation type. The publication supports overwrite possibility for the qualified usage, but the written formula omits those qualifications.",
+      "evidence": [
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.2"
+        },
+        {
+          "source": "go_2026_5617",
+          "locator": "fragment:go_2026_5617.4"
+        }
+      ]
+    },
+    "temporary_host_path_masking": {
+      "status": "unverified",
+      "reason": "The formula establishes neither invocation through copy, PUT archive or HEAD archive nor the same container's qualifying read-only-volume and concurrent filesystem-control context. Package presence can hold without any archive operation. These are omitted profile premises, not merely unavailable observations for an otherwise sufficient formula; no existing predicate represents them. The source establishes conditional masking and denial-of-service possibility, but the automated positive verdict also remains UNKNOWN for source_described.",
+      "evidence": [
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.2"
+        },
+        {
+          "source": "go_2026_5617",
+          "locator": "fragment:go_2026_5617.4"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "ce987c39996474351fe2761ee0494977c8f27717589bcce16e4e450771b29790",
+  "report_sha256": "31304e735ec96bab77461c4945abaceae239fff2e180e9c220caea93d1e46d0a",
+  "manifest_sha256": "91971af7e4a94f1b135edc3fed28042df1e3a6a26e22f9cc9ab824e773d6953e",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "host_file_overwrite",
+      "status": "passed",
+      "blocking_check_ids": []
+    },
+    {
+      "scenario_id": "temporary_host_path_masking",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 25
+  },
+  "profile_id": "cve-2026-42306:go:github.com/docker/docker",
+  "revision": 1,
+  "profile_path": "revisions/737734c325097dc451e8868d72f88d610e02453096099d95e4785ad01182a03f/1.json",
+  "decision_path": "revisions/737734c325097dc451e8868d72f88d610e02453096099d95e4785ad01182a03f/1.decision"
+}

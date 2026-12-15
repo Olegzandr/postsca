@@ -1,0 +1,695 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.25",
+  "schema_version": "0.4.25",
+  "catalog_version": "0.3.21",
+  "profile_id": "cve-2026-116587:go:github.com/go-jose/go-jose/v4",
+  "revision": 1,
+  "updated_on": "2026-12-09",
+  "vulnerability": {
+    "id": "CVE-2026-116587",
+    "aliases": [
+      "GHSA-mgcc-cww5-fp2q"
+    ]
+  },
+  "components": [
+    {
+      "id": "go_jose_v4",
+      "ecosystem": "Go",
+      "name": "github.com/go-jose/go-jose/v4",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v4.1.5",
+              "inclusive": true
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v4.1.6"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The go-jose repository advisory, published by inahga, explicitly assigns <= 4.1.5 and patched release 4.1.6 to this exact v4 module. Preserve that inclusive endpoint without inventing a lower bound. The external GHSA agrees. The CNA describes versions prior to 4.1.6; the exact-module repository range supplies the selected endpoint. The supplied release reference connects v4.1.6 to the supplied fix commit. The separate v3 module range is not transferred. The MaxRSAModulusBits escape hatch raises the configuration question recorded in coverage without changing this published range.",
+          "evidence": [
+            {
+              "source": "upstream_3",
+              "locator": "fragment:upstream_3.5"
+            },
+            {
+              "source": "upstream_3",
+              "locator": "fragment:upstream_3.6"
+            },
+            {
+              "source": "upstream_3",
+              "locator": "fragment:upstream_3.7"
+            },
+            {
+              "source": "upstream_3",
+              "locator": "fragment:upstream_3.8"
+            },
+            {
+              "source": "ghsa_mgcc_cww5_fp2q",
+              "locator": "fragment:ghsa_mgcc_cww5_fp2q.6"
+            },
+            {
+              "source": "ghsa_mgcc_cww5_fp2q",
+              "locator": "fragment:ghsa_mgcc_cww5_fp2q.7"
+            },
+            {
+              "source": "cve_2026_116587",
+              "locator": "fragment:cve_2026_116587.4"
+            },
+            {
+              "source": "upstream_2",
+              "locator": "fragment:upstream_2.1"
+            },
+            {
+              "source": "upstream_2",
+              "locator": "fragment:upstream_2.2"
+            },
+            {
+              "source": "upstream_1",
+              "locator": "fragment:upstream_1.2"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghsa_mgcc_cww5_fp2q",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-mgcc-cww5-fp2q",
+      "title": "Go JOSE: DoS when parsing JWKs that contain RSA keys",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "cve_2026_116587",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-116587",
+      "title": "CVE-2026-116587",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/go-jose/go-jose/commit/a0111f82742fa92bceec9ede40845e73319e6230",
+      "title": "Bound RSA parameters and reject embedded private keys during header parsing",
+      "retrieved_on": "2026-12-09",
+      "revision": "a0111f82742fa92bceec9ede40845e73319e6230"
+    },
+    {
+      "id": "upstream_2",
+      "kind": "documentation",
+      "url": "https://github.com/go-jose/go-jose/releases/tag/v4.1.6",
+      "title": "v4.1.6 release reference",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "upstream_3",
+      "kind": "advisory",
+      "url": "https://github.com/go-jose/go-jose/security/advisories/GHSA-mgcc-cww5-fp2q",
+      "title": "Denial of service when parsing JWKs that contain RSA keys",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/go-jose/go-jose/commit/a0111f82742fa92bceec9ede40845e73319e6230",
+      "title": "Collected fix declarations and hunk observations",
+      "retrieved_on": "2026-12-09",
+      "revision": "a0111f82742fa92bceec9ede40845e73319e6230"
+    }
+  ],
+  "coverage": {
+    "mode": "limited_component_scope",
+    "description": "Represent the general untrusted JWK parsing route and the separately documented JWS and JWE embedded-key parsing routes for the exact v4 module. All scenarios inherit its published affected range. A concrete question remains about the published fixed release when its RSA modulus escape hatch is used.",
+    "component_refs": [
+      "go_jose_v4"
+    ],
+    "known_gaps": [],
+    "support": {
+      "basis": "derived",
+      "rationale": "The CNA establishes the general JWK denial-of-service claim and Go 1.24-or-later qualification. The fix explicitly distinguishes JWS and JWE header processing, where rejecting private material after parsing was too late to avoid expensive validation. The same fix documents a configurable escape hatch, whose security consequences are not established by the supplied fragments.",
+      "evidence": [
+        {
+          "source": "cve_2026_116587",
+          "locator": "fragment:cve_2026_116587.4"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.2"
+        },
+        {
+          "source": "upstream_3",
+          "locator": "fragment:upstream_3.6"
+        },
+        {
+          "source": "upstream_3",
+          "locator": "fragment:upstream_3.7"
+        },
+        {
+          "source": "upstream_3",
+          "locator": "fragment:upstream_3.8"
+        }
+      ]
+    },
+    "open_areas": [
+      {
+        "id": "rsa_limit_override",
+        "component": "go_jose_v4",
+        "kind": "version",
+        "versions": {
+          "lower": {
+            "value": "v4.1.6",
+            "inclusive": true
+          },
+          "upper": {
+            "value": "v4.1.6",
+            "inclusive": true
+          }
+        },
+        "missing_fact": "For general JWK parsing in v4.1.6, does raising MaxRSAModulusBits to permit RSA keys larger than 4096 bits retain protection against the documented denial of service, through the remaining size and consistency checks? The supplied evidence does not establish that outcome. This area concerns the override configuration, not the default or the independently described early rejection of private header keys.",
+        "support": {
+          "basis": "derived",
+          "rationale": "The repository advisory labels v4.1.6 patched, and the release reference identifies its fix commit. That commit expressly permits bypassing the new default modulus bound through MaxRSAModulusBits. The isolated BitLen calls and error observations do not establish the combined protection under an increased limit. A complete contract or implementation analysis of those checks under the override would settle the question.",
+          "evidence": [
+            {
+              "source": "upstream_3",
+              "locator": "fragment:upstream_3.8"
+            },
+            {
+              "source": "upstream_2",
+              "locator": "fragment:upstream_2.2"
+            },
+            {
+              "source": "upstream_1",
+              "locator": "fragment:upstream_1.2"
+            },
+            {
+              "source": "fix_upstream_1",
+              "locator": "fragment:fix_upstream_1.14"
+            },
+            {
+              "source": "fix_upstream_1",
+              "locator": "fragment:fix_upstream_1.16"
+            },
+            {
+              "source": "fix_upstream_1",
+              "locator": "fragment:fix_upstream_1.17"
+            },
+            {
+              "source": "fix_upstream_1",
+              "locator": "fragment:fix_upstream_1.19"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "untrusted_jwk_parsing",
+      "title": "Denial of service while parsing untrusted RSA JWKs",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "Parsing untrusted JWKs can cause remote denial of service in the consuming application through cubic CPU time in RSA private-key validation invoked during go-jose parsing.",
+        "support": {
+          "basis": "stated",
+          "rationale": "This preserves the CNA's denial-of-service consequence at the application's JWK parsing boundary, including the expensive validation mechanism. It does not assert a panic, process termination, or guaranteed unavailability on every invocation.",
+          "evidence": [
+            {
+              "source": "cve_2026_116587",
+              "locator": "fragment:cve_2026_116587.4"
+            }
+          ]
+        }
+      },
+      "component_refs": [
+        "go_jose_v4"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build, including dependency packages."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "The selected process and its application or dependency JWK parsing paths."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "package_present",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "github.com/go-jose/go-jose/v4"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The exact affected module's root jwk.go contains the JSONWebKey parser and RSA parsing code. Its package must be included for this module's documented parsing behavior, including invocation through dependencies.",
+            "evidence": [
+              {
+                "source": "upstream_3",
+                "locator": "fragment:upstream_3.6"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.8"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.9"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.23"
+              }
+            ]
+          }
+        },
+        {
+          "id": "go_runtime_scope",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "The selected process uses Go 1.24 or later."
+          },
+          "manual_question": "Does the actual Go toolchain/runtime associated with this process belong to Go 1.24 or a later release?",
+          "support": {
+            "basis": "stated",
+            "rationale": "The CNA qualifies the cubic validation cost with Go 1.24 and later. The catalog has no Go runtime-version predicate.",
+            "evidence": [
+              {
+                "source": "cve_2026_116587",
+                "locator": "fragment:cve_2026_116587.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "accepted_jwk_input",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "At a reachable JWK parsing invocation implemented by github.com/go-jose/go-jose/v4 in this process, the input domain available to an untrusted source after preceding restrictions includes JWKs with the published large or degenerate RSA modulus and prime parameters."
+          },
+          "manual_question": "For one identified go-jose/v4 JWK parsing invocation, can an untrusted source supply JWKs with large or degenerate RSA modulus and prime parameters after all preceding restrictions? Unrestricted choice of the entire JWK establishes inclusion; a restricted domain requires checking its permitted values.",
+          "support": {
+            "basis": "derived",
+            "rationale": "The CNA places untrusted RSA modulus and prime values at the JWK parser. This observation asks about the accepted input domain of one reachable invocation, including its implementation identity and provenance. It does not require the costly result to have occurred. A finite input limit alone does not establish exclusion.",
+            "evidence": [
+              {
+                "source": "cve_2026_116587",
+                "locator": "fragment:cve_2026_116587.4"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "package_present"
+          },
+          {
+            "condition": "go_runtime_scope"
+          },
+          {
+            "condition": "accepted_jwk_input"
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "Necessity: the documented route requires the affected parsing package, the stated Go runtime scope, and an untrusted input domain admitting the described RSA parameters at a reachable parser. Positive sufficiency: jointly establishing these conditions in one selected process and parsing invocation, with an affected module version, admits the documented case. The CNA states that the parser passes those parameters to crypto/rsa.PrivateKey.Validate without the required bounds, making the stated denial of service possible. The manual input observation includes restricted sources whose permitted values still admit that case. No mandatory public wrapper is inferred from a declaration.",
+        "evidence": [
+          {
+            "source": "cve_2026_116587",
+            "locator": "fragment:cve_2026_116587.4"
+          },
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.2"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.9"
+          }
+        ]
+      },
+      "manual_question": "Which application or dependency path performs the relevant JWK parsing? (*JSONWebKey).UnmarshalJSON is a supplied inspection lead, not an exhaustive entry-point inventory.",
+      "known_gaps": [
+        "No exhaustive public-entry inventory or release checksum is supplied. This formula uses a deployment observation of the parsing path and does not exclude by enumerating public calls.",
+        "The catalog lacks a JWK invocation domain object and a Go runtime-version feature. The manual observations require evidence identifying the relevant parser, accepted input domain and process; package membership alone supplies none of them.",
+        "The publication establishes a possibility of denial of service, not a quantitative CPU threshold or guaranteed service-wide failure for every accepted JWK."
+      ]
+    },
+    {
+      "id": "jws_embedded_jwk",
+      "title": "Denial of service during JWS embedded-key header parsing",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "Processing an untrusted JWS header containing an RSA JWK with private parameters can cause denial of service in the consuming application through expensive RSA validation during parsing, before the embedded non-public key is rejected.",
+        "support": {
+          "basis": "derived",
+          "rationale": "The CNA establishes denial of service from untrusted RSA JWK parsing. The fix explicitly identifies JWS header parsing as an exposed route and says non-public keys were previously rejected only after parsing.",
+          "evidence": [
+            {
+              "source": "cve_2026_116587",
+              "locator": "fragment:cve_2026_116587.4"
+            },
+            {
+              "source": "upstream_1",
+              "locator": "fragment:upstream_1.2"
+            }
+          ]
+        }
+      },
+      "component_refs": [
+        "go_jose_v4"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build, including dependency packages."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "The selected process and its JWS header parsing paths."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "package_present",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "github.com/go-jose/go-jose/v4"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The exact module's root JWS and JWK implementation files implement this documented route.",
+            "evidence": [
+              {
+                "source": "upstream_3",
+                "locator": "fragment:upstream_3.6"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.26"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.8"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "go_runtime_scope",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "The selected process uses Go 1.24 or later."
+          },
+          "manual_question": "Does the process performing this JWS header parsing use Go 1.24 or later?",
+          "support": {
+            "basis": "stated",
+            "rationale": "The CNA states this runtime qualification for the RSA validation denial-of-service behavior.",
+            "evidence": [
+              {
+                "source": "cve_2026_116587",
+                "locator": "fragment:cve_2026_116587.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "accepted_header_input",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "At a reachable JWS header parsing invocation implemented by github.com/go-jose/go-jose/v4 in this process, the input domain available to an untrusted source after preceding restrictions admits an embedded RSA JWK with private parameters and the published large or degenerate modulus and prime values reaching key parsing."
+          },
+          "manual_question": "For one identified go-jose/v4 JWS header parsing invocation, do the permitted untrusted headers admit embedded RSA private parameters of the published large or degenerate class reaching key parsing? Assess restrictions before key parsing, independently of later signature verification or key rejection.",
+          "support": {
+            "basis": "derived",
+            "rationale": "The fix identifies private JWK material in JWS headers as a path to expensive RSA validation and distinguishes parsing from later rejection. The CNA supplies the parameter qualifier. Both concern the same embedded key at the same header parsing invocation.",
+            "evidence": [
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              },
+              {
+                "source": "cve_2026_116587",
+                "locator": "fragment:cve_2026_116587.4"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "package_present"
+          },
+          {
+            "condition": "go_runtime_scope"
+          },
+          {
+            "condition": "accepted_header_input"
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "This separately preserves the published JWS header route. Every case on this route needs the affected package and an untrusted embedded key admitted to parsing in the stated runtime scope. Joint confirmation at an affected version admits the CNA's expensive RSA validation case through the header route expressly identified by the fix, supporting the possibility of denial of service. Subsequent rejection of non-public keys is not an exclusion: the fix says rejection previously followed the expensive parsing step. Successful signature verification is not required.",
+        "evidence": [
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.2"
+          },
+          {
+            "source": "cve_2026_116587",
+            "locator": "fragment:cve_2026_116587.4"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The supplied fragments identify header processing but do not supply a complete public JWS parser inventory. The route is represented by a scoped manual input observation rather than an unsupported mandatory wrapper.",
+        "Unrestricted choice of the header reaching key parsing covers the published parameter class. Absence of unrestricted control does not exclude a restricted domain that still admits that class.",
+        "Possibility at the parsing boundary does not establish that every execution makes the whole service unavailable."
+      ]
+    },
+    {
+      "id": "jwe_embedded_key",
+      "title": "Denial of service during JWE embedded-key header parsing",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "Processing an untrusted JWE header carrying embedded RSA private-key material can cause denial of service in the consuming application through expensive RSA validation during parsing, before the embedded non-public key is rejected.",
+        "support": {
+          "basis": "derived",
+          "rationale": "The fix describes JWK/EPK private-material rejection for JWS and JWE and explicitly ties early rejection to avoiding expensive RSA validation. Combined with the CNA's RSA JWK claim, this establishes the JWE parsing route without asserting that every embedded-key form uses RSA.",
+          "evidence": [
+            {
+              "source": "upstream_1",
+              "locator": "fragment:upstream_1.2"
+            },
+            {
+              "source": "cve_2026_116587",
+              "locator": "fragment:cve_2026_116587.4"
+            }
+          ]
+        }
+      },
+      "component_refs": [
+        "go_jose_v4"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build, including dependency packages."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "The selected process and its JWE header parsing paths."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "package_present",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "github.com/go-jose/go-jose/v4"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The exact module's root JWE, shared header and JWK implementation files implement this documented route.",
+            "evidence": [
+              {
+                "source": "upstream_3",
+                "locator": "fragment:upstream_3.6"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.1"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.35"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.8"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "go_runtime_scope",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "The selected process uses Go 1.24 or later."
+          },
+          "manual_question": "Does the process performing this JWE header parsing use Go 1.24 or later?",
+          "support": {
+            "basis": "stated",
+            "rationale": "The CNA states this runtime qualification for the RSA validation denial-of-service behavior.",
+            "evidence": [
+              {
+                "source": "cve_2026_116587",
+                "locator": "fragment:cve_2026_116587.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "accepted_header_input",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "At a reachable JWE header parsing invocation implemented by github.com/go-jose/go-jose/v4 in this process, the input domain available to an untrusted source after preceding restrictions admits embedded RSA private-key material with the published large or degenerate modulus and prime values reaching key parsing."
+          },
+          "manual_question": "For one identified go-jose/v4 JWE header parsing invocation, do permitted untrusted headers admit embedded RSA private-key material of the published large or degenerate class reaching key parsing? Assess the same header and key after preceding restrictions, independently of later decryption or key rejection.",
+          "support": {
+            "basis": "derived",
+            "rationale": "The fix documents expensive private-key parsing inside JWE header processing. The CNA supplies the large-or-degenerate RSA qualifier. The observation preserves their relationship at one header parsing invocation and does not infer a key algorithm merely from the presence of an EPK field.",
+            "evidence": [
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              },
+              {
+                "source": "cve_2026_116587",
+                "locator": "fragment:cve_2026_116587.4"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "package_present"
+          },
+          {
+            "condition": "go_runtime_scope"
+          },
+          {
+            "condition": "accepted_header_input"
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "This separately preserves the published JWE route. Its conditions require the package, stated runtime scope and admitted untrusted RSA private material at the same reachable header parsing invocation. At an affected version, their joint truth admits the documented costly validation case, which the fix expressly says header parsing must avoid. This supports possible denial of service without requiring successful decryption or acceptance of the non-public key. The general JWK scenario remains independently applicable.",
+        "evidence": [
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.2"
+          },
+          {
+            "source": "cve_2026_116587",
+            "locator": "fragment:cve_2026_116587.4"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The supplied fragments do not enumerate all public JWE entry points. The formula does not infer their completeness from internal sanitized or getEPK hunk names.",
+        "The input observation requires attribution to the exact module and one header parsing path. Package inclusion, an unrelated parsed key or an unknown input origin cannot establish it.",
+        "The evidence establishes possible denial of service, not successful decryption, a crash or guaranteed service-wide unavailability."
+      ]
+    }
+  ]
+}

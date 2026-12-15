@@ -1,0 +1,333 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.7",
+  "schema_version": "0.4.7",
+  "catalog_version": "0.3.6",
+  "profile_id": "cve-2022-27664:go:golang.org/x/net",
+  "revision": 3,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "CVE-2022-27664",
+    "aliases": [
+      "GHSA-69cg-p879-7622",
+      "GO-2022-0969"
+    ]
+  },
+  "components": [
+    {
+      "id": "x_net",
+      "ecosystem": "Go",
+      "name": "golang.org/x/net",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.0.0-20220906165146-f3363e06e74c",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.0.0-20220906165146-f3363e06e74c"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go advisory identifies this module and an affected interval from the introduced sentinel 0 to the exclusive fixed pseudo-version. The sentinel supplies no lower bound.",
+          "evidence": [
+            {
+              "source": "go_2022_0969",
+              "locator": "fragment:go_2022_0969.5"
+            },
+            {
+              "source": "go_2022_0969",
+              "locator": "fragment:go_2022_0969.6"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "cve_2022_27664",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2022-27664",
+      "title": "CVE-2022-27664",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_2022_0969",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2022-0969.json",
+      "title": "GO-2022-0969: Denial of service in net/http and golang.org/x/net/http2",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://go.dev/cl/428735",
+      "title": "http2: handle server errors after sending GOAWAY",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/golang/net/commit/f3363e06e74cdc304618bf31d898b78590103527",
+      "title": "HTTP/2 server fix and regression fragments",
+      "retrieved_on": "2026-11-23",
+      "revision": "f3363e06e74cdc304618bf31d898b78590103527"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "Covers the documented indefinite wait during HTTP/2 server connection shutdown in golang.org/x/net/http2, throughout the module's recorded affected range.",
+    "component_refs": [
+      "x_net"
+    ],
+    "support": {
+      "basis": "stated",
+      "rationale": "The Go advisory describes server connections hanging during shutdown and identifies the affected module and package. The supplied fix fragments locate the change in http2/server.go.",
+      "evidence": [
+        {
+          "source": "go_2022_0969",
+          "locator": "fragment:go_2022_0969.4"
+        },
+        {
+          "source": "go_2022_0969",
+          "locator": "fragment:go_2022_0969.5"
+        },
+        {
+          "source": "go_2022_0969",
+          "locator": "fragment:go_2022_0969.7"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.1"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The supplied fragments do not establish an exhaustive public entry-point inventory across the affected range. Package absence in a complete selected build graph supports exclusion of this module's documented scenario; absence of a particular named API call is not used for exclusion.",
+      "Coverage is limited to the published shutdown-hang behavior and does not cover the separately versioned Go standard library component."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "server_shutdown_hang",
+      "title": "HTTP/2 server connection hangs after a fatal error preempts clean shutdown",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "An HTTP/2 server connection can hang forever waiting for clean shutdown after a fatal error preempts that shutdown. The failure is noncompletion of the connection's shutdown, which the advisory says a malicious client can exploit for denial of service. The fragments do not establish a panic or process termination.",
+        "support": {
+          "basis": "stated",
+          "rationale": "The advisory explicitly documents an indefinite connection shutdown wait. No named catalog effect precisely expresses that consequence without asserting an additional mechanism such as resource exhaustion.",
+          "evidence": [
+            {
+              "source": "go_2022_0969",
+              "locator": "fragment:go_2022_0969.4"
+            }
+          ]
+        }
+      },
+      "manual_question": "Which application paths serve HTTP/2 connections through golang.org/x/net/http2, and do existing shutdown observations show a fatal error interrupting clean shutdown? The advisory's Server.ServeConn and serverConn.goAway names are inspection leads, not an exhaustive list of required calls.",
+      "component_refs": [
+        "x_net"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build's complete package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected process or observation scope."
+        },
+        {
+          "id": "http_connection",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.http.connection",
+            "context": "runtime"
+          },
+          "description": "One HTTP connection observed by the selected Go implementation, including its negotiated protocol and stream lifecycle."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "http2_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/net/http2"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The advisory identifies golang.org/x/net/http2 as the affected package, and the fix locates the server shutdown change in that package. This module's documented server behavior requires its HTTP/2 package in the build, without requiring any particular public wrapper.",
+            "evidence": [
+              {
+                "source": "go_2022_0969",
+                "locator": "fragment:go_2022_0969.7"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.1"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "shutdown_preempted_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_connection",
+            "property": "web.http.version",
+            "operator": "eq",
+            "expected": {
+              "literal": "http2"
+            }
+          },
+          "manual_question": "For http_connection within runtime, what evidence establishes whether http.version equals \"http2\"? Inspect this fact: Negotiated major version of this observed HTTP connection or transaction.",
+          "support": {
+            "basis": "stated",
+            "rationale": "An HTTP/2 server connection handled by golang.org/x/net/http2 has its clean shutdown preempted by a fatal error. Negotiated major version of this observed HTTP connection or transaction. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2022_0969",
+                "locator": "fragment:go_2022_0969.3"
+              },
+              {
+                "source": "go_2022_0969",
+                "locator": "fragment:go_2022_0969.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "shutdown_preempted_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_connection",
+            "property": "web.http.endpoint_role",
+            "operator": "eq",
+            "expected": {
+              "literal": "server"
+            }
+          },
+          "manual_question": "For http_connection within runtime, what evidence establishes whether http.endpoint_role equals \"server\"? Inspect this fact: Role actually exercised by the affected Go endpoint on this exchange or connection.",
+          "support": {
+            "basis": "stated",
+            "rationale": "An HTTP/2 server connection handled by golang.org/x/net/http2 has its clean shutdown preempted by a fatal error. Role actually exercised by the affected Go endpoint on this exchange or connection. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2022_0969",
+                "locator": "fragment:go_2022_0969.3"
+              },
+              {
+                "source": "go_2022_0969",
+                "locator": "fragment:go_2022_0969.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "shutdown_preempted_3",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_connection",
+            "property": "web.http.shutdown_result",
+            "operator": "eq",
+            "expected": {
+              "literal": "interrupted_by_fatal_error"
+            }
+          },
+          "manual_question": "For http_connection within runtime, what evidence establishes whether http.shutdown_result equals \"interrupted_by_fatal_error\"? Inspect this fact: How the observed Go connection's graceful shutdown actually ended.",
+          "support": {
+            "basis": "stated",
+            "rationale": "An HTTP/2 server connection handled by golang.org/x/net/http2 has its clean shutdown preempted by a fatal error. How the observed Go connection's graceful shutdown actually ended. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2022_0969",
+                "locator": "fragment:go_2022_0969.3"
+              },
+              {
+                "source": "go_2022_0969",
+                "locator": "fragment:go_2022_0969.4"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "http2_package"
+          },
+          {
+            "all": [
+              {
+                "condition": "shutdown_preempted_1"
+              },
+              {
+                "condition": "shutdown_preempted_2"
+              },
+              {
+                "condition": "shutdown_preempted_3"
+              }
+            ]
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The Go advisory establishes the server shutdown hang and its potential denial-of-service consequence. The fix subject concerns server errors after GOAWAY, and the supplied regression observation records err equal to io.EOF in TestProtocolErrorAfterGoAway. That assertion supports a closure-related regression check only within the named test; it does not identify the operation producing err or establish universal shutdown behavior.",
+        "evidence": [
+          {
+            "source": "go_2022_0969",
+            "locator": "fragment:go_2022_0969.4"
+          },
+          {
+            "source": "go_2022_0969",
+            "locator": "fragment:go_2022_0969.7"
+          },
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.3"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.4"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The supplied fragments omit the detailed fatal-error cases and connection state transitions. They also do not establish malicious-client access in a selected deployment or the scale of service disruption.",
+        "The symbol metadata does not establish receiver declarations or mandatory call relationships for Server.ServeConn and serverConn.goAway. No operation-level exclusion depends on either name.",
+        "The regression fragment asserts err equals io.EOF in TestProtocolErrorAfterGoAway but omits the producing operation and full test context. It cannot establish a particular caller-visible return contract or additional necessary conditions.",
+        "For source_described, the automated positive verdict remains UNKNOWN."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,383 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.0",
+  "schema_version": "0.4.0",
+  "catalog_version": "0.3.0",
+  "profile_id": "synthetic:stage3-control",
+  "revision": 1,
+  "updated_on": "2026-11-19",
+  "vulnerability": {
+    "id": "CVE-2099-0120",
+    "aliases": []
+  },
+  "components": [
+    {
+      "id": "mod",
+      "ecosystem": "Go",
+      "name": "example.org/ci-trials",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "lower": {
+              "value": "v1.0.0",
+              "inclusive": true
+            },
+            "upper": {
+              "value": "v1.0.0",
+              "inclusive": true
+            }
+          }
+        ],
+        "fixed_releases": [],
+        "support": {
+          "basis": "hypothesis",
+          "rationale": "The local main module has no selected release version.",
+          "evidence": [
+            {
+              "source": "fixture",
+              "locator": "tests/fixtures/stage3-control/app/main.go"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "fixture",
+      "kind": "test",
+      "url": "urn:postsca:fixture:stage3-control",
+      "title": "Local string provenance controls",
+      "retrieved_on": "2026-11-19"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "component_refs": [
+      "mod"
+    ],
+    "description": "Two selected positional arguments in local string API calls.",
+    "support": {
+      "basis": "stated",
+      "rationale": "The synthetic control names a local string result and one specific positional call argument.",
+      "evidence": [
+        {
+          "source": "fixture",
+          "locator": "tests/fixtures/stage3-control/app/main.go"
+        }
+      ]
+    },
+    "known_gaps": [
+      "Only the selected build and call arguments are observed."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "display",
+      "title": "Controlled finite choices for Show",
+      "effect": "excessive_cpu_consumption",
+      "component_refs": [
+        "mod"
+      ],
+      "bindings": [
+        {
+          "id": "source_call",
+          "kind": "operation",
+          "description": "Local function selected as a source.",
+          "selector": {
+            "kind": "symbol",
+            "component": "mod",
+            "package": "example.org/ci-trials/input",
+            "names": [
+              "Read"
+            ]
+          }
+        },
+        {
+          "id": "source_text",
+          "kind": "value",
+          "description": "Source result number zero.",
+          "selector": {
+            "kind": "result",
+            "of": "source_call",
+            "index": 0
+          }
+        },
+        {
+          "id": "target",
+          "kind": "operation",
+          "description": "Specific typed API function.",
+          "selector": {
+            "kind": "symbol",
+            "component": "mod",
+            "package": "example.org/ci-trials/display",
+            "names": [
+              "Show"
+            ]
+          }
+        },
+        {
+          "id": "payload",
+          "kind": "value",
+          "description": "Selected argument of this call.",
+          "selector": {
+            "kind": "argument",
+            "of": "target",
+            "index": 0
+          }
+        },
+        {
+          "id": "principal",
+          "kind": "principal",
+          "description": "Local CI test actor under explicit permissions.",
+          "selector": {
+            "kind": "role",
+            "role": "actor.untrusted"
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "id": "derived_from",
+          "kind": "data_flow",
+          "parameters": {
+            "from": "source_text",
+            "to": "payload",
+            "relation": "derived_from",
+            "at": "target"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control names a local string result and one specific positional call argument.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage3-control/app/main.go"
+              }
+            ]
+          }
+        },
+        {
+          "id": "influence",
+          "kind": "data_control",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control names a local string result and one specific positional call argument.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage3-control/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "actor": "principal",
+            "at": "target",
+            "subject": "payload",
+            "extent": "influence"
+          }
+        },
+        {
+          "id": "choose",
+          "kind": "data_control",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control names a local string result and one specific positional call argument.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage3-control/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "actor": "principal",
+            "at": "target",
+            "subject": "payload",
+            "extent": "choose"
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "derived_from"
+          },
+          {
+            "condition": "influence"
+          },
+          {
+            "condition": "choose"
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The synthetic control names a local string result and one specific positional call argument.",
+        "evidence": [
+          {
+            "source": "fixture",
+            "locator": "tests/fixtures/stage3-control/app/main.go"
+          }
+        ]
+      },
+      "known_gaps": [
+        "Evidence is limited to one finite, controlled experiment on the local CI application."
+      ]
+    },
+    {
+      "id": "audit",
+      "title": "Controlled finite choices for Log",
+      "effect": "excessive_cpu_consumption",
+      "component_refs": [
+        "mod"
+      ],
+      "bindings": [
+        {
+          "id": "source_call",
+          "kind": "operation",
+          "description": "Local function selected as a source.",
+          "selector": {
+            "kind": "symbol",
+            "component": "mod",
+            "package": "example.org/ci-trials/input",
+            "names": [
+              "Read"
+            ]
+          }
+        },
+        {
+          "id": "source_text",
+          "kind": "value",
+          "description": "Source result number zero.",
+          "selector": {
+            "kind": "result",
+            "of": "source_call",
+            "index": 0
+          }
+        },
+        {
+          "id": "target",
+          "kind": "operation",
+          "description": "Specific typed API function.",
+          "selector": {
+            "kind": "symbol",
+            "component": "mod",
+            "package": "example.org/ci-trials/audit",
+            "names": [
+              "Log"
+            ]
+          }
+        },
+        {
+          "id": "payload",
+          "kind": "value",
+          "description": "Selected argument of this call.",
+          "selector": {
+            "kind": "argument",
+            "of": "target",
+            "index": 1
+          }
+        },
+        {
+          "id": "principal",
+          "kind": "principal",
+          "description": "Local CI test actor under explicit permissions.",
+          "selector": {
+            "kind": "role",
+            "role": "actor.untrusted"
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "id": "derived_from",
+          "kind": "data_flow",
+          "parameters": {
+            "from": "source_text",
+            "to": "payload",
+            "relation": "derived_from",
+            "at": "target"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control names a local string result and one specific positional call argument.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage3-control/app/main.go"
+              }
+            ]
+          }
+        },
+        {
+          "id": "influence",
+          "kind": "data_control",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control names a local string result and one specific positional call argument.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage3-control/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "actor": "principal",
+            "at": "target",
+            "subject": "payload",
+            "extent": "influence"
+          }
+        },
+        {
+          "id": "choose",
+          "kind": "data_control",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control names a local string result and one specific positional call argument.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage3-control/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "actor": "principal",
+            "at": "target",
+            "subject": "payload",
+            "extent": "choose"
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "derived_from"
+          },
+          {
+            "condition": "influence"
+          },
+          {
+            "condition": "choose"
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The synthetic control names a local string result and one specific positional call argument.",
+        "evidence": [
+          {
+            "source": "fixture",
+            "locator": "tests/fixtures/stage3-control/app/main.go"
+          }
+        ]
+      },
+      "known_gaps": [
+        "Evidence is limited to one finite, controlled experiment on the local CI application."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "rejected_channel_memory_growth": {
+      "status": "passed",
+      "reason": "Assuming an affected version, the formula combines the affected package with actual repeated post-authentication rejection on one server connection. The advisory directly links that behavior to unbounded memory growth and retention of rejected channel state. This supports the possibility of the declared resource-exhaustion effect. The literal greater than 1 expresses repetition, not an exhaustion threshold; no claim that two rejections guarantee exhaustion or a process crash is needed. The draft's caution about deployment-specific guaranteed harm is therefore not a missing link for this component-boundary possibility.",
+      "evidence": [
+        {
+          "source": "go_2026_5016",
+          "locator": "fragment:go_2026_5016.4"
+        },
+        {
+          "source": "go_2026_5016",
+          "locator": "fragment:go_2026_5016.7"
+        },
+        {
+          "source": "cve_2026_39827",
+          "locator": "fragment:cve_2026_39827.4"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "2f1d1c51f44c382a06924a5e0b13ec37c8bf5d53b859f9ee7ae6808cf5688421",
+  "report_sha256": "7a0429fd44dc2db3b5ac125db34070e6e8292b39af434c26a6edb8ebf1cbf35c",
+  "manifest_sha256": "55f3b0a47bdf6c952dc1598433bbaa53d719c17bf7253a568a492e8a3fa8b576",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "rejected_channel_memory_growth",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 27
+  },
+  "profile_id": "cve-2026-39827:go:golang.org/x/crypto",
+  "revision": 3,
+  "profile_path": "revisions/fef804f4097a5e348ca02365909fe94e30318869dbe0e7ac04f7f4f33117b1b3/3.json",
+  "decision_path": "revisions/fef804f4097a5e348ca02365909fe94e30318869dbe0e7ac04f7f4f33117b1b3/3.decision"
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:postsca:analysis:request:1.0.0",
+  "title": "One operation observation request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol_version", "request_id", "project_ref", "condition"],
+  "properties": {
+    "protocol_version": {"const": "1.0.0"},
+    "request_id": {"$ref": "#/$defs/text"},
+    "project_ref": {
+      "type": "object", "additionalProperties": false,
+      "required": ["directory", "package", "tags"],
+      "properties": {
+        "directory": {"$ref": "#/$defs/text"},
+        "package": {"$ref": "#/$defs/text"},
+        "tags": {"type": "array", "items": {"$ref": "#/$defs/text"}}
+      }
+    },
+    "condition": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "kind", "state", "binding"],
+      "properties": {
+        "id": {"$ref": "#/$defs/text"},
+        "kind": {"const": "operation"},
+        "state": {"enum": ["present", "reachable", "executed"]},
+        "binding": {
+          "type": "object", "additionalProperties": false,
+          "required": ["id", "component_id", "module", "package", "symbol"],
+          "properties": {
+            "id": {"$ref": "#/$defs/text"},
+            "component_id": {"$ref": "#/$defs/text"},
+            "module": {"$ref": "#/$defs/text"},
+            "package": {"$ref": "#/$defs/text"},
+            "symbol": {"$ref": "#/$defs/text"}
+          }
+        }
+      }
+    }
+  },
+  "$defs": {"text": {"type": "string", "minLength": 1}}
+}

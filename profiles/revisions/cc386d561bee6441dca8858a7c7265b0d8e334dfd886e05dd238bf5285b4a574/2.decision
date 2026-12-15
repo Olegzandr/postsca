@@ -1,0 +1,62 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "ssh_pending_content_memory": {
+      "status": "unverified",
+      "reason": "Even assuming all recorded premises, the retention alternative permits ordinary brief buffering without a slow response or substantial accumulation. The never_replied alternative establishes no sustained or large transfer. The missing link is evidence that this same queue can accumulate enough content during the wait for the stated resource exhaustion. The publication supplies that link for slow-response pressure and a large transfer with no response, but the formula does not preserve those qualitative circumstances. No numerical threshold or whole-service failure proof is required.",
+      "evidence": [
+        {
+          "source": "go_2025_3487",
+          "locator": "fragment:go_2025_3487.4"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.2"
+        }
+      ]
+    },
+    "ssh_queue_pressure": {
+      "status": "unverified",
+      "reason": "The formula establishes queueing and persistence during a pending exchange but also admits ordinary short-lived buffering. It lacks the qualitative link between peer delay, continued accumulation and high memory usage that the fix states. This is a missing premise in the formula, not merely missing project observations or a demand for guaranteed exhaustion. The source_described automated positive verdict must remain UNKNOWN.",
+      "evidence": [
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.2"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "9ddbe7ce43d45cc6aa67ef497ee5b1832463c378b40f3f9da8c724a9398c3821",
+  "report_sha256": "7138ffca692b443ef75690e13622f9e37704a9faf8ef7181e41b2c22e4ec61c6",
+  "manifest_sha256": "2a590d6d0538f195270c021431b6a1b5182de75c194be731cf9354103bf7b739",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "ssh_pending_content_memory",
+      "status": "passed",
+      "blocking_check_ids": []
+    },
+    {
+      "scenario_id": "ssh_queue_pressure",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 58
+  },
+  "profile_id": "cve-2025-22869:go:golang.org/x/crypto",
+  "revision": 2,
+  "profile_path": "revisions/cc386d561bee6441dca8858a7c7265b0d8e334dfd886e05dd238bf5285b4a574/2.json",
+  "decision_path": "revisions/cc386d561bee6441dca8858a7c7265b0d8e334dfd886e05dd238bf5285b4a574/2.decision"
+}

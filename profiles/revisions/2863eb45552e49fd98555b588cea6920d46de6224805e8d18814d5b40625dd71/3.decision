@@ -1,0 +1,51 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "scanner_cpu": {
+      "status": "passed",
+      "reason": "Assuming an affected version and one jointly applicable candidate, the Unmarshal and UnmarshalStrict branches combine reachable affected calls with unrestricted choice of their actual delivered document; the Decode branch additionally establishes consumption from that receiver. These domains admit the maintainer-described scanner workload. The broader branch explicitly combines document consumption with admission of that workload on the same decoding. The linked fix documents possible excessive scanner cost, which suffices at this component boundary without guaranteed triggering or service-wide denial of service. The supplement verifies the receiver identity and advisory-to-fix link.",
+      "evidence": [
+        {
+          "source": "go_2020_0036",
+          "locator": "fragment:go_2020_0036.7"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.1"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.2"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "84f71ea169f8a1e2a1b30c11534c424f3646b3d760a946573e74b361e5385006",
+  "report_sha256": "914e65c5673626806b080659c4ea7f88bbef2b27be299af330a81a47e4d35464",
+  "manifest_sha256": "8b6552b9c2c4980d710130e03a64f139844c9f0abce12b332cea9ba5b3af0c3e",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "scanner_cpu",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 46
+  },
+  "profile_id": "cve-2019-11254:consistency",
+  "revision": 3,
+  "profile_path": "revisions/2863eb45552e49fd98555b588cea6920d46de6224805e8d18814d5b40625dd71/3.json",
+  "decision_path": "revisions/2863eb45552e49fd98555b588cea6920d46de6224805e8d18814d5b40625dd71/3.decision"
+}

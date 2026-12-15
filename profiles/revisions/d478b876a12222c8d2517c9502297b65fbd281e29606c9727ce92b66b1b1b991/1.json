@@ -1,0 +1,543 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.24",
+  "schema_version": "0.4.24",
+  "catalog_version": "0.3.21",
+  "profile_id": "cve-2026-39883:go:go.opentelemetry.io/otel/sdk",
+  "revision": 1,
+  "updated_on": "2026-11-28",
+  "vulnerability": {
+    "id": "CVE-2026-39883",
+    "aliases": [
+      "GHSA-hfvc-g4fc-pqhx",
+      "GO-2026-5426"
+    ]
+  },
+  "components": [
+    {
+      "id": "otel_sdk",
+      "ecosystem": "Go",
+      "name": "go.opentelemetry.io/otel/sdk",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "lower": {
+              "value": "v1.15.0",
+              "inclusive": true
+            },
+            "upper": {
+              "value": "v1.42.0",
+              "inclusive": true
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v1.43.0"
+        ],
+        "support": {
+          "basis": "derived",
+          "rationale": "The module's repository advisory, published by dashpole, explicitly specifies v1.15.0 through v1.42.0 inclusive and identifies v1.43.0 as patched. Select these maintainer endpoints. The external GHSA agrees. The Go database instead closes the interval exclusively at v1.43.0; its broader upper endpoint is superseded here by the explicit maintainer range. All records concern the same exact module.",
+          "evidence": [
+            {
+              "source": "upstream_1",
+              "locator": "fragment:upstream_1.5"
+            },
+            {
+              "source": "upstream_1",
+              "locator": "fragment:upstream_1.6"
+            },
+            {
+              "source": "upstream_1",
+              "locator": "fragment:upstream_1.7"
+            },
+            {
+              "source": "upstream_1",
+              "locator": "fragment:upstream_1.8"
+            },
+            {
+              "source": "ghsa_hfvc_g4fc_pqhx",
+              "locator": "fragment:ghsa_hfvc_g4fc_pqhx.6"
+            },
+            {
+              "source": "go_2026_5426",
+              "locator": "fragment:go_2026_5426.5"
+            },
+            {
+              "source": "go_2026_5426",
+              "locator": "fragment:go_2026_5426.6"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghsa_hfvc_g4fc_pqhx",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-hfvc-g4fc-pqhx",
+      "title": "GHSA-hfvc-g4fc-pqhx",
+      "retrieved_on": "2026-11-28"
+    },
+    {
+      "id": "go_2026_5426",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-5426.json",
+      "title": "GO-2026-5426",
+      "retrieved_on": "2026-11-28"
+    },
+    {
+      "id": "cve_2026_39883",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-39883",
+      "title": "CVE-2026-39883",
+      "retrieved_on": "2026-11-28"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "advisory",
+      "url": "https://github.com/open-telemetry/opentelemetry-go/security/advisories/GHSA-hfvc-g4fc-pqhx",
+      "title": "OpenTelemetry-Go BSD kenv PATH hijacking",
+      "retrieved_on": "2026-11-28"
+    },
+    {
+      "id": "build_scope_1",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/go.opentelemetry.io/otel/sdk/@v/v1.15.0.zip",
+      "title": "BSD host-ID build constraint at v1.15.0",
+      "retrieved_on": "2026-11-28",
+      "revision": "v1.15.0"
+    },
+    {
+      "id": "build_scope_2",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/go.opentelemetry.io/otel/sdk/@v/v1.42.0.zip",
+      "title": "BSD host-ID build constraint at v1.42.0",
+      "retrieved_on": "2026-11-28",
+      "revision": "v1.42.0"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "The documented local PATH-trust failure during BSD/Solaris host-ID resource detection, including illumos through Go's solaris build-tag inheritance. Darwin behavior from the earlier advisory is outside this target.",
+    "component_refs": [
+      "otel_sdk"
+    ],
+    "support": {
+      "basis": "derived",
+      "rationale": "The target advisory identifies the BSD host-ID fallback and its application-context code-execution consequence. Both supplied release headers select the same BSD and solaris tags. The target is published, and the Go record confirms its CVE and GHSA aliases.",
+      "evidence": [
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.2"
+        },
+        {
+          "source": "build_scope_1",
+          "locator": "fragment:build_scope_1.4"
+        },
+        {
+          "source": "build_scope_2",
+          "locator": "fragment:build_scope_2.4"
+        },
+        {
+          "source": "cve_2026_39883",
+          "locator": "fragment:cve_2026_39883.2"
+        },
+        {
+          "source": "go_2026_5426",
+          "locator": "fragment:go_2026_5426.1"
+        },
+        {
+          "source": "go_2026_5426",
+          "locator": "fragment:go_2026_5426.2"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The profile covers the published BSD host-ID fallback irrespective of its caller or the reason the internal read did not supply a host ID."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "bsd_host_id_path_trust",
+      "title": "Local code execution through host-ID resource detection's executable lookup",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "During host-ID resource detection, the SDK can execute locally controlled code in the application's execution context because its BSD fallback resolves an external executable through the process PATH.",
+        "support": {
+          "basis": "stated",
+          "rationale": "The maintainer explicitly describes arbitrary code execution in the context of the application with local access and control over the earlier executable lookup candidate. This is a local code-execution consequence; the catalog's remote_code_execution name would add an unsupported remote boundary.",
+          "evidence": [
+            {
+              "source": "upstream_1",
+              "locator": "fragment:upstream_1.2"
+            }
+          ]
+        }
+      },
+      "component_refs": [
+        "otel_sdk"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build, including its complete dependency package graph and GOOS."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "The application process in the selected deployment."
+        },
+        {
+          "id": "detection",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "system.resource_detection",
+            "context": "runtime"
+          },
+          "description": "One host-resource detection attempt; every provider, implementation, filesystem and executable-trust observation refers to this same attempt."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "resource_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "go.opentelemetry.io/otel/sdk/resource"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The documented defect resides in sdk/resource host-ID detection, and the Go record identifies this exact import path. The path requires this package in the selected build, including when reached through dependencies; inclusion alone supplies no invocation evidence.",
+            "evidence": [
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              },
+              {
+                "source": "go_2026_5426",
+                "locator": "fragment:go_2026_5426.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "os_dragonfly",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.os",
+            "operator": "eq",
+            "expected": {
+              "literal": "dragonfly"
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "DragonFly BSD is in the published affected platform set.",
+            "evidence": [
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "os_freebsd",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.os",
+            "operator": "eq",
+            "expected": {
+              "literal": "freebsd"
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "FreeBSD is in the published affected platform set.",
+            "evidence": [
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "os_netbsd",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.os",
+            "operator": "eq",
+            "expected": {
+              "literal": "netbsd"
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "NetBSD is in the published affected platform set.",
+            "evidence": [
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "os_openbsd",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.os",
+            "operator": "eq",
+            "expected": {
+              "literal": "openbsd"
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "OpenBSD is in the published affected platform set.",
+            "evidence": [
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "os_solaris",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.os",
+            "operator": "eq",
+            "expected": {
+              "literal": "solaris"
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "Solaris is in the published affected platform set.",
+            "evidence": [
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "os_illumos",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.os",
+            "operator": "eq",
+            "expected": {
+              "literal": "illumos"
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "Go builds with GOOS=illumos also satisfy the solaris tag. Both supplied affected-release headers include solaris, so the platform disjunction includes illumos without changing its literal GOOS.",
+            "evidence": [
+              {
+                "source": "build_scope_1",
+                "locator": "fragment:build_scope_1.4"
+              },
+              {
+                "source": "build_scope_2",
+                "locator": "fragment:build_scope_2.4"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sdk_implementation",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "detection",
+            "property": "go.operation.implementation_module",
+            "operator": "eq",
+            "expected": {
+              "literal": "go.opentelemetry.io/otel/sdk"
+            }
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The advisory attributes this detection and executable invocation to the SDK's resource implementation.",
+            "evidence": [
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              }
+            ]
+          },
+          "manual_question": "Does evidence for this exact host-resource detection attempt identify go.opentelemetry.io/otel/sdk as its implementing module?"
+        },
+        {
+          "id": "external_provider",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "detection",
+            "property": "system.resource_detection.provider",
+            "operator": "eq",
+            "expected": {
+              "literal": "external_tool"
+            }
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The documented host-ID fallback uses an external executable.",
+            "evidence": [
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              }
+            ]
+          },
+          "manual_question": "Does this same detection attempt use an external executable as its provider?"
+        },
+        {
+          "id": "bsd_host_id_use",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "detection",
+            "fact": "The bound SDK host-ID detection attempt uses the external host-ID fallback of the BSD reader for this operation."
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The cited passage establishes this fallback in host-ID detection. The observation concerns use of the fallback on this operation.",
+            "evidence": [
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              }
+            ]
+          },
+          "manual_question": "Did this SDK host-ID detection attempt use the BSD reader's external fallback?"
+        },
+        {
+          "id": "local_executable_trust",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "detection",
+            "fact": "A locally untrusted principal can control an executable candidate that takes precedence over the trusted host-ID utility in the effective PATH lookup used by this detection attempt."
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "This expresses the advisory's local-access and earlier-PATH executable-control prerequisite as one deployment trust relation. It concerns the effective lookup of this particular detection attempt, not a different process's PATH or generic directory writability.",
+            "evidence": [
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              }
+            ]
+          },
+          "manual_question": "Do the effective search order and filesystem permissions for this detection attempt permit a locally untrusted principal to control the executable candidate selected before the trusted host-ID utility?"
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "resource_package"
+          },
+          {
+            "any": [
+              {
+                "condition": "os_dragonfly"
+              },
+              {
+                "condition": "os_freebsd"
+              },
+              {
+                "condition": "os_netbsd"
+              },
+              {
+                "condition": "os_openbsd"
+              },
+              {
+                "condition": "os_solaris"
+              },
+              {
+                "condition": "os_illumos"
+              }
+            ]
+          },
+          {
+            "condition": "sdk_implementation"
+          },
+          {
+            "condition": "external_provider"
+          },
+          {
+            "condition": "bsd_host_id_use"
+          },
+          {
+            "condition": "local_executable_trust"
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "For an affected SDK version, the documented path requires the resource package and BSD/Solaris build selection. The remaining leaves jointly identify one SDK host-ID detection attempt, its BSD external fallback and local control over that attempt's effective executable lookup. The maintainer states that the BSD reader invokes a bare executable name using exec.Command, which resolves through PATH, and that the result can execute arbitrary code in the application's context. This establishes possibility at the SDK boundary when these facts hold together. Startup is the documented usage context, not an independently necessary time restriction. New is only a database inspection lead; the excerpts do not establish that every route must invoke it, so its absence is not used for exclusion. Automated positive evaluation remains UNKNOWN for source_described.",
+        "evidence": [
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.2"
+          },
+          {
+            "source": "go_2026_5426",
+            "locator": "fragment:go_2026_5426.7"
+          },
+          {
+            "source": "build_scope_1",
+            "locator": "fragment:build_scope_1.4"
+          },
+          {
+            "source": "build_scope_2",
+            "locator": "fragment:build_scope_2.4"
+          }
+        ]
+      },
+      "manual_question": "Does resource initialization in the selected build reach the documented BSD host-ID fallback? Inspect direct and dependency paths; resource.New is a published lead, not an exhaustive caller inventory.",
+      "known_gaps": [
+        "The supplied build headers establish the implementation's tag selection at v1.15.0 and v1.42.0; the range-wide platform claim comes from the maintainer advisory, not an inspection of every intervening release.",
+        "The catalog has no named local arbitrary-code-execution effect. source_described preserves the published consequence and leaves automated positive verdicts UNKNOWN."
+      ]
+    }
+  ]
+}

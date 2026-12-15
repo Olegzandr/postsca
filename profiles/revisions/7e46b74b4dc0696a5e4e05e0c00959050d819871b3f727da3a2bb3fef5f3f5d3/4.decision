@@ -1,0 +1,51 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "server_aes_gcm_decoder_panic": {
+      "status": "unverified",
+      "reason": "Both alternatives establish server-side AES-GCM decoding but neither establishes that qualifying inputs can reach that decoding context. The publication limits panic to 'well-crafted inputs'; ordinary decoding observations do not establish this material input prerequisite. The supplied fix context contains no arithmetic or regression assertion that closes the gap. Whole-process harm is not required for this assessment.",
+      "evidence": [
+        {
+          "source": "cve_2026_46597",
+          "locator": "fragment:cve_2026_46597.4"
+        },
+        {
+          "source": "go_2026_5013",
+          "locator": "fragment:go_2026_5013.4"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.2"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "5ad1ab6803253d6774e0b3b70003e23556afe312668f1ab476f33d3431ff09c8",
+  "report_sha256": "c0d2ab56d72da64ea0ec735edd283d3c4586ce208c2aebbf0ceb4319cc90e92a",
+  "manifest_sha256": "2ffe1a21fd04aa2f4d10e8ff6629c31a5617ba8c3cbac669fb9ebc2ad44426a4",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "server_aes_gcm_decoder_panic",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 33
+  },
+  "profile_id": "cve-2026-46597:go:golang.org/x/crypto",
+  "revision": 4,
+  "profile_path": "revisions/7e46b74b4dc0696a5e4e05e0c00959050d819871b3f727da3a2bb3fef5f3f5d3/4.json",
+  "decision_path": "revisions/7e46b74b4dc0696a5e4e05e0c00959050d819871b3f727da3a2bb3fef5f3f5d3/4.decision"
+}

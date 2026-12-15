@@ -1,0 +1,71 @@
+{
+  "request_id": "wire-environment",
+  "protocol_version": "2.0.0",
+  "snapshot_id": "snapshot-17",
+  "project_ref": {
+    "directory": "tests/fixtures/bindings-operation",
+    "package": ".",
+    "tags": []
+  },
+  "query": "condition",
+  "components": [
+    {
+      "id": "control",
+      "ecosystem": "Go",
+      "name": "example.org/bindings-control"
+    }
+  ],
+  "bindings": [
+    {
+      "id": "env",
+      "kind": "context",
+      "selector": {
+        "kind": "root_context",
+        "name": "runtime"
+      },
+      "description": "Synthetic binding env"
+    },
+    {
+      "id": "option",
+      "kind": "value",
+      "selector": {
+        "kind": "member",
+        "of": "env",
+        "path": [
+          "enabled"
+        ]
+      },
+      "description": "Synthetic binding option"
+    }
+  ],
+  "condition": {
+    "id": "environment",
+    "kind": "environment",
+    "parameters": {
+      "subject": "option",
+      "feature": "value.boolean",
+      "operator": "eq",
+      "expected": {
+        "literal": true
+      },
+      "at": "env"
+    },
+    "support": {
+      "basis": "stated",
+      "rationale": "Only the operation is requested by this transport test.",
+      "evidence": [
+        {
+          "source": "fixture",
+          "locator": "tests/fixtures/bindings-operation/main.go"
+        }
+      ]
+    }
+  },
+  "external_refs": [
+    {
+      "kind": "context",
+      "snapshot_id": "snapshot-17",
+      "sha256": "d337d54764ea29707b019c1e16c2a0ab876439fbb9699abab41cfc6a207ad02e"
+    }
+  ]
+}

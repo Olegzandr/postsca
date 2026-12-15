@@ -1,0 +1,266 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:postsca:analysis:parser-class:1",
+  "description": "Negotiated parser-class/1; parser-specific feasible byte-domain observation, not joint feasibility.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "class_id",
+    "interpretation",
+    "argument_index",
+    "path_id",
+    "scope",
+    "domain",
+    "constraints",
+    "target_evidence",
+    "argument_evidence",
+    "chain_evidence",
+    "reason",
+    "model_id",
+    "model_sha256",
+    "model_sources",
+    "dependency",
+    "feature"
+  ],
+  "properties": {
+    "class_id": {
+      "const": "yaml.scanner_pathological_nesting"
+    },
+    "interpretation": {
+      "const": "feasible"
+    },
+    "argument_index": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "path_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "scope": {
+      "enum": [
+        "local_main",
+        "admitted_request",
+        "test_request"
+      ]
+    },
+    "domain": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "singleton"
+            },
+            "complete": {
+              "const": true
+            },
+            "value_base64": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "complete",
+            "value_base64"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "unknown"
+            },
+            "complete": {
+              "const": false
+            }
+          },
+          "required": [
+            "kind",
+            "complete"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "http_body"
+            },
+            "complete": {
+              "const": true
+            },
+            "min_bytes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            },
+            "max_bytes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            },
+            "suffix_base64": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "complete",
+            "suffix_base64"
+          ]
+        }
+      ]
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "target_evidence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "argument_evidence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "chain_evidence": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "model_sources": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "fragment": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "path",
+          "sha256",
+          "fragment"
+        ]
+      }
+    },
+    "dependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "module": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "replacement": {
+          "type": "string"
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "path",
+              "sha256"
+            ]
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "module",
+        "version",
+        "replacement",
+        "files"
+      ]
+    },
+    "feature": {
+      "const": "yaml.input"
+    },
+    "witness": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "recipe_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "byte_length": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "source_byte_length": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "recipe_id",
+        "byte_length",
+        "sha256",
+        "source_byte_length",
+        "source_sha256"
+      ]
+    }
+  }
+}

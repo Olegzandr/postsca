@@ -1,0 +1,66 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "ignored_source_address": {
+      "status": "passed",
+      "reason": "Assuming the recorded premises jointly hold, the advisory directly states that restriction-bearing returns on each named path escaped validation. Its explicit statement that enforcement was confined to the two public-key paths also supports omission for an actual restriction-bearing callback outside those paths. The count alone would not suffice, but is not needed for that link. No unauthorized downstream admission is claimed. This evidentiary pass does not change the automated source_described positive verdict from UNKNOWN.",
+      "evidence": [
+        {
+          "source": "go_2026_6303",
+          "locator": "fragment:go_2026_6303.4"
+        },
+        {
+          "source": "cve_2026_56854",
+          "locator": "fragment:cve_2026_56854.4"
+        }
+      ]
+    },
+    "ignored_source_address_named": {
+      "status": "passed",
+      "reason": "For each of the four alternatives, the advisory directly links returned source-address Permissions to silent omission of remote-address validation. With the formula's premises jointly satisfied, that component-boundary effect is supported without an additional application-admission premise or regression test. The automated source_described positive verdict nevertheless remains UNKNOWN.",
+      "evidence": [
+        {
+          "source": "go_2026_6303",
+          "locator": "fragment:go_2026_6303.4"
+        },
+        {
+          "source": "cve_2026_56854",
+          "locator": "fragment:cve_2026_56854.4"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "dad3b246fb2d02c3d6bf7a4fb79ebb3312a1675cfad9c1ed9aceb021031643bc",
+  "report_sha256": "120839be16b8722ed252d89785b78faaa4f1cc0085317797f627e9ab6782e8e3",
+  "manifest_sha256": "24479ca66b1eb1e5ab1df18881bab64eb37534dece3fc86fddf3791b830ae690",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "ignored_source_address",
+      "status": "passed",
+      "blocking_check_ids": []
+    },
+    {
+      "scenario_id": "ignored_source_address_named",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 65
+  },
+  "profile_id": "cve-2026-56854:go:golang.org/x/crypto",
+  "revision": 6,
+  "profile_path": "revisions/d5883f48762055ae25fc47a4cc360cc053de7ab224fdb009dd9237ec10de48a5/6.json",
+  "decision_path": "revisions/d5883f48762055ae25fc47a4cc360cc053de7ab224fdb009dd9237ec10de48a5/6.decision"
+}

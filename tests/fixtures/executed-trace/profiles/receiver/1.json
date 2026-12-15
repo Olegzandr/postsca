@@ -1,0 +1,192 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.0",
+  "schema_version": "0.4.0",
+  "catalog_version": "0.3.0",
+  "profile_id": "synthetic:joint-receiver",
+  "revision": 1,
+  "updated_on": "2026-11-19",
+  "vulnerability": {
+    "id": "CVE-2099-0042",
+    "aliases": []
+  },
+  "components": [
+    {
+      "id": "mod",
+      "ecosystem": "Go",
+      "name": "example.org/joint-device",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "lower": {
+              "value": "v1.0.0",
+              "inclusive": true
+            },
+            "upper": {
+              "value": "v1.0.0",
+              "inclusive": true
+            }
+          }
+        ],
+        "fixed_releases": [],
+        "support": {
+          "basis": "stated",
+          "rationale": "Synthetic fixture specification for the local two-method scenario.",
+          "evidence": [
+            {
+              "source": "fixture",
+              "locator": "tests/fixtures/joint-receiver/device/device.go"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "fixture",
+      "kind": "test",
+      "url": "urn:postsca:fixture:joint-receiver",
+      "title": "Synthetic two-method receiver identity control",
+      "retrieved_on": "2026-11-19"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "component_refs": [
+      "mod"
+    ],
+    "description": "One two-call scenario for the test module.",
+    "support": {
+      "basis": "stated",
+      "rationale": "Synthetic fixture specification for the local two-method scenario.",
+      "evidence": [
+        {
+          "source": "fixture",
+          "locator": "tests/fixtures/joint-receiver/device/device.go"
+        }
+      ]
+    },
+    "known_gaps": [
+      "No real CVE or claim of completeness."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "observed_entry",
+      "title": "Both calls on one local device",
+      "effect": "excessive_cpu_consumption",
+      "component_refs": [
+        "mod"
+      ],
+      "bindings": [
+        {
+          "id": "begin",
+          "kind": "operation",
+          "description": "Typed call to Begin.",
+          "selector": {
+            "kind": "symbol",
+            "component": "mod",
+            "package": "example.org/joint-device",
+            "names": [
+              "(*Device).Begin"
+            ]
+          }
+        },
+        {
+          "id": "begin_receiver",
+          "kind": "object",
+          "description": "Receiver at the selected Begin call.",
+          "selector": {
+            "kind": "receiver",
+            "of": "begin"
+          }
+        },
+        {
+          "id": "finish",
+          "kind": "operation",
+          "description": "Typed call to Finish.",
+          "selector": {
+            "kind": "symbol",
+            "component": "mod",
+            "package": "example.org/joint-device",
+            "names": [
+              "(*Device).Finish"
+            ]
+          }
+        },
+        {
+          "id": "finish_receiver",
+          "kind": "object",
+          "description": "Receiver at the selected Finish call.",
+          "selector": {
+            "kind": "receiver",
+            "of": "finish"
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "id": "begin_executed",
+          "kind": "operation",
+          "parameters": {
+            "subject": "begin",
+            "state": "executed"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "Synthetic fixture specification for the local two-method scenario.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/joint-receiver/device/device.go"
+              }
+            ]
+          }
+        },
+        {
+          "id": "finish_executed",
+          "kind": "operation",
+          "parameters": {
+            "subject": "finish",
+            "state": "executed"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "Synthetic fixture specification for the local two-method scenario.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/joint-receiver/device/device.go"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "begin_executed"
+          },
+          {
+            "condition": "finish_executed"
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "Synthetic fixture specification for the local two-method scenario.",
+        "evidence": [
+          {
+            "source": "fixture",
+            "locator": "tests/fixtures/joint-receiver/device/device.go"
+          }
+        ]
+      },
+      "known_gaps": [
+        "Only the two selected calls in this synthetic scenario are described."
+      ]
+    }
+  ]
+}

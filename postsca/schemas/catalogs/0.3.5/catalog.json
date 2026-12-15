@@ -1,0 +1,697 @@
+{
+  "version": "0.3.5",
+  "kinds": {
+    "operation": "Наличие / достижимость / выполнение конкретной операции или события — разные state.",
+    "data_flow": "Связь конкретных значений; content_preserved требует сохранения содержимого, derived_from только зависимости.",
+    "data_control": "Возможность указанного субъекта влиять на выбранное значение или выбирать его, в заданной точке.",
+    "data_property": "Свойство текущего значения (actual) либо допустимость требуемого значения в совместимом сценарии (feasible).",
+    "configuration": "Эффективная настройка выбранного объекта/вызова в точке at, после применимых переопределений.",
+    "environment": "Свойство выбранного контекста исполнения/развёртывания в точке at.",
+    "authorization": "Решение о допустимости action для principal и resource; не выводится из CVSS.",
+    "sequence": "Порядок связанных событий в одном context, не просто наличие операций.",
+    "protection": "Механизм действительно предотвращает effect для всех указанных protects на данном пути/в точке at.",
+    "source_stated": "Условие прямо сформулировано в указанном фрагменте источника. Текст statement сохраняет это условие для ручной проверки применимости к проекту."
+  },
+  "operators": {
+    "eq": "Равенство типизированных значений.",
+    "ne": "Неравенство установленных значений.",
+    "in": "Скаляр принадлежит литеральному набору.",
+    "contains_all": "Множество содержит все элементы литерального набора.",
+    "contains_any": "Множество содержит хотя бы один элемент литерального набора.",
+    "lt": "Числовое меньше.",
+    "le": "Числовое меньше или равно.",
+    "gt": "Числовое больше.",
+    "ge": "Числовое больше или равно.",
+    "matches_class": "Значение удовлетворяет зарегистрированному классу данных."
+  },
+  "features": {
+    "go.build.packages": {
+      "condition_kinds": [
+        "environment"
+      ],
+      "subject_kinds": [
+        "context"
+      ],
+      "value_type": "set_string",
+      "operators": [
+        "contains_any"
+      ],
+      "meaning": "Exact import paths from the selected component in the selected Go build's package graph, including dependencies. Both subject and at select the build root. Absence requires a complete graph. Package presence alone establishes only advisory scope, never execution or exploitability."
+    },
+    "bluemonday.policy.allowed_elements": {
+      "condition_kinds": [
+        "configuration"
+      ],
+      "subject_kinds": [
+        "object"
+      ],
+      "value_type": "set_string",
+      "operators": [
+        "contains_all",
+        "contains_any"
+      ],
+      "meaning": "Элементы, эффективно разрешённые данным Policy при sanitize, с учётом всех способов изменения политики."
+    },
+    "principal.identity": {
+      "condition_kinds": [
+        "data_property"
+      ],
+      "subject_kinds": [
+        "principal"
+      ],
+      "value_type": "string",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "meaning": "Идентичность субъекта в одной модели доверия/исполнения; не сравнение отображаемых имён."
+    },
+    "html.interpretation": {
+      "condition_kinds": [
+        "environment"
+      ],
+      "subject_kinds": [
+        "context"
+      ],
+      "value_type": "string",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "meaning": "Режим использования выбранного результата: markup или text; не выводится только из наличия HTML API."
+    },
+    "javascript.falsy": {
+      "condition_kinds": [
+        "configuration"
+      ],
+      "subject_kinds": [
+        "value",
+        "object"
+      ],
+      "value_type": "boolean",
+      "operators": [
+        "eq"
+      ],
+      "meaning": "Результат !value в JavaScript; речь об эффективном key/options.algorithms, не строке исходника."
+    },
+    "http.request.host": {
+      "condition_kinds": [
+        "data_property"
+      ],
+      "subject_kinds": [
+        "object"
+      ],
+      "value_type": "string",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "meaning": "Нормализованное имя host URI данного запроса."
+    },
+    "http.request.scheme": {
+      "condition_kinds": [
+        "data_property"
+      ],
+      "subject_kinds": [
+        "object"
+      ],
+      "value_type": "string",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "meaning": "Нормализованная схема URI данного запроса."
+    },
+    "http.request.port": {
+      "condition_kinds": [
+        "data_property"
+      ],
+      "subject_kinds": [
+        "object"
+      ],
+      "value_type": "integer",
+      "operators": [
+        "eq",
+        "ne"
+      ],
+      "meaning": "Эффективный порт URI, включая стандартный порт при отсутствии явного значения."
+    },
+    "http.header.name": {
+      "condition_kinds": [
+        "data_property"
+      ],
+      "subject_kinds": [
+        "value"
+      ],
+      "value_type": "string",
+      "operators": [
+        "eq",
+        "in"
+      ],
+      "meaning": "Имя выбранной записи заголовка, приведённое к lowercase."
+    },
+    "http.header.is_sensitive": {
+      "condition_kinds": [
+        "data_property"
+      ],
+      "subject_kinds": [
+        "value"
+      ],
+      "value_type": "boolean",
+      "operators": [
+        "eq"
+      ],
+      "meaning": "Значение выбранного заголовка несёт секрет/credential согласно контексту приложения."
+    },
+    "http.redirect.follow_enabled": {
+      "condition_kinds": [
+        "configuration"
+      ],
+      "subject_kinds": [
+        "object"
+      ],
+      "value_type": "boolean",
+      "operators": [
+        "eq"
+      ],
+      "meaning": "Эффективные options выбранного перехода допускают redirect, middleware активна, max/protocols не исключают переход."
+    },
+    "http.response.redirect": {
+      "condition_kinds": [
+        "data_property"
+      ],
+      "subject_kinds": [
+        "object"
+      ],
+      "value_type": "boolean",
+      "operators": [
+        "eq"
+      ],
+      "meaning": "Ответ соответствует реально обрабатываемому middleware redirect: подходящий 3xx и Location."
+    },
+    "runtime.java.major": {
+      "condition_kinds": [
+        "environment"
+      ],
+      "subject_kinds": [
+        "context"
+      ],
+      "value_type": "integer",
+      "operators": [
+        "ge",
+        "lt",
+        "eq"
+      ],
+      "meaning": "Major-версия JDK выбранного процесса; свойство для дальнейшего адаптера."
+    },
+    "value.boolean": {
+      "condition_kinds": [
+        "data_property",
+        "environment",
+        "configuration"
+      ],
+      "subject_kinds": [
+        "value"
+      ],
+      "value_type": "boolean",
+      "operators": [
+        "eq",
+        "ne",
+        "in"
+      ],
+      "meaning": "The selected Boolean value, without coercion.",
+      "operands": {
+        "eq": {
+          "forms": [
+            "literal",
+            "feature"
+          ],
+          "type": "boolean"
+        },
+        "ne": {
+          "forms": [
+            "literal",
+            "feature"
+          ],
+          "type": "boolean"
+        },
+        "in": {
+          "forms": [
+            "literal"
+          ],
+          "type": "nonempty_list",
+          "items": "boolean"
+        }
+      }
+    },
+    "value.integer": {
+      "condition_kinds": [
+        "data_property",
+        "environment",
+        "configuration"
+      ],
+      "subject_kinds": [
+        "value"
+      ],
+      "value_type": "integer",
+      "operators": [
+        "eq",
+        "ne",
+        "in",
+        "lt",
+        "le",
+        "gt",
+        "ge"
+      ],
+      "meaning": "The selected integer, excluding Boolean values.",
+      "operands": {
+        "eq": {
+          "forms": [
+            "literal",
+            "feature"
+          ],
+          "type": "integer"
+        },
+        "ne": {
+          "forms": [
+            "literal",
+            "feature"
+          ],
+          "type": "integer"
+        },
+        "in": {
+          "forms": [
+            "literal"
+          ],
+          "type": "nonempty_list",
+          "items": "integer"
+        },
+        "lt": {
+          "forms": [
+            "literal",
+            "feature"
+          ],
+          "type": "integer"
+        },
+        "le": {
+          "forms": [
+            "literal",
+            "feature"
+          ],
+          "type": "integer"
+        },
+        "gt": {
+          "forms": [
+            "literal",
+            "feature"
+          ],
+          "type": "integer"
+        },
+        "ge": {
+          "forms": [
+            "literal",
+            "feature"
+          ],
+          "type": "integer"
+        }
+      }
+    },
+    "value.string": {
+      "condition_kinds": [
+        "data_property",
+        "environment",
+        "configuration"
+      ],
+      "subject_kinds": [
+        "value"
+      ],
+      "value_type": "string",
+      "operators": [
+        "eq",
+        "ne",
+        "in",
+        "matches_class"
+      ],
+      "meaning": "The exact selected string without normalization.",
+      "operands": {
+        "eq": {
+          "forms": [
+            "literal",
+            "feature"
+          ],
+          "type": "string"
+        },
+        "ne": {
+          "forms": [
+            "literal",
+            "feature"
+          ],
+          "type": "string"
+        },
+        "in": {
+          "forms": [
+            "literal"
+          ],
+          "type": "nonempty_list",
+          "items": "string"
+        },
+        "matches_class": {
+          "forms": [
+            "literal"
+          ],
+          "type": "registered_class"
+        }
+      }
+    },
+    "value.length": {
+      "condition_kinds": [
+        "data_property",
+        "environment",
+        "configuration"
+      ],
+      "subject_kinds": [
+        "value",
+        "object"
+      ],
+      "value_type": "integer",
+      "operators": [
+        "eq",
+        "ne",
+        "in",
+        "lt",
+        "le",
+        "gt",
+        "ge"
+      ],
+      "meaning": "Go len at the observation point: byte count of a string, element count of an array or slice, entry count of a map. Other runtime types have no measurement in this contract.",
+      "operands": {
+        "eq": {
+          "forms": [
+            "literal",
+            "feature"
+          ],
+          "type": "integer"
+        },
+        "ne": {
+          "forms": [
+            "literal",
+            "feature"
+          ],
+          "type": "integer"
+        },
+        "in": {
+          "forms": [
+            "literal"
+          ],
+          "type": "nonempty_list",
+          "items": "integer"
+        },
+        "lt": {
+          "forms": [
+            "literal",
+            "feature"
+          ],
+          "type": "integer"
+        },
+        "le": {
+          "forms": [
+            "literal",
+            "feature"
+          ],
+          "type": "integer"
+        },
+        "gt": {
+          "forms": [
+            "literal",
+            "feature"
+          ],
+          "type": "integer"
+        },
+        "ge": {
+          "forms": [
+            "literal",
+            "feature"
+          ],
+          "type": "integer"
+        }
+      }
+    },
+    "value.string_set": {
+      "condition_kinds": [
+        "data_property",
+        "environment",
+        "configuration"
+      ],
+      "subject_kinds": [
+        "value",
+        "object"
+      ],
+      "value_type": "set_string",
+      "operators": [
+        "eq",
+        "ne",
+        "contains_all",
+        "contains_any"
+      ],
+      "meaning": "The set of distinct strings in the selected collection. Order does not affect equality.",
+      "operands": {
+        "eq": {
+          "forms": [
+            "literal",
+            "feature"
+          ],
+          "type": "set_string"
+        },
+        "ne": {
+          "forms": [
+            "literal",
+            "feature"
+          ],
+          "type": "set_string"
+        },
+        "contains_all": {
+          "forms": [
+            "literal"
+          ],
+          "type": "nonempty_set_string"
+        },
+        "contains_any": {
+          "forms": [
+            "literal"
+          ],
+          "type": "nonempty_set_string"
+        }
+      }
+    }
+  },
+  "roles": {
+    "actor.untrusted": {
+      "kind": "principal",
+      "meaning": "Субъект вне соответствующей границы доверия приложения."
+    },
+    "html.render": {
+      "kind": "operation",
+      "meaning": "Операция потребления HTML в браузере; абстрактный аргумент0 — документ. Получатель связывается отдельным отношением html.viewer."
+    }
+  },
+  "relations": {
+    "html.viewer": {
+      "from_kind": "operation",
+      "to_kind": "principal",
+      "meaning": "Пользователь, в чьём браузерном контексте выполняется именно выбранная операция HTML-render."
+    },
+    "jwt.effective_key": {
+      "from_kind": "operation",
+      "to_kind": "value",
+      "meaning": "Эффективный ключ данного вызова verify, включая его key callback; неизвестный callback не даёт факта falsy."
+    },
+    "jwt.effective_options": {
+      "from_kind": "operation",
+      "to_kind": "object",
+      "meaning": "Нормализованные options данного вызова verify с учётом перегрузки и копирования."
+    },
+    "http.header_entry": {
+      "from_kind": "object",
+      "to_kind": "value",
+      "meaning": "Одна запись заголовка именно выбранного Request; при нескольких записях отдельная привязка на кандидата."
+    },
+    "http.recipient": {
+      "from_kind": "object",
+      "to_kind": "principal",
+      "meaning": "Получатель именно данного Request в выбранном контексте доставки."
+    },
+    "http.credential_resource": {
+      "from_kind": "value",
+      "to_kind": "resource",
+      "meaning": "Ресурс-секрет из данной записи заголовка."
+    },
+    "http.send_event": {
+      "from_kind": "object",
+      "to_kind": "event",
+      "meaning": "Событие отправки именно данного Request в той же redirect-цепочке."
+    },
+    "http.response_event": {
+      "from_kind": "object",
+      "to_kind": "event",
+      "meaning": "Событие получения именно данного Response в той же redirect-цепочке."
+    }
+  },
+  "classes": {
+    "json.array_of_strings": {
+      "feature": "value.string",
+      "meaning": "An RFC 8259 JSON text whose entire top-level value is an array and every member of that array is a string. The empty array belongs to the class. Invalid JSON and trailing non-whitespace do not.",
+      "definition": {
+        "format": "json-rfc8259",
+        "root_type": "array",
+        "items_type": "string"
+      },
+      "source_url": "https://www.rfc-editor.org/rfc/rfc8259"
+    }
+  },
+  "mechanisms": {
+    "html.execution_prevention": {
+      "subject_kinds": [
+        "context"
+      ],
+      "effect": "cross_site_scripting",
+      "meaning": "Эффективный механизм предотвращает выполнение активного содержимого данного потока в выбранном браузерном контексте, с учётом возможных обходов; присутствие CSP/экранирования по имени недостаточно."
+    },
+    "http.credential_egress_prevention": {
+      "subject_kinds": [
+        "context"
+      ],
+      "effect": "credential_disclosure",
+      "meaning": "Механизм на данной цепочке блокирует доставку выбранного credential данному получателю; наличие callback/allowlist без доказанного действия недостаточно."
+    },
+    "input.rejection": {
+      "subject_kinds": [
+        "value",
+        "object"
+      ],
+      "effects": [
+        "cross_site_scripting",
+        "signature_verification_bypass",
+        "credential_disclosure",
+        "arbitrary_file_write",
+        "resource_exhaustion",
+        "remote_code_execution",
+        "excessive_cpu_consumption"
+      ],
+      "meaning": "The profile specifies the guard result test, rejection polarity, blocked input property and protected operation. A declaration alone establishes no runtime enforcement."
+    }
+  },
+  "actions": {
+    "receive_credential": "Получение конкретного credential данным principal разрешено политикой приложения.",
+    "write": "Право процесса на запись выбранного ресурса."
+  },
+  "effects": [
+    "cross_site_scripting",
+    "signature_verification_bypass",
+    "credential_disclosure",
+    "arbitrary_file_write",
+    "resource_exhaustion",
+    "remote_code_execution",
+    "excessive_cpu_consumption",
+    "unsafe_package_use",
+    "proxy_bypass",
+    "authorization_bypass",
+    "sanitizer_output_policy_violation",
+    "panic_or_crash",
+    "source_described"
+  ],
+  "note": "Рабочая сериализация согласованной модели для проверки двух профилей. Девять типов условий сохранены. Поддержка анализатором независима от наличия типа/характеристики; неподдержанная проверка проекта дает UNKNOWN с диагностикой unsupported.",
+  "effect_definitions": {
+    "proxy_bypass": "A request is sent directly even though the configured routing policy requires a proxy.",
+    "authorization_bypass": "An application permits a principal to perform an action that its authorization policy would deny.",
+    "unsafe_package_use": "The source warns against use of the named packages as a whole. Inclusion in a build shows only potential exposure to this warning. It does not establish a particular defect, execution, or exploitability.",
+    "excessive_cpu_consumption": "Чрезмерные затраты CPU внутри разбора контролируемого входа из-за алгоритмической сложности дефекта. Этот эффект не равнозначен подтвержденной недоступности всей службы.",
+    "sanitizer_output_policy_violation": "The sanitizer emits content outside the output guaranteed by its effective policy. This effect is observable in the returned or written output of the backend operation."
+  },
+  "root_contexts": {
+    "build": {
+      "kind": "context",
+      "meaning": "External facts for the selected build configuration. Selection alone supplies no values or truth."
+    },
+    "runtime": {
+      "kind": "context",
+      "meaning": "External facts for the selected process/runtime. No process properties are inferred from naming this root."
+    },
+    "deployment": {
+      "kind": "context",
+      "meaning": "External deployment/hosting facts for the analyzed application. An absent supplied value remains unknown."
+    }
+  },
+  "selector_contracts": {
+    "symbol": {
+      "output_kinds": [
+        "operation"
+      ],
+      "meaning": "component is the exact module identity; package is the separately selected package/import path. Go function: Function. Value-receiver method: (Type).Method. Pointer-receiver method: (*Type).Method. Receiver type is declared in package; no implicit receiver or package guessing. Generic receiver instantiations are outside this notation."
+    },
+    "root_context": {
+      "output_kinds": [
+        "context"
+      ],
+      "meaning": "One named external root: build, runtime or deployment. Does not assert that observations are available."
+    },
+    "member": {
+      "parent_kinds": [
+        "value",
+        "object",
+        "context"
+      ],
+      "output_kinds": [
+        "value",
+        "object",
+        "context"
+      ],
+      "meaning": "Path selects members of the same parent. context output is allowed only from context; an actual API/member type must be established by the executor."
+    },
+    "element": {
+      "parent_kinds": [
+        "value",
+        "object"
+      ],
+      "output_kinds": [
+        "value",
+        "object"
+      ],
+      "key_binding_kinds": [
+        "value"
+      ],
+      "meaning": "Required key is exactly an opaque JSON literal or an explicit value-binding reference. Literal data is not traversed. Both of and a reference key are derivation dependencies. Actual key type compatibility is established by the executor; lack of that capability gives UNKNOWN."
+    },
+    "context": {
+      "parent_kinds": [
+        "operation",
+        "event",
+        "object"
+      ],
+      "output_kinds": [
+        "context"
+      ],
+      "meaning": "Execution context of the selected entity; distinct from an external root."
+    }
+  },
+  "point_contracts": {
+    "environment.at": [
+      "operation",
+      "event",
+      "context"
+    ],
+    "other_conditions.at": [
+      "operation",
+      "event"
+    ],
+    "meaning": "An environment context is the scope of externally supplied observations, not an executable operation. operation/event points retain their concrete execution meaning."
+  },
+  "binding_references": {
+    "annotation": "x-binding-ref",
+    "meaning": "Schema annotations mark binding references, allowed kinds and catalog-based signatures. Walk only selected union records and annotated leaves. Conditions consume binding dependencies; comparing two bindings does not add a derivation edge between them."
+  },
+  "complex_parameters": {
+    "authorization.decision_source": "At the check operation, the three distinct zero-based argument slots must carry respectively the outer principal, resource and action. The result is a result binding of the same call. Scalar decisions use exact JSON values (number and Boolean are distinct). Unmapped outcomes are unknown. The requested decision is satisfied only by observation of its mapped outcome.",
+    "protection": "check identifies the guard call. predicate compares a selected result of that guard against its operand. reject_when is the truth value of this predicate that triggers the rejecting branch. That branch must prevent the protected operation for an input satisfying input_property. The observed guard and operation must be on the same path. A matching function name or presence of a guard alone is insufficient.",
+    "sequence.stream": "The stream selects event bindings from one context. For consecutive requested events, all_in_stream counts any occurrence of a listed stream event strictly between the two endpoint occurrences; selected counts occurrences matching only its explicit event subset. A trusted observation scope covering this interval and these events is needed to establish adjacency."
+  }
+}

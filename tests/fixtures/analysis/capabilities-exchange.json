@@ -1,0 +1,11 @@
+{
+  "request": {"protocol_version": "1.0.0", "request_id": "shared-capabilities-fixture", "query": "capabilities"},
+  "response": {
+    "protocol_version": "1.0.0", "request_id": "shared-capabilities-fixture", "status": "OK",
+    "capabilities": [{
+      "handler_id": "operation.present", "kind": "operation", "state": "present",
+      "binding": {"symbol": {"form": "go_function"}}
+    }],
+    "diagnostics": []
+  }
+}

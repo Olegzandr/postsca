@@ -1,0 +1,13 @@
+{
+  "store_version": 1,
+  "active": [
+    {
+      "cve": "CVE-2099-0401",
+      "component": "example.org/stage4-values",
+      "ecosystem": "Go",
+      "profile_id": "synthetic:stage4-properties",
+      "revision": 1,
+      "path": "values/1.json"
+    }
+  ]
+}

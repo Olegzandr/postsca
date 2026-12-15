@@ -1,0 +1,47 @@
+{
+  "request_id": "wire-joint_feasibility",
+  "protocol_version": "2.0.0",
+  "snapshot_id": "snapshot-17",
+  "project_ref": {
+    "directory": "tests/fixtures/bindings-operation",
+    "package": ".",
+    "tags": []
+  },
+  "query": "joint_feasibility",
+  "cases": [
+    "case-start",
+    "case-finish"
+  ],
+  "bindings": {
+    "origin": "object-1",
+    "destination": "object-1"
+  },
+  "constraints": [
+    {
+      "kind": "same_path",
+      "cases": [
+        "case-start",
+        "case-finish"
+      ]
+    },
+    {
+      "kind": "precedes",
+      "before": "case-start",
+      "after": "case-finish"
+    },
+    {
+      "kind": "same_instance",
+      "bindings": [
+        "origin",
+        "destination"
+      ]
+    }
+  ],
+  "external_refs": [
+    {
+      "kind": "trace",
+      "snapshot_id": "snapshot-17",
+      "sha256": "218a23dd4dd3c6dc2dcf9a4d7056d774137a506d5a86e926657424aba1f66ea1"
+    }
+  ]
+}

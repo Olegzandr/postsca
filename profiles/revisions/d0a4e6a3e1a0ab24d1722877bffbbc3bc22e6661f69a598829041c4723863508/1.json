@@ -1,0 +1,216 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.25",
+  "schema_version": "0.4.25",
+  "catalog_version": "0.3.21",
+  "profile_id": "cve-2026-71557:go:github.com/go-git/go-git/v5",
+  "revision": 1,
+  "updated_on": "2026-12-09",
+  "vulnerability": {
+    "id": "CVE-2026-71557",
+    "aliases": [
+      "GHSA-qgq7-7hm3-q39j",
+      "GO-2026-6214"
+    ]
+  },
+  "components": [
+    {
+      "id": "go_git_v5",
+      "ecosystem": "Go",
+      "name": "github.com/go-git/go-git/v5",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v5.19.2",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v5.19.2"
+        ],
+        "support": {
+          "basis": "derived",
+          "rationale": "The Go Vulnerability Database identifies this exact v5 module and records an unbounded introduction sentinel with an exclusive fixed endpoint of 5.19.2. The CVE Program CNA description independently states that versions prior to 5.19.2 are affected and that 5.19.2 fixes the issue. These claims agree. Versions are normalized to full Go tags. The separately mentioned 6.0.0-alpha.5 release is not transferred to the v5 module.",
+          "evidence": [
+            {
+              "source": "go_2026_6214",
+              "locator": "fragment:go_2026_6214.5"
+            },
+            {
+              "source": "go_2026_6214",
+              "locator": "fragment:go_2026_6214.6"
+            },
+            {
+              "source": "cve_2026_71557",
+              "locator": "fragment:cve_2026_71557.4"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "go_2026_6214",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-6214.json",
+      "title": "GO-2026-6214",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "cve_2026_71557",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-71557",
+      "title": "CVE-2026-71557",
+      "retrieved_on": "2026-12-09"
+    }
+  ],
+  "coverage": {
+    "mode": "complete_for_component_scope",
+    "description": "The supplied publications describe one consequence boundary for this module: reference names used in on-disk reference-storage writes can cause writes outside the intended reference storage directory. The scenario covers that route throughout the published affected range, including indirect use through dependencies. The database symbol list is retained as inspection guidance rather than treated as an exhaustive list of required entry points.",
+    "support": {
+      "basis": "derived",
+      "rationale": "The CNA description supplies the reference-name input, on-disk operation, consequence and fixed release. The exact-module Go record supplies the affected package and range. No supplied prose establishes a separate read or removal consequence merely because Ref and RemoveRef appear in affected-symbol metadata.",
+      "evidence": [
+        {
+          "source": "cve_2026_71557",
+          "locator": "fragment:cve_2026_71557.4"
+        },
+        {
+          "source": "go_2026_6214",
+          "locator": "fragment:go_2026_6214.5"
+        },
+        {
+          "source": "go_2026_6214",
+          "locator": "fragment:go_2026_6214.6"
+        },
+        {
+          "source": "go_2026_6214",
+          "locator": "fragment:go_2026_6214.7"
+        }
+      ]
+    },
+    "known_gaps": [],
+    "component_refs": [
+      "go_git_v5"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "reference_storage_write",
+      "title": "Crafted reference names can cause writes outside reference storage",
+      "effect": "arbitrary_file_write",
+      "component_refs": [
+        "go_git_v5"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build, including its transitive package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "The selected application's runtime context, used to assess a reachable reference-storage write and the reference names accepted by that same operation."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "dotgit_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "github.com/go-git/go-git/v5/storage/filesystem/dotgit"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The exact-module Go record identifies storage/filesystem/dotgit as the affected package. Combined with the CNA's on-disk reference-storage description, this establishes the package scope of the documented write route. Inclusion can be direct or transitive and does not establish an invocation or input provenance.",
+            "evidence": [
+              {
+                "source": "go_2026_6214",
+                "locator": "fragment:go_2026_6214.7"
+              },
+              {
+                "source": "cve_2026_71557",
+                "locator": "fragment:cve_2026_71557.4"
+              }
+            ]
+          },
+          "manual_question": "Does the complete selected Go build graph include github.com/go-git/go-git/v5/storage/filesystem/dotgit, directly or through dependencies?"
+        },
+        {
+          "id": "reference_write_accepts_crafted_names",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "A reachable on-disk reference-storage write implemented by github.com/go-git/go-git/v5 accepts, for that same write's path construction, reference names whose permitted values after upstream restrictions include the crafted directory-traversal reference-name case described by the CNA."
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The CNA places the defect at the use of reference names to construct on-disk reference-storage paths and states that crafted names can cause writes outside that directory. This observation asks about the accepted input domain of the same reachable write, not whether an outside write occurred. Unrestricted choice of the entire reference name reaching this processing step includes the published case. Restricted inputs can also satisfy the observation when their allowed values retain that case. The catalog has no reference-storage operation object or equivalent input-domain predicate, so one manual observation preserves the operation, implementation attribution and input relationship together.",
+            "evidence": [
+              {
+                "source": "cve_2026_71557",
+                "locator": "fragment:cve_2026_71557.4"
+              }
+            ]
+          },
+          "manual_question": "Is there a reachable on-disk reference-storage write implemented by this v5 module whose actual accepted reference-name domain, after all upstream restrictions, includes the CNA's crafted traversal-name case? Assess the input domain and implementation of the same write; unrestricted choice of the complete name is sufficient evidence, but restricted choice alone does not exclude it."
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "dotgit_in_build"
+          },
+          {
+            "condition": "reference_write_accepts_crafted_names"
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "The publication's conditional claim is that crafted reference names used to construct on-disk paths can cause go-git to write files outside its intended reference storage directory. In an affected version, the formula jointly establishes the affected package and a reachable write by this exact module whose own accepted reference-name domain includes the documented case. The CNA states that these names are not sanitized before path construction, establishing possibility of the documented outside-directory write at the component boundary. This supports arbitrary_file_write within that stated scope; it does not assert unrestricted file contents, access to every filesystem location, or later code execution. For exclusion, the documented route requires the affected package and such an accepted input at a reachable write. No particular public wrapper or individual metadata symbol is imposed as mandatory.",
+        "evidence": [
+          {
+            "source": "cve_2026_71557",
+            "locator": "fragment:cve_2026_71557.3"
+          },
+          {
+            "source": "cve_2026_71557",
+            "locator": "fragment:cve_2026_71557.4"
+          },
+          {
+            "source": "go_2026_6214",
+            "locator": "fragment:go_2026_6214.7"
+          }
+        ]
+      },
+      "manual_question": "Inspect reference-storage write paths, including dependency calls. The database lists DotGit.Ref, DotGit.RemoveRef and DotGit.SetRef as inspection leads; determine which reachable write accepts the relevant reference name without assuming that this list exhausts public wrappers.",
+      "known_gaps": [
+        "The supplied fragments do not establish receiver signatures or an exhaustive public-entry-point inventory. The formula therefore uses an operation-specific relational manual observation anchored in the runtime context instead of inventing symbol selectors or excluding by absence of a particular call.",
+        "A positive result requires evidence for the entire manual observation on one reachable write, including exact implementation attribution and that write's accepted input domain. Package membership or facts from unrelated calls do not supply that evidence; missing evidence remains UNKNOWN.",
+        "The documented consequence is a possible write outside the intended reference storage directory. The sources do not establish arbitrary output contents, universal filesystem access, or a downstream execution consequence."
+      ]
+    }
+  ]
+}

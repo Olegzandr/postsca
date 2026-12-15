@@ -1,0 +1,370 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.7",
+  "schema_version": "0.4.7",
+  "catalog_version": "0.3.6",
+  "profile_id": "cve-2025-22870:go:golang.org/x/net",
+  "revision": 3,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "CVE-2025-22870",
+    "aliases": [
+      "GHSA-qxp5-gwg8-xv66",
+      "GO-2025-3503"
+    ]
+  },
+  "components": [
+    {
+      "id": "golang_x_net",
+      "ecosystem": "Go",
+      "name": "golang.org/x/net",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.36.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.36.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go database identifies golang.org/x/net with introduced sentinel 0 and fixed release 0.36.0; GitHub independently records the same exclusive upper boundary and patched release.",
+          "evidence": [
+            {
+              "source": "go_2025_3503",
+              "locator": "fragment:go_2025_3503.5"
+            },
+            {
+              "source": "go_2025_3503",
+              "locator": "fragment:go_2025_3503.6"
+            },
+            {
+              "source": "ghsa_qxp5_gwg8_xv66",
+              "locator": "fragment:ghsa_qxp5_gwg8_xv66.6"
+            },
+            {
+              "source": "ghsa_qxp5_gwg8_xv66",
+              "locator": "fragment:ghsa_qxp5_gwg8_xv66.7"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "cve_2025_22870",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2025-22870",
+      "title": "CVE-2025-22870",
+      "retrieved_on": "2026-11-22"
+    },
+    {
+      "id": "go_2025_3503",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2025-3503.json",
+      "title": "GO-2025-3503",
+      "retrieved_on": "2026-11-22"
+    },
+    {
+      "id": "ghsa_qxp5_gwg8_xv66",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-qxp5-gwg8-xv66",
+      "title": "GHSA-qxp5-gwg8-xv66",
+      "retrieved_on": "2026-11-22"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://go.dev/cl/654697",
+      "title": "proxy, http/httpproxy: do not mismatch IPv6 zone ids against hosts",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/golang/net/commit/cde1dda944dcf6350753df966bb5bda87a544842",
+      "title": "Fix observations for proxy and http/httpproxy IPv6 zone matching",
+      "retrieved_on": "2026-11-23",
+      "revision": "cde1dda944dcf6350753df966bb5bda87a544842"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "Covers the documented IPv6 zone-ID host-pattern mismatch causing proxy bypass in golang.org/x/net/http/httpproxy or golang.org/x/net/proxy.",
+    "support": {
+      "basis": "stated",
+      "rationale": "The advisory describes the routing defect, lists both affected import paths, and the merged fix names both packages.",
+      "evidence": [
+        {
+          "source": "go_2025_3503",
+          "locator": "fragment:go_2025_3503.4"
+        },
+        {
+          "source": "go_2025_3503",
+          "locator": "fragment:go_2025_3503.7"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.3"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The affected-symbol inventory does not establish complete call relationships, receiver signatures, or argument bindings across the affected version range. The profile therefore retains the documented matching operation as a manually checkable prerequisite without requiring a particular public wrapper.",
+      "The fix observations identify parsing calls in useProxy, dialerForRequest and AddFromString, but do not provide their complete implementations. They do not establish additional independently scoped scenarios."
+    ],
+    "component_refs": [
+      "golang_x_net"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "ipv6_zone_proxy_bypass",
+      "title": "IPv6 zone ID mistaken for a host-pattern match bypasses proxy routing",
+      "effect": "proxy_bypass",
+      "component_refs": [
+        "golang_x_net"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build and its complete package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected process or observation scope."
+        },
+        {
+          "id": "proxy_decision",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.proxy.decision",
+            "context": "runtime"
+          },
+          "description": "One proxy routing decision from the effective proxy configuration and a particular request destination."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "affected_package_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/net/http/httpproxy",
+                "golang.org/x/net/proxy"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The Go advisory lists these two exact import paths for the affected module.",
+            "evidence": [
+              {
+                "source": "go_2025_3503",
+                "locator": "fragment:go_2025_3503.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "zone_host_matching_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "proxy_decision",
+            "property": "web.proxy.destination_address_kind",
+            "operator": "eq",
+            "expected": {
+              "literal": "ipv6_with_zone"
+            }
+          },
+          "manual_question": "For proxy_decision within runtime, what evidence establishes whether proxy.destination_address_kind equals \"ipv6_with_zone\"? Inspect this fact: Form of the observed request destination passed to the proxy matcher.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The affected package matches a request destination containing an IPv6 zone ID against configured proxy host patterns. Form of the observed request destination passed to the proxy matcher. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2025_3503",
+                "locator": "fragment:go_2025_3503.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "zone_host_matching_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "proxy_decision",
+            "property": "web.proxy.host_pattern_evaluated",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "manual_question": "For proxy_decision within runtime, what evidence establishes whether proxy.host_pattern_evaluated equals true? Inspect this fact: Whether the effective host-pattern settings are evaluated for this request.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The affected package matches a request destination containing an IPv6 zone ID against configured proxy host patterns. Whether the effective host-pattern settings are evaluated for this request. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2025_3503",
+                "locator": "fragment:go_2025_3503.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "zone_matches_bypass_pattern",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "proxy_decision",
+            "property": "web.proxy.zone_changes_pattern_match",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "manual_question": "For proxy_decision within runtime, what evidence establishes whether proxy.zone_changes_pattern_match equals true? Inspect this fact: Whether including the zone as a hostname component changes this same request's bypass-pattern match from false to true.",
+          "support": {
+            "basis": "stated",
+            "rationale": "For that same destination and effective proxy configuration, treating the IPv6 zone ID as a hostname component produces a proxy-bypass pattern match that should not apply to the destination. Whether including the zone as a hostname component changes this same request's bypass-pattern match from false to true. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "cve_2025_22870",
+                "locator": "fragment:cve_2025_22870.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "proxy_routing_applies_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "proxy_decision",
+            "property": "web.proxy.intended_route",
+            "operator": "eq",
+            "expected": {
+              "literal": "proxy"
+            }
+          },
+          "manual_question": "For proxy_decision within runtime, what evidence establishes whether proxy.intended_route equals \"proxy\"? Inspect this fact: Route required for this destination by the effective proxy configuration.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The affected matching decision is used to route the request, which should be proxied rather than excluded by the erroneous host-pattern match. Route required for this destination by the effective proxy configuration. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2025_3503",
+                "locator": "fragment:go_2025_3503.3"
+              },
+              {
+                "source": "go_2025_3503",
+                "locator": "fragment:go_2025_3503.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "proxy_routing_applies_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "proxy_decision",
+            "property": "web.proxy.effective_route",
+            "operator": "eq",
+            "expected": {
+              "literal": "direct"
+            }
+          },
+          "manual_question": "For proxy_decision within runtime, what evidence establishes whether proxy.effective_route equals \"direct\"? Inspect this fact: Route selected for the observed request.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The affected matching decision is used to route the request, which should be proxied rather than excluded by the erroneous host-pattern match. Route selected for the observed request. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2025_3503",
+                "locator": "fragment:go_2025_3503.3"
+              },
+              {
+                "source": "go_2025_3503",
+                "locator": "fragment:go_2025_3503.4"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "affected_package_in_build"
+          },
+          {
+            "all": [
+              {
+                "condition": "zone_host_matching_1"
+              },
+              {
+                "condition": "zone_host_matching_2"
+              }
+            ]
+          },
+          {
+            "condition": "zone_matches_bypass_pattern"
+          },
+          {
+            "all": [
+              {
+                "condition": "proxy_routing_applies_1"
+              },
+              {
+                "condition": "proxy_routing_applies_2"
+              }
+            ]
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The documented security effect is a request bypassing its proxy because IPv6 zone-ID text incorrectly participates in host-pattern matching. The same defect is scoped to both listed packages; no particular environment-variable value, public wrapper, or downstream consequence is required by this profile.",
+        "evidence": [
+          {
+            "source": "go_2025_3503",
+            "locator": "fragment:go_2025_3503.4"
+          },
+          {
+            "source": "go_2025_3503",
+            "locator": "fragment:go_2025_3503.7"
+          },
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.3"
+          }
+        ]
+      },
+      "known_gaps": [
+        "Package membership establishes scope only.",
+        "The regression observations compare def.addrs with defc.addrs and gotMatch with wantMatch in testPerHost. They omit the associated cases and expected values, so they do not establish a more specific return-value or dialer-selection contract that can be encoded here.",
+        "The sources do not establish attacker control, downstream access, credential disclosure, or any consequence beyond the documented proxy bypass."
+      ]
+    }
+  ]
+}

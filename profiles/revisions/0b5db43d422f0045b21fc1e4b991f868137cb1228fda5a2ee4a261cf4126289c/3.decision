@@ -1,0 +1,59 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "html_parsing_loop": {
+      "status": "unverified",
+      "reason": "Every alternative establishes parsing of untrusted HTML, but none establishes that the accepted input space admits the certain inputs required for the loop. Untrusted origin after restrictions does not itself establish that feasibility. The named-symbol list supplies no operation-specific triggering-state proof, and the broader route has the same gap. Thus the formula can hold without evidence that the loop is possible on that application path. The supplied fix contexts and err-versus-nil assertions do not close this link; whole-service harm is not required.",
+      "evidence": [
+        {
+          "source": "go_2026_4441",
+          "locator": "fragment:go_2026_4441.4"
+        },
+        {
+          "source": "go_2026_4441",
+          "locator": "fragment:go_2026_4441.7"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.8"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.12"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.14"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "f94c88d9a150170827bc9b2eeb78d179e93d8720929ad45ac3dd8b5c0a366c7c",
+  "report_sha256": "45ea6cc59bd559c25ad78bf0e05e0c7f4c72aca7d73aff237c08189ce96a5bc9",
+  "manifest_sha256": "429eb6eb8079ad9f70df8c796eb22b002a9b70990a74790b6c5d72a90e46b7a3",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "html_parsing_loop",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 60
+  },
+  "profile_id": "cve-2025-58190:go:golang.org/x/net",
+  "revision": 3,
+  "profile_path": "revisions/0b5db43d422f0045b21fc1e4b991f868137cb1228fda5a2ee4a261cf4126289c/3.json",
+  "decision_path": "revisions/0b5db43d422f0045b21fc1e4b991f868137cb1228fda5a2ee4a261cf4126289c/3.decision"
+}

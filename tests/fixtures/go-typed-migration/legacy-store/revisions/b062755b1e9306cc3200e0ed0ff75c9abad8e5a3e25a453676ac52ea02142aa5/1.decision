@@ -1,0 +1,13 @@
+{
+  "admission_version": 1,
+  "policy_version": 2,
+  "decision_owner": "verifier",
+  "recommendation": "eligible_complete",
+  "profile_sha256": "e167ab54e190d4facceece9387f56e72451f035a463f124952d87927227da5dd",
+  "report_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "manifest_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "profile_id": "test:CVE-2099-0710",
+  "revision": 1,
+  "profile_path": "revisions/b062755b1e9306cc3200e0ed0ff75c9abad8e5a3e25a453676ac52ea02142aa5/1.json",
+  "decision_path": "revisions/b062755b1e9306cc3200e0ed0ff75c9abad8e5a3e25a453676ac52ea02142aa5/1.decision"
+}

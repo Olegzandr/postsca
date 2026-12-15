@@ -1,0 +1,7 @@
+mode: set
+example.org/joint-control/field.go:7.13,10.15 3 1
+example.org/joint-control/field.go:10.15,12.3 1 1
+example.org/joint-control/field.go:13.2,14.15 2 1
+example.org/joint-control/field.go:14.15,16.3 1 0
+example.org/joint-device/device.go:8.26,8.27 0 1
+example.org/joint-device/device.go:9.26,9.27 0 0

@@ -1,0 +1,47 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "excess_header_processing": {
+      "status": "unverified",
+      "reason": "The formula establishes peer control and some over-limit parsing without a decoder work budget, but does not establish that ingress and connection controls permit the excessive CONTINUATION workload responsible for the published CPU cost. It also does not explicitly tie the runtime exchange to HTTP/2 processing by the affected implementation: package presence cannot supply that link. The advisory supports the effect when that workload reaches that endpoint, not from these broader observations alone. The optional manual question acknowledges but does not satisfy the workload-access prerequisite.",
+      "evidence": [
+        {
+          "source": "go_2024_2687",
+          "locator": "fragment:go_2024_2687.4"
+        },
+        {
+          "source": "go_2024_2687",
+          "locator": "fragment:go_2024_2687.7"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "8030d1c4f5d5419680044907666b9a9ae3e40e9ba1a4f652800abad07e1d3352",
+  "report_sha256": "bca5538ccc30e5a396c56a63fe96bbf165b33a1f3ed61af6f4ef36b0f51adbeb",
+  "manifest_sha256": "8b8e56bac15f046f7fe0ad3a03713dc65778835b072541c0dc7fe4200cccbacb",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "excess_header_processing",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 30
+  },
+  "profile_id": "cve-2023-45288:go:golang.org/x/net",
+  "revision": 2,
+  "profile_path": "revisions/680fca3b94f2950bd326bd8531f7adee5e19cfc384bdfdf3bf1dd6f388ff8c59/2.json",
+  "decision_path": "revisions/680fca3b94f2950bd326bd8531f7adee5e19cfc384bdfdf3bf1dd6f388ff8c59/2.decision"
+}

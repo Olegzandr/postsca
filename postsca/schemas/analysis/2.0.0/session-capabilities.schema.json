@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:postsca:analysis:session-capabilities:2.0.0",
+  "title": "Registered condition checks in a protocol 2.0.0 session",
+  "type": "array",
+  "uniqueItems": true,
+  "items": {
+    "oneOf": [
+      { "$ref": "#/$defs/operation" },
+      { "$ref": "#/$defs/stringArgument" },
+      { "$ref": "#/$defs/localStringFlow" },
+      { "$ref": "#/$defs/finiteControl" },
+      { "$ref": "#/$defs/httpControl" },
+      { "$ref": "#/$defs/valueProperty" },
+      { "$ref": "#/$defs/environment" },
+      { "$ref": "#/$defs/authorization" }
+    ]
+  },
+  "$defs": {
+    "httpControl": {
+      "type": "object", "additionalProperties": false,
+      "required": ["handler_id", "kind", "extent", "binding"],
+      "properties": {
+        "handler_id": {"$ref": "#/$defs/text"}, "kind": {"const": "data_control"},
+        "extent": {"enum": ["influence", "choose"]},
+        "binding": {
+          "type": "object", "additionalProperties": false, "required": ["symbol", "subject", "at", "source", "actor"],
+          "properties": {
+            "symbol": {"type": "object", "additionalProperties": false, "required": ["form"],
+              "properties": {"form": {"enum": ["go_function", "go_value_method", "go_pointer_method"]}}},
+            "subject": {"const": "argument"}, "at": {"const": "same_operation"},
+            "source": {"enum": ["http_request_body", "http_request_input"]}, "actor": {"const": "actor.untrusted"}
+          }
+        }
+      }
+    },
+    "authorization": {
+      "type": "object", "additionalProperties": false, "required": ["handler_id", "kind", "state", "binding"],
+      "properties": {
+        "handler_id": {"$ref": "#/$defs/text"}, "kind": {"const": "authorization"},
+        "state": {"enum": ["allowed", "denied"]},
+        "binding": {
+          "type": "object", "additionalProperties": false, "required": ["symbol", "at", "subject", "source"],
+          "properties": {
+            "symbol": {"type": "object", "additionalProperties": false, "required": ["form"],
+                       "properties": {"form": {"enum": ["go_function", "go_value_method", "go_pointer_method"]}}},
+            "at": {"const": "same_operation"}, "subject": {"const": "role_and_related_runtime_member"},
+            "source": {"const": "observed_arguments_result"}
+          }
+        }
+      }
+    },
+    "environment": {
+      "type": "object", "additionalProperties": false,
+      "required": ["handler_id", "kind", "feature", "operator", "operand", "binding"],
+      "properties": {
+        "handler_id": {"$ref": "#/$defs/text"}, "kind": {"const": "environment"},
+        "feature": {"enum": ["value.boolean", "value.integer", "value.string", "value.length", "value.string_set"]},
+        "operator": {"enum": ["eq", "ne", "in", "lt", "le", "gt", "ge", "matches_class", "contains_any", "contains_all"]},
+        "operand": {"enum": ["literal", "feature"]},
+        "binding": {"const": {"subject": "context_member", "at": "same_root_context"}}
+      }
+    },
+    "valueProperty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["handler_id", "kind", "feature", "operator", "operand", "binding"],
+      "if": {"properties": {"kind": {"const": "data_property"}}},
+      "then": {"required": ["interpretation"], "properties": {"binding": {"properties": {"subject": {"const": "projected_argument"}}}}},
+      "else": {"not": {"required": ["interpretation"]}, "properties": {"binding": {"properties": {
+        "subject": {"const": "projected_receiver"}, "symbol": {"properties": {"form": {"enum": ["go_pointer_method", "go_value_method"]}}}
+      }}}},
+      "properties": {
+        "handler_id": {"$ref": "#/$defs/text"},
+        "kind": {"enum": ["data_property", "configuration"]},
+        "feature": {"enum": ["value.boolean", "value.integer", "value.string", "value.length", "value.string_set"]},
+        "operator": {"enum": ["eq", "ne", "in", "lt", "le", "gt", "ge", "matches_class", "contains_any", "contains_all"]},
+        "interpretation": {"const": "actual"},
+        "operand": {"enum": ["literal", "feature"]},
+        "binding": {
+          "type": "object", "additionalProperties": false, "required": ["subject", "at", "symbol"],
+          "properties": {
+            "subject": {"enum": ["projected_argument", "projected_receiver"]},
+            "at": {"const": "same_operation"},
+            "symbol": {
+              "type": "object", "additionalProperties": false, "required": ["form"],
+              "properties": {"form": {"enum": ["go_function", "go_value_method", "go_pointer_method"]}}
+            }
+          }
+        }
+      }
+    },
+    "finiteControl": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["handler_id", "kind", "extent", "binding"],
+      "properties": {
+        "handler_id": {"$ref": "#/$defs/text"},
+        "kind": {"const": "data_control"},
+        "extent": {"enum": ["influence", "choose"]},
+        "binding": {"const": {"symbol": {"form": "go_function"}, "subject": "argument", "at": "same_operation", "source": "trial_driver_result_0", "actor": "actor.untrusted"}}
+      }
+    },
+    "localStringFlow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["handler_id", "kind", "relation", "binding"],
+      "properties": {
+        "handler_id": {"$ref": "#/$defs/text"},
+        "kind": {"const": "data_flow"},
+        "relation": {"enum": ["derived_from", "content_preserved"]},
+        "binding": {"const": {"symbol": {"form": "go_function"}, "subject": "argument", "at": "same_operation", "source": "local_function_result_0"}}
+      }
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stringArgument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["handler_id", "kind", "feature", "operator", "interpretation", "operand", "binding"],
+      "properties": {
+        "handler_id": { "$ref": "#/$defs/text" },
+        "kind": { "const": "data_property" },
+        "feature": { "const": "value.string" },
+        "operator": { "const": "eq" },
+        "interpretation": { "const": "actual" },
+        "operand": { "const": "string_literal" },
+        "binding": {
+          "const": {
+            "subject": "argument",
+            "at": "same_operation",
+            "symbol": { "form": "go_function" }
+          }
+        }
+      }
+    },
+    "operation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "handler_id",
+        "kind",
+        "state",
+        "binding"
+      ],
+      "properties": {
+        "handler_id": {
+          "$ref": "#/$defs/text"
+        },
+        "kind": {
+          "const": "operation"
+        },
+        "state": {
+          "enum": [
+            "present",
+            "reachable",
+            "executed"
+          ]
+        },
+        "binding": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "symbol"
+          ],
+          "properties": {
+            "symbol": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "form"
+              ],
+              "properties": {
+                "form": {
+                  "enum": [
+                    "go_function",
+                    "go_value_method",
+                    "go_pointer_method"
+                  ]
+                },
+                "names": {
+                  "type": "array",
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "items": {
+                    "$ref": "#/$defs/text"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

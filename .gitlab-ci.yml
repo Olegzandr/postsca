@@ -1,0 +1,34 @@
+# Linux shell runner with Python 3.12 (venv) and Go 1.26 in PATH.
+stages:
+  - test
+
+variables:
+  PYTHONUTF8: "1"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  GOTOOLCHAIN: "local"
+
+default:
+  before_script:
+    - python3.12 -m venv .venv
+    - .venv/bin/python -m pip install -r requirements-review-lock.txt
+    - .venv/bin/python -m pip check
+
+test_go:
+  stage: test
+  script:
+    - .venv/bin/python scripts/check.py go
+
+test_python:
+  stage: test
+  script:
+    - .venv/bin/python scripts/check.py python
+
+example:
+  stage: test
+  script:
+    - .venv/bin/python scripts/check.py example
+  artifacts:
+    when: always
+    paths:
+      - reports/example.json
+    expire_in: 1 week

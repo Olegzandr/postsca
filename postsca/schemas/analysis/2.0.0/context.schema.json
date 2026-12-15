@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:postsca:analysis:context:2.0.0",
+  "title": "External observations for one target configuration and snapshot",
+  "type": "object",
+  "properties": {
+    "protocol_version": {
+      "const": "2.0.0"
+    },
+    "target_id": {
+      "$ref": "#/$defs/id"
+    },
+    "build_id": {
+      "$ref": "#/$defs/id"
+    },
+    "snapshot_id": {
+      "$ref": "#/$defs/id"
+    },
+    "configuration_id": {
+      "$ref": "#/$defs/id"
+    },
+    "values": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/observation"
+      }
+    }
+  },
+  "required": [
+    "protocol_version",
+    "target_id",
+    "build_id",
+    "snapshot_id",
+    "configuration_id",
+    "values"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "root": {
+          "enum": [
+            "build",
+            "runtime",
+            "deployment"
+          ]
+        },
+        "path": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1
+        },
+        "value": {},
+        "provenance": {
+          "type": "object",
+          "properties": {
+            "origin": {
+              "enum": [
+                "target",
+                "analyzer_host"
+              ]
+            },
+            "source": {
+              "$ref": "#/$defs/id"
+            },
+            "locator": {
+              "$ref": "#/$defs/id"
+            },
+            "target_link": {
+              "$ref": "#/$defs/target_link"
+            }
+          },
+          "required": [
+            "origin",
+            "source",
+            "locator"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "root",
+        "path",
+        "value",
+        "provenance"
+      ],
+      "additionalProperties": false
+    },
+    "target_link": {
+      "description": "Explicit evidence that this observation applies to the same target property in the named snapshot.",
+      "type": "object",
+      "properties": {
+        "target_id": {
+          "$ref": "#/$defs/id"
+        },
+        "build_id": {
+          "$ref": "#/$defs/id"
+        },
+        "snapshot_id": {
+          "$ref": "#/$defs/id"
+        },
+        "configuration_id": {
+          "$ref": "#/$defs/id"
+        },
+        "relation": {
+          "const": "same_property_value"
+        },
+        "source": {
+          "$ref": "#/$defs/id"
+        },
+        "locator": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "target_id",
+        "build_id",
+        "snapshot_id",
+        "configuration_id",
+        "relation",
+        "source",
+        "locator"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

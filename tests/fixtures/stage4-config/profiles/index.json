@@ -1,0 +1,13 @@
+{
+  "store_version": 1,
+  "active": [
+    {
+      "cve": "CVE-2099-0402",
+      "component": "example.org/stage4-config",
+      "ecosystem": "Go",
+      "profile_id": "synthetic:stage4-config",
+      "revision": 1,
+      "path": "config/1.json"
+    }
+  ]
+}

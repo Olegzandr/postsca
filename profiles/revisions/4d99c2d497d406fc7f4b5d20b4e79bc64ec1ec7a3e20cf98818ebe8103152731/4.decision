@@ -1,0 +1,47 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "openpgp_package_in_build": {
+      "status": "passed",
+      "reason": "Assuming the affected module version, presence of any listed package establishes exposure to the published package-wide warning, which is precisely the catalogued unsafe_package_use effect. This conclusion does not establish execution or a concrete security consequence; those are expressly outside the scenario's claim.",
+      "evidence": [
+        {
+          "source": "go_2026_5932",
+          "locator": "fragment:go_2026_5932.3"
+        },
+        {
+          "source": "go_2026_5932",
+          "locator": "fragment:go_2026_5932.6"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "4d80bbba9dd06f45318689c4940ae220d24d5a2638a8082a2109c7168216016f",
+  "report_sha256": "59a0c869c1a24712c5f65ce21e273fe350f822f222065ffac27185fc03e6d97b",
+  "manifest_sha256": "487fc55d2c80cc6921936ee8f0dd2a65a7c8298f3efc3351b9d70c021627eb55",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "openpgp_package_in_build",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 16
+  },
+  "profile_id": "go-2026-5932:go:golang.org/x/crypto",
+  "revision": 4,
+  "profile_path": "revisions/4d99c2d497d406fc7f4b5d20b4e79bc64ec1ec7a3e20cf98818ebe8103152731/4.json",
+  "decision_path": "revisions/4d99c2d497d406fc7f4b5d20b4e79bc64ec1ec7a3e20cf98818ebe8103152731/4.decision"
+}

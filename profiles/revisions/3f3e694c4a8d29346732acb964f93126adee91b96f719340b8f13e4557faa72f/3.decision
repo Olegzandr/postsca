@@ -1,0 +1,47 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "http2_rapid_reset": {
+      "status": "passed",
+      "reason": "Assuming the recorded premises jointly hold for the affected implementation, the formula establishes peer-controlled HTTP/2 server work whose released stream capacity can admit accumulating replacement handlers while prior handlers remain live under applicable policies. The advisory explicitly links that same mechanism to possible excessive server resource consumption. The final predicate supplies the workload relationship absent from package membership or accounting alone. No quantitative threshold or proof of total service unavailability is needed for this stated effect.",
+      "evidence": [
+        {
+          "source": "go_2023_2102",
+          "locator": "fragment:go_2023_2102.4"
+        },
+        {
+          "source": "cve_2023_39325",
+          "locator": "fragment:cve_2023_39325.4"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "729759d4c647f5c9ff5ce1a97b91f0c756b1f5c3afe0261d4a79fa2e88220b4e",
+  "report_sha256": "2578b216cd5f7d0bf8fde03d0873ef3015d8a2e863bf8c6b7662c0b274389e0f",
+  "manifest_sha256": "c2d85d21aeca5d3db9b43f5a9efdcda406e033a35a08c86723ef2c243df24e51",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "http2_rapid_reset",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 33
+  },
+  "profile_id": "cve-2023-39325:go:golang.org/x/net",
+  "revision": 3,
+  "profile_path": "revisions/3f3e694c4a8d29346732acb964f93126adee91b96f719340b8f13e4557faa72f/3.json",
+  "decision_path": "revisions/3f3e694c4a8d29346732acb964f93126adee91b96f719340b8f13e4557faa72f/3.decision"
+}

@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:postsca:analysis:trace:2.0.0",
+  "title": "Observed object/event instances and partial order within one build and run",
+  "type": "object",
+  "properties": {
+    "protocol_version": {
+      "const": "2.0.0"
+    },
+    "target_id": {
+      "$ref": "#/$defs/id"
+    },
+    "build_id": {
+      "$ref": "#/$defs/id"
+    },
+    "snapshot_id": {
+      "$ref": "#/$defs/id"
+    },
+    "run_id": {
+      "$ref": "#/$defs/id"
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/id"
+        },
+        "locator": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "source",
+        "locator"
+      ],
+      "additionalProperties": false
+    },
+    "streams": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "type": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "required": [
+          "id",
+          "type"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "kind": {
+            "$ref": "#/$defs/id"
+          },
+          "stream": {
+            "$ref": "#/$defs/id"
+          },
+          "objects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/id"
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "stream",
+          "objects"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "order": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "before": {
+            "$ref": "#/$defs/id"
+          },
+          "after": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "required": [
+          "before",
+          "after"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true
+    },
+    "coverage": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/scope"
+      }
+    }
+  },
+  "required": [
+    "protocol_version",
+    "target_id",
+    "build_id",
+    "snapshot_id",
+    "run_id",
+    "provenance",
+    "streams",
+    "objects",
+    "events",
+    "order",
+    "coverage"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "description": "Only the listed event kinds in this stream and window are covered. An omitted scope is unobserved. 'partial' means additional events can exist.",
+      "type": "object",
+      "properties": {
+        "stream": {
+          "$ref": "#/$defs/id"
+        },
+        "event_kinds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "completeness": {
+          "enum": [
+            "complete",
+            "partial"
+          ]
+        },
+        "window": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "whole_run"
+                }
+              },
+              "required": [
+                "kind"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "inclusive_events"
+                },
+                "first": {
+                  "$ref": "#/$defs/id"
+                },
+                "last": {
+                  "$ref": "#/$defs/id"
+                }
+              },
+              "required": [
+                "kind",
+                "first",
+                "last"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "stream",
+        "event_kinds",
+        "completeness",
+        "window"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

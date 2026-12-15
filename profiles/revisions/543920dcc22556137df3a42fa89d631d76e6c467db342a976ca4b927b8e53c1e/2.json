@@ -1,0 +1,323 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.25",
+  "schema_version": "0.4.25",
+  "catalog_version": "0.3.21",
+  "profile_id": "cve-2026-29181:go:go.opentelemetry.io/otel",
+  "revision": 2,
+  "updated_on": "2026-12-10",
+  "vulnerability": {
+    "id": "CVE-2026-29181",
+    "aliases": [
+      "GHSA-mh2q-q3fh-2475",
+      "GO-2026-5506"
+    ]
+  },
+  "components": [
+    {
+      "id": "otel",
+      "ecosystem": "Go",
+      "name": "go.opentelemetry.io/otel",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "lower": {
+              "value": "v1.36.0",
+              "inclusive": true
+            },
+            "upper": {
+              "value": "v1.41.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v1.41.0"
+        ],
+        "support": {
+          "basis": "derived",
+          "rationale": "The exact-module Go Vulnerability Database record establishes introduction at v1.36.0 and an exclusive fixed endpoint at v1.41.0. The CNA description describes v1.36.0 through v1.40.0 and independently identifies v1.41.0 as fixed. Use the higher-priority exact-module Go record for the affected interval, including versions before v1.41.0 that the CNA's release shorthand does not individually enumerate. The supplied fragments do not establish maintainer authorship of the CNA description.",
+          "evidence": [
+            {
+              "source": "go_2026_5506",
+              "locator": "fragment:go_2026_5506.5"
+            },
+            {
+              "source": "go_2026_5506",
+              "locator": "fragment:go_2026_5506.6"
+            },
+            {
+              "source": "cve_2026_29181",
+              "locator": "fragment:cve_2026_29181.4"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "go_2026_5506",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-5506.json",
+      "title": "GO-2026-5506",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "cve_2026_29181",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-29181",
+      "title": "CVE-2026-29181",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "go_release",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/go.opentelemetry.io/otel/@v/v1.37.0.zip",
+      "title": "go_release",
+      "retrieved_on": "2026-12-10",
+      "revision": "v1.37.0"
+    },
+    {
+      "id": "release_excerpt_1",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/go.opentelemetry.io/otel/@v/v1.37.0.zip",
+      "title": "release_excerpt_1",
+      "retrieved_on": "2026-12-10",
+      "revision": "v1.37.0"
+    }
+  ],
+  "coverage": {
+    "mode": "complete_for_component_scope",
+    "description": "The multi-value baggage-propagation scenario described by the CNA. No implementation entry-point list is assumed exhaustive outside the verified release.",
+    "support": {
+      "basis": "derived",
+      "rationale": "The Go record and CNA description agree on the extraction route. The CNA explains its input and processing behavior without documenting a separate downstream route, platform restriction, or configuration exception. The metadata lists affected symbols but does not establish that each is necessary or represents a distinct scenario.",
+      "evidence": [
+        {
+          "source": "go_2026_5506",
+          "locator": "fragment:go_2026_5506.4"
+        },
+        {
+          "source": "go_2026_5506",
+          "locator": "fragment:go_2026_5506.7"
+        },
+        {
+          "source": "cve_2026_29181",
+          "locator": "fragment:cve_2026_29181.4"
+        }
+      ]
+    },
+    "known_gaps": [],
+    "component_refs": [
+      "otel"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "multi_value_baggage_extraction",
+      "title": "CPU and allocation amplification during multi-value baggage extraction",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "Processing attacker-supplied many baggage header field-values during OpenTelemetry-Go extraction can amplify CPU work and cause excessive allocations in the calling process, even when individual field-values remain within the 8192-byte per-value parse limit.",
+        "support": {
+          "basis": "stated",
+          "rationale": "The CNA explicitly describes CPU and allocation amplification during extraction; the Go record explicitly describes excessive allocations. This preserves the combined component-boundary consequence without asserting memory exhaustion, a panic, or termination of the whole service.",
+          "evidence": [
+            {
+              "source": "cve_2026_29181",
+              "locator": "fragment:cve_2026_29181.4"
+            },
+            {
+              "source": "go_2026_5506",
+              "locator": "fragment:go_2026_5506.3"
+            }
+          ]
+        }
+      },
+      "component_refs": [
+        "otel"
+      ],
+      "bindings": [
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "The selected application runtime, including reachable extraction paths through dependencies."
+        },
+        {
+          "id": "exchange",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.http.exchange",
+            "context": "runtime"
+          },
+          "description": "One incoming HTTP exchange whose baggage header collection is supplied to the selected extraction operation. Both manual observations must concern that same collection and extraction."
+        },
+        {
+          "id": "extract",
+          "kind": "operation",
+          "description": "The baggage propagator's extraction of this carrier, including indirect calls.",
+          "selector": {
+            "kind": "symbol",
+            "component": "otel",
+            "package": "go.opentelemetry.io/otel/propagation",
+            "names": [
+              "(Baggage).Extract"
+            ]
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "id": "extraction_path",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "exchange",
+            "fact": "A reachable application or dependency path supplies this exchange's baggage header field-values to multi-value baggage extraction implemented by go.opentelemetry.io/otel."
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The publication places the behavior at this module's multi-value baggage extraction boundary. This observation identifies both the extraction and the collection it processes; an HTTP server implementation or package membership alone does not establish that relationship.",
+            "evidence": [
+              {
+                "source": "cve_2026_29181",
+                "locator": "fragment:cve_2026_29181.4"
+              },
+              {
+                "source": "go_2026_5506",
+                "locator": "fragment:go_2026_5506.5"
+              }
+            ]
+          },
+          "manual_question": "For this exchange, is there a reachable path, including through dependencies, that passes its baggage field-values to multi-value extraction implemented by go.opentelemetry.io/otel? Identify the extraction and its actual input collection."
+        },
+        {
+          "id": "accepted_header_collection",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "exchange",
+            "fact": "After effective upstream restrictions, an untrusted sender can supply many baggage header field-values to the same extraction identified by extraction_path; the accepted input domain includes such collections with individual values within the 8192-byte per-value parse limit."
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The CNA's qualitative prerequisite is many sender-supplied baggage header lines reaching extraction. The observation preserves that published level and checks the collection actually accepted at extraction. Unrestricted choice of the relevant collection establishes this premise, but restricted input can also satisfy it. The statement that amplification occurs even within the per-value limit is not converted into a requirement that every affected input stay below that limit.",
+            "evidence": [
+              {
+                "source": "cve_2026_29181",
+                "locator": "fragment:cve_2026_29181.4"
+              }
+            ]
+          },
+          "manual_question": "For the exact extraction and collection identified by extraction_path, do the effective admission and forwarding rules permit an untrusted sender to supply many baggage field-values, including collections whose individual values fit the published per-value limit? Assess accepted collections; a finite size limit alone does not answer this question."
+        },
+        {
+          "id": "extract_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "extract",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "GoDB names the baggage propagator and the CNA describes multiple header field-values. In v1.37.0 the only call to the package's multi-value extraction routine is in this value-receiver method, including indirect dispatch. This named method's completeness for exclusion is explicitly release-guarded.",
+            "evidence": [
+              {
+                "source": "go_2026_5506",
+                "locator": "fragment:go_2026_5506.7"
+              },
+              {
+                "source": "cve_2026_29181",
+                "locator": "fragment:cve_2026_29181.4"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.1"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.2"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "all": [
+              {
+                "condition": "extraction_path"
+              },
+              {
+                "condition": "accepted_header_collection"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "condition": "extract_reachable"
+              }
+            ],
+            "exclusion_coverage": {
+              "component": "otel",
+              "version": "v1.37.0",
+              "go_sum": "h1:9zhNfelUvx0KBfu/gb+ZgeAfAgtWrfHJZcAqFC228wQ=",
+              "entry_points": [
+                "extract"
+              ],
+              "support": {
+                "basis": "derived",
+                "rationale": "Only on this exact unmodified release: the production-source identifier index inventories all references to the internal implementation and the excerpts locate its calling operation. Other releases retain the published semantic scenario without a closed entry list.",
+                "evidence": [
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.5"
+                  },
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.7"
+                  },
+                  {
+                    "source": "release_excerpt_1",
+                    "locator": "fragment:release_excerpt_1.1"
+                  },
+                  {
+                    "source": "release_excerpt_1",
+                    "locator": "fragment:release_excerpt_1.2"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "Necessity for exclusion: the published route requires this module to extract a sender-supplied multi-value baggage collection, and the many-value input must remain admissible at that extraction. Both observations are tied to the same exchange, collection, and extraction; facts from different calls cannot be combined. Positive sufficiency: given an affected version and both observations jointly confirmed, the CNA establishes that extraction parses each field-value independently and aggregates members across values, allowing the stated CPU and allocation amplification. The accepted domain includes the published many-value case even when a per-value size check succeeds. No concrete payload or numerical amplification threshold is required. The catalog has no baggage extraction object, input-collection relation, or equivalent qualifier predicate; manual observations preserve these facts without inventing argument positions or receiver declarations. source_described preserves both documented resource costs without upgrading excessive allocations to demonstrated exhaustion. The added operation is a release-guarded implementation check; on any other release its absence is inconclusive. The manual premises still refer to the same actual processing and retain the original deployment and input constraints.",
+        "evidence": [
+          {
+            "source": "cve_2026_29181",
+            "locator": "fragment:cve_2026_29181.4"
+          },
+          {
+            "source": "go_2026_5506",
+            "locator": "fragment:go_2026_5506.4"
+          },
+          {
+            "source": "go_2026_5506",
+            "locator": "fragment:go_2026_5506.7"
+          }
+        ]
+      },
+      "manual_question": "Inspect baggage extraction on incoming exchanges, including dependency paths. The Go record names propagation.Baggage.Extract and baggage.New and Parse as leads; does the selected path preserve the sender's multiple baggage field-values through to extraction?",
+      "known_gaps": []
+    }
+  ]
+}

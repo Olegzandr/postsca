@@ -1,0 +1,33 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "properties": [
+      {
+        "name": "postsca:fixture:kind",
+        "value": "synthetic"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "test:mod",
+      "name": "example.org/joint-device",
+      "version": "v1.0.0",
+      "purl": "pkg:golang/example.org/joint-device@v1.0.0"
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "id": "CVE-2099-0042",
+      "description": "Synthetic finding for the offline receiver-identity control.",
+      "affects": [
+        {
+          "ref": "test:mod"
+        }
+      ]
+    }
+  ]
+}

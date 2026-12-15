@@ -1,0 +1,51 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "coalescing_copy_cost": {
+      "status": "passed",
+      "reason": "For the declared local effect, the advisory supplies the essential link: extending existing TextNode.Data reallocates and copies the accumulated string on every token. Observed repeated coalescing in the broader branch or either named branch therefore makes repeated copying possible in an affected version. Two appends need not establish excessive CPU use, exhaustion or service impact, none of which is the declared effect. The automated positive verdict for source_described remains UNKNOWN.",
+      "evidence": [
+        {
+          "source": "go_2026_6860",
+          "locator": "fragment:go_2026_6860.4"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.2"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.3"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "94b2fabefe3317c8e0a47c920a18db04306f69f0bbf8e233c4d63af8aa4724af",
+  "report_sha256": "9b52ea264bab5f3e88995bdb6bb80f7c4c4e193df208dab29ae34b1fe1d5455f",
+  "manifest_sha256": "8b950ceec83008e77144bafb26d6c1c3f2acc4c01c1fd0ca4b8253b6be519305",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "coalescing_copy_cost",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 40
+  },
+  "profile_id": "cve-2026-78661:go:golang.org/x/net",
+  "revision": 4,
+  "profile_path": "revisions/1d5074cf1cb498fda7165836c61eb472b0de48891acc0034751df060ed77bd34/4.json",
+  "decision_path": "revisions/1d5074cf1cb498fda7165836c61eb472b0de48891acc0034751df060ed77bd34/4.decision"
+}

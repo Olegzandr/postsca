@@ -1,0 +1,66 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "collector_configuration_logging": {
+      "status": "passed",
+      "reason": "Assuming an affected SDK, creation_reachable supplies the constructor path, info_logging_enabled supplies effective recording, and associated_exporter_configuration supplies the same provider's recursive configuration serialization. The CNA explicitly states possible endpoint, Insecure-flag or complete-URL recording for the respective alternatives. The effect describes availability in logs and potential topology knowledge for their readers, not completed reading. No additional downstream outcome is required.",
+      "evidence": [
+        {
+          "source": "cve_2026_81870",
+          "locator": "fragment:cve_2026_81870.4"
+        },
+        {
+          "source": "upstream_2",
+          "locator": "fragment:upstream_2.2"
+        }
+      ]
+    },
+    "zipkin_credentials_to_log_reader": {
+      "status": "passed",
+      "reason": "For one affected-SDK candidate, creation_reachable and info_logging_enabled enable the published diagnostic; associated_zipkin_configuration supplies complete serialization of that provider's URL; zipkin_url_contains_secret supplies the recoverable credential; associated_logs_accessible supplies its reader. The CNA explicitly establishes possible credential recovery under these jointly bound premises. Neither actual recovery nor successful subsequent credential use is required.",
+      "evidence": [
+        {
+          "source": "cve_2026_81870",
+          "locator": "fragment:cve_2026_81870.4"
+        },
+        {
+          "source": "upstream_2",
+          "locator": "fragment:upstream_2.2"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "5e0a40537d9db92a6b5ca0fd49bc620035ca90de8f5dce5505b9987d440cbf80",
+  "report_sha256": "4569c8f0da2acdeb64c0f9c5cc4b20c1838fba0e20e33bae42c0b2f6e7401672",
+  "manifest_sha256": "f64684e667c481d900a8bc6f67525525a77878db30412fd7d29ce9f34aeb7747",
+  "recommendation": "eligible_complete",
+  "scenarios": [
+    {
+      "scenario_id": "collector_configuration_logging",
+      "status": "passed",
+      "blocking_check_ids": []
+    },
+    {
+      "scenario_id": "zipkin_credentials_to_log_reader",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "passed",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 41
+  },
+  "profile_id": "cve-2026-81870:go:go.opentelemetry.io/otel/sdk",
+  "revision": 1,
+  "profile_path": "revisions/28ee51e55174e74dd5235bc10fefb2327ad914c3be9f09f5c2fb32f6745cb933/1.json",
+  "decision_path": "revisions/28ee51e55174e74dd5235bc10fefb2327ad914c3be9f09f5c2fb32f6745cb933/1.decision"
+}

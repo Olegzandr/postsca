@@ -1,0 +1,645 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.11",
+  "schema_version": "0.4.11",
+  "catalog_version": "0.3.10",
+  "profile_id": "cve-2026-78660:go:golang.org/x/net",
+  "revision": 3,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "CVE-2026-78660",
+    "aliases": [
+      "GO-2026-6610"
+    ]
+  },
+  "components": [
+    {
+      "id": "x_net",
+      "ecosystem": "Go",
+      "name": "golang.org/x/net",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.60.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.60.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go advisory identifies golang.org/x/net and records introduced:0 through fixed:0.60.0. The introduction sentinel supplies no lower bound.",
+          "evidence": [
+            {
+              "source": "go_2026_6610",
+              "locator": "fragment:go_2026_6610.5"
+            },
+            {
+              "source": "go_2026_6610",
+              "locator": "fragment:go_2026_6610.6"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "cve_2026_78660",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-78660",
+      "title": "CVE-2026-78660",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_2026_6610",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-6610.json",
+      "title": "GO-2026-6610",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_2",
+      "kind": "fix",
+      "url": "https://go.dev/cl/836385",
+      "title": "http2: delete malformed framing-related headers",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "fix_upstream_2",
+      "kind": "fix",
+      "url": "https://github.com/golang/net/commit/28247830e9fb37184c6be718f483a0c7d0949022",
+      "title": "HTTP/2 transport fix fragments",
+      "retrieved_on": "2026-11-23",
+      "revision": "28247830e9fb37184c6be718f483a0c7d0949022"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "Acceptance of malformed framing-related response headers by the affected HTTP/2 transport, and the separately conditioned downstream response-smuggling consequence.",
+    "component_refs": [
+      "x_net"
+    ],
+    "support": {
+      "basis": "stated",
+      "rationale": "The advisory describes acceptance and possible forwarding of malformed response headers, followed by conditional response smuggling, and identifies this module's http2 package.",
+      "evidence": [
+        {
+          "source": "go_2026_6610",
+          "locator": "fragment:go_2026_6610.4"
+        },
+        {
+          "source": "go_2026_6610",
+          "locator": "fragment:go_2026_6610.7"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The supplied fragments do not enumerate all malformed header forms or establish a complete public-entry-point inventory across affected releases. Symbol metadata provides inspection leads, not an exhaustive mandatory call set.",
+      "The fix fragments identify the production file and change subject but do not supply the implementation diff or regression assertions needed to encode a more precise header-validation contract.",
+      "Both effects use source_described because catalog 0.3.5 has no named effect for this header acceptance or response smuggling. Automated positive verdicts remain UNKNOWN."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "malformed_response_header_acceptance",
+      "title": "HTTP/2 transport accepts malformed framing-related response headers",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "The affected HTTP/2 transport accepts malformed framing-related headers in responses, making those headers available for forwarding by a reverse proxy. This acceptance is the earliest documented component-boundary behavior; it does not itself establish downstream response smuggling.",
+        "support": {
+          "basis": "stated",
+          "rationale": "The advisory title states acceptance; its details explain that lax handling allows forwarding. The merged fix is titled 'http2: delete malformed framing-related headers'.",
+          "evidence": [
+            {
+              "source": "go_2026_6610",
+              "locator": "fragment:go_2026_6610.3"
+            },
+            {
+              "source": "go_2026_6610",
+              "locator": "fragment:go_2026_6610.4"
+            },
+            {
+              "source": "upstream_2",
+              "locator": "fragment:upstream_2.3"
+            },
+            {
+              "source": "upstream_2",
+              "locator": "fragment:upstream_2.4"
+            }
+          ]
+        }
+      },
+      "component_refs": [
+        "x_net"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build and its complete dependency package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected process or observation scope."
+        },
+        {
+          "id": "http_exchange",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.http.exchange",
+            "context": "runtime"
+          },
+          "description": "One transaction or stream on a specific HTTP connection, including its peer, handler and message. All observations on a binding refer to that transaction."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "http2_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/net/http2"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The advisory assigns the affected transport behavior to this exact import path, and the primary fix identifies http2/transport.go. This module's documented branch requires that package in the selected build.",
+            "evidence": [
+              {
+                "source": "go_2026_6610",
+                "locator": "fragment:go_2026_6610.7"
+              },
+              {
+                "source": "fix_upstream_2",
+                "locator": "fragment:fix_upstream_2.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "malformed_response_processing_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_exchange",
+            "property": "web.http.version",
+            "operator": "eq",
+            "expected": {
+              "literal": "http2"
+            }
+          },
+          "manual_question": "For http_exchange within runtime, what evidence establishes whether http.version equals \"http2\"? Inspect this fact: Negotiated major version of this observed HTTP connection or transaction.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The affected HTTP/2 implementation processes a response containing malformed framing-related headers. Negotiated major version of this observed HTTP connection or transaction. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_6610",
+                "locator": "fragment:go_2026_6610.3"
+              },
+              {
+                "source": "go_2026_6610",
+                "locator": "fragment:go_2026_6610.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "malformed_response_processing_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_exchange",
+            "property": "web.http.input_form",
+            "operator": "eq",
+            "expected": {
+              "literal": "response"
+            }
+          },
+          "manual_question": "For http_exchange within runtime, what evidence establishes whether http.input_form equals \"response\"? Inspect this fact: Kind of data consumed by this HTTP/2 decoding observation.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The affected HTTP/2 implementation processes a response containing malformed framing-related headers. Kind of data consumed by this HTTP/2 decoding observation. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_6610",
+                "locator": "fragment:go_2026_6610.3"
+              },
+              {
+                "source": "go_2026_6610",
+                "locator": "fragment:go_2026_6610.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "malformed_response_processing_3",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_exchange",
+            "property": "web.http.response_framing_valid",
+            "operator": "eq",
+            "expected": {
+              "literal": false
+            }
+          },
+          "manual_question": "For http_exchange within runtime, what evidence establishes whether http.response_framing_valid equals false? Inspect this fact: Whether framing-related fields of the observed response conform to the applicable HTTP field requirements.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The affected HTTP/2 implementation processes a response containing malformed framing-related headers. Whether framing-related fields of the observed response conform to the applicable HTTP field requirements. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_6610",
+                "locator": "fragment:go_2026_6610.3"
+              },
+              {
+                "source": "go_2026_6610",
+                "locator": "fragment:go_2026_6610.4"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "http2_package"
+          },
+          {
+            "all": [
+              {
+                "condition": "malformed_response_processing_1"
+              },
+              {
+                "condition": "malformed_response_processing_2"
+              },
+              {
+                "condition": "malformed_response_processing_3"
+              }
+            ]
+          }
+        ]
+      },
+      "manual_question": "Which application response paths use golang.org/x/net/http2? Inspect the advisory's Transport.NewClientConn, Transport.RoundTrip and Transport.RoundTripOpt names as leads, including indirect callers; these names are not an exhaustive required API list.",
+      "support": {
+        "basis": "stated",
+        "rationale": "The published description establishes the transport's lax handling independently of whether a reverse proxy or insufficiently strict HTTP/1 client is present.",
+        "evidence": [
+          {
+            "source": "go_2026_6610",
+            "locator": "fragment:go_2026_6610.4"
+          },
+          {
+            "source": "go_2026_6610",
+            "locator": "fragment:go_2026_6610.7"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The supplied sources do not define the full accepted malformed-header class.",
+        "Package presence alone establishes scope, not execution or acceptance. No particular public call is asserted as mandatory.",
+        "The supplied regression fragment contains only a test name and hunk location, not assertions; no exact returned value or rejection behavior is inferred from it.",
+        "Reverse-proxy forwarding and insufficient HTTP/1 client strictness are conditions of the separate downstream scenario, not necessary conditions of transport acceptance."
+      ]
+    },
+    {
+      "id": "downstream_response_smuggling",
+      "title": "Reverse-proxy forwarding permits conditional HTTP/1 response smuggling",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "When a reverse proxy forwards HTTP/2 responses containing malformed framing-related headers to an HTTP/1 client that does not behave strictly enough, response smuggling can result.",
+        "support": {
+          "basis": "stated",
+          "rationale": "Both advisory records explicitly describe this conditional downstream consequence.",
+          "evidence": [
+            {
+              "source": "go_2026_6610",
+              "locator": "fragment:go_2026_6610.4"
+            },
+            {
+              "source": "cve_2026_78660",
+              "locator": "fragment:cve_2026_78660.4"
+            }
+          ]
+        }
+      },
+      "component_refs": [
+        "x_net"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build and its complete dependency package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected process or observation scope."
+        },
+        {
+          "id": "http_exchange",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.http.exchange",
+            "context": "runtime"
+          },
+          "description": "One transaction or stream on a specific HTTP connection, including its peer, handler and message. All observations on a binding refer to that transaction."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "http2_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/net/http2"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "This module's documented response-processing behavior resides in the http2 package identified by the advisory and primary fix.",
+            "evidence": [
+              {
+                "source": "go_2026_6610",
+                "locator": "fragment:go_2026_6610.7"
+              },
+              {
+                "source": "fix_upstream_2",
+                "locator": "fragment:fix_upstream_2.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "proxy_forwarding_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_exchange",
+            "property": "web.http.version",
+            "operator": "eq",
+            "expected": {
+              "literal": "http2"
+            }
+          },
+          "manual_question": "For http_exchange within runtime, what evidence establishes whether http.version equals \"http2\"? Inspect this fact: Negotiated major version of this observed HTTP connection or transaction.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The reverse proxy receives this response from the affected HTTP/2 implementation and forwards it over HTTP/1 with its malformed framing still present. Negotiated major version of this observed HTTP connection or transaction. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_6610",
+                "locator": "fragment:go_2026_6610.4"
+              },
+              {
+                "source": "go_2026_6610",
+                "locator": "fragment:go_2026_6610.3"
+              }
+            ]
+          }
+        },
+        {
+          "id": "proxy_forwarding_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_exchange",
+            "property": "web.http.input_form",
+            "operator": "eq",
+            "expected": {
+              "literal": "response"
+            }
+          },
+          "manual_question": "For http_exchange within runtime, what evidence establishes whether http.input_form equals \"response\"? Inspect this fact: Kind of data consumed by this HTTP/2 decoding observation.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The reverse proxy receives this response from the affected HTTP/2 implementation and forwards it over HTTP/1 with its malformed framing still present. Kind of data consumed by this HTTP/2 decoding observation. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_6610",
+                "locator": "fragment:go_2026_6610.4"
+              },
+              {
+                "source": "go_2026_6610",
+                "locator": "fragment:go_2026_6610.3"
+              }
+            ]
+          }
+        },
+        {
+          "id": "proxy_forwarding_3",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_exchange",
+            "property": "web.http.response_framing_valid",
+            "operator": "eq",
+            "expected": {
+              "literal": false
+            }
+          },
+          "manual_question": "For http_exchange within runtime, what evidence establishes whether http.response_framing_valid equals false? Inspect this fact: Whether framing-related fields of the observed response conform to the applicable HTTP field requirements.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The reverse proxy receives this response from the affected HTTP/2 implementation and forwards it over HTTP/1 with its malformed framing still present. Whether framing-related fields of the observed response conform to the applicable HTTP field requirements. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_6610",
+                "locator": "fragment:go_2026_6610.4"
+              },
+              {
+                "source": "go_2026_6610",
+                "locator": "fragment:go_2026_6610.3"
+              }
+            ]
+          }
+        },
+        {
+          "id": "proxy_forwarding_4",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_exchange",
+            "property": "web.http.endpoint_role",
+            "operator": "eq",
+            "expected": {
+              "literal": "reverse_proxy"
+            }
+          },
+          "manual_question": "For http_exchange within runtime, what evidence establishes whether http.endpoint_role equals \"reverse_proxy\"? Inspect this fact: Role actually exercised by the affected Go endpoint on this exchange or connection.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The reverse proxy receives this response from the affected HTTP/2 implementation and forwards it over HTTP/1 with its malformed framing still present. Role actually exercised by the affected Go endpoint on this exchange or connection. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_6610",
+                "locator": "fragment:go_2026_6610.4"
+              },
+              {
+                "source": "go_2026_6610",
+                "locator": "fragment:go_2026_6610.3"
+              }
+            ]
+          }
+        },
+        {
+          "id": "proxy_forwarding_5",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_exchange",
+            "property": "web.http.forwarded_protocol",
+            "operator": "eq",
+            "expected": {
+              "literal": "http1"
+            }
+          },
+          "manual_question": "For http_exchange within runtime, what evidence establishes whether http.forwarded_protocol equals \"http1\"? Inspect this fact: Protocol of the downstream hop receiving this response from the same proxy.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The reverse proxy receives this response from the affected HTTP/2 implementation and forwards it over HTTP/1 with its malformed framing still present. Protocol of the downstream hop receiving this response from the same proxy. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_6610",
+                "locator": "fragment:go_2026_6610.4"
+              },
+              {
+                "source": "go_2026_6610",
+                "locator": "fragment:go_2026_6610.3"
+              }
+            ]
+          }
+        },
+        {
+          "id": "insufficient_client_strictness",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_exchange",
+            "property": "web.http.downstream_rejects_malformed_framing",
+            "operator": "eq",
+            "expected": {
+              "literal": false
+            }
+          },
+          "manual_question": "For http_exchange within runtime, what evidence establishes whether http.downstream_rejects_malformed_framing equals false? Inspect this fact: Whether the receiving HTTP/1 client rejects this forwarded response on malformed framing fields.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The HTTP/1 client receiving those forwarded responses does not behave strictly enough when handling their malformed framing-related headers. Whether the receiving HTTP/1 client rejects this forwarded response on malformed framing fields. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_6610",
+                "locator": "fragment:go_2026_6610.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "downstream_observed_fields",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_exchange",
+            "property": "web.http.forwarded_framing_valid",
+            "operator": "eq",
+            "expected": {
+              "literal": false
+            }
+          },
+          "manual_question": "On this exchange are the framing-related response fields still malformed on receipt by the downstream client?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The published downstream consequence concerns the response fields as received by the downstream consumer; proxy transformations can change those fields.",
+            "evidence": [
+              {
+                "source": "go_2026_6610",
+                "locator": "fragment:go_2026_6610.4"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "all": [
+              {
+                "condition": "http2_package"
+              },
+              {
+                "all": [
+                  {
+                    "condition": "proxy_forwarding_1"
+                  },
+                  {
+                    "condition": "proxy_forwarding_2"
+                  },
+                  {
+                    "condition": "proxy_forwarding_3"
+                  },
+                  {
+                    "condition": "proxy_forwarding_4"
+                  },
+                  {
+                    "condition": "proxy_forwarding_5"
+                  }
+                ]
+              },
+              {
+                "condition": "insufficient_client_strictness"
+              }
+            ]
+          },
+          {
+            "condition": "downstream_observed_fields"
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The description relates forwarding and client strictness to the same responses and receiving client. These prerequisites are conjunctive for the published downstream branch.",
+        "evidence": [
+          {
+            "source": "go_2026_6610",
+            "locator": "fragment:go_2026_6610.4"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The source states that response smuggling can result; it does not establish that these necessary conditions are jointly sufficient in a selected deployment.",
+        "The supplied fragments do not define exact HTTP/1 parser behavior or header forms sufficient for response smuggling. Manual assessment must preserve the relationship between the forwarded responses and their receiving client.",
+        "No exhaustive public API inventory, release checksum or build-selected forwarding inventory is supplied. Exclusion therefore does not depend on enumerating calls.",
+        "The recorded fixed release bounds this library behavior; it does not establish that every application proxy configuration or HTTP/1 client parsing defect is remedied.",
+        "The two protocol hops and framing evidence must belong to the same observed proxy transaction. For a positive conclusion, establish that processing preserved the malformed framing through forwarding to that client."
+      ]
+    }
+  ]
+}

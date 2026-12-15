@@ -1,0 +1,458 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.13",
+  "schema_version": "0.4.13",
+  "catalog_version": "0.3.12",
+  "profile_id": "cve-2026-56851:go:golang.org/x/text",
+  "revision": 3,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "CVE-2026-56851",
+    "aliases": [
+      "GO-2026-6629"
+    ]
+  },
+  "components": [
+    {
+      "id": "text",
+      "ecosystem": "Go",
+      "name": "golang.org/x/text",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.41.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.41.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go advisory identifies this module and records an unbounded initial affected interval ending exclusively at the fixed release 0.41.0. Introduced 0 is the sentinel, not a release.",
+          "evidence": [
+            {
+              "source": "go_2026_6629",
+              "locator": "fragment:go_2026_6629.5"
+            },
+            {
+              "source": "go_2026_6629",
+              "locator": "fragment:go_2026_6629.6"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "cve_2026_56851",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-56851",
+      "title": "CVE-2026-56851",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_2026_6629",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-6629.json",
+      "title": "GO-2026-6629",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://go.dev/cl/793360",
+      "title": "secure/precis: fix short destination buffer handling in Nickname profile",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/golang/text/commit/02aa981a75cb366b39e71729b935c15a7b4e146a",
+      "title": "golang/text fix commit 02aa981a75cb366b39e71729b935c15a7b4e146a",
+      "retrieved_on": "2026-11-23",
+      "revision": "02aa981a75cb366b39e71729b935c15a7b4e146a"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "Covers the published Nickname-profile transformation panic in golang.org/x/text/secure/precis across the advisory's affected module range.",
+    "component_refs": [
+      "text"
+    ],
+    "support": {
+      "basis": "stated",
+      "rationale": "Both advisory descriptions identify the same short-destination-buffer panic; the upstream change identifies the corresponding Nickname-profile fix.",
+      "evidence": [
+        {
+          "source": "cve_2026_56851",
+          "locator": "fragment:cve_2026_56851.4"
+        },
+        {
+          "source": "go_2026_6629",
+          "locator": "fragment:go_2026_6629.4"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.3"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The supplied fragments do not establish a complete public-entry-point inventory across affected releases. Symbol metadata is an inspection lead, not an exhaustive mandatory-call formula."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "nickname_short_destination_panic",
+      "title": "Possible bounds panic in the Nickname additional-mapping write",
+      "effect": "panic_or_crash",
+      "component_refs": [
+        "text"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build and its complete package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "The application execution under assessment."
+        },
+        {
+          "id": "mapping",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "text",
+            "package": "golang.org/x/text/secure/precis",
+            "names": [
+              "(*nickAdditionalMapping).Transform"
+            ]
+          },
+          "description": "The receiver and transform method in the published correction. Other entry paths remain covered by the runtime branch."
+        },
+        {
+          "id": "runtime_input",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.text.input",
+            "context": "runtime"
+          },
+          "description": "One Nickname transformation at the selected additional-mapping step, including destination capacity available on entry and space required by that step."
+        },
+        {
+          "id": "mapping_input",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.text.input",
+            "context": "mapping"
+          },
+          "description": "One Nickname transformation at the selected additional-mapping step, including destination capacity available on entry and space required by that step."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "precis_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/text/secure/precis"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The advisory locates the affected behavior in secure/precis, and the primary fix locates the Nickname implementation in that package. The documented branch therefore requires this package in the selected build, including through dependencies.",
+            "evidence": [
+              {
+                "source": "go_2026_6629",
+                "locator": "fragment:go_2026_6629.7"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.3"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.5"
+              }
+            ]
+          }
+        },
+        {
+          "id": "mapping_call",
+          "kind": "operation",
+          "parameters": {
+            "subject": "mapping",
+            "state": "present"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The Go database lists the additional mapping transformer and the exact fix hunk identifies its pointer receiver. A call supplies a named analysis lead. It is not mandatory across all release paths.",
+            "evidence": [
+              {
+                "source": "go_2026_6629",
+                "locator": "fragment:go_2026_6629.7"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.8"
+              }
+            ]
+          }
+        },
+        {
+          "id": "runtime_input_nickname",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "runtime_input",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "transform_nickname"
+            }
+          },
+          "manual_question": "Does this same object actually undergo the PRECIS Nickname transformation?",
+          "support": {
+            "basis": "stated",
+            "rationale": "The published panic occurs in the Nickname transformation; a generic PRECIS transform is not sufficient.",
+            "evidence": [
+              {
+                "source": "go_2026_6629",
+                "locator": "fragment:go_2026_6629.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "runtime_input_short_destination",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "runtime_input",
+            "property": "web.text.destination_capacity_relative_to_output",
+            "operator": "eq",
+            "expected": {
+              "literal": "short"
+            }
+          },
+          "manual_question": "Is the destination passed to this particular transformation too short for its output?",
+          "support": {
+            "basis": "stated",
+            "rationale": "The advisory identifies a short destination for this transformation. This condition is at transform granularity.",
+            "evidence": [
+              {
+                "source": "go_2026_6629",
+                "locator": "fragment:go_2026_6629.4"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.2"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.3"
+              }
+            ]
+          }
+        },
+        {
+          "id": "mapping_input_nickname",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "mapping_input",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "transform_nickname"
+            }
+          },
+          "manual_question": "Does this same object actually undergo the PRECIS Nickname transformation?",
+          "support": {
+            "basis": "stated",
+            "rationale": "The published panic occurs in the Nickname transformation; a generic PRECIS transform is not sufficient.",
+            "evidence": [
+              {
+                "source": "go_2026_6629",
+                "locator": "fragment:go_2026_6629.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "mapping_input_short_destination",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "mapping_input",
+            "property": "web.text.destination_capacity_relative_to_output",
+            "operator": "eq",
+            "expected": {
+              "literal": "short"
+            }
+          },
+          "manual_question": "Is the destination passed to this particular transformation too short for its output?",
+          "support": {
+            "basis": "stated",
+            "rationale": "The advisory identifies a short destination for this transformation. This condition is at transform granularity.",
+            "evidence": [
+              {
+                "source": "go_2026_6629",
+                "locator": "fragment:go_2026_6629.4"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.2"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.3"
+              }
+            ]
+          }
+        },
+        {
+          "id": "mapping_input_emission_exceeds_remainder",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "mapping_input",
+            "property": "web.text.nickname_step_destination_fit",
+            "operator": "eq",
+            "expected": {
+              "literal": "short"
+            }
+          },
+          "manual_question": "At the additional-mapping step of this Nickname transformation, does remaining space cover the whole output required by this step, including any separate stores?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The upstream fix describes a single capacity requirement before additional mapping. It applies to the combined space required by the step, independently of whether the implementation performs one or several writes.",
+            "evidence": [
+              {
+                "source": "go_2026_6629",
+                "locator": "fragment:go_2026_6629.4"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.15"
+              }
+            ]
+          }
+        },
+        {
+          "id": "runtime_input_emission_exceeds_remainder",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "runtime_input",
+            "property": "web.text.nickname_step_destination_fit",
+            "operator": "eq",
+            "expected": {
+              "literal": "short"
+            }
+          },
+          "manual_question": "At the additional-mapping step of this Nickname transformation, does remaining space cover the whole output required by this step, including any separate stores?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The upstream fix describes a single capacity requirement before additional mapping. It applies to the combined space required by the step, independently of whether the implementation performs one or several writes.",
+            "evidence": [
+              {
+                "source": "go_2026_6629",
+                "locator": "fragment:go_2026_6629.4"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.15"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "precis_in_build"
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "condition": "mapping_call"
+                  },
+                  {
+                    "condition": "mapping_input_nickname"
+                  },
+                  {
+                    "condition": "mapping_input_short_destination"
+                  },
+                  {
+                    "condition": "mapping_input_emission_exceeds_remainder"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "runtime_input_nickname"
+                  },
+                  {
+                    "condition": "runtime_input_short_destination"
+                  },
+                  {
+                    "condition": "runtime_input_emission_exceeds_remainder"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "manual_question": "Does the available observation identify the selected write as the Nickname additional-mapping group in the correction, and does it compare the entire group with the space remaining there?",
+      "support": {
+        "basis": "derived",
+        "rationale": "GO-2026-6629 reports a possible slice-bounds panic in the Nickname transform. In the upstream correction, the pertinent operation is the additional-mapping write of an interior separator and the following rune as one output group. Applying the capacity comparison to that complete group explains the connection to the advisory. The formula records necessary observations across entry paths. In particular, a true shortage on a different emission of the same input cannot justify the positive verdict.",
+        "evidence": [
+          {
+            "source": "go_2026_6629",
+            "locator": "fragment:go_2026_6629.4"
+          },
+          {
+            "source": "cve_2026_56851",
+            "locator": "fragment:cve_2026_56851.4"
+          },
+          {
+            "source": "go_2026_6629",
+            "locator": "fragment:go_2026_6629.7"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.15"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The selected observation compares the capacity at entry to the additional-mapping step with that step's space requirement. The number of individual writes is immaterial. An unrelated shortage or a normal error return is not evidence of the selected step.",
+        "Absence of the package can exclude this component path in a complete build graph. An adequate destination at one observed write is not proof for the other writes or for other applicable transformations. The claimed effect ends at the component panic."
+      ]
+    }
+  ]
+}

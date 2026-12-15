@@ -1,0 +1,236 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.0",
+  "schema_version": "0.4.0",
+  "catalog_version": "0.3.0",
+  "profile_id": "synthetic:http-joint:label:two-feasible",
+  "revision": 1,
+  "updated_on": "2026-11-21",
+  "vulnerability": {
+    "id": "CVE-2099-0712",
+    "aliases": []
+  },
+  "components": [
+    {
+      "id": "mod",
+      "ecosystem": "Go",
+      "name": "example.org/http-joint-api",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "lower": {
+              "value": "v1.0.0",
+              "inclusive": true
+            },
+            "upper": {
+              "value": "v1.0.0",
+              "inclusive": true
+            }
+          }
+        ],
+        "fixed_releases": [],
+        "support": {
+          "basis": "stated",
+          "rationale": "Synthetic ordinary-API acceptance case specified by this fixture.",
+          "evidence": [
+            {
+              "source": "fixture",
+              "locator": "tests/fixtures/http-joint/expectations.json"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "fixture",
+      "kind": "test",
+      "url": "urn:postsca:test:http-joint",
+      "title": "Ordinary HTTP joint condition controls",
+      "retrieved_on": "2026-11-19"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "component_refs": [
+      "mod"
+    ],
+    "description": "Selected call in one synthetic executable.",
+    "support": {
+      "basis": "stated",
+      "rationale": "Synthetic ordinary-API acceptance case specified by this fixture.",
+      "evidence": [
+        {
+          "source": "fixture",
+          "locator": "tests/fixtures/http-joint/expectations.json"
+        }
+      ]
+    },
+    "known_gaps": [
+      "Only the profiled call and the selected build are in scope."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "http_joint",
+      "title": "One HTTP input, selected call and argument",
+      "effect": "excessive_cpu_consumption",
+      "component_refs": [
+        "mod"
+      ],
+      "bindings": [
+        {
+          "id": "target",
+          "kind": "operation",
+          "description": "API selected by the profile.",
+          "selector": {
+            "kind": "symbol",
+            "component": "mod",
+            "package": "example.org/http-joint-api",
+            "names": [
+              "Label"
+            ]
+          }
+        },
+        {
+          "id": "input",
+          "kind": "value",
+          "selector": {
+            "kind": "argument",
+            "of": "target",
+            "index": 0
+          },
+          "description": "Profile-selected argument."
+        },
+        {
+          "id": "actor",
+          "kind": "principal",
+          "description": "Admitted client in http-admitted-body/1.",
+          "selector": {
+            "kind": "role",
+            "role": "actor.untrusted"
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "id": "reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "target",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "Synthetic ordinary-API acceptance case specified by this fixture.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/http-joint/expectations.json"
+              }
+            ]
+          }
+        },
+        {
+          "id": "controlled",
+          "kind": "data_control",
+          "support": {
+            "basis": "stated",
+            "rationale": "Synthetic ordinary-API acceptance case specified by this fixture.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/http-joint/expectations.json"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "input",
+            "actor": "actor",
+            "extent": "choose",
+            "at": "target"
+          }
+        },
+        {
+          "id": "shape",
+          "kind": "data_property",
+          "parameters": {
+            "subject": "input",
+            "feature": "value.string",
+            "operator": "matches_class",
+            "expected": {
+              "literal": "json.array_of_strings"
+            },
+            "at": "target",
+            "interpretation": "feasible"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "Synthetic ordinary-API acceptance case specified by this fixture.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/http-joint/expectations.json"
+              }
+            ]
+          }
+        },
+        {
+          "id": "same_value_shape",
+          "kind": "data_property",
+          "parameters": {
+            "subject": "input",
+            "feature": "value.string",
+            "operator": "matches_class",
+            "expected": {
+              "literal": "json.array_of_strings"
+            },
+            "at": "target",
+            "interpretation": "feasible"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "Synthetic ordinary-API acceptance case specified by this fixture.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/http-joint/expectations.json"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "reachable"
+          },
+          {
+            "condition": "controlled"
+          },
+          {
+            "condition": "shape"
+          },
+          {
+            "condition": "same_value_shape"
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "Synthetic ordinary-API acceptance case specified by this fixture.",
+        "evidence": [
+          {
+            "source": "fixture",
+            "locator": "tests/fixtures/http-joint/expectations.json"
+          }
+        ]
+      },
+      "known_gaps": [
+        "This synthetic profile makes no coverage claims about other scenarios."
+      ]
+    }
+  ]
+}

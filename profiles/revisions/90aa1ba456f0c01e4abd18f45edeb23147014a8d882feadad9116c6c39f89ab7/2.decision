@@ -1,0 +1,51 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "unicode_string_truncation": {
+      "status": "passed",
+      "reason": "Assuming an affected version, execution of this constructor with the same input exceeding its 16-bit byte-size capacity supports the possibility of returning a truncated string rather than an error: the advisory states this link directly. A precise size calculation or downstream harm is unnecessary for this qualitative component-boundary claim. This evidence review does not change the source_described automated positive verdict from UNKNOWN.",
+      "evidence": [
+        {
+          "source": "cve_2026_39824",
+          "locator": "fragment:cve_2026_39824.4"
+        },
+        {
+          "source": "go_2026_5024",
+          "locator": "fragment:go_2026_5024.4"
+        },
+        {
+          "source": "go_2026_5024",
+          "locator": "fragment:go_2026_5024.7"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "db0ca9fe8c5e2e6af5fcb446b0aa9400aefdf77456736181e953942c3f042402",
+  "report_sha256": "93437ccb48c6802935fdce05890e615db99f48b43d81a72254b9cc901df6ca8b",
+  "manifest_sha256": "93b4540de409d6f852bf26c19cf62668c7751a9daedfc24f675b3a84990d1813",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "unicode_string_truncation",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 24
+  },
+  "profile_id": "cve-2026-39824:go:golang.org/x/sys",
+  "revision": 2,
+  "profile_path": "revisions/90aa1ba456f0c01e4abd18f45edeb23147014a8d882feadad9116c6c39f89ab7/2.json",
+  "decision_path": "revisions/90aa1ba456f0c01e4abd18f45edeb23147014a8d882feadad9116c6c39f89ab7/2.decision"
+}

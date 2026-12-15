@@ -1,0 +1,51 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "callback_state_authorization": {
+      "status": "passed",
+      "reason": "Assuming the recorded premises jointly hold, the advisory explicitly establishes possible authorization bypass when established-connection decisions trust retained callback keys or derived information. Both identity alternatives have that published link. The additional same-decision predicates establish absent identity binding and a possible unauthorized grant. No further proof of guaranteed triggering is required. The regression assertions alone would establish only key correspondence, but the advisory supports the application consequence.",
+      "evidence": [
+        {
+          "source": "upstream_3",
+          "locator": "fragment:upstream_3.2"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.2"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.7"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "7c2daa31d04329a27916b7d80579ae20dec82f87897696457e74c29ddf90c2eb",
+  "report_sha256": "a03901244986d606767f874ee93f4cad1329dcd9747ef33b51ee33878ad22628",
+  "manifest_sha256": "12c028a7327b11dbfa13bc98faf890558e193d8e22106c49fbcdd72f893f7f50",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "callback_state_authorization",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 39
+  },
+  "profile_id": "cve-2024-45337:go:golang.org/x/crypto",
+  "revision": 4,
+  "profile_path": "revisions/898dae2aa8fbbae633e762113604349e83647b48bae6af1ab404983d9cacdf2a/4.json",
+  "decision_path": "revisions/898dae2aa8fbbae633e762113604349e83647b48bae6af1ab404983d9cacdf2a/4.decision"
+}

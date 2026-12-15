@@ -1,0 +1,416 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.25",
+  "schema_version": "0.4.25",
+  "catalog_version": "0.3.21",
+  "profile_id": "cve-2026-97032:go:golang.org/x/net",
+  "revision": 3,
+  "updated_on": "2026-12-10",
+  "vulnerability": {
+    "id": "CVE-2026-97032",
+    "aliases": [
+      "GO-2026-6617"
+    ]
+  },
+  "components": [
+    {
+      "id": "x_net",
+      "ecosystem": "Go",
+      "name": "golang.org/x/net",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.60.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.60.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go advisory identifies golang.org/x/net and records an unbounded introduced sentinel of 0 with a fix in 0.60.0.",
+          "evidence": [
+            {
+              "source": "go_2026_6617",
+              "locator": "fragment:go_2026_6617.5"
+            },
+            {
+              "source": "go_2026_6617",
+              "locator": "fragment:go_2026_6617.6"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "cve_2026_97032",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-97032",
+      "title": "CVE-2026-97032",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_2026_6617",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-6617.json",
+      "title": "GO-2026-6617",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://go.dev/cl/847188",
+      "title": "upstream_1",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/golang/net/commit/18ece0ce30bc35fa81fe72028bf309bb3ff3f4a5",
+      "title": "fix_upstream_1",
+      "retrieved_on": "2026-11-23",
+      "revision": "18ece0ce30bc35fa81fe72028bf309bb3ff3f4a5"
+    }
+  ],
+  "coverage": {
+    "mode": "complete_for_component_scope",
+    "description": "The documented server-side concurrency scenario for the x/net module, including direct, wrapped and transitive server use.",
+    "component_refs": [
+      "x_net"
+    ],
+    "support": {
+      "basis": "derived",
+      "rationale": "GoDB describes one server encoder scenario and distinguishes the x/net package from the separately recorded standard library. The formula covers server use independently of entry point; the list of Go symbols is not used as a closed set.",
+      "evidence": [
+        {
+          "source": "go_2026_6617",
+          "locator": "fragment:go_2026_6617.4"
+        },
+        {
+          "source": "go_2026_6617",
+          "locator": "fragment:go_2026_6617.5"
+        },
+        {
+          "source": "go_2026_6617",
+          "locator": "fragment:go_2026_6617.7"
+        }
+      ]
+    },
+    "known_gaps": []
+  },
+  "scenarios": [
+    {
+      "id": "http2_encoder_race",
+      "title": "HTTP/2 server crashes during concurrent HPACK encoding and table-size modification",
+      "effect": "panic_or_crash",
+      "component_refs": [
+        "x_net"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected application's complete Go build package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected process or observation scope."
+        },
+        {
+          "id": "http_exchange",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.http.exchange",
+            "context": "runtime"
+          },
+          "description": "One transaction or stream on a specific HTTP connection, including its peer, handler and message. All observations on a binding refer to that transaction."
+        },
+        {
+          "id": "http_encoder",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.http.encoder",
+            "context": "runtime"
+          },
+          "description": "A particular header compression encoder belonging to one server connection."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "http2_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/net/http2"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The module-specific affected import and the primary fix in http2/server.go establish package membership as necessary for this module's documented server behavior. They do not establish that any particular public wrapper is mandatory.",
+            "evidence": [
+              {
+                "source": "go_2026_6617",
+                "locator": "fragment:go_2026_6617.7"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.1"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.3"
+              }
+            ]
+          }
+        },
+        {
+          "id": "server_use_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_exchange",
+            "property": "web.http.version",
+            "operator": "eq",
+            "expected": {
+              "literal": "http2"
+            }
+          },
+          "manual_question": "For http_exchange within runtime, what evidence establishes whether http.version equals \"http2\"? Inspect this fact: Negotiated major version of this observed HTTP connection or transaction.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The application uses the affected HTTP/2 server implementation to handle client requests and send responses. Negotiated major version of this observed HTTP connection or transaction. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_6617",
+                "locator": "fragment:go_2026_6617.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "server_use_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_exchange",
+            "property": "web.http.endpoint_role",
+            "operator": "eq",
+            "expected": {
+              "literal": "server"
+            }
+          },
+          "manual_question": "For http_exchange within runtime, what evidence establishes whether http.endpoint_role equals \"server\"? Inspect this fact: Role actually exercised by the affected Go endpoint on this exchange or connection.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The application uses the affected HTTP/2 server implementation to handle client requests and send responses. Role actually exercised by the affected Go endpoint on this exchange or connection. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_6617",
+                "locator": "fragment:go_2026_6617.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "concurrent_encoder_modification_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_encoder",
+            "property": "web.hpack.encode_frame",
+            "operator": "eq",
+            "expected": {
+              "literal": "response_headers"
+            }
+          },
+          "manual_question": "For http_encoder within runtime, what evidence establishes whether hpack.encode_frame equals \"response_headers\"? Inspect this fact: Kind of frame being encoded by the selected server encoder.",
+          "support": {
+            "basis": "stated",
+            "rationale": "Two goroutines access the same server HPACK encoder without synchronization: one encodes a response HEADERS frame while the other modifies its table size when handling a client SETTINGS frame containing SETTINGS_HEADER_TABLE_SIZE. Kind of frame being encoded by the selected server encoder. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_6617",
+                "locator": "fragment:go_2026_6617.4"
+              },
+              {
+                "source": "cve_2026_97032",
+                "locator": "fragment:cve_2026_97032.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "concurrent_encoder_modification_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_encoder",
+            "property": "web.hpack.concurrent_table_size_update",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "manual_question": "For http_encoder within runtime, what evidence establishes whether hpack.concurrent_table_size_update equals true? Inspect this fact: Whether a different goroutine updates this encoder's table size while the selected response is being encoded, without synchronization.",
+          "support": {
+            "basis": "stated",
+            "rationale": "Two goroutines access the same server HPACK encoder without synchronization: one encodes a response HEADERS frame while the other modifies its table size when handling a client SETTINGS frame containing SETTINGS_HEADER_TABLE_SIZE. Whether a different goroutine updates this encoder's table size while the selected response is being encoded, without synchronization. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_6617",
+                "locator": "fragment:go_2026_6617.4"
+              },
+              {
+                "source": "cve_2026_97032",
+                "locator": "fragment:cve_2026_97032.4"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "domain_property",
+          "id": "exchange_implementation",
+          "parameters": {
+            "subject": "http_exchange",
+            "property": "web.http.implementation_module",
+            "operator": "eq",
+            "expected": {
+              "literal": "golang.org/x/net"
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The Go database assigns this component finding to the x/net/http2 implementation. The required server role and protocol refer to the same exchange implemented by this module; the standard library is listed separately.",
+            "evidence": [
+              {
+                "source": "go_2026_6617",
+                "locator": "fragment:go_2026_6617.4"
+              },
+              {
+                "source": "go_2026_6617",
+                "locator": "fragment:go_2026_6617.5"
+              },
+              {
+                "source": "go_2026_6617",
+                "locator": "fragment:go_2026_6617.7"
+              }
+            ]
+          },
+          "manual_question": "Which Go module implements the server side of this HTTP/2 exchange?"
+        },
+        {
+          "id": "same_connection_encoder",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "http_encoder",
+            "fact": "This encoder belongs to the x/net/http2 server connection carrying the HTTP exchange bound by this scenario, and is the encoder used for that exchange."
+          },
+          "manual_question": "Can the selected encoder and the exchange be tied to the same x/net/http2 server connection?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The concurrent activity described by GoDB concerns the server's own encoder, not two unrelated HTTP connections. The catalog cannot nest an encoder within an exchange.",
+            "evidence": [
+              {
+                "source": "go_2026_6617",
+                "locator": "fragment:go_2026_6617.4"
+              },
+              {
+                "source": "go_2026_6617",
+                "locator": "fragment:go_2026_6617.7"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "all": [
+              {
+                "all": [
+                  {
+                    "condition": "http2_package"
+                  },
+                  {
+                    "all": [
+                      {
+                        "condition": "server_use_1"
+                      },
+                      {
+                        "condition": "server_use_2"
+                      }
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "condition": "concurrent_encoder_modification_1"
+                      },
+                      {
+                        "condition": "concurrent_encoder_modification_2"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "condition": "exchange_implementation"
+              }
+            ]
+          },
+          {
+            "condition": "same_connection_encoder"
+          }
+        ]
+      },
+      "manual_question": "Which application path enables the affected HTTP/2 server behavior? Inspect ConfigureServer and Server.ServeConn as published metadata leads, then inspect the actual connection's response-writing and settings-handling paths; these API names are not asserted to exhaust the routes.",
+      "support": {
+        "basis": "stated",
+        "rationale": "Both advisories report a server crash from the concurrent HPACK encoder modification, and the upstream change explicitly aims to prevent that crash. The reported failing boundary is the HTTP/2 server serving client requests and responses, not a documented erroneous return value from a specific API. No particular Go caller observing a panic is identified.",
+        "evidence": [
+          {
+            "source": "go_2026_6617",
+            "locator": "fragment:go_2026_6617.4"
+          },
+          {
+            "source": "cve_2026_97032",
+            "locator": "fragment:cve_2026_97032.4"
+          },
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.3"
+          },
+          {
+            "source": "go_2026_6617",
+            "locator": "fragment:go_2026_6617.7"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The fragments do not specify the precise failing interleaving or encoder state.",
+        "The sources report a server crash but do not identify a panic site, recovery boundary, particular Go caller observing the failure, or exact client-visible failure. The profile does not extend that claim to termination of an entire hosting process or service.",
+        "Package presence establishes only scope. Exclusion by package absence requires a complete graph for the selected build.",
+        "The supplied fix fragments identify implementation locations but contain no regression assertions or complete patch establishing a more detailed checkable post-fix contract."
+      ]
+    }
+  ]
+}

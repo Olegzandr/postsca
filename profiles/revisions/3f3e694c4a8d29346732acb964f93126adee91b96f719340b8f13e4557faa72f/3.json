@@ -1,0 +1,345 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.12",
+  "schema_version": "0.4.12",
+  "catalog_version": "0.3.11",
+  "profile_id": "cve-2023-39325:go:golang.org/x/net",
+  "revision": 3,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "CVE-2023-39325",
+    "aliases": [
+      "GHSA-4374-p667-p6c8",
+      "GO-2023-2102"
+    ]
+  },
+  "components": [
+    {
+      "id": "x_net",
+      "ecosystem": "Go",
+      "name": "golang.org/x/net",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.17.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.17.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go advisory identifies golang.org/x/net and records an unbounded introduced sentinel of 0 and a fixed boundary of 0.17.0.",
+          "evidence": [
+            {
+              "source": "go_2023_2102",
+              "locator": "fragment:go_2023_2102.5"
+            },
+            {
+              "source": "go_2023_2102",
+              "locator": "fragment:go_2023_2102.6"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "cve_2023_39325",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2023-39325",
+      "title": "HTTP/2 rapid reset can cause excessive work in net/http",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_2023_2102",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2023-2102.json",
+      "title": "GO-2023-2102: HTTP/2 rapid reset can cause excessive work in net/http",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://go.dev/cl/534215",
+      "title": "http2: limit maximum handler goroutines to MaxConcurrentStreams",
+      "retrieved_on": "2026-11-23"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "Covers the documented HTTP/2 server resource-consumption scenario in golang.org/x/net/http2 across the component's recorded affected range.",
+    "component_refs": [
+      "x_net"
+    ],
+    "support": {
+      "basis": "stated",
+      "rationale": "The advisory describes rapid request resets and explicitly includes golang.org/x/net/http2; its affected imports identify that exact package.",
+      "evidence": [
+        {
+          "source": "go_2023_2102",
+          "locator": "fragment:go_2023_2102.4"
+        },
+        {
+          "source": "go_2023_2102",
+          "locator": "fragment:go_2023_2102.7"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The supplied affected-symbol list is not a complete production-source inventory of public entry points, wrappers or build-selected variants. No release checksum is supplied, so this profile does not support exclusion based on an exhaustive enumeration of API entry points.",
+      "Package absence supports exclusion only when established from the complete selected build graph; package presence alone establishes neither server execution nor the documented outcome."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "http2_rapid_reset",
+      "title": "HTTP/2 resets allow overlapping handlers and excessive server resource consumption",
+      "effect": "resource_exhaustion",
+      "component_refs": [
+        "x_net"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build and its complete package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected process or observation scope."
+        },
+        {
+          "id": "http_exchange",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.http.exchange",
+            "context": "runtime"
+          },
+          "description": "One transaction or stream on a specific HTTP connection, including its peer, handler and message. All observations on a binding refer to that transaction."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "http2_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/net/http2"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The advisory lists golang.org/x/net/http2 as the affected import path for this module.",
+            "evidence": [
+              {
+                "source": "go_2023_2102",
+                "locator": "fragment:go_2023_2102.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "http2_server_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_exchange",
+            "property": "web.http.version",
+            "operator": "eq",
+            "expected": {
+              "literal": "http2"
+            }
+          },
+          "manual_question": "For http_exchange within runtime, what evidence establishes whether http.version equals \"http2\"? Inspect this fact: Negotiated major version of this observed HTTP connection or transaction.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The application serves client HTTP/2 requests using golang.org/x/net/http2. Negotiated major version of this observed HTTP connection or transaction. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2023_2102",
+                "locator": "fragment:go_2023_2102.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "http2_server_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_exchange",
+            "property": "web.http.endpoint_role",
+            "operator": "eq",
+            "expected": {
+              "literal": "server"
+            }
+          },
+          "manual_question": "For http_exchange within runtime, what evidence establishes whether http.endpoint_role equals \"server\"? Inspect this fact: Role actually exercised by the affected Go endpoint on this exchange or connection.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The application serves client HTTP/2 requests using golang.org/x/net/http2. Role actually exercised by the affected Go endpoint on this exchange or connection. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2023_2102",
+                "locator": "fragment:go_2023_2102.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "peer_controls_input",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_exchange",
+            "property": "web.input.origin",
+            "operator": "eq",
+            "expected": {
+              "literal": "untrusted_peer"
+            }
+          },
+          "manual_question": "Can the untrusted peer choose the relevant input processed on this exchange after ingress restrictions?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The request belongs to a peer-controlled stream handled by this server.",
+            "evidence": [
+              {
+                "source": "go_2023_2102",
+                "locator": "fragment:go_2023_2102.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "running_handlers_escape_stream_budget",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_exchange",
+            "property": "web.http.handler_limit_counts_running",
+            "operator": "eq",
+            "expected": {
+              "literal": false
+            }
+          },
+          "manual_question": "Does the per-connection concurrency accounting retain a slot for each running handler until that handler exits?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The advisory describes a stream concurrency bound that ceases to account for a handler which is still running. The correction counts concurrently executing handler goroutines up to the configured stream bound.",
+            "evidence": [
+              {
+                "source": "go_2023_2102",
+                "locator": "fragment:go_2023_2102.4"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.3"
+              }
+            ]
+          }
+        },
+        {
+          "id": "audit_running_handlers_escape_stream_budget_handler_lifetimes_overlap_after_slot_reuse",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_exchange",
+            "property": "web.http.handler_lifetimes_overlap_after_slot_reuse",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "manual_question": "Can replacement work accumulate on this connection while handlers from released stream slots are still live under the applicable limits?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The published resource use arises from the lifetimes of application handlers overlapping reuse of stream capacity on the same connection. An accounting rule alone says nothing about whether that workload can accumulate.",
+            "evidence": [
+              {
+                "source": "go_2023_2102",
+                "locator": "fragment:go_2023_2102.4"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "http2_package"
+          },
+          {
+            "all": [
+              {
+                "condition": "http2_server_1"
+              },
+              {
+                "condition": "http2_server_2"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "condition": "peer_controls_input"
+              },
+              {
+                "all": [
+                  {
+                    "condition": "running_handlers_escape_stream_budget"
+                  },
+                  {
+                    "condition": "audit_running_handlers_escape_stream_budget_handler_lifetimes_overlap_after_slot_reuse"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The earliest documented effect is excessive server resource consumption through overlapping handler execution after resets. The advisory says the fix bounds simultaneously executing handler goroutines to MaxConcurrentStreams, queues new requests at that limit, and terminates the connection if the queue grows too large. The merged fix subject corroborates the handler bound. No particular configured concurrency value is stated as necessary.",
+        "evidence": [
+          {
+            "source": "go_2023_2102",
+            "locator": "fragment:go_2023_2102.4"
+          },
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.3"
+          },
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.4"
+          }
+        ]
+      },
+      "known_gaps": [
+        "They supply no quantitative rate, handler-duration or resource threshold.",
+        "The resource_exhaustion effect represents the documented excessive server resource consumption; complete service unavailability is not established.",
+        "The supplied fragments contain no fix diff or regression assertions. The fixed behavior is supported by the advisory description and fix metadata rather than an inspected executable contract.",
+        "The affected-symbol list does not establish a mandatory public API call for every server configuration. ConfigureServer is mentioned for adjusting configuration, not as a necessary call for this scenario.",
+        "Positive inference depends on whether the application and ingress restrictions allow the documented workload on this same connection. Can a peer control the stream while its application handler continues running, and does the application or frontend independently bound those live handlers?"
+      ],
+      "manual_question": "Can a peer control the stream while its application handler continues running, and does the application or frontend independently bound those live handlers?"
+    }
+  ]
+}

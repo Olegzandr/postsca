@@ -1,0 +1,66 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "http2_header_cache_memory_growth": {
+      "status": "unverified",
+      "reason": "The formula does not establish that sufficiently large peer-selected header names can reach and accumulate in this connection's cache under effective ingress restrictions. Untrusted input and entry-based accounting can coexist with restrictions preventing excessive growth. The missing link is workload admissibility, not proof of process failure or an exact numerical threshold.",
+      "evidence": [
+        {
+          "source": "go_2022_1144",
+          "locator": "fragment:go_2022_1144.4"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.3"
+        }
+      ]
+    },
+    "cache_storage_accounting": {
+      "status": "passed",
+      "reason": "For the declared structural consequence, the advisory establishes that limiting entry count permits different retained byte amounts for equal key counts; the formula selects that affected server cache and its entry-only accounting. This supports the local capacity statement without establishing excessive application memory growth. The automated positive verdict for source_described remains UNKNOWN.",
+      "evidence": [
+        {
+          "source": "go_2022_1144",
+          "locator": "fragment:go_2022_1144.4"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.3"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "ba65e2dd114c7e1927a183955ba827f661ab2ee0ea42a4586f50f91ad6fd59ef",
+  "report_sha256": "361b3f5d2bd017273d53b21384baf18a68205aa90442dbe28d4fde4d497e05cb",
+  "manifest_sha256": "77a274f94688bfd0c49bb2b2f2b617402e98cf4514105a5be65f13eeb5925476",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "http2_header_cache_memory_growth",
+      "status": "passed",
+      "blocking_check_ids": []
+    },
+    {
+      "scenario_id": "cache_storage_accounting",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 53
+  },
+  "profile_id": "cve-2022-41717:go:golang.org/x/net",
+  "revision": 4,
+  "profile_path": "revisions/ce84293135fa26e1d67e874cf4fbfcba70fb26dbfd146f5e25c8e495cbd2ba32/4.json",
+  "decision_path": "revisions/ce84293135fa26e1d67e874cf4fbfcba70fb26dbfd146f5e25c8e495cbd2ba32/4.decision"
+}

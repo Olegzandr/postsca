@@ -1,0 +1,2189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:vkr:cve-profile:schema:0.4.25",
+  "title": "Vulnerability profile for CVE, Go and GitHub advisories",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "const": "urn:vkr:cve-profile:schema:0.4.25"
+    },
+    "schema_version": {
+      "const": "0.4.25"
+    },
+    "catalog_version": {
+      "const": "0.3.21"
+    },
+    "profile_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "updated_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "vulnerability": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^(?:(?:CVE|GO)-[0-9]{4}-[0-9]{4,}|GHSA-[23456789cfghjmpqrvwx]{4}(?:-[23456789cfghjmpqrvwx]{4}){2})$"
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "id",
+        "aliases"
+      ],
+      "additionalProperties": false
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/component"
+      },
+      "minItems": 1
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      },
+      "minItems": 1
+    },
+    "coverage": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "complete_for_component_scope",
+            "limited_component_scope"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "support": {
+          "$ref": "#/$defs/support"
+        },
+        "known_gaps": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "maxItems": 0
+        },
+        "component_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "open_areas": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/open_area"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "mode",
+        "description",
+        "support",
+        "known_gaps",
+        "component_refs"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "limited_component_scope"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "open_areas"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "open_areas"
+          ]
+        }
+      }
+    },
+    "scenarios": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/scenario"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "$schema",
+    "schema_version",
+    "catalog_version",
+    "profile_id",
+    "revision",
+    "updated_on",
+    "vulnerability",
+    "components",
+    "sources",
+    "coverage",
+    "scenarios"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "source",
+        "locator"
+      ],
+      "additionalProperties": false
+    },
+    "support": {
+      "type": "object",
+      "properties": {
+        "basis": {
+          "enum": [
+            "stated",
+            "derived",
+            "hypothesis"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "basis",
+        "rationale",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "kind": {
+          "enum": [
+            "advisory",
+            "database",
+            "code",
+            "fix",
+            "documentation",
+            "test"
+          ]
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "retrieved_on": {
+          "type": "string",
+          "format": "date"
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "url",
+        "title",
+        "retrieved_on"
+      ],
+      "additionalProperties": false
+    },
+    "bound": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inclusive": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "value",
+        "inclusive"
+      ],
+      "additionalProperties": false
+    },
+    "interval": {
+      "type": "object",
+      "properties": {
+        "lower": {
+          "$ref": "#/$defs/bound"
+        },
+        "upper": {
+          "$ref": "#/$defs/bound"
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "lower"
+          ]
+        },
+        {
+          "required": [
+            "upper"
+          ]
+        }
+      ]
+    },
+    "versions": {
+      "type": "object",
+      "properties": {
+        "scheme": {
+          "enum": [
+            "semver",
+            "go",
+            "pep440",
+            "maven",
+            "composer",
+            "opaque"
+          ]
+        },
+        "intervals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/interval"
+          },
+          "minItems": 1
+        },
+        "fixed_releases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "support": {
+          "$ref": "#/$defs/support"
+        },
+        "mode": {
+          "enum": [
+            "ranges",
+            "all"
+          ]
+        }
+      },
+      "required": [
+        "scheme",
+        "mode",
+        "support",
+        "fixed_releases"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "mode": {
+              "const": "ranges"
+            }
+          },
+          "required": [
+            "intervals"
+          ]
+        },
+        {
+          "properties": {
+            "mode": {
+              "const": "all"
+            },
+            "fixed_releases": {
+              "maxItems": 0
+            }
+          },
+          "not": {
+            "required": [
+              "intervals"
+            ]
+          }
+        }
+      ]
+    },
+    "component": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "ecosystem": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "purl": {
+          "type": "string",
+          "pattern": "^pkg:"
+        },
+        "affected": {
+          "$ref": "#/$defs/versions"
+        }
+      },
+      "required": [
+        "id",
+        "ecosystem",
+        "name",
+        "affected"
+      ],
+      "additionalProperties": false
+    },
+    "selector": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "symbol"
+            },
+            "component": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            },
+            "names": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "package": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Exact import/package path separate from the component module. Go names are Function, (Type).Method or (*Type).Method."
+            }
+          },
+          "required": [
+            "kind",
+            "component",
+            "names",
+            "package"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "role"
+            },
+            "role": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "kind",
+            "role"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "receiver"
+            },
+            "of": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "x-binding-ref": {
+                "kinds": [
+                  "operation"
+                ]
+              }
+            }
+          },
+          "required": [
+            "kind",
+            "of"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "argument"
+            },
+            "of": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "x-binding-ref": {
+                "kinds": [
+                  "operation"
+                ]
+              }
+            },
+            "index": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "kind",
+            "of",
+            "index"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "result"
+            },
+            "of": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "x-binding-ref": {
+                "kinds": [
+                  "operation"
+                ]
+              }
+            },
+            "index": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "kind",
+            "of",
+            "index"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "member"
+            },
+            "of": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "x-binding-ref": {
+                "kinds": [
+                  "value",
+                  "object",
+                  "context"
+                ]
+              }
+            },
+            "path": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "kind",
+            "of",
+            "path"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "element"
+            },
+            "of": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "x-binding-ref": {
+                "kinds": [
+                  "value",
+                  "object"
+                ]
+              }
+            },
+            "key": {
+              "$ref": "#/$defs/element_key"
+            }
+          },
+          "required": [
+            "kind",
+            "of",
+            "key"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "context"
+            },
+            "of": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "x-binding-ref": {
+                "kinds": [
+                  "operation",
+                  "event",
+                  "object"
+                ]
+              }
+            }
+          },
+          "required": [
+            "kind",
+            "of"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "event"
+            },
+            "of": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "x-binding-ref": {
+                "kinds": [
+                  "operation"
+                ]
+              }
+            }
+          },
+          "required": [
+            "kind",
+            "of"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "related"
+            },
+            "of": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "x-binding-ref": {
+                "catalog": "relations",
+                "name": "relation",
+                "kind_field": "from_kind"
+              }
+            },
+            "relation": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "kind",
+            "of",
+            "relation"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "root_context"
+            },
+            "name": {
+              "enum": [
+                "build",
+                "runtime",
+                "deployment"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "name"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "domain_object"
+            },
+            "type": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+            },
+            "context": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "x-binding-ref": {
+                "kinds": [
+                  "context",
+                  "operation",
+                  "event",
+                  "object"
+                ]
+              }
+            },
+            "component": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "required": [
+            "kind",
+            "type",
+            "context"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "binding": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "kind": {
+          "enum": [
+            "operation",
+            "object",
+            "value",
+            "context",
+            "event",
+            "principal",
+            "resource"
+          ]
+        },
+        "selector": {
+          "$ref": "#/$defs/selector"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "selector",
+        "description"
+      ],
+      "additionalProperties": false
+    },
+    "operand": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "literal": {}
+          },
+          "required": [
+            "literal"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "binding": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "x-binding-ref": {
+                "catalog": "features",
+                "name": "feature",
+                "kind_field": "subject_kinds"
+              }
+            },
+            "feature": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "binding",
+            "feature"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "condition": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            },
+            "kind": {
+              "const": "operation"
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "subject": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$",
+                  "x-binding-ref": {
+                    "kinds": [
+                      "operation",
+                      "event"
+                    ]
+                  }
+                },
+                "state": {
+                  "enum": [
+                    "present",
+                    "reachable",
+                    "executed"
+                  ]
+                }
+              },
+              "required": [
+                "subject",
+                "state"
+              ],
+              "additionalProperties": false
+            },
+            "support": {
+              "$ref": "#/$defs/support"
+            },
+            "manual_question": {
+              "type": "string",
+              "pattern": "\\S",
+              "description": "A concrete question about this condition in the selected project, build or deployment."
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "parameters",
+            "support"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            },
+            "kind": {
+              "const": "data_flow"
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "from": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$",
+                  "x-binding-ref": {
+                    "kinds": [
+                      "value",
+                      "object"
+                    ]
+                  }
+                },
+                "to": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$",
+                  "x-binding-ref": {
+                    "kinds": [
+                      "value",
+                      "object"
+                    ]
+                  }
+                },
+                "relation": {
+                  "enum": [
+                    "derived_from",
+                    "content_preserved"
+                  ]
+                },
+                "at": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$",
+                  "x-binding-ref": {
+                    "kinds": [
+                      "operation",
+                      "event"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "from",
+                "to",
+                "relation",
+                "at"
+              ],
+              "additionalProperties": false
+            },
+            "support": {
+              "$ref": "#/$defs/support"
+            },
+            "manual_question": {
+              "type": "string",
+              "pattern": "\\S",
+              "description": "A concrete question about this condition in the selected project, build or deployment."
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "parameters",
+            "support"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            },
+            "kind": {
+              "const": "data_control"
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "subject": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$",
+                  "x-binding-ref": {
+                    "kinds": [
+                      "value",
+                      "object"
+                    ]
+                  }
+                },
+                "actor": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$",
+                  "x-binding-ref": {
+                    "kinds": [
+                      "principal"
+                    ]
+                  }
+                },
+                "extent": {
+                  "enum": [
+                    "influence",
+                    "choose"
+                  ]
+                },
+                "at": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$",
+                  "x-binding-ref": {
+                    "kinds": [
+                      "operation",
+                      "event"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "subject",
+                "actor",
+                "extent",
+                "at"
+              ],
+              "additionalProperties": false
+            },
+            "support": {
+              "$ref": "#/$defs/support"
+            },
+            "manual_question": {
+              "type": "string",
+              "pattern": "\\S",
+              "description": "A concrete question about this condition in the selected project, build or deployment."
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "parameters",
+            "support"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            },
+            "kind": {
+              "const": "data_property"
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "subject": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$",
+                  "x-binding-ref": {
+                    "catalog": "features",
+                    "name": "feature",
+                    "kind_field": "subject_kinds"
+                  }
+                },
+                "feature": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "operator": {
+                  "enum": [
+                    "eq",
+                    "ne",
+                    "in",
+                    "contains_all",
+                    "contains_any",
+                    "lt",
+                    "le",
+                    "gt",
+                    "ge",
+                    "matches_class"
+                  ]
+                },
+                "expected": {
+                  "$ref": "#/$defs/operand"
+                },
+                "at": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$",
+                  "x-binding-ref": {
+                    "kinds": [
+                      "operation",
+                      "event"
+                    ]
+                  }
+                },
+                "interpretation": {
+                  "enum": [
+                    "actual",
+                    "feasible"
+                  ]
+                }
+              },
+              "required": [
+                "subject",
+                "feature",
+                "operator",
+                "expected",
+                "at",
+                "interpretation"
+              ],
+              "additionalProperties": false
+            },
+            "support": {
+              "$ref": "#/$defs/support"
+            },
+            "manual_question": {
+              "type": "string",
+              "pattern": "\\S",
+              "description": "A concrete question about this condition in the selected project, build or deployment."
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "parameters",
+            "support"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            },
+            "kind": {
+              "const": "configuration"
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "subject": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$",
+                  "x-binding-ref": {
+                    "catalog": "features",
+                    "name": "feature",
+                    "kind_field": "subject_kinds"
+                  }
+                },
+                "feature": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "operator": {
+                  "enum": [
+                    "eq",
+                    "ne",
+                    "in",
+                    "contains_all",
+                    "contains_any",
+                    "lt",
+                    "le",
+                    "gt",
+                    "ge",
+                    "matches_class"
+                  ]
+                },
+                "expected": {
+                  "$ref": "#/$defs/operand"
+                },
+                "at": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$",
+                  "x-binding-ref": {
+                    "kinds": [
+                      "operation",
+                      "event"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "subject",
+                "feature",
+                "operator",
+                "expected",
+                "at"
+              ],
+              "additionalProperties": false
+            },
+            "support": {
+              "$ref": "#/$defs/support"
+            },
+            "manual_question": {
+              "type": "string",
+              "pattern": "\\S",
+              "description": "A concrete question about this condition in the selected project, build or deployment."
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "parameters",
+            "support"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            },
+            "kind": {
+              "const": "environment"
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "subject": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$",
+                  "x-binding-ref": {
+                    "catalog": "features",
+                    "name": "feature",
+                    "kind_field": "subject_kinds"
+                  }
+                },
+                "feature": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "operator": {
+                  "enum": [
+                    "eq",
+                    "ne",
+                    "in",
+                    "contains_all",
+                    "contains_any",
+                    "lt",
+                    "le",
+                    "gt",
+                    "ge",
+                    "matches_class"
+                  ]
+                },
+                "expected": {
+                  "$ref": "#/$defs/operand"
+                },
+                "at": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$",
+                  "x-binding-ref": {
+                    "kinds": [
+                      "operation",
+                      "event",
+                      "context"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "subject",
+                "feature",
+                "operator",
+                "expected",
+                "at"
+              ],
+              "additionalProperties": false
+            },
+            "support": {
+              "$ref": "#/$defs/support"
+            },
+            "manual_question": {
+              "type": "string",
+              "pattern": "\\S",
+              "description": "A concrete question about this condition in the selected project, build or deployment."
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "parameters",
+            "support"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            },
+            "kind": {
+              "const": "authorization"
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "principal": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$",
+                  "x-binding-ref": {
+                    "kinds": [
+                      "principal"
+                    ]
+                  }
+                },
+                "resource": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$",
+                  "x-binding-ref": {
+                    "kinds": [
+                      "resource"
+                    ]
+                  }
+                },
+                "action": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "decision": {
+                  "enum": [
+                    "allowed",
+                    "denied"
+                  ]
+                },
+                "at": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$",
+                  "x-binding-ref": {
+                    "kinds": [
+                      "operation",
+                      "event"
+                    ]
+                  }
+                },
+                "decision_source": {
+                  "type": "object",
+                  "properties": {
+                    "operation": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_]*$",
+                      "x-binding-ref": {
+                        "kinds": [
+                          "operation"
+                        ]
+                      }
+                    },
+                    "result": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_]*$",
+                      "x-binding-ref": {
+                        "kinds": [
+                          "value"
+                        ]
+                      }
+                    },
+                    "principal_argument": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "resource_argument": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "action_argument": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "allowed": {
+                      "type": "array",
+                      "items": {
+                        "type": [
+                          "string",
+                          "number",
+                          "boolean",
+                          "null"
+                        ]
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    },
+                    "denied": {
+                      "type": "array",
+                      "items": {
+                        "type": [
+                          "string",
+                          "number",
+                          "boolean",
+                          "null"
+                        ]
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "operation",
+                    "result",
+                    "principal_argument",
+                    "resource_argument",
+                    "action_argument",
+                    "allowed",
+                    "denied"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "principal",
+                "resource",
+                "action",
+                "decision",
+                "at",
+                "decision_source"
+              ],
+              "additionalProperties": false
+            },
+            "support": {
+              "$ref": "#/$defs/support"
+            },
+            "manual_question": {
+              "type": "string",
+              "pattern": "\\S",
+              "description": "A concrete question about this condition in the selected project, build or deployment."
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "parameters",
+            "support"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            },
+            "kind": {
+              "const": "sequence"
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "events": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]*$",
+                    "x-binding-ref": {
+                      "kinds": [
+                        "event"
+                      ]
+                    }
+                  },
+                  "minItems": 2,
+                  "uniqueItems": true
+                },
+                "context": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$",
+                  "x-binding-ref": {
+                    "kinds": [
+                      "context"
+                    ]
+                  }
+                },
+                "relation": {
+                  "enum": [
+                    "precedes",
+                    "immediately_precedes"
+                  ]
+                },
+                "stream": {
+                  "type": "object",
+                  "properties": {
+                    "context": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_]*$",
+                      "x-binding-ref": {
+                        "kinds": [
+                          "context"
+                        ]
+                      }
+                    },
+                    "events": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_]*$",
+                        "x-binding-ref": {
+                          "kinds": [
+                            "event"
+                          ]
+                        }
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    },
+                    "intermediate": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "mode": {
+                              "const": "all_in_stream"
+                            }
+                          },
+                          "required": [
+                            "mode"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "mode": {
+                              "const": "selected"
+                            },
+                            "events": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "pattern": "^[a-z][a-z0-9_]*$",
+                                "x-binding-ref": {
+                                  "kinds": [
+                                    "event"
+                                  ]
+                                }
+                              },
+                              "minItems": 1,
+                              "uniqueItems": true
+                            }
+                          },
+                          "required": [
+                            "mode",
+                            "events"
+                          ],
+                          "additionalProperties": false
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "context",
+                    "events",
+                    "intermediate"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "events",
+                "context",
+                "relation"
+              ],
+              "additionalProperties": false,
+              "if": {
+                "properties": {
+                  "relation": {
+                    "const": "immediately_precedes"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "stream"
+                ]
+              }
+            },
+            "support": {
+              "$ref": "#/$defs/support"
+            },
+            "manual_question": {
+              "type": "string",
+              "pattern": "\\S",
+              "description": "A concrete question about this condition in the selected project, build or deployment."
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "parameters",
+            "support"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            },
+            "kind": {
+              "const": "protection"
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "mechanism": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "subject": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$",
+                  "x-binding-ref": {
+                    "catalog": "mechanisms",
+                    "name": "mechanism",
+                    "kind_field": "subject_kinds"
+                  }
+                },
+                "at": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$",
+                  "x-binding-ref": {
+                    "kinds": [
+                      "operation",
+                      "event"
+                    ]
+                  }
+                },
+                "protects": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]*$",
+                    "x-binding-ref": {}
+                  },
+                  "minItems": 1
+                },
+                "effect": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "check": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$",
+                  "x-binding-ref": {
+                    "kinds": [
+                      "operation"
+                    ]
+                  }
+                },
+                "predicate": {
+                  "type": "object",
+                  "properties": {
+                    "binding": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_]*$",
+                      "x-binding-ref": {
+                        "catalog": "features",
+                        "name": "feature",
+                        "kind_field": "subject_kinds"
+                      }
+                    },
+                    "feature": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "operator": {
+                      "enum": [
+                        "eq",
+                        "ne",
+                        "in",
+                        "contains_all",
+                        "contains_any",
+                        "lt",
+                        "le",
+                        "gt",
+                        "ge",
+                        "matches_class"
+                      ]
+                    },
+                    "expected": {
+                      "$ref": "#/$defs/operand"
+                    }
+                  },
+                  "required": [
+                    "binding",
+                    "feature",
+                    "operator",
+                    "expected"
+                  ],
+                  "additionalProperties": false
+                },
+                "reject_when": {
+                  "type": "boolean"
+                },
+                "protected_operation": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$",
+                  "x-binding-ref": {
+                    "kinds": [
+                      "operation"
+                    ]
+                  }
+                },
+                "input_property": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$",
+                  "description": "Scenario-local data_property condition on the protected input; this is a condition ID."
+                }
+              },
+              "required": [
+                "mechanism",
+                "subject",
+                "at",
+                "protects",
+                "effect",
+                "check",
+                "predicate",
+                "reject_when",
+                "protected_operation",
+                "input_property"
+              ],
+              "additionalProperties": false
+            },
+            "support": {
+              "$ref": "#/$defs/support"
+            },
+            "manual_question": {
+              "type": "string",
+              "pattern": "\\S",
+              "description": "A concrete question about this condition in the selected project, build or deployment."
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "parameters",
+            "support"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            },
+            "kind": {
+              "const": "domain_property"
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "subject": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$",
+                  "x-binding-ref": {
+                    "kinds": [
+                      "object"
+                    ]
+                  }
+                },
+                "property": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+                },
+                "operator": {
+                  "enum": [
+                    "eq",
+                    "ne",
+                    "lt",
+                    "le",
+                    "gt",
+                    "ge"
+                  ]
+                },
+                "expected": {
+                  "type": "object",
+                  "properties": {
+                    "literal": {
+                      "type": [
+                        "boolean",
+                        "integer",
+                        "string"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "literal"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "subject",
+                "property",
+                "operator",
+                "expected"
+              ],
+              "additionalProperties": false
+            },
+            "support": {
+              "$ref": "#/$defs/support"
+            },
+            "manual_question": {
+              "type": "string",
+              "pattern": "\\S",
+              "description": "A concrete question about this condition in the selected project, build or deployment."
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "parameters",
+            "support",
+            "manual_question"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            },
+            "kind": {
+              "const": "manual_observation"
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "subject": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$",
+                  "x-binding-ref": {
+                    "kinds": [
+                      "object",
+                      "operation",
+                      "context"
+                    ]
+                  }
+                },
+                "fact": {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "maxLength": 600
+                }
+              },
+              "required": [
+                "subject",
+                "fact"
+              ],
+              "additionalProperties": false
+            },
+            "support": {
+              "$ref": "#/$defs/support"
+            },
+            "manual_question": {
+              "type": "string",
+              "pattern": "\\S",
+              "maxLength": 600
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "parameters",
+            "support",
+            "manual_question"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "expression": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "condition": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            }
+          },
+          "required": [
+            "condition"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "all": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expression"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "all"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "any": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expression"
+              },
+              "minItems": 1
+            },
+            "exclusion_coverage": {
+              "type": "object",
+              "properties": {
+                "component": {
+                  "$ref": "#/$defs/id"
+                },
+                "version": {
+                  "$ref": "#/$defs/text"
+                },
+                "go_sum": {
+                  "type": "string",
+                  "pattern": "^h1:[A-Za-z0-9+/]{42}[AEIMQUYcgkosw048]=$"
+                },
+                "entry_points": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/id"
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "support": {
+                  "$ref": "#/$defs/support"
+                }
+              },
+              "required": [
+                "component",
+                "version",
+                "go_sum",
+                "entry_points",
+                "support"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "any"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "not": {
+              "$ref": "#/$defs/expression"
+            }
+          },
+          "required": [
+            "not"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "scenario": {
+      "type": "object",
+      "if": {
+        "properties": {
+          "effect": {
+            "const": "source_described"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "effect_detail"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "effect_detail"
+          ]
+        }
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "effect": {
+          "type": "string",
+          "minLength": 1
+        },
+        "effect_detail": {
+          "type": "object",
+          "description": "The precise documented consequence at the affected component boundary.",
+          "properties": {
+            "statement": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "support": {
+              "$ref": "#/$defs/support"
+            }
+          },
+          "required": [
+            "statement",
+            "support"
+          ],
+          "additionalProperties": false
+        },
+        "manual_question": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "A source-grounded question about this build for a reviewer. It does not assert a prerequisite."
+        },
+        "component_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "bindings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/binding"
+          },
+          "minItems": 0
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/condition"
+          },
+          "minItems": 1
+        },
+        "logic": {
+          "$ref": "#/$defs/expression"
+        },
+        "support": {
+          "$ref": "#/$defs/support"
+        },
+        "known_gaps": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "constraints": {
+          "description": "Required constraints on the cases selected for this scenario. same_instance requires the selected object bindings to denote one runtime instance.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "bindings"
+            ],
+            "properties": {
+              "kind": {
+                "const": "same_instance"
+              },
+              "bindings": {
+                "type": "array",
+                "minItems": 2,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$",
+                  "x-binding-ref": {
+                    "kinds": [
+                      "object"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "effect",
+        "component_refs",
+        "bindings",
+        "conditions",
+        "logic",
+        "support",
+        "known_gaps"
+      ],
+      "additionalProperties": false
+    },
+    "element_key": {
+      "description": "Select one element by an opaque JSON literal key or the value of an explicit value binding. Literal data is never a binding reference. Actual key type compatibility belongs to the executor.",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "literal": {}
+          },
+          "required": [
+            "literal"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "binding": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "x-binding-ref": {
+                "kinds": [
+                  "value"
+                ]
+              }
+            }
+          },
+          "required": [
+            "binding"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "open_area": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "component": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "scenario",
+            "version"
+          ]
+        },
+        "missing_fact": {
+          "$ref": "#/$defs/text"
+        },
+        "support": {
+          "$ref": "#/$defs/support"
+        },
+        "versions": {
+          "$ref": "#/$defs/interval"
+        },
+        "protection": {
+          "type": "object",
+          "properties": {
+            "root": {
+              "enum": [
+                "runtime",
+                "deployment"
+              ]
+            },
+            "path": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/text"
+              },
+              "minItems": 1
+            },
+            "value": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "root",
+            "path",
+            "value"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "component",
+        "kind",
+        "missing_fact",
+        "support"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "version"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "versions"
+        ]
+      },
+      "else": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "versions"
+              ]
+            },
+            {
+              "required": [
+                "protection"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "x-binding-reference-contract": true
+}

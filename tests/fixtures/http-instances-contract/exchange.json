@@ -1,0 +1,545 @@
+{
+  "enumeration": {
+    "request": {
+      "protocol_version": "2.0.0",
+      "request_id": "enumerate-target",
+      "snapshot_id": "http-joint-snapshot",
+      "query": "http_instances",
+      "project_ref": {
+        "directory": ".",
+        "package": ".",
+        "tags": []
+      },
+      "condition": {
+        "id": "reachable",
+        "kind": "operation",
+        "parameters": {
+          "subject": "target",
+          "state": "reachable"
+        },
+        "support": {
+          "basis": "stated",
+          "rationale": "The fixture selects this operation.",
+          "evidence": [
+            {
+              "source": "fixture",
+              "locator": "tests/fixtures/yaml-registry-boundaries/app"
+            }
+          ]
+        }
+      },
+      "bindings": [
+        {
+          "id": "target",
+          "kind": "operation",
+          "description": "API selected by the profile.",
+          "selector": {
+            "kind": "symbol",
+            "component": "mod",
+            "package": "example.org/http-argument",
+            "names": [
+              "Label"
+            ]
+          }
+        },
+        {
+          "id": "input",
+          "kind": "value",
+          "selector": {
+            "kind": "argument",
+            "of": "target",
+            "index": 0
+          },
+          "description": "Profile-selected argument."
+        }
+      ],
+      "components": [
+        {
+          "id": "mod",
+          "name": "example.org/http-argument",
+          "ecosystem": "Go"
+        }
+      ]
+    },
+    "response": {
+      "protocol_version": "2.0.0",
+      "request_id": "enumerate-target",
+      "snapshot_id": "http-joint-snapshot",
+      "status": "OK",
+      "basis": {
+        "code": "http_instances",
+        "reason": "Finite fixture traversal of two distinct wrapper contexts",
+        "evidence": [],
+        "instances": {
+          "model": "http-instances/1",
+          "binding_id": "target",
+          "scope": "bounded_main_and_admitted_http/1",
+          "search_complete": true,
+          "states_complete": true,
+          "reasons": [],
+          "inspected_scope": {
+            "entry_point": "main",
+            "package": ".",
+            "model": "http-admitted-body/1",
+            "limits": {
+              "max_steps": 4096,
+              "max_instances": 128
+            }
+          },
+          "instances": [
+            {
+              "instance_ref": "http-joint-snapshot/enumerate-target/instance/0",
+              "ordinal": 0,
+              "scope": "admitted_request",
+              "call": {
+                "file": "tests/fixtures/shape-contract/source.go",
+                "line": 3,
+                "column": 18,
+                "function": "example.org/http-argument.main",
+                "detail": "Selected call",
+                "sha256": "54556929244fcedcf0be0d2f87f82c0b9513b7479f7cfba0c0ab3b3a6ce79e0a"
+              },
+              "chain": [
+                {
+                  "file": "tests/fixtures/shape-contract/source.go",
+                  "line": 3,
+                  "column": 18,
+                  "function": "example.org/http-argument.main",
+                  "detail": "Selected call",
+                  "sha256": "54556929244fcedcf0be0d2f87f82c0b9513b7479f7cfba0c0ab3b3a6ce79e0a"
+                }
+              ],
+              "seed": {
+                "model": "http-admitted-body/1",
+                "scope": "admitted_request",
+                "path_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "operation": {
+                  "module": "example.org/http-argument",
+                  "package": "example.org/http-argument",
+                  "symbol": "Label"
+                },
+                "declaration": {
+                  "module": "example.org/http-argument",
+                  "package": "example.org/http-argument",
+                  "symbol": "Label"
+                },
+                "call": {
+                  "file": "tests/fixtures/shape-contract/source.go",
+                  "line": 3,
+                  "column": 18,
+                  "function": "example.org/http-argument.main",
+                  "detail": "Selected call",
+                  "sha256": "54556929244fcedcf0be0d2f87f82c0b9513b7479f7cfba0c0ab3b3a6ce79e0a"
+                },
+                "chain": [
+                  {
+                    "file": "tests/fixtures/shape-contract/source.go",
+                    "line": 3,
+                    "column": 18,
+                    "function": "example.org/http-argument.main",
+                    "detail": "Selected call",
+                    "sha256": "54556929244fcedcf0be0d2f87f82c0b9513b7479f7cfba0c0ab3b3a6ce79e0a"
+                  }
+                ],
+                "frames": [
+                  {
+                    "function": "example.org/http-argument.main",
+                    "values": [
+                      {
+                        "name": "body",
+                        "value": "{\"kind\":\"bytes\",\"source\":\"request/1/body\"}"
+                      },
+                      {
+                        "name": "call-context",
+                        "value": "0"
+                      }
+                    ]
+                  }
+                ],
+                "receiver_id": null,
+                "route": {
+                  "mux_id": "mux/1",
+                  "handler": "handler/1",
+                  "pattern": "/",
+                  "request_id": "request/1",
+                  "source_id": "request/1/body",
+                  "serving": {
+                    "file": "tests/fixtures/shape-contract/source.go",
+                    "line": 3,
+                    "column": 18,
+                    "function": "example.org/http-argument.main",
+                    "detail": "Selected call",
+                    "sha256": "54556929244fcedcf0be0d2f87f82c0b9513b7479f7cfba0c0ab3b3a6ce79e0a"
+                  }
+                },
+                "arguments": [
+                  {
+                    "kind": "text",
+                    "source_id": "request/1/body",
+                    "value_base64": "",
+                    "suffix_base64": "",
+                    "identity": true,
+                    "object_id": ""
+                  }
+                ],
+                "argument_sites": [
+                  {
+                    "file": "tests/fixtures/shape-contract/source.go",
+                    "line": 3,
+                    "column": 19,
+                    "function": "example.org/http-argument.main",
+                    "detail": "Selected argument",
+                    "sha256": "54556929244fcedcf0be0d2f87f82c0b9513b7479f7cfba0c0ab3b3a6ce79e0a"
+                  }
+                ],
+                "domains": [
+                  {
+                    "source_id": "request/1/body",
+                    "min_bytes": 0,
+                    "max_bytes": null,
+                    "constraints": []
+                  }
+                ]
+              }
+            },
+            {
+              "instance_ref": "http-joint-snapshot/enumerate-target/instance/1",
+              "ordinal": 1,
+              "scope": "admitted_request",
+              "call": {
+                "file": "tests/fixtures/shape-contract/source.go",
+                "line": 3,
+                "column": 18,
+                "function": "example.org/http-argument.main",
+                "detail": "Selected call",
+                "sha256": "54556929244fcedcf0be0d2f87f82c0b9513b7479f7cfba0c0ab3b3a6ce79e0a"
+              },
+              "chain": [
+                {
+                  "file": "tests/fixtures/shape-contract/source.go",
+                  "line": 3,
+                  "column": 18,
+                  "function": "example.org/http-argument.main",
+                  "detail": "Selected call",
+                  "sha256": "54556929244fcedcf0be0d2f87f82c0b9513b7479f7cfba0c0ab3b3a6ce79e0a"
+                }
+              ],
+              "seed": {
+                "model": "http-admitted-body/1",
+                "scope": "admitted_request",
+                "path_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "operation": {
+                  "module": "example.org/http-argument",
+                  "package": "example.org/http-argument",
+                  "symbol": "Label"
+                },
+                "declaration": {
+                  "module": "example.org/http-argument",
+                  "package": "example.org/http-argument",
+                  "symbol": "Label"
+                },
+                "call": {
+                  "file": "tests/fixtures/shape-contract/source.go",
+                  "line": 3,
+                  "column": 18,
+                  "function": "example.org/http-argument.main",
+                  "detail": "Selected call",
+                  "sha256": "54556929244fcedcf0be0d2f87f82c0b9513b7479f7cfba0c0ab3b3a6ce79e0a"
+                },
+                "chain": [
+                  {
+                    "file": "tests/fixtures/shape-contract/source.go",
+                    "line": 3,
+                    "column": 18,
+                    "function": "example.org/http-argument.main",
+                    "detail": "Selected call",
+                    "sha256": "54556929244fcedcf0be0d2f87f82c0b9513b7479f7cfba0c0ab3b3a6ce79e0a"
+                  }
+                ],
+                "frames": [
+                  {
+                    "function": "example.org/http-argument.main",
+                    "values": [
+                      {
+                        "name": "body",
+                        "value": "{\"kind\":\"bytes\",\"source\":\"request/1/body\"}"
+                      },
+                      {
+                        "name": "call-context",
+                        "value": "1"
+                      }
+                    ]
+                  }
+                ],
+                "receiver_id": null,
+                "route": {
+                  "mux_id": "mux/1",
+                  "handler": "handler/1",
+                  "pattern": "/",
+                  "request_id": "request/1",
+                  "source_id": "request/1/body",
+                  "serving": {
+                    "file": "tests/fixtures/shape-contract/source.go",
+                    "line": 3,
+                    "column": 18,
+                    "function": "example.org/http-argument.main",
+                    "detail": "Selected call",
+                    "sha256": "54556929244fcedcf0be0d2f87f82c0b9513b7479f7cfba0c0ab3b3a6ce79e0a"
+                  }
+                },
+                "arguments": [
+                  {
+                    "kind": "text",
+                    "source_id": "request/1/body",
+                    "value_base64": "",
+                    "suffix_base64": "",
+                    "identity": true,
+                    "object_id": ""
+                  }
+                ],
+                "argument_sites": [
+                  {
+                    "file": "tests/fixtures/shape-contract/source.go",
+                    "line": 3,
+                    "column": 19,
+                    "function": "example.org/http-argument.main",
+                    "detail": "Selected argument",
+                    "sha256": "54556929244fcedcf0be0d2f87f82c0b9513b7479f7cfba0c0ab3b3a6ce79e0a"
+                  }
+                ],
+                "domains": [
+                  {
+                    "source_id": "request/1/body",
+                    "min_bytes": 0,
+                    "max_bytes": null,
+                    "constraints": []
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "selection": {
+    "request": {
+      "protocol_version": "2.0.0",
+      "request_id": "selected-control",
+      "snapshot_id": "http-joint-snapshot",
+      "query": "condition",
+      "project_ref": {
+        "directory": ".",
+        "package": ".",
+        "tags": []
+      },
+      "condition": {
+        "id": "control",
+        "kind": "data_control",
+        "parameters": {
+          "subject": "input",
+          "actor": "actor",
+          "extent": "choose",
+          "at": "target"
+        },
+        "support": {
+          "basis": "stated",
+          "rationale": "The fixture selects this operation.",
+          "evidence": [
+            {
+              "source": "fixture",
+              "locator": "tests/fixtures/yaml-registry-boundaries/app"
+            }
+          ]
+        }
+      },
+      "bindings": [
+        {
+          "id": "target",
+          "kind": "operation",
+          "description": "API selected by the profile.",
+          "selector": {
+            "kind": "symbol",
+            "component": "mod",
+            "package": "example.org/http-argument",
+            "names": [
+              "Label"
+            ]
+          }
+        },
+        {
+          "id": "input",
+          "kind": "value",
+          "selector": {
+            "kind": "argument",
+            "of": "target",
+            "index": 0
+          },
+          "description": "Profile-selected argument."
+        },
+        {
+          "id": "actor",
+          "kind": "principal",
+          "description": "Admitted HTTP actor",
+          "selector": {
+            "kind": "role",
+            "role": "actor.untrusted"
+          }
+        }
+      ],
+      "components": [
+        {
+          "id": "mod",
+          "name": "example.org/http-argument",
+          "ecosystem": "Go"
+        }
+      ],
+      "instance_ref": "http-joint-snapshot/enumerate-target/instance/1"
+    },
+    "response": {
+      "protocol_version": "2.0.0",
+      "request_id": "selected-control",
+      "snapshot_id": "http-joint-snapshot",
+      "status": "TRUE",
+      "basis": {
+        "code": "http_argument_identity",
+        "reason": "The single value belongs to the registered class",
+        "evidence": [
+          {
+            "file": "tests/fixtures/shape-contract/source.go",
+            "line": 3,
+            "column": 18,
+            "function": "example.org/http-argument.main",
+            "detail": "Selected call",
+            "sha256": "54556929244fcedcf0be0d2f87f82c0b9513b7479f7cfba0c0ab3b3a6ce79e0a"
+          },
+          {
+            "file": "tests/fixtures/shape-contract/source.go",
+            "line": 3,
+            "column": 19,
+            "function": "example.org/http-argument.main",
+            "detail": "Selected argument",
+            "sha256": "54556929244fcedcf0be0d2f87f82c0b9513b7479f7cfba0c0ab3b3a6ce79e0a"
+          }
+        ],
+        "http_path": {
+          "model": "http-admitted-body/1",
+          "path_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "scope": "admitted_request",
+          "target_evidence": 0,
+          "argument_evidence": 1,
+          "argument_index": 0,
+          "chain_evidence": [
+            0
+          ],
+          "byte_relation": "identity"
+        },
+        "http_case": {
+          "model": "http-admitted-joint/1",
+          "case_ref": "http-joint-snapshot/selected-control/http/0",
+          "request_id": "selected-control",
+          "snapshot_id": "http-joint-snapshot",
+          "kind": "control",
+          "argument_index": 0,
+          "seed": {
+            "model": "http-admitted-body/1",
+            "scope": "admitted_request",
+            "path_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "operation": {
+              "module": "example.org/http-argument",
+              "package": "example.org/http-argument",
+              "symbol": "Label"
+            },
+            "declaration": {
+              "module": "example.org/http-argument",
+              "package": "example.org/http-argument",
+              "symbol": "Label"
+            },
+            "call": {
+              "file": "tests/fixtures/shape-contract/source.go",
+              "line": 3,
+              "column": 18,
+              "function": "example.org/http-argument.main",
+              "detail": "Selected call",
+              "sha256": "54556929244fcedcf0be0d2f87f82c0b9513b7479f7cfba0c0ab3b3a6ce79e0a"
+            },
+            "chain": [
+              {
+                "file": "tests/fixtures/shape-contract/source.go",
+                "line": 3,
+                "column": 18,
+                "function": "example.org/http-argument.main",
+                "detail": "Selected call",
+                "sha256": "54556929244fcedcf0be0d2f87f82c0b9513b7479f7cfba0c0ab3b3a6ce79e0a"
+              }
+            ],
+            "frames": [
+              {
+                "function": "example.org/http-argument.main",
+                "values": [
+                  {
+                    "name": "body",
+                    "value": "{\"kind\":\"bytes\",\"source\":\"request/1/body\"}"
+                  },
+                  {
+                    "name": "call-context",
+                    "value": "1"
+                  }
+                ]
+              }
+            ],
+            "receiver_id": null,
+            "route": {
+              "mux_id": "mux/1",
+              "handler": "handler/1",
+              "pattern": "/",
+              "request_id": "request/1",
+              "source_id": "request/1/body",
+              "serving": {
+                "file": "tests/fixtures/shape-contract/source.go",
+                "line": 3,
+                "column": 18,
+                "function": "example.org/http-argument.main",
+                "detail": "Selected call",
+                "sha256": "54556929244fcedcf0be0d2f87f82c0b9513b7479f7cfba0c0ab3b3a6ce79e0a"
+              }
+            },
+            "arguments": [
+              {
+                "kind": "text",
+                "source_id": "request/1/body",
+                "value_base64": "",
+                "suffix_base64": "",
+                "identity": true,
+                "object_id": ""
+              }
+            ],
+            "argument_sites": [
+              {
+                "file": "tests/fixtures/shape-contract/source.go",
+                "line": 3,
+                "column": 19,
+                "function": "example.org/http-argument.main",
+                "detail": "Selected argument",
+                "sha256": "54556929244fcedcf0be0d2f87f82c0b9513b7479f7cfba0c0ab3b3a6ce79e0a"
+              }
+            ],
+            "domains": [
+              {
+                "source_id": "request/1/body",
+                "min_bytes": 0,
+                "max_bytes": null,
+                "constraints": []
+              }
+            ]
+          }
+        },
+        "instance": {
+          "instance_ref": "http-joint-snapshot/enumerate-target/instance/1",
+          "enumeration_request_id": "enumerate-target",
+          "snapshot_id": "http-joint-snapshot"
+        }
+      }
+    }
+  }
+}

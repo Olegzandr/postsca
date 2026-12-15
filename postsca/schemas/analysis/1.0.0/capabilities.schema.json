@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:postsca:analysis:capabilities:1.0.0",
+  "title": "Capabilities advertised by registered handlers; each entry is an atomic conjunction",
+  "type": "object", "additionalProperties": false,
+  "required": ["protocol_version", "request_id", "status", "capabilities", "diagnostics"],
+  "properties": {
+    "protocol_version": {"const": "1.0.0"},
+    "request_id": {"type": "string"},
+    "status": {"enum": ["OK", "ERROR"]},
+    "capabilities": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/capability"}},
+    "diagnostics": {
+      "type": "array", "items": {
+        "type": "object", "additionalProperties": false, "required": ["code", "message"],
+        "properties": {"code": {"$ref": "#/$defs/text"}, "message": {"$ref": "#/$defs/text"}}
+      }
+    }
+  },
+  "allOf": [{
+    "if": {"properties": {"status": {"const": "ERROR"}}},
+    "then": {"properties": {"capabilities": {"maxItems": 0}, "diagnostics": {"minItems": 1}}},
+    "else": {"properties": {"request_id": {"minLength": 1}, "diagnostics": {"maxItems": 0}}}
+  }],
+  "$defs": {
+    "text": {"type": "string", "minLength": 1},
+    "capability": {
+      "type": "object", "additionalProperties": false,
+      "required": ["handler_id", "kind", "state", "binding"],
+      "properties": {
+        "handler_id": {"$ref": "#/$defs/text"},
+        "kind": {"const": "operation"},
+        "state": {"enum": ["present", "reachable", "executed"]},
+        "binding": {
+          "type": "object", "additionalProperties": false, "required": ["symbol"],
+          "properties": {"symbol": {
+            "type": "object", "additionalProperties": false, "required": ["form"],
+            "properties": {
+              "form": {"const": "go_function"},
+              "names": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/text"}}
+            }
+          }}
+        }
+      }
+    }
+  }
+}

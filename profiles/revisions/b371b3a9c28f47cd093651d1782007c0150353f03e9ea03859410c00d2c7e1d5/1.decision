@@ -1,0 +1,47 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "untrusted_json_stack_overflow": {
+      "status": "passed",
+      "reason": "Assuming an affected version and the observation's joint truth for one invocation, the formula supplies implementation identity, reachability, untrusted input and an accepted domain retaining the published deeply nested arrays or objects after restrictions. The sources explicitly state that this parsing can exceed Go's stack limit and crash the application. This establishes possibility without requiring a crash on every execution or a numeric threshold; package presence alone would not satisfy the formula.",
+      "evidence": [
+        {
+          "source": "upstream_4",
+          "locator": "fragment:upstream_4.2"
+        },
+        {
+          "source": "cve_2026_116586",
+          "locator": "fragment:cve_2026_116586.4"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "990578652ab860deeabc4f5dca30e08de94babce7b4ff3b6cdedacf2d14aa1d9",
+  "report_sha256": "1f8002e20ab39fdc0b104c8d7f21aa3e9080efa7bf94ec0773b46912618dbab3",
+  "manifest_sha256": "bb109fa2b1d58098103ca0d6796b88177b1a62f0a731f2a5691ad6ccd80262e7",
+  "recommendation": "eligible_complete",
+  "scenarios": [
+    {
+      "scenario_id": "untrusted_json_stack_overflow",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "passed",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 17
+  },
+  "profile_id": "cve-2026-116586:go:github.com/go-jose/go-jose/v4",
+  "revision": 1,
+  "profile_path": "revisions/b371b3a9c28f47cd093651d1782007c0150353f03e9ea03859410c00d2c7e1d5/1.json",
+  "decision_path": "revisions/b371b3a9c28f47cd093651d1782007c0150353f03e9ea03859410c00d2c7e1d5/1.decision"
+}

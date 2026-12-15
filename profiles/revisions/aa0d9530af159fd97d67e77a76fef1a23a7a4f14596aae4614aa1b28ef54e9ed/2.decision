@@ -1,0 +1,51 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "ssh_repository_path_tokens": {
+      "status": "passed",
+      "reason": "Assuming an affected version and joint truth for one project candidate, quoted_path_accepted establishes a usable command-construction path implemented by this module and an accepted input domain retaining the published qualifier. The CNA explicitly states that this usage can produce the exact additional-shell-token consequence. processing_package supplies build membership only; the manual observation supplies the behavioral link. No downstream execution premise is needed for the declared boundary.",
+      "evidence": [
+        {
+          "source": "cve_2026_45570",
+          "locator": "fragment:cve_2026_45570.4"
+        },
+        {
+          "source": "go_2026_5496",
+          "locator": "fragment:go_2026_5496.5"
+        },
+        {
+          "source": "go_2026_5496",
+          "locator": "fragment:go_2026_5496.6"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "b34073fe9b7a357772537f092624962e3cf50b0c2950377597b6b6ceffaf70c8",
+  "report_sha256": "8fda8290a300497b6333a8770571e31105a9e7d4271e54a2869f8ddd7bf3ac03",
+  "manifest_sha256": "4fa134fb663d6d9d2d5796f08b2ca6549dfbe6bc3111b699549bd101b7bf83bc",
+  "recommendation": "eligible_complete",
+  "scenarios": [
+    {
+      "scenario_id": "ssh_repository_path_tokens",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "passed",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 21
+  },
+  "profile_id": "cve-2026-45570:go:github.com/go-git/go-git/v5",
+  "revision": 2,
+  "profile_path": "revisions/aa0d9530af159fd97d67e77a76fef1a23a7a4f14596aae4614aa1b28ef54e9ed/2.json",
+  "decision_path": "revisions/aa0d9530af159fd97d67e77a76fef1a23a7a4f14596aae4614aa1b28ef54e9ed/2.decision"
+}

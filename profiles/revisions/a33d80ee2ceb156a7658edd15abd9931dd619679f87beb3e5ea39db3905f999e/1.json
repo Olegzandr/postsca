@@ -1,0 +1,293 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.25",
+  "schema_version": "0.4.25",
+  "catalog_version": "0.3.21",
+  "profile_id": "cve-2026-128085:go:go.opentelemetry.io/otel/trace",
+  "revision": 1,
+  "updated_on": "2026-12-09",
+  "vulnerability": {
+    "id": "CVE-2026-128085",
+    "aliases": [
+      "GHSA-q7gw-24fr-5p69",
+      "GO-2026-6974"
+    ]
+  },
+  "components": [
+    {
+      "id": "otel_trace",
+      "ecosystem": "Go",
+      "name": "go.opentelemetry.io/otel/trace",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "lower": {
+              "value": "v1.35.0",
+              "inclusive": true
+            },
+            "upper": {
+              "value": "v1.47.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v1.47.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The OpenTelemetry repository advisory, published by pellared, identifies this exact module as affected from v1.35.0 inclusive to v1.47.0 exclusive and names v1.47.0 as patched. The exact-module Go database and external GHSA records agree on both endpoints and the fixed release. The different SDK and SDK log introduction versions do not apply to this module.",
+          "evidence": [
+            {
+              "source": "upstream_2",
+              "locator": "fragment:upstream_2.5"
+            },
+            {
+              "source": "upstream_2",
+              "locator": "fragment:upstream_2.12"
+            },
+            {
+              "source": "upstream_2",
+              "locator": "fragment:upstream_2.13"
+            },
+            {
+              "source": "upstream_2",
+              "locator": "fragment:upstream_2.14"
+            },
+            {
+              "source": "go_2026_6974",
+              "locator": "fragment:go_2026_6974.5"
+            },
+            {
+              "source": "go_2026_6974",
+              "locator": "fragment:go_2026_6974.6"
+            },
+            {
+              "source": "ghsa_q7gw_24fr_5p69",
+              "locator": "fragment:ghsa_q7gw_24fr_5p69.5"
+            },
+            {
+              "source": "ghsa_q7gw_24fr_5p69",
+              "locator": "fragment:ghsa_q7gw_24fr_5p69.6"
+            },
+            {
+              "source": "ghsa_q7gw_24fr_5p69",
+              "locator": "fragment:ghsa_q7gw_24fr_5p69.7"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghsa_q7gw_24fr_5p69",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-q7gw-24fr-5p69",
+      "title": "GHSA-q7gw-24fr-5p69",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "go_2026_6974",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-6974.json",
+      "title": "GO-2026-6974",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "cve_2026_128085",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-128085",
+      "title": "CVE-2026-128085",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/open-telemetry/opentelemetry-go/commit/017b08c7f1018b619991aaf6b2299d4beb9da1d3",
+      "title": "Fix attribute length limits for replacement runes",
+      "retrieved_on": "2026-12-09",
+      "revision": "017b08c7f1018b619991aaf6b2299d4beb9da1d3"
+    },
+    {
+      "id": "upstream_2",
+      "kind": "advisory",
+      "url": "https://github.com/open-telemetry/opentelemetry-go/security/advisories/GHSA-q7gw-24fr-5p69",
+      "title": "AttributeValueLengthLimit is bypassed by string values composed of valid U+FFFD runes",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/open-telemetry/opentelemetry-go/commit/017b08c7f1018b619991aaf6b2299d4beb9da1d3",
+      "title": "Attribute truncation fix file and function metadata",
+      "retrieved_on": "2026-12-09",
+      "revision": "017b08c7f1018b619991aaf6b2299d4beb9da1d3"
+    }
+  ],
+  "coverage": {
+    "mode": "complete_for_component_scope",
+    "description": "Covers the published auto-instrumentation trace attribute length-limit defect throughout the affected range of go.opentelemetry.io/otel/trace. SDK span and SDK log-record processing belong to separately identified modules. The scenario models the documented processing boundary without treating database symbol metadata as an exhaustive list of mandatory entry points.",
+    "support": {
+      "basis": "derived",
+      "rationale": "The CNA description distinguishes the three module paths and identifies auto-instrumentation trace attributes for trace/auto.go. The repository advisory independently confirms the exact trace module and release scope. The supplied sources describe one attribute-processing defect for this module, with a bound violation and consequent memory and pipeline pressure, rather than distinct published API routes.",
+      "evidence": [
+        {
+          "source": "cve_2026_128085",
+          "locator": "fragment:cve_2026_128085.4"
+        },
+        {
+          "source": "upstream_2",
+          "locator": "fragment:upstream_2.12"
+        },
+        {
+          "source": "upstream_2",
+          "locator": "fragment:upstream_2.13"
+        },
+        {
+          "source": "go_2026_6974",
+          "locator": "fragment:go_2026_6974.7"
+        }
+      ]
+    },
+    "known_gaps": [],
+    "component_refs": [
+      "otel_trace"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "auto_trace_attribute_limit",
+      "title": "Auto-instrumentation trace attributes exceed their configured length bound",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "Auto-instrumentation trace attribute values can exceed the configured character and memory bound because valid replacement characters are not counted by the affected truncation path, allowing increased retained memory and telemetry pipeline pressure.",
+        "support": {
+          "basis": "stated",
+          "rationale": "The CNA explicitly describes the violated character and memory bound in auto-instrumentation trace attributes and the resulting retained-memory and pipeline pressure. This does not establish process termination or resource exhaustion. The repository advisory independently states the string length-limit bypass.",
+          "evidence": [
+            {
+              "source": "cve_2026_128085",
+              "locator": "fragment:cve_2026_128085.4"
+            },
+            {
+              "source": "upstream_2",
+              "locator": "fragment:upstream_2.1"
+            }
+          ]
+        }
+      },
+      "component_refs": [
+        "otel_trace"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build, including dependency packages."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "The selected runtime in which the manual observation identifies one feasible auto-instrumentation attribute-processing operation, its input domain and its own effective length limit."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "trace_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "go.opentelemetry.io/otel/trace"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The Go record identifies this exact affected package, and the CNA locates the target module's processing in trace/auto.go. The documented behavior requires that package in the selected build, whether used directly or through a dependency. Presence alone establishes neither invocation nor input provenance.",
+            "evidence": [
+              {
+                "source": "go_2026_6974",
+                "locator": "fragment:go_2026_6974.7"
+              },
+              {
+                "source": "cve_2026_128085",
+                "locator": "fragment:cve_2026_128085.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "qualifying_attribute_processing",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "A feasible auto-instrumentation trace attribute-processing operation implemented by go.opentelemetry.io/otel/trace in this runtime can receive string values composed of or dominated by valid replacement characters whose character length exceeds that same operation's effective finite attribute-value length limit, after upstream restrictions."
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The CNA establishes the relation among the accepted attribute value, its configured bound and the affected auto-instrumentation processing path. This observation asks about input admissibility at that boundary, not whether the defective result occurred. One operation must witness the entire relation; input accepted elsewhere and a limit on another path cannot be combined. Unrestricted selection of the complete attribute string at this boundary includes the documented case. Restricted sources also qualify if their accepted values include it. The catalog has no equivalent trace attribute processing, character-repertoire or effective-limit predicate.",
+            "evidence": [
+              {
+                "source": "cve_2026_128085",
+                "locator": "fragment:cve_2026_128085.4"
+              },
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.1"
+              }
+            ]
+          },
+          "manual_question": "In this runtime, is there a feasible auto-instrumentation attribute-processing operation implemented by go.opentelemetry.io/otel/trace whose accepted string domain, after upstream restrictions, includes values composed of or dominated by valid replacement characters longer than its own effective finite attribute-value limit? Identify the same processing path, input restrictions and effective setting together."
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "trace_package"
+          },
+          {
+            "condition": "qualifying_attribute_processing"
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "Necessity for exclusion: the documented target-module route needs the trace package and an admissible attribute exceeding the applicable bound at its auto-instrumentation processing boundary. The manual relation retains those prerequisites together without requiring any particular public wrapper. Positive sufficiency: given an affected version, package inclusion and confirmation of that relation for one operation, the CNA's stated failure to count valid replacement characters supports the possibility of the configured bound being exceeded, with increased retained memory and pipeline pressure. The claim is possibility, not a guarantee for every admitted string. No attack origin is required for the bound violation itself; attacker-controlled telemetry is the explicitly described security-relevant use of this same route. A finite upstream input limit alone does not establish that the documented input domain has been excluded.",
+        "evidence": [
+          {
+            "source": "cve_2026_128085",
+            "locator": "fragment:cve_2026_128085.4"
+          },
+          {
+            "source": "upstream_2",
+            "locator": "fragment:upstream_2.1"
+          },
+          {
+            "source": "go_2026_6974",
+            "locator": "fragment:go_2026_6974.7"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The supported consequence is a configured-bound violation with increased retained memory and pipeline pressure; the excerpts do not establish exhaustion, a panic, termination of a process or unavailability of a service.",
+        "The Go database symbol list provides inspection leads, not proof of an exhaustive entry-point inventory or mandatory invocation of any individual listed method. Exclusion does not depend on enumerating those symbols.",
+        "The same-operation input and configuration relation requires project evidence. Missing provenance, effective-setting evidence or reachability evidence leaves the manual observation UNKNOWN."
+      ]
+    }
+  ]
+}

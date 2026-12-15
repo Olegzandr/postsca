@@ -1,0 +1,325 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.7",
+  "schema_version": "0.4.7",
+  "catalog_version": "0.3.6",
+  "profile_id": "cve-2022-41723:go:golang.org/x/net",
+  "revision": 3,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "CVE-2022-41723",
+    "aliases": [
+      "GHSA-vvpx-j8f3-3w6h",
+      "GO-2023-1571"
+    ]
+  },
+  "components": [
+    {
+      "id": "x_net",
+      "ecosystem": "Go",
+      "name": "golang.org/x/net",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.7.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.7.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go advisory identifies golang.org/x/net and records introduced:0 through fixed:0.7.0. The introduced sentinel supplies no lower bound.",
+          "evidence": [
+            {
+              "source": "go_2023_1571",
+              "locator": "fragment:go_2023_1571.5"
+            },
+            {
+              "source": "go_2023_1571",
+              "locator": "fragment:go_2023_1571.6"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "cve_2022_41723",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2022-41723",
+      "title": "CVE-2022-41723",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_2023_1571",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2023-1571.json",
+      "title": "GO-2023-1571",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://go.dev/cl/468135",
+      "title": "http2/hpack: avoid quadratic complexity in hpack decoding",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/golang/net/commit/8e2b117aee74f6b86c207a808b0255de45c0a18a",
+      "title": "golang/net HPACK decoder fix",
+      "retrieved_on": "2026-11-23",
+      "revision": "8e2b117aee74f6b86c207a808b0255de45c0a18a"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "Covers the published excessive CPU consumption in golang.org/x/net HPACK decoding of peer-controlled HTTP/2 stream data, throughout the advisory's affected module range.",
+    "component_refs": [
+      "x_net"
+    ],
+    "support": {
+      "basis": "stated",
+      "rationale": "The advisory describes excessive CPU consumption in the HPACK decoder and identifies the module's http2 and http2/hpack packages. The merged upstream change describes quadratic decoding complexity.",
+      "evidence": [
+        {
+          "source": "go_2023_1571",
+          "locator": "fragment:go_2023_1571.4"
+        },
+        {
+          "source": "go_2023_1571",
+          "locator": "fragment:go_2023_1571.7"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.3"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.4"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The supplied fragments do not establish an exhaustive inventory of public entry points or distinct triggering paths across the affected versions. No exclusion depends on enumerating API calls.",
+      "Coverage is limited to the published HTTP/2 HPACK decoding consequence in this module; the separate standard-library component is outside this profile."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "hpack_cpu",
+      "title": "Excessive CPU consumption while decoding HTTP/2 stream data",
+      "effect": "excessive_cpu_consumption",
+      "component_refs": [
+        "x_net"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build and its complete package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected process or observation scope."
+        },
+        {
+          "id": "http_exchange",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.http.exchange",
+            "context": "runtime"
+          },
+          "description": "One transaction or stream on a specific HTTP connection, including its peer, handler and message. All observations on a binding refer to that transaction."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "affected_package_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/net/http2",
+                "golang.org/x/net/http2/hpack"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The documented effect occurs in HPACK decoding, the fix is located in http2/hpack/hpack.go, and the advisory identifies these exact affected import paths. The documented module behavior requires code from at least one of these packages in the selected build. The symbol list is not treated as a mandatory or exhaustive call list.",
+            "evidence": [
+              {
+                "source": "go_2023_1571",
+                "locator": "fragment:go_2023_1571.4"
+              },
+              {
+                "source": "go_2023_1571",
+                "locator": "fragment:go_2023_1571.7"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "peer_stream_decoding_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_exchange",
+            "property": "web.http.version",
+            "operator": "eq",
+            "expected": {
+              "literal": "http2"
+            }
+          },
+          "manual_question": "For http_exchange within runtime, what evidence establishes whether http.version equals \"http2\"? Inspect this fact: Negotiated major version of this observed HTTP connection or transaction.",
+          "support": {
+            "basis": "stated",
+            "rationale": "Peer-controlled HTTP/2 stream data is processed by the affected golang.org/x/net HPACK decoder. Negotiated major version of this observed HTTP connection or transaction. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "cve_2022_41723",
+                "locator": "fragment:cve_2022_41723.4"
+              },
+              {
+                "source": "go_2023_1571",
+                "locator": "fragment:go_2023_1571.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "peer_stream_decoding_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_exchange",
+            "property": "web.http.input_form",
+            "operator": "eq",
+            "expected": {
+              "literal": "hpack_headers"
+            }
+          },
+          "manual_question": "For http_exchange within runtime, what evidence establishes whether http.input_form equals \"hpack_headers\"? Inspect this fact: Kind of data consumed by this HTTP/2 decoding observation.",
+          "support": {
+            "basis": "stated",
+            "rationale": "Peer-controlled HTTP/2 stream data is processed by the affected golang.org/x/net HPACK decoder. Kind of data consumed by this HTTP/2 decoding observation. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "cve_2022_41723",
+                "locator": "fragment:cve_2022_41723.4"
+              },
+              {
+                "source": "go_2023_1571",
+                "locator": "fragment:go_2023_1571.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "peer_stream_decoding_3",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_exchange",
+            "property": "web.input.origin",
+            "operator": "eq",
+            "expected": {
+              "literal": "untrusted_peer"
+            }
+          },
+          "manual_question": "For http_exchange within runtime, what evidence establishes whether input.origin equals \"untrusted_peer\"? Inspect this fact: Who controls the data delivered to this observation, after preceding restrictions.",
+          "support": {
+            "basis": "stated",
+            "rationale": "Peer-controlled HTTP/2 stream data is processed by the affected golang.org/x/net HPACK decoder. Who controls the data delivered to this observation, after preceding restrictions. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "cve_2022_41723",
+                "locator": "fragment:cve_2022_41723.4"
+              },
+              {
+                "source": "go_2023_1571",
+                "locator": "fragment:go_2023_1571.4"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "affected_package_in_build"
+          },
+          {
+            "all": [
+              {
+                "condition": "peer_stream_decoding_1"
+              },
+              {
+                "condition": "peer_stream_decoding_2"
+              },
+              {
+                "condition": "peer_stream_decoding_3"
+              }
+            ]
+          }
+        ]
+      },
+      "manual_question": "Which application paths perform the published HPACK decoding, and do existing observations show excessive CPU time there? Decoder.DecodeFull, Decoder.Write and the http2 operations listed in the Go advisory are inspection leads, not an exhaustive or mandatory set of entry points.",
+      "support": {
+        "basis": "stated",
+        "rationale": "The earliest documented effect is excessive CPU consumption inside HPACK decoding. The advisory states that a maliciously crafted HTTP/2 stream could cause this effect, sufficient for denial of service from a small number of small requests. The merged fix identifies quadratic decoding complexity. This scenario does not assert that an entire selected service becomes unavailable.",
+        "evidence": [
+          {
+            "source": "cve_2022_41723",
+            "locator": "fragment:cve_2022_41723.4"
+          },
+          {
+            "source": "go_2023_1571",
+            "locator": "fragment:go_2023_1571.4"
+          },
+          {
+            "source": "go_2023_1571",
+            "locator": "fragment:go_2023_1571.7"
+          },
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.3"
+          },
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.4"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The conditions are necessary screening facts, not jointly sufficient evidence of excessive CPU consumption. Package presence and processing of peer-controlled stream data do not establish that a maliciously crafted triggering stream is processed.",
+        "The advisory does not characterize the triggering stream properties. The supplied fix fragments do not provide sufficient implementation context or regression assertions to turn those properties into a checkable positive predicate. No quantitative threshold or particular example input is assumed.",
+        "The supplied evidence does not establish that any particular exported method is compulsory across the affected range. Application paths require inspection; the database symbol list supplies leads only.",
+        "The published denial-of-service potential does not establish unavailability of a particular deployment from these conditions alone."
+      ]
+    }
+  ]
+}

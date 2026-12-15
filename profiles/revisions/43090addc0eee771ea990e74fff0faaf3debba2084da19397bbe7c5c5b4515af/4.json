@@ -1,0 +1,767 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.7",
+  "schema_version": "0.4.7",
+  "catalog_version": "0.3.6",
+  "profile_id": "cve-2021-42576:go:github.com/microcosm-cc/bluemonday",
+  "revision": 4,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "CVE-2021-42576",
+    "aliases": [
+      "GHSA-x95h-979x-cf3j",
+      "GO-2022-0588"
+    ]
+  },
+  "components": [
+    {
+      "id": "bluemonday",
+      "ecosystem": "Go",
+      "name": "github.com/microcosm-cc/bluemonday",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v1.0.16",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v1.0.16"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go database identifies this exact module and an interval from the unbounded introduced sentinel to the exclusive fixed release 1.0.16. GHSA independently records 1.0.16 as the first patched release.",
+          "evidence": [
+            {
+              "source": "go_2022_0588",
+              "locator": "fragment:go_2022_0588.5"
+            },
+            {
+              "source": "go_2022_0588",
+              "locator": "fragment:go_2022_0588.6"
+            },
+            {
+              "source": "ghsa_x95h_979x_cf3j",
+              "locator": "fragment:ghsa_x95h_979x_cf3j.7"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "cve_2021_42576",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2021-42576",
+      "title": "CVE-2021-42576 record",
+      "retrieved_on": "2026-11-22"
+    },
+    {
+      "id": "go_2022_0588",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2022-0588.json",
+      "title": "GO-2022-0588 record",
+      "retrieved_on": "2026-11-22"
+    },
+    {
+      "id": "ghsa_x95h_979x_cf3j",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-x95h-979x-cf3j",
+      "title": "GHSA-x95h-979x-cf3j record",
+      "retrieved_on": "2026-11-22"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/microcosm-cc/bluemonday/commit/c788a2a4d42e081ad54a31368478820bb4a42fb4",
+      "title": "Upstream fix commit metadata",
+      "retrieved_on": "2026-11-22",
+      "revision": "c788a2a4d42e081ad54a31368478820bb4a42fb4"
+    },
+    {
+      "id": "go_release",
+      "kind": "documentation",
+      "url": "https://github.com/microcosm-cc/bluemonday/tree/v1.0.15",
+      "title": "bluemonday v1.0.15 root-package file and identifier inventory and receiver call sites",
+      "retrieved_on": "2026-11-23",
+      "revision": "v1.0.15"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/microcosm-cc/bluemonday/commit/c788a2a4d42e081ad54a31368478820bb4a42fb4",
+      "title": "Upstream fix implementation and regression-test observations",
+      "retrieved_on": "2026-11-23",
+      "revision": "c788a2a4d42e081ad54a31368478820bb4a42fb4"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "The advisory prerequisite is sanitization with a custom policy allowing select, style and option together. On v1.0.15 the four typed entry points cover all calls into the internal sanitizer. Exclusion through this enumeration requires a matching verified dependency and coverage of the selected application's calls and policies.",
+    "support": {
+      "basis": "derived",
+      "rationale": "The database supplies the component-wide affected interval. There is no documented difference in the applicability of this output scenario by version. The release archive independently establishes the exhaustive entry-point list at v1.0.15. The identities of all seven root non-test Go files and every Go identifier occurrence of sanitize and sanitizeWithBuff are recorded, including their definitions. The five call sites are accounted for by the typed methods and their private helper on the same policy receiver.",
+      "evidence": [
+        {
+          "source": "go_2022_0588",
+          "locator": "fragment:go_2022_0588.4"
+        },
+        {
+          "source": "go_2022_0588",
+          "locator": "fragment:go_2022_0588.6"
+        },
+        {
+          "source": "go_release",
+          "locator": "fragment:go_release.6"
+        },
+        {
+          "source": "go_release",
+          "locator": "fragment:go_release.7"
+        },
+        {
+          "source": "go_release",
+          "locator": "fragment:go_release.8"
+        },
+        {
+          "source": "go_release",
+          "locator": "fragment:go_release.9"
+        },
+        {
+          "source": "go_release",
+          "locator": "fragment:go_release.10"
+        },
+        {
+          "source": "go_release",
+          "locator": "fragment:go_release.11"
+        },
+        {
+          "source": "go_release",
+          "locator": "fragment:go_release.12"
+        },
+        {
+          "source": "go_release",
+          "locator": "fragment:go_release.13"
+        },
+        {
+          "source": "go_release",
+          "locator": "fragment:go_release.14"
+        }
+      ]
+    },
+    "known_gaps": [
+      "This entry-point inventory establishes exhaustiveness only for the attested v1.0.15 source. If the selected artifact or build call coverage cannot be verified, absence of matches for these four paths alone is insufficient to exclude the scenario.",
+      "The sources describe potential downstream XSS but do not establish browser execution conditions. This profile stops at the returned or written sanitizer output."
+    ],
+    "component_refs": [
+      "bluemonday"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "style_content_leak",
+      "title": "Style contents leak into sanitizer output under a custom element policy",
+      "effect": "sanitizer_output_policy_violation",
+      "component_refs": [
+        "bluemonday"
+      ],
+      "bindings": [
+        {
+          "id": "sanitize",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "bluemonday",
+            "names": [
+              "(*Policy).Sanitize"
+            ],
+            "package": "github.com/microcosm-cc/bluemonday"
+          },
+          "description": "String sanitization entry point documented at v1.0.15."
+        },
+        {
+          "id": "sanitize_policy",
+          "kind": "object",
+          "selector": {
+            "kind": "receiver",
+            "of": "sanitize"
+          },
+          "description": "The policy used by the selected Sanitize call."
+        },
+        {
+          "id": "sanitize_bytes",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "bluemonday",
+            "names": [
+              "(*Policy).SanitizeBytes"
+            ],
+            "package": "github.com/microcosm-cc/bluemonday"
+          },
+          "description": "Byte-slice sanitization entry point documented at v1.0.15."
+        },
+        {
+          "id": "bytes_policy",
+          "kind": "object",
+          "selector": {
+            "kind": "receiver",
+            "of": "sanitize_bytes"
+          },
+          "description": "The policy used by the selected SanitizeBytes call."
+        },
+        {
+          "id": "sanitize_reader",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "bluemonday",
+            "names": [
+              "(*Policy).SanitizeReader"
+            ],
+            "package": "github.com/microcosm-cc/bluemonday"
+          },
+          "description": "Reader-to-buffer sanitization entry point documented at v1.0.15."
+        },
+        {
+          "id": "reader_policy",
+          "kind": "object",
+          "selector": {
+            "kind": "receiver",
+            "of": "sanitize_reader"
+          },
+          "description": "The policy used by the selected SanitizeReader call."
+        },
+        {
+          "id": "sanitize_writer",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "bluemonday",
+            "names": [
+              "(*Policy).SanitizeReaderToWriter"
+            ],
+            "package": "github.com/microcosm-cc/bluemonday"
+          },
+          "description": "Reader-to-writer sanitization entry point documented at v1.0.15."
+        },
+        {
+          "id": "writer_policy",
+          "kind": "object",
+          "selector": {
+            "kind": "receiver",
+            "of": "sanitize_writer"
+          },
+          "description": "The policy used by the selected SanitizeReaderToWriter call."
+        },
+        {
+          "id": "policy",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.policy",
+            "context": "sanitize"
+          },
+          "description": "Policy used by the selected bluemonday sanitization operation, after any application customization."
+        },
+        {
+          "id": "policy_at_sanitize_bytes",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.policy",
+            "context": "sanitize_bytes"
+          },
+          "description": "Policy used by the selected bluemonday sanitization operation, after any application customization."
+        },
+        {
+          "id": "policy_at_sanitize_reader",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.policy",
+            "context": "sanitize_reader"
+          },
+          "description": "Policy used by the selected bluemonday sanitization operation, after any application customization."
+        },
+        {
+          "id": "policy_at_sanitize_writer",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.policy",
+            "context": "sanitize_writer"
+          },
+          "description": "Policy used by the selected bluemonday sanitization operation, after any application customization."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "sanitize_called",
+          "kind": "operation",
+          "parameters": {
+            "subject": "sanitize",
+            "state": "executed"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The upstream fix metadata identifies p.Sanitize, and the release declaration establishes its pointer receiver and string-returning boundary.",
+            "evidence": [
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.call3"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sanitize_elements",
+          "kind": "configuration",
+          "parameters": {
+            "subject": "sanitize_policy",
+            "feature": "bluemonday.policy.allowed_elements",
+            "operator": "contains_all",
+            "expected": {
+              "literal": [
+                "select",
+                "style",
+                "option"
+              ]
+            },
+            "at": "sanitize"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "Only policies allowing select, style, and option together are affected; this check concerns the receiver at the selected call.",
+            "evidence": [
+              {
+                "source": "go_2022_0588",
+                "locator": "fragment:go_2022_0588.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "bytes_called",
+          "kind": "operation",
+          "parameters": {
+            "subject": "sanitize_bytes",
+            "state": "executed"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The v1.0.15 declaration and same-receiver calls document SanitizeBytes entering sanitizeWithBuff and then sanitize.",
+            "evidence": [
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.3"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.7"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.10"
+              }
+            ]
+          }
+        },
+        {
+          "id": "bytes_elements",
+          "kind": "configuration",
+          "parameters": {
+            "subject": "bytes_policy",
+            "feature": "bluemonday.policy.allowed_elements",
+            "operator": "contains_all",
+            "expected": {
+              "literal": [
+                "select",
+                "style",
+                "option"
+              ]
+            },
+            "at": "sanitize_bytes"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The advisory requires all three elements to be allowed by the policy used for sanitization.",
+            "evidence": [
+              {
+                "source": "go_2022_0588",
+                "locator": "fragment:go_2022_0588.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "reader_called",
+          "kind": "operation",
+          "parameters": {
+            "subject": "sanitize_reader",
+            "state": "executed"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The v1.0.15 declaration and same-receiver calls document SanitizeReader entering sanitizeWithBuff and then sanitize.",
+            "evidence": [
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.8"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.10"
+              }
+            ]
+          }
+        },
+        {
+          "id": "reader_elements",
+          "kind": "configuration",
+          "parameters": {
+            "subject": "reader_policy",
+            "feature": "bluemonday.policy.allowed_elements",
+            "operator": "contains_all",
+            "expected": {
+              "literal": [
+                "select",
+                "style",
+                "option"
+              ]
+            },
+            "at": "sanitize_reader"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The advisory requires all three elements to be allowed by the policy used for sanitization.",
+            "evidence": [
+              {
+                "source": "go_2022_0588",
+                "locator": "fragment:go_2022_0588.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "writer_called",
+          "kind": "operation",
+          "parameters": {
+            "subject": "sanitize_writer",
+            "state": "executed"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The v1.0.15 declaration and same-receiver call document SanitizeReaderToWriter entering sanitize directly.",
+            "evidence": [
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.5"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.9"
+              }
+            ]
+          }
+        },
+        {
+          "id": "writer_elements",
+          "kind": "configuration",
+          "parameters": {
+            "subject": "writer_policy",
+            "feature": "bluemonday.policy.allowed_elements",
+            "operator": "contains_all",
+            "expected": {
+              "literal": [
+                "select",
+                "style",
+                "option"
+              ]
+            },
+            "at": "sanitize_writer"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The advisory requires all three elements to be allowed by the policy used for sanitization.",
+            "evidence": [
+              {
+                "source": "go_2022_0588",
+                "locator": "fragment:go_2022_0588.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "policy_at_sanitize",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "policy",
+            "property": "web.policy.origin",
+            "operator": "eq",
+            "expected": {
+              "literal": "user_defined"
+            }
+          },
+          "manual_question": "For policy within sanitize, what evidence establishes whether policy.origin equals \"user_defined\"? Inspect this fact: Construction and effective customization of this policy instance.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The sanitization under assessment uses a user-defined policy; default bluemonday sanitization policies are not vulnerable. Construction and effective customization of this policy instance. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2022_0588",
+                "locator": "fragment:go_2022_0588.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "policy_at_sanitize_bytes",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "policy_at_sanitize_bytes",
+            "property": "web.policy.origin",
+            "operator": "eq",
+            "expected": {
+              "literal": "user_defined"
+            }
+          },
+          "manual_question": "For policy_at_sanitize_bytes within sanitize_bytes, what evidence establishes whether policy.origin equals \"user_defined\"? Inspect this fact: Construction and effective customization of this policy instance.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The sanitization under assessment uses a user-defined policy; default bluemonday sanitization policies are not vulnerable. Construction and effective customization of this policy instance. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2022_0588",
+                "locator": "fragment:go_2022_0588.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "policy_at_sanitize_reader",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "policy_at_sanitize_reader",
+            "property": "web.policy.origin",
+            "operator": "eq",
+            "expected": {
+              "literal": "user_defined"
+            }
+          },
+          "manual_question": "For policy_at_sanitize_reader within sanitize_reader, what evidence establishes whether policy.origin equals \"user_defined\"? Inspect this fact: Construction and effective customization of this policy instance.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The sanitization under assessment uses a user-defined policy; default bluemonday sanitization policies are not vulnerable. Construction and effective customization of this policy instance. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2022_0588",
+                "locator": "fragment:go_2022_0588.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "policy_at_sanitize_writer",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "policy_at_sanitize_writer",
+            "property": "web.policy.origin",
+            "operator": "eq",
+            "expected": {
+              "literal": "user_defined"
+            }
+          },
+          "manual_question": "For policy_at_sanitize_writer within sanitize_writer, what evidence establishes whether policy.origin equals \"user_defined\"? Inspect this fact: Construction and effective customization of this policy instance.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The sanitization under assessment uses a user-defined policy; default bluemonday sanitization policies are not vulnerable. Construction and effective customization of this policy instance. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2022_0588",
+                "locator": "fragment:go_2022_0588.4"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "any": [
+          {
+            "all": [
+              {
+                "condition": "sanitize_called"
+              },
+              {
+                "condition": "sanitize_elements"
+              },
+              {
+                "condition": "policy_at_sanitize"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "condition": "bytes_called"
+              },
+              {
+                "condition": "bytes_elements"
+              },
+              {
+                "condition": "policy_at_sanitize_bytes"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "condition": "reader_called"
+              },
+              {
+                "condition": "reader_elements"
+              },
+              {
+                "condition": "policy_at_sanitize_reader"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "condition": "writer_called"
+              },
+              {
+                "condition": "writer_elements"
+              },
+              {
+                "condition": "policy_at_sanitize_writer"
+              }
+            ]
+          }
+        ],
+        "exclusion_coverage": {
+          "component": "bluemonday",
+          "version": "v1.0.15",
+          "go_sum": "h1:J4uN+qPng9rvkBZBoBb8YGR+ijuklIMpSOZZLjYpbeY=",
+          "entry_points": [
+            "sanitize",
+            "sanitize_bytes",
+            "sanitize_reader",
+            "sanitize_writer"
+          ],
+          "support": {
+            "basis": "derived",
+            "rationale": "The database supplies the component-wide affected interval. There is no documented difference in the applicability of this output scenario by version. The release archive independently establishes the exhaustive entry-point list at v1.0.15. The identities of all seven root non-test Go files and every Go identifier occurrence of sanitize and sanitizeWithBuff are recorded, including their definitions. The five call sites are accounted for by the typed methods and their private helper on the same policy receiver.",
+            "evidence": [
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.11"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.12"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.13"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.14"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.6"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.7"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.8"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.9"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.10"
+              }
+            ]
+          }
+        }
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "The advisory explicitly describes style contents leaking into HTML output and policy enforcement failure. This establishes a backend output-policy violation before any browser consequence. At v1.0.15 the four documented public methods converge on sanitize with the same receiver. Fix observations locate writes in sanitize and an equality assertion on the result of p.Sanitize, corroborating the backend output boundary without supplying the expected output value.",
+        "evidence": [
+          {
+            "source": "go_2022_0588",
+            "locator": "fragment:go_2022_0588.4"
+          },
+          {
+            "source": "cve_2021_42576",
+            "locator": "fragment:cve_2021_42576.3"
+          },
+          {
+            "source": "go_release",
+            "locator": "fragment:go_release.6"
+          },
+          {
+            "source": "go_release",
+            "locator": "fragment:go_release.7"
+          },
+          {
+            "source": "go_release",
+            "locator": "fragment:go_release.8"
+          },
+          {
+            "source": "go_release",
+            "locator": "fragment:go_release.9"
+          },
+          {
+            "source": "go_release",
+            "locator": "fragment:go_release.10"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.2"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.3"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.5"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.6"
+          }
+        ]
+      },
+      "known_gaps": [
+        "These are necessary applicability conditions, not established jointly sufficient conditions for leakage on a particular invocation. The supplied fragments do not characterize the input properties that produce the violation.",
+        "This entry-point inventory establishes exhaustiveness only for the attested v1.0.15 source. If the selected artifact or build call coverage cannot be verified, absence of matches for these four paths alone is insufficient to exclude the scenario.",
+        "TestInsertionModeSanitization checks the returned value of p.Sanitize against tt.expected, but the supplied fragments omit the expected values and relevant fix logic. They establish the tested boundary, not a more specific output contract or equivalent regression coverage for every public method.",
+        "The database's listed symbols include policy-construction APIs and UGCPolicy, but the fragments do not state that any one such constructor or mutator is mandatory. Their presence alone does not establish use of the required effective policy.",
+        "Potential downstream XSS requires separate evidence about consumption of the output and browser execution; it is not established by this scenario."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,613 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.25",
+  "schema_version": "0.4.25",
+  "catalog_version": "0.3.21",
+  "profile_id": "ghsa-hrxh-6v49-42gf:go:google.golang.org/grpc",
+  "revision": 1,
+  "updated_on": "2026-11-29",
+  "vulnerability": {
+    "id": "GHSA-hrxh-6v49-42gf",
+    "aliases": [
+      "GO-2026-6061"
+    ]
+  },
+  "components": [
+    {
+      "id": "grpc",
+      "ecosystem": "Go",
+      "name": "google.golang.org/grpc",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v1.82.1",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v1.82.1"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The grpc/grpc-go repository advisory, published by easwars, specifies google.golang.org/grpc <1.82.1 and patched version 1.82.1. The exact-module Go database independently agrees, with introduced:0 denoting an unbounded lower endpoint. The external GHSA agrees. The supplied tag record establishes publication of v1.82.1; no commit-ancestry claim is needed.",
+          "evidence": [
+            {
+              "source": "upstream_4",
+              "locator": "fragment:upstream_4.4"
+            },
+            {
+              "source": "upstream_4",
+              "locator": "fragment:upstream_4.5"
+            },
+            {
+              "source": "upstream_4",
+              "locator": "fragment:upstream_4.6"
+            },
+            {
+              "source": "upstream_4",
+              "locator": "fragment:upstream_4.7"
+            },
+            {
+              "source": "go_2026_6061",
+              "locator": "fragment:go_2026_6061.5"
+            },
+            {
+              "source": "go_2026_6061",
+              "locator": "fragment:go_2026_6061.6"
+            },
+            {
+              "source": "ghsa_hrxh_6v49_42gf",
+              "locator": "fragment:ghsa_hrxh_6v49_42gf.5"
+            },
+            {
+              "source": "ghsa_hrxh_6v49_42gf",
+              "locator": "fragment:ghsa_hrxh_6v49_42gf.6"
+            },
+            {
+              "source": "upstream_3",
+              "locator": "fragment:upstream_3.1"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghsa_hrxh_6v49_42gf",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-hrxh-6v49-42gf",
+      "title": "gRPC-Go: xDS RBAC and HTTP/2 Vulnerabilities",
+      "retrieved_on": "2026-11-28"
+    },
+    {
+      "id": "go_2026_6061",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-6061.json",
+      "title": "GO-2026-6061",
+      "retrieved_on": "2026-11-28"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/grpc/grpc-go/commit/4ea465d4ab98013f72a142fe0fc89c19770b2935",
+      "title": "Cherry-pick commits (#9236)",
+      "retrieved_on": "2026-11-28",
+      "revision": "4ea465d4ab98013f72a142fe0fc89c19770b2935"
+    },
+    {
+      "id": "upstream_3",
+      "kind": "documentation",
+      "url": "https://github.com/grpc/grpc-go/releases/tag/v1.82.1",
+      "title": "grpc-go v1.82.1 tag",
+      "retrieved_on": "2026-11-28"
+    },
+    {
+      "id": "upstream_4",
+      "kind": "advisory",
+      "url": "https://github.com/grpc/grpc-go/security/advisories/GHSA-hrxh-6v49-42gf",
+      "title": "xDS RBAC and HTTP/2 Vulnerabilities",
+      "retrieved_on": "2026-11-28"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/grpc/grpc-go/commit/4ea465d4ab98013f72a142fe0fc89c19770b2935",
+      "title": "Transport and RBAC fix fragment observations",
+      "retrieved_on": "2026-11-28",
+      "revision": "4ea465d4ab98013f72a142fe0fc89c19770b2935"
+    },
+    {
+      "id": "release_notes_upstream_3",
+      "kind": "documentation",
+      "url": "https://github.com/grpc/grpc-go/releases/tag/v1.82.1",
+      "retrieved_on": "2026-11-28",
+      "title": "gRPC-Go v1.82.1 release notes"
+    }
+  ],
+  "coverage": {
+    "mode": "limited_component_scope",
+    "description": "Independently checked scenarios with explicit conservative boundaries for the open areas.",
+    "component_refs": [
+      "grpc"
+    ],
+    "support": {
+      "basis": "derived",
+      "rationale": "The admitted formulas cover only the explicitly proved paths. The open areas preserve residual uncertainty without supporting a negative or positive outcome.",
+      "evidence": [
+        {
+          "source": "upstream_4",
+          "locator": "fragment:upstream_4.2"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.2"
+        },
+        {
+          "source": "release_notes_upstream_3",
+          "locator": "fragment:release_notes_upstream_3.2"
+        }
+      ]
+    },
+    "known_gaps": [],
+    "open_areas": [
+      {
+        "id": "rbac_panic_phase",
+        "kind": "scenario",
+        "component": "grpc",
+        "missing_fact": "At which stage did the affected RBAC implementation fail, is a request required, and can the failure leave the component boundary?",
+        "support": {
+          "basis": "derived",
+          "rationale": "The advisory separately describes policy delivery and request-time processing. The release notes characterize a parsing panic. The published fix context does not establish the old phase or failure propagation, so this area remains open.",
+          "evidence": [
+            {
+              "source": "upstream_4",
+              "locator": "fragment:upstream_4.2"
+            },
+            {
+              "source": "upstream_1",
+              "locator": "fragment:upstream_1.2"
+            },
+            {
+              "source": "release_notes_upstream_3",
+              "locator": "fragment:release_notes_upstream_3.2"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "xds_rbac_bypass",
+      "title": "xDS RBAC restrictions lost when unsupported matchers are interpreted",
+      "effect": "authorization_bypass",
+      "component_refs": [
+        "grpc"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "Selected build, including transitive dependencies."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected process."
+        },
+        {
+          "id": "policy_use",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "authorization.policy_processing",
+            "context": "runtime"
+          },
+          "description": "One request-enforcement operation and the xDS RBAC policy selected for that request."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "rbac_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "google.golang.org/grpc/internal/xds/rbac"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The advisory attributes this branch to internal/xds/rbac, and the Go record supplies its exact import path. Absence in a complete build graph excludes this package's behavior, including calls through dependencies.",
+            "evidence": [
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.2"
+              },
+              {
+                "source": "go_2026_6061",
+                "locator": "fragment:go_2026_6061.9"
+              }
+            ]
+          }
+        },
+        {
+          "id": "grpc_implementation",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "policy_use",
+            "property": "go.operation.implementation_module",
+            "operator": "eq",
+            "expected": {
+              "literal": "google.golang.org/grpc"
+            }
+          },
+          "manual_question": "Does google.golang.org/grpc implement the RBAC processing for this particular request and policy?",
+          "support": {
+            "basis": "stated",
+            "rationale": "The affected authorization engine is grpc-go's xDS RBAC implementation.",
+            "evidence": [
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "enforcement",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "policy_use",
+            "property": "authorization.policy_processing.phase",
+            "operator": "eq",
+            "expected": {
+              "literal": "request_enforcement"
+            }
+          },
+          "manual_question": "Is this observation enforcement of the selected policy for an incoming request?",
+          "support": {
+            "basis": "derived",
+            "rationale": "Translation changes matcher semantics, but the documented unauthorized-access consequence occurs when the resulting policy is enforced for a request.",
+            "evidence": [
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "selected_xds_policy",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "policy_use",
+            "fact": "The policy enforced for this request was built from xDS RBAC configuration by grpc-go's xDS RBAC matcher translator."
+          },
+          "manual_question": "Was this request's effective policy built from xDS RBAC configuration by the grpc-go matcher translator?",
+          "support": {
+            "basis": "stated",
+            "rationale": "The advisory specifically locates the defect in building gRPC RBAC matchers from xDS configurations.",
+            "evidence": [
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "unsupported_matcher",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "policy_use",
+            "fact": "The xDS configuration underlying this request's effective policy contains a Metadata or RequestedServerName matcher."
+          },
+          "manual_question": "Does the xDS configuration used for this request contain Metadata or RequestedServerName matchers, including within NOT, OR or AND rules?",
+          "support": {
+            "basis": "stated",
+            "rationale": "The advisory names these matchers and describes both policies relying purely on them and their occurrence in composite Boolean rules. No particular nesting is universally required.",
+            "evidence": [
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "restriction_relevance",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "policy_use",
+            "fact": "In this request's selected policy, omission of the documented matcher weakens an applicable restriction given the effective policy action and Boolean structure."
+          },
+          "manual_question": "Does omission of the cited matcher weaken an applicable restriction for this request when evaluated in the selected policy's actual action and Boolean structure?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The advisory distinguishes pure reliance from composite rules. This test asks whether omission changes the restriction in the permissive direction for this policy, including the pure-reliance case.",
+            "evidence": [
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.2"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "rbac_package"
+          },
+          {
+            "condition": "grpc_implementation"
+          },
+          {
+            "condition": "enforcement"
+          },
+          {
+            "condition": "selected_xds_policy"
+          },
+          {
+            "condition": "unsupported_matcher"
+          },
+          {
+            "condition": "restriction_relevance"
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "At an affected version, these conditions select enforcement of the same xDS-derived policy whose relevant restrictions involve the named unsupported matchers. The advisory states that treating those matchers as no-ops can remove restrictions or change composite Boolean logic and permit unauthorized access. This supports possibility at the grpc-go authorization boundary. The formula retains both pure-matcher reliance and NOT/OR/AND composition without requiring an optional example wrapper. The manual restriction observation is evaluated against the actual Boolean structure and action for the selected policy.",
+        "evidence": [
+          {
+            "source": "upstream_4",
+            "locator": "fragment:upstream_4.2"
+          }
+        ]
+      },
+      "manual_question": "For this request's effective xDS policy, does the published omission weaken its restrictions, considering its action and complete Boolean structure? Inspect the translator and enforcement paths; the database's symbol list is not an exhaustive public-entry inventory.",
+      "known_gaps": [
+        "No specific public wrapper or receiver-qualified method is made mandatory from database symbol metadata alone."
+      ]
+    },
+    {
+      "id": "http2_stream_abort_dos",
+      "title": "HTTP/2 stream-abort accounting bypass permits high-CPU denial of service",
+      "effect": "resource_exhaustion",
+      "component_refs": [
+        "grpc"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "Selected complete build graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected process."
+        },
+        {
+          "id": "connection",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.http.connection",
+            "context": "runtime"
+          },
+          "description": "One server connection, including its actual implementation and effective ingress restrictions."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "transport_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "google.golang.org/grpc/internal/transport"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The advisory identifies the transport implementation; the Go record gives its exact package.",
+            "evidence": [
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.2"
+              },
+              {
+                "source": "go_2026_6061",
+                "locator": "fragment:go_2026_6061.8"
+              }
+            ]
+          }
+        },
+        {
+          "id": "grpc_transport",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "connection",
+            "property": "web.http.implementation_module",
+            "operator": "eq",
+            "expected": {
+              "literal": "google.golang.org/grpc"
+            }
+          },
+          "manual_question": "Does google.golang.org/grpc implement the HTTP/2 transport for this connection?",
+          "support": {
+            "basis": "stated",
+            "rationale": "The issue concerns grpc-go's transport implementation, not an arbitrary HTTP/2 endpoint in the process.",
+            "evidence": [
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "server",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "connection",
+            "property": "web.http.endpoint_role",
+            "operator": "eq",
+            "expected": {
+              "literal": "server"
+            }
+          },
+          "manual_question": "Does the grpc-go endpoint act as server on this connection?",
+          "support": {
+            "basis": "stated",
+            "rationale": "The advisory identifies the HTTP/2 transport server and client-initiated resets.",
+            "evidence": [
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "http2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "connection",
+            "property": "web.http.version",
+            "operator": "eq",
+            "expected": {
+              "literal": "http2"
+            }
+          },
+          "manual_question": "Is HTTP/2 negotiated on this same connection?",
+          "support": {
+            "basis": "stated",
+            "rationale": "The documented branch is specifically HTTP/2.",
+            "evidence": [
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "peer_control",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "connection",
+            "property": "web.input.origin",
+            "operator": "eq",
+            "expected": {
+              "literal": "untrusted_peer"
+            }
+          },
+          "manual_question": "Can an untrusted client control the stream lifecycle traffic reaching this grpc-go connection after intermediary restrictions?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The documented remote denial-of-service path involves client-controlled traffic delivered to the server transport.",
+            "evidence": [
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "stream_churn_admitted",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "connection",
+            "fact": "The effective ingress configuration on this connection admits sustained rapid client-initiated stream creation and early cancellation to the grpc-go transport."
+          },
+          "manual_question": "Do the effective proxy, load-balancer and connection controls admit sustained rapid client stream creation and early cancellation to this same grpc-go transport?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The advisory requires repeated rapid stream lifecycle activity reaching the affected buffer and discusses upstream stream and reset-rate controls. This is a passive deployment observation, not a constructed traffic sequence.",
+            "evidence": [
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.2"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "transport_package"
+          },
+          {
+            "condition": "grpc_transport"
+          },
+          {
+            "condition": "server"
+          },
+          {
+            "condition": "http2"
+          },
+          {
+            "condition": "peer_control"
+          },
+          {
+            "condition": "stream_churn_admitted"
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "Together, the leaves select an affected grpc-go HTTP/2 server connection on which untrusted rapid stream churn reaches the transport. The advisory states that client-abort items escape the response-frame threshold, bypass reader blocking and can cause high CPU usage and denial of service. This establishes the published possibility at the server transport boundary without imposing an invented numeric threshold. No application DATA receipt is required. grpc-go's HTTP/2 server transport can incur high CPU usage and denial of service because client-initiated stream-abort processing escapes the control-buffer response-frame threshold and associated reader blocking.",
+        "evidence": [
+          {
+            "source": "upstream_4",
+            "locator": "fragment:upstream_4.2"
+          },
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.2"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The sources give no quantitative workload or service-capacity threshold. A finite stream or input limit alone does not prove exclusion.",
+        "The fix message documents a configurable overall processing-item limit but does not document an opt-out or establish outcomes for every possible setting."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,389 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.15",
+  "schema_version": "0.4.15",
+  "catalog_version": "0.3.14",
+  "profile_id": "cve-2026-63209:go:github.com/klauspost/compress",
+  "revision": 2,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "CVE-2026-63209",
+    "aliases": [
+      "GHSA-259r-337f-4rfw",
+      "GO-2026-5841"
+    ]
+  },
+  "components": [
+    {
+      "id": "compress",
+      "ecosystem": "Go",
+      "name": "github.com/klauspost/compress",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "lower": {
+              "value": "v1.16.0",
+              "inclusive": true
+            },
+            "upper": {
+              "value": "v1.18.6",
+              "inclusive": true
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v1.18.7"
+        ],
+        "support": {
+          "basis": "derived",
+          "rationale": "The repository advisory identifies publisher klauspost and specifies compress/s2 affected through v1.18.6 inclusive, patched in v1.18.7. Its explicit upper endpoint takes precedence over the Go database's exclusive v1.18.7 endpoint and the CNA's broader 'prior to' wording. The exact-module Go database supplies the introduction at v1.16.0, which the maintainer does not specify. The GHSA independently maps the advisory to github.com/klauspost/compress and agrees with the maintainer's upper endpoint. The v1.18.7 tag points to the commit whose message describes the repeat-index overflow fix; that identity confirms the fixed release without establishing the status of neighboring versions.",
+          "evidence": [
+            {
+              "source": "upstream_5",
+              "locator": "fragment:upstream_5.5"
+            },
+            {
+              "source": "upstream_5",
+              "locator": "fragment:upstream_5.6"
+            },
+            {
+              "source": "upstream_5",
+              "locator": "fragment:upstream_5.7"
+            },
+            {
+              "source": "upstream_5",
+              "locator": "fragment:upstream_5.8"
+            },
+            {
+              "source": "go_2026_5841",
+              "locator": "fragment:go_2026_5841.5"
+            },
+            {
+              "source": "go_2026_5841",
+              "locator": "fragment:go_2026_5841.6"
+            },
+            {
+              "source": "ghsa_259r_337f_4rfw",
+              "locator": "fragment:ghsa_259r_337f_4rfw.5"
+            },
+            {
+              "source": "ghsa_259r_337f_4rfw",
+              "locator": "fragment:ghsa_259r_337f_4rfw.6"
+            },
+            {
+              "source": "cve_2026_63209",
+              "locator": "fragment:cve_2026_63209.4"
+            },
+            {
+              "source": "upstream_4",
+              "locator": "fragment:upstream_4.1"
+            },
+            {
+              "source": "upstream_4",
+              "locator": "fragment:upstream_4.2"
+            },
+            {
+              "source": "upstream_2",
+              "locator": "fragment:upstream_2.2"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghsa_259r_337f_4rfw",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-259r-337f-4rfw",
+      "title": "GHSA-259r-337f-4rfw",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_2026_5841",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-5841.json",
+      "title": "GO-2026-5841",
+      "retrieved_on": "2026-11-25"
+    },
+    {
+      "id": "cve_2026_63209",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-63209",
+      "title": "CVE-2026-63209",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_2",
+      "kind": "fix",
+      "url": "https://github.com/klauspost/compress/commit/8668e357e776d5152ed62f33c17f21b8690664fa",
+      "title": "Repeat-index overflow fix commit",
+      "retrieved_on": "2026-11-23",
+      "revision": "8668e357e776d5152ed62f33c17f21b8690664fa"
+    },
+    {
+      "id": "upstream_4",
+      "kind": "documentation",
+      "url": "https://github.com/klauspost/compress/releases/tag/v1.18.7",
+      "title": "v1.18.7 tag",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_5",
+      "kind": "advisory",
+      "url": "https://github.com/klauspost/compress/security/advisories/GHSA-259r-337f-4rfw",
+      "title": "Maintainer advisory GHSA-259r-337f-4rfw",
+      "retrieved_on": "2026-11-23"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "The documented S2 dictionary construction and subsequent encoding path, preserving the CNA's published process-crash consequence. This draft is not admissible until the explicitly retained, unresolved prerequisite references are materialized.",
+    "component_refs": [
+      "compress"
+    ],
+    "support": {
+      "basis": "derived",
+      "rationale": "The Go record describes a specially crafted dictionary supplied to NewDict and then used to encode data. The CNA specifies the repeat-value qualifier and a subsequent Dict.Encode call causing SIGSEGV. These describe the same dictionary-to-encoding path; the listed NewDict symbol alone is not the basis for making the call necessary.",
+      "evidence": [
+        {
+          "source": "go_2026_5841",
+          "locator": "fragment:go_2026_5841.4"
+        },
+        {
+          "source": "go_2026_5841",
+          "locator": "fragment:go_2026_5841.7"
+        },
+        {
+          "source": "cve_2026_63209",
+          "locator": "fragment:cve_2026_63209.4"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The supplied fragments do not establish an exhaustive inventory of public encoding entry points or build-selected forwarding paths.",
+      "The Go database and fix message corroborate out-of-bounds encoding access; the explicit process-crash consequence is stated by the CNA."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "dictionary_encoding_crash",
+      "title": "Process crash during encoding with a dictionary accepted after repeat-index overflow",
+      "effect": "panic_or_crash",
+      "component_refs": [
+        "compress"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build, including dependency packages."
+        },
+        {
+          "id": "new_dict",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "compress",
+            "package": "github.com/klauspost/compress/s2",
+            "names": [
+              "NewDict"
+            ]
+          },
+          "description": "The documented S2 dictionary-construction call, including a call made through a dependency."
+        },
+        {
+          "id": "dictionary",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "compression.dictionary_result",
+            "context": "new_dict"
+          },
+          "description": "The dictionary produced by this particular construction and consumed by the corresponding encoder."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "s2_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "github.com/klauspost/compress/s2"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The documented path requires S2 dictionary construction and encoding; the exact affected package is identified by the Go record. Absence from a complete selected build graph excludes this path; inclusion alone establishes no execution.",
+            "evidence": [
+              {
+                "source": "go_2026_5841",
+                "locator": "fragment:go_2026_5841.4"
+              },
+              {
+                "source": "go_2026_5841",
+                "locator": "fragment:go_2026_5841.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "new_dict_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "new_dict",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "Both descriptions explicitly place dictionary submission to NewDict on this path. A static path from a selected entry point to that call is necessary for the selected build to exercise this documented scenario, including calls through dependencies.",
+            "evidence": [
+              {
+                "source": "go_2026_5841",
+                "locator": "fragment:go_2026_5841.4"
+              },
+              {
+                "source": "cve_2026_63209",
+                "locator": "fragment:cve_2026_63209.4"
+              }
+            ]
+          },
+          "manual_question": "Can a selected application entry point reach github.com/klauspost/compress/s2.NewDict, directly or through dependencies?"
+        },
+        {
+          "id": "external_dictionary",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "dictionary",
+            "property": "compression.dictionary.input_externally_controlled",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "manual_question": "Can an untrusted principal choose dictionary metadata for this construction?",
+          "support": {
+            "basis": "stated",
+            "rationale": "The CVE states the attacker-supplied dictionary and repeat-value prerequisite. The fix message corroborates wrapping for r > MaxInt64. No supplied declaration establishes an argument or decoded-value selector, so a typed integer check cannot faithfully bind this value.",
+            "evidence": [
+              {
+                "source": "cve_2026_63209",
+                "locator": "fragment:cve_2026_63209.4"
+              },
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "dictionary_repeat_qualifier",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "dictionary",
+            "property": "compression.dictionary.repeat_index_fits_int64",
+            "operator": "eq",
+            "expected": {
+              "literal": false
+            }
+          },
+          "manual_question": "Does the decoded repeat index of this dictionary fit in signed int64 before conversion?",
+          "support": {
+            "basis": "stated",
+            "rationale": "The CNA and upstream fix both name the signed 64-bit limit for this decoded field. This observation uses that fixed reference type regardless of the selected build's native integer width.",
+            "evidence": [
+              {
+                "source": "cve_2026_63209",
+                "locator": "fragment:cve_2026_63209.4"
+              },
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "same_dictionary_subsequently_encoded",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "dictionary",
+            "property": "compression.dictionary.encoding_uses_result",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "manual_question": "Does this encoding operation consume the dictionary returned by that same construction?",
+          "support": {
+            "basis": "stated",
+            "rationale": "The CVE explicitly requires subsequent encoding of the affected dictionary. The supplied fragments do not establish the Encode receiver declaration, so neither a pointer-receiver nor a value-receiver symbol selector can be asserted. This textual condition preserves both the compulsory action and its relation to the same dictionary.",
+            "evidence": [
+              {
+                "source": "cve_2026_63209",
+                "locator": "fragment:cve_2026_63209.4"
+              },
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "s2_in_build"
+          },
+          {
+            "condition": "new_dict_reachable"
+          },
+          {
+            "condition": "dictionary_repeat_qualifier"
+          },
+          {
+            "condition": "same_dictionary_subsequently_encoded"
+          },
+          {
+            "condition": "external_dictionary"
+          }
+        ]
+      },
+      "manual_question": "On a reachable NewDict path, what restricts the supplied dictionary's repeat value, and where is that same constructed dictionary subsequently used for encoding? The CNA names Dict.Encode as an inspection lead.",
+      "support": {
+        "basis": "stated",
+        "rationale": "The CNA states that supplying a dictionary with a uvarint-encoded repeat value exceeding MaxInt64 bypasses repeat-index validation and that subsequently calling Dict.Encode causes out-of-bounds memory access and crashes the process with SIGSEGV. The encoding caller therefore does not receive a normal return: its hosting process stops. This is a published process-crash claim, not an inference from a recoverable panic or an incorrect return. Positive sufficiency is supported for that complete, related sequence, not for package membership and NewDict reachability alone. The Go record independently supports specially crafted dictionary construction followed by encoding, and the fix message supports the overflowing repeat value and bounds-check failure. The formula retains unresolved prerequisite references so it cannot be admitted as a sufficient executable profile.",
+        "evidence": [
+          {
+            "source": "cve_2026_63209",
+            "locator": "fragment:cve_2026_63209.4"
+          },
+          {
+            "source": "go_2026_5841",
+            "locator": "fragment:go_2026_5841.4"
+          },
+          {
+            "source": "upstream_2",
+            "locator": "fragment:upstream_2.2"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The publication establishes a possible process crash. A particular application may never use dictionary encoding. No inventory of public wrapper names is assumed."
+      ]
+    }
+  ]
+}

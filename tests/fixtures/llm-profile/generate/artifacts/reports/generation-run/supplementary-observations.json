@@ -1,0 +1,44 @@
+{
+  "purpose": "generation_notes_not_independent_verification",
+  "html_symbols": [
+    {
+      "path": "originals/go-db.html",
+      "source_id": "go_db_page",
+      "source_sha256": "10e8376bc031e4fbd7753bf26c38012a07aa397a613a1c37143541c744a0a452",
+      "line": 561,
+      "text": " <div class=\"VulnEntryPackages-attr\" data-name=\"Go Versions\">before v2.2.8</div>",
+      "fragment_id": null
+    },
+    {
+      "path": "originals/go-db.html",
+      "source_id": "go_db_page",
+      "source_sha256": "10e8376bc031e4fbd7753bf26c38012a07aa397a613a1c37143541c744a0a452",
+      "line": 567,
+      "text": "      <ul><li><a href=\"/gopkg.in/yaml.v2#Decoder.Decode\">Decoder.Decode</a></li><li><a href=\"/gopkg.in/yaml.v2#Unmarshal\">Unmarshal</a></li><li><a href=\"/gopkg.in/yaml.v2#UnmarshalStrict\">UnmarshalStrict</a></li></ul>",
+      "fragment_id": null
+    },
+    {
+      "path": "originals/go-db.html",
+      "source_id": "go_db_page",
+      "source_sha256": "10e8376bc031e4fbd7753bf26c38012a07aa397a613a1c37143541c744a0a452",
+      "line": 577,
+      "text": " <div class=\"VulnEntryPackages-attr\" data-name=\"Go Versions\">all versions, no known fixed</div>",
+      "fragment_id": null
+    },
+    {
+      "path": "originals/go-db.html",
+      "source_id": "go_db_page",
+      "source_sha256": "10e8376bc031e4fbd7753bf26c38012a07aa397a613a1c37143541c744a0a452",
+      "line": 583,
+      "text": "      <ul><li><a href=\"/github.com/go-yaml/yaml#Decoder.Decode\">Decoder.Decode</a></li><li><a href=\"/github.com/go-yaml/yaml#Unmarshal\">Unmarshal</a></li><li><a href=\"/github.com/go-yaml/yaml#UnmarshalStrict\">UnmarshalStrict</a></li></ul>",
+      "fragment_id": null
+    }
+  ],
+  "source_kind_mapping": {
+    "release": "documentation (schema 0.1.2 has no release enum; URL/title/date/revision retained)"
+  },
+  "missing_source_revision": "Omitted in profile when sources.json revision is null; no fabricated revision/date.",
+  "purl": "Optional and omitted; exact ecosystem/module identity retained.",
+  "execution": "No upstream regression, benchmark, Go helper or project analysis executed in generation.",
+  "admission": "No decision/gate/verification.json generated; next independent task remains required."
+}

@@ -1,0 +1,415 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.25",
+  "schema_version": "0.4.25",
+  "catalog_version": "0.3.21",
+  "profile_id": "cve-2026-33814:go:golang.org/x/net",
+  "revision": 2,
+  "updated_on": "2026-12-10",
+  "vulnerability": {
+    "id": "CVE-2026-33814",
+    "aliases": [
+      "GO-2026-4918"
+    ]
+  },
+  "components": [
+    {
+      "id": "x_net",
+      "ecosystem": "Go",
+      "name": "golang.org/x/net",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.53.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.53.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go advisory identifies golang.org/x/net and records an affected interval with no lower bound, ending exclusively at the fixed release v0.53.0.",
+          "evidence": [
+            {
+              "source": "go_2026_4918",
+              "locator": "fragment:go_2026_4918.5"
+            },
+            {
+              "source": "go_2026_4918",
+              "locator": "fragment:go_2026_4918.6"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "cve_2026_33814",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-33814",
+      "title": "CVE-2026-33814",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_2026_4918",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-4918.json",
+      "title": "GO-2026-4918",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_2",
+      "kind": "fix",
+      "url": "https://go.dev/cl/761640",
+      "title": "http2: prevent hanging Transport due to bad SETTINGS frame",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "fix_upstream_2",
+      "kind": "fix",
+      "url": "https://github.com/golang/net/commit/1e71bd86e4a302b4e731bc06da6eb51679c7bd49",
+      "retrieved_on": "2026-11-25",
+      "revision": "1e71bd86e4a302b4e731bc06da6eb51679c7bd49",
+      "title": "Official golang/net implementation correction 1e71bd86e4a3"
+    }
+  ],
+  "coverage": {
+    "mode": "complete_for_component_scope",
+    "description": "The documented HTTP/2 transport loop in golang.org/x/net/http2, across the advisory's full affected module range.",
+    "component_refs": [
+      "x_net"
+    ],
+    "support": {
+      "basis": "stated",
+      "rationale": "The advisory describes the transport's infinite CONTINUATION-frame writing loop and identifies the affected module and import path.",
+      "evidence": [
+        {
+          "source": "go_2026_4918",
+          "locator": "fragment:go_2026_4918.4"
+        },
+        {
+          "source": "go_2026_4918",
+          "locator": "fragment:go_2026_4918.5"
+        },
+        {
+          "source": "go_2026_4918",
+          "locator": "fragment:go_2026_4918.7"
+        }
+      ]
+    },
+    "known_gaps": []
+  },
+  "scenarios": [
+    {
+      "id": "http2_transport_continuation_loop",
+      "title": "HTTP/2 client transport fails to advance a pending header write",
+      "effect": "resource_exhaustion",
+      "component_refs": [
+        "x_net"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build's complete package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected process or observation scope."
+        },
+        {
+          "id": "http_connection",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.http.connection",
+            "context": "runtime"
+          },
+          "description": "One HTTP connection observed by the selected Go implementation, including its negotiated protocol and stream lifecycle."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "http2_package_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/net/http2"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The Go advisory identifies golang.org/x/net/http2 as the affected import path.",
+            "evidence": [
+              {
+                "source": "go_2026_4918",
+                "locator": "fragment:go_2026_4918.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "transport_role_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_connection",
+            "property": "web.http.version",
+            "operator": "eq",
+            "expected": {
+              "literal": "http2"
+            }
+          },
+          "manual_question": "For http_connection within runtime, what evidence establishes whether http.version equals \"http2\"? Inspect this fact: Negotiated major version of this observed HTTP connection or transaction.",
+          "support": {
+            "basis": "stated",
+            "rationale": "An observed peer-setting processing path in the affected transport reaches the condition reported in the advisory. Negotiated major version of this observed HTTP connection or transaction. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_4918",
+                "locator": "fragment:go_2026_4918.4"
+              },
+              {
+                "source": "cve_2026_33814",
+                "locator": "fragment:cve_2026_33814.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "transport_role_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_connection",
+            "property": "web.http.endpoint_role",
+            "operator": "eq",
+            "expected": {
+              "literal": "client"
+            }
+          },
+          "manual_question": "For http_connection within runtime, what evidence establishes whether http.endpoint_role equals \"client\"? Inspect this fact: Role actually exercised by the affected Go endpoint on this exchange or connection.",
+          "support": {
+            "basis": "stated",
+            "rationale": "An observed peer-setting processing path in the affected transport reaches the condition reported in the advisory. Role actually exercised by the affected Go endpoint on this exchange or connection. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_4918",
+                "locator": "fragment:go_2026_4918.4"
+              },
+              {
+                "source": "cve_2026_33814",
+                "locator": "fragment:cve_2026_33814.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "transport_consumes_frame_limit",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_connection",
+            "property": "web.http.setting_id",
+            "operator": "eq",
+            "expected": {
+              "literal": "max_frame_size"
+            }
+          },
+          "manual_question": "Does this HTTP/2 client transport actually consume the peer frame-size setting on the selected connection?",
+          "support": {
+            "basis": "stated",
+            "rationale": "The publisher describes a client transport failure while processing this setting. The condition identifies the input kind as processed locally, without assuming a trust boundary, a successful writer iteration, or the outcome.",
+            "evidence": [
+              {
+                "source": "go_2026_4918",
+                "locator": "fragment:go_2026_4918.4"
+              },
+              {
+                "source": "fix_upstream_2",
+                "locator": "fragment:fix_upstream_2.2"
+              },
+              {
+                "source": "fix_upstream_2",
+                "locator": "fragment:fix_upstream_2.3"
+              }
+            ]
+          }
+        },
+        {
+          "id": "client_implementation",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_connection",
+            "property": "web.http.implementation_module",
+            "operator": "eq",
+            "expected": {
+              "literal": "golang.org/x/net"
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The Go advisory names the client transport of the exact Go module and import path. The transport that processes this connection must belong to that implementation.",
+            "evidence": [
+              {
+                "source": "go_2026_4918",
+                "locator": "fragment:go_2026_4918.4"
+              },
+              {
+                "source": "go_2026_4918",
+                "locator": "fragment:go_2026_4918.7"
+              },
+              {
+                "source": "fix_upstream_2",
+                "locator": "fragment:fix_upstream_2.3"
+              }
+            ]
+          },
+          "manual_question": "Which Go module implements the client transport for this connection?"
+        },
+        {
+          "id": "frame_limit_value",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_connection",
+            "property": "web.http.setting_value",
+            "operator": "eq",
+            "expected": {
+              "literal": 0
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The Go advisory and CNA give the peer-controlled setting and describe the consequence in this transport. The maintainer fix adds validation at receipt. For the possibility claim, effective admission of the documented input at this connection suffices; an observed setting and value are another witness. Other validation layers can restrict admission.",
+            "evidence": [
+              {
+                "source": "go_2026_4918",
+                "locator": "fragment:go_2026_4918.4"
+              },
+              {
+                "source": "cve_2026_33814",
+                "locator": "fragment:cve_2026_33814.4"
+              },
+              {
+                "source": "fix_upstream_2",
+                "locator": "fragment:fix_upstream_2.2"
+              },
+              {
+                "source": "fix_upstream_2",
+                "locator": "fragment:fix_upstream_2.3"
+              }
+            ]
+          },
+          "manual_question": "What value was established for that same setting on the selected connection?"
+        },
+        {
+          "id": "frame_limit_admitted",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "http_connection",
+            "fact": "The effective peer-settings input policy permits the documented zero frame-size setting to reach the affected client transport on this connection, including when a header block is to be written."
+          },
+          "manual_question": "For this client connection, do transport setup and preceding validation allow the documented peer frame-size setting through to the affected transport?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The Go advisory and CNA give the peer-controlled setting and describe the consequence in this transport. The maintainer fix adds validation at receipt. For the possibility claim, effective admission of the documented input at this connection suffices; an observed setting and value are another witness. Other validation layers can restrict admission.",
+            "evidence": [
+              {
+                "source": "go_2026_4918",
+                "locator": "fragment:go_2026_4918.4"
+              },
+              {
+                "source": "cve_2026_33814",
+                "locator": "fragment:cve_2026_33814.4"
+              },
+              {
+                "source": "fix_upstream_2",
+                "locator": "fragment:fix_upstream_2.2"
+              },
+              {
+                "source": "fix_upstream_2",
+                "locator": "fragment:fix_upstream_2.3"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "http2_package_in_build"
+          },
+          {
+            "condition": "transport_role_1"
+          },
+          {
+            "condition": "transport_role_2"
+          },
+          {
+            "condition": "client_implementation"
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "condition": "transport_consumes_frame_limit"
+                  },
+                  {
+                    "condition": "frame_limit_value"
+                  }
+                ]
+              },
+              {
+                "condition": "frame_limit_admitted"
+              }
+            ]
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "The Go advisory and CNA give the peer-controlled setting and describe the consequence in this transport. The maintainer fix adds validation at receipt. For the possibility claim, effective admission of the documented input at this connection suffices; an observed setting and value are another witness. Other validation layers can restrict admission.",
+        "evidence": [
+          {
+            "source": "go_2026_4918",
+            "locator": "fragment:go_2026_4918.4"
+          },
+          {
+            "source": "cve_2026_33814",
+            "locator": "fragment:cve_2026_33814.4"
+          },
+          {
+            "source": "fix_upstream_2",
+            "locator": "fragment:fix_upstream_2.2"
+          },
+          {
+            "source": "fix_upstream_2",
+            "locator": "fragment:fix_upstream_2.3"
+          }
+        ]
+      },
+      "known_gaps": [
+        "A package import or client construction cannot establish which peer setting the selected transport admits. Missing project evidence leaves the relevant input alternative unknown."
+      ],
+      "manual_question": "For this client connection, do transport setup and preceding validation allow the documented peer frame-size setting through to the affected transport?"
+    }
+  ]
+}

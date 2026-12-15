@@ -1,0 +1,245 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.25",
+  "schema_version": "0.4.25",
+  "catalog_version": "0.3.21",
+  "profile_id": "cve-2026-71556:go:github.com/go-git/go-git/v5",
+  "revision": 1,
+  "updated_on": "2026-12-09",
+  "vulnerability": {
+    "id": "CVE-2026-71556",
+    "aliases": [
+      "GHSA-hc8v-wwc9-vgxm",
+      "GO-2026-6213"
+    ]
+  },
+  "components": [
+    {
+      "id": "go_git_v5",
+      "ecosystem": "Go",
+      "name": "github.com/go-git/go-git/v5",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v5.19.2",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v5.19.2"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go Vulnerability Database identifies this exact v5 module and records an unbounded introduction sentinel followed by fixed 5.19.2. The CNA description independently says prior to 5.19.2 for this release line. The selected upper endpoint is exclusive; no lower endpoint is asserted. The separately mentioned v6 release is not transferred to this module.",
+          "evidence": [
+            {
+              "source": "go_2026_6213",
+              "locator": "fragment:go_2026_6213.5"
+            },
+            {
+              "source": "go_2026_6213",
+              "locator": "fragment:go_2026_6213.6"
+            },
+            {
+              "source": "cve_2026_71556",
+              "locator": "fragment:cve_2026_71556.4"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "go_2026_6213",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-6213.json",
+      "title": "GO-2026-6213",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "cve_2026_71556",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-71556",
+      "title": "go-git: Worktree operations may follow symlinks",
+      "retrieved_on": "2026-12-09"
+    }
+  ],
+  "coverage": {
+    "mode": "complete_for_component_scope",
+    "description": "Covers the published worktree-confinement failure for the exact v5 module throughout its recorded affected range. Checkout, status and add are included as examples of the broader worktree route, not treated as an exhaustive list. The publication describes reading or writing outside the working directory at this same component boundary.",
+    "support": {
+      "basis": "derived",
+      "rationale": "The CNA supplies one general worktree route and its read-or-write consequence. The Go record supplies the exact module, affected range and affected package. Neither supplied publication describes a distinct configuration exception or another effect boundary. Coverage does not depend on enumerating public entry points.",
+      "evidence": [
+        {
+          "source": "cve_2026_71556",
+          "locator": "fragment:cve_2026_71556.4"
+        },
+        {
+          "source": "go_2026_6213",
+          "locator": "fragment:go_2026_6213.5"
+        },
+        {
+          "source": "go_2026_6213",
+          "locator": "fragment:go_2026_6213.6"
+        },
+        {
+          "source": "go_2026_6213",
+          "locator": "fragment:go_2026_6213.7"
+        }
+      ]
+    },
+    "known_gaps": [],
+    "component_refs": [
+      "go_git_v5"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "worktree_boundary_escape",
+      "title": "Worktree operations read or write outside the intended working directory",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "When a crafted repository containing a symbolic link is cloned and its worktree operations are used, go-git may read from or write to files outside the intended working directory because symbolic-link resolution is not confined to the worktree boundary.",
+        "support": {
+          "basis": "stated",
+          "rationale": "This preserves the published read-or-write consequence at the library's filesystem boundary. The catalog has no single named effect covering this combined consequence; reading outside the directory does not by itself establish credential disclosure.",
+          "evidence": [
+            {
+              "source": "cve_2026_71556",
+              "locator": "fragment:cve_2026_71556.4"
+            }
+          ]
+        }
+      },
+      "component_refs": [
+        "go_git_v5"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build, including its transitive package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "The selected application runtime. Manual evidence must identify one repository and associated worktree-processing path within this runtime and use that same pair for both observations."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "affected_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "github.com/go-git/go-git/v5"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The exact-module Go record identifies this import path for the affected worktree behavior. Package inclusion is necessary scope evidence, not evidence that an operation is invoked.",
+            "evidence": [
+              {
+                "source": "go_2026_6213",
+                "locator": "fragment:go_2026_6213.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "worktree_use",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "A reachable application or dependency path uses worktree operations implemented by github.com/go-git/go-git/v5 on an identified cloned repository."
+          },
+          "manual_question": "Identify one cloned repository and a reachable path that uses this module's worktree operations on it, including calls through dependencies. Does that path perform checkout, status, add, or another worktree operation?",
+          "support": {
+            "basis": "stated",
+            "rationale": "The publication conditions the consequence on cloning a repository and using its worktree operations, explicitly including checkout, status and add. This observation preserves the broader family without making any one metadata symbol mandatory.",
+            "evidence": [
+              {
+                "source": "cve_2026_71556",
+                "locator": "fragment:cve_2026_71556.4"
+              },
+              {
+                "source": "go_2026_6213",
+                "locator": "fragment:go_2026_6213.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "repository_input_scope",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "For the same repository and reachable worktree-processing path identified in worktree_use, the repository content admitted after upstream restrictions includes externally supplied symbolic links whose targets lie outside that worktree."
+          },
+          "manual_question": "For that same cloned repository and worktree-processing path, do the effective repository-content restrictions admit externally supplied symbolic links targeting outside its working directory? Assess the content that reaches this path, not permissions to supply an unrelated repository or argument.",
+          "support": {
+            "basis": "derived",
+            "rationale": "The CNA identifies a crafted repository containing a symlink and unconfined resolution at worktree processing. The observable premise concerns the admitted repository content and link destinations, independently of whether a read or write occurred. Unrestricted external choice of repository content includes the published case; restricted input is not excluded merely because choice is restricted.",
+            "evidence": [
+              {
+                "source": "cve_2026_71556",
+                "locator": "fragment:cve_2026_71556.4"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "affected_package"
+          },
+          {
+            "condition": "worktree_use"
+          },
+          {
+            "condition": "repository_input_scope"
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "Necessity: the documented route involves the affected package, use of worktree operations on a cloned repository, and admitted repository content containing the relevant symbolic link. Checkout, status and add share these prerequisites; the source does not assign separate consequences or exclusive entry points to them. Positive sufficiency: with an affected version and these observations jointly confirmed for the same repository and processing path, the CNA's stated lack of confinement supports the possibility of reading or writing outside the intended working directory. This is a possibility at the library filesystem boundary, not a guarantee for every link or operation. Package membership supplies neither invocation nor repository provenance.",
+        "evidence": [
+          {
+            "source": "cve_2026_71556",
+            "locator": "fragment:cve_2026_71556.4"
+          },
+          {
+            "source": "go_2026_6213",
+            "locator": "fragment:go_2026_6213.7"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The supplied symbol metadata does not establish receiver pointer/value declarations or an exhaustive public-entry-point inventory. No receiver syntax or exclusion by absence of a finite symbol list is asserted. Worktree-family use is retained as a manual observation.",
+        "The catalog has no worktree-operation domain object or repository relation. The runtime-scoped manual observations require evidence identifying the same repository and processing path. Independently true observations about different repositories or operations cannot jointly satisfy this scenario; missing identity or provenance remains UNKNOWN.",
+        "The sources do not map individual worktree operations to read versus write outcomes or establish subsequent disclosure, code execution, or service termination."
+      ]
+    }
+  ]
+}

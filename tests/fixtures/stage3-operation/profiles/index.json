@@ -1,0 +1,21 @@
+{
+  "store_version": 1,
+  "active": [
+    {
+      "cve": "CVE-2099-0101",
+      "ecosystem": "Go",
+      "component": "example.org/stage3-operation",
+      "profile_id": "synthetic:stage3-operation-function",
+      "revision": 1,
+      "path": "function/1.json"
+    },
+    {
+      "cve": "CVE-2099-0102",
+      "ecosystem": "Go",
+      "component": "example.org/joint-device",
+      "profile_id": "synthetic:stage3-operation-method",
+      "revision": 1,
+      "path": "method/1.json"
+    }
+  ]
+}

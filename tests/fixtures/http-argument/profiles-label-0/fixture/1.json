@@ -1,0 +1,182 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.0",
+  "schema_version": "0.4.0",
+  "catalog_version": "0.3.0",
+  "profile_id": "synthetic:http-argument",
+  "revision": 1,
+  "updated_on": "2026-11-20",
+  "vulnerability": {
+    "id": "CVE-2099-0710",
+    "aliases": []
+  },
+  "components": [
+    {
+      "id": "mod",
+      "ecosystem": "Go",
+      "name": "example.org/http-argument",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "lower": {
+              "value": "v1.0.0",
+              "inclusive": true
+            },
+            "upper": {
+              "value": "v1.0.0",
+              "inclusive": true
+            }
+          }
+        ],
+        "fixed_releases": [],
+        "support": {
+          "basis": "hypothesis",
+          "rationale": "The local main module has no selected release version.",
+          "evidence": [
+            {
+              "source": "fixture",
+              "locator": "tests/fixtures/http-argument/app"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "fixture",
+      "kind": "test",
+      "url": "urn:postsca:test:http-argument",
+      "title": "Ordinary HTTP byte-origin controls",
+      "retrieved_on": "2026-11-19"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "component_refs": [
+      "mod"
+    ],
+    "description": "Selected call in one synthetic executable.",
+    "support": {
+      "basis": "stated",
+      "rationale": "Only the listed functional checks are in scope.",
+      "evidence": [
+        {
+          "source": "fixture",
+          "locator": "tests/fixtures/yaml-registry-boundaries/app"
+        }
+      ]
+    },
+    "known_gaps": [
+      "Only the profiled call and the selected build are in scope."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "http_argument",
+      "title": "Typed HTTP argument observation",
+      "effect": "excessive_cpu_consumption",
+      "component_refs": [
+        "mod"
+      ],
+      "bindings": [
+        {
+          "id": "target",
+          "kind": "operation",
+          "description": "API selected by the profile.",
+          "selector": {
+            "kind": "symbol",
+            "component": "mod",
+            "package": "example.org/http-argument",
+            "names": [
+              "Label"
+            ]
+          }
+        },
+        {
+          "id": "input",
+          "kind": "value",
+          "selector": {
+            "kind": "argument",
+            "of": "target",
+            "index": 0
+          },
+          "description": "Profile-selected argument."
+        },
+        {
+          "id": "actor",
+          "kind": "principal",
+          "selector": {
+            "kind": "role",
+            "role": "actor.untrusted"
+          },
+          "description": "Admitted client under the explicit HTTP model."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "target",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The fixture selects this operation.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/yaml-registry-boundaries/app"
+              }
+            ]
+          }
+        },
+        {
+          "id": "controlled",
+          "kind": "data_control",
+          "parameters": {
+            "subject": "input",
+            "actor": "actor",
+            "extent": "choose",
+            "at": "target"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The fixture selects this operation.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/yaml-registry-boundaries/app"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "reachable"
+          },
+          {
+            "condition": "controlled"
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "Audit of the local fixture only.",
+        "evidence": [
+          {
+            "source": "fixture",
+            "locator": "tests/fixtures/yaml-registry-boundaries/app"
+          }
+        ]
+      },
+      "known_gaps": [
+        "This synthetic profile makes no coverage claims about other scenarios."
+      ]
+    }
+  ]
+}

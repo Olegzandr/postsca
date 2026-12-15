@@ -1,0 +1,503 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.25",
+  "schema_version": "0.4.25",
+  "catalog_version": "0.3.21",
+  "profile_id": "cve-2026-41506:go:github.com/go-git/go-git/v5",
+  "revision": 1,
+  "updated_on": "2026-12-09",
+  "vulnerability": {
+    "id": "CVE-2026-41506",
+    "aliases": [
+      "GHSA-3xc5-wrhm-f963",
+      "GO-2026-5105"
+    ]
+  },
+  "components": [
+    {
+      "id": "go_git_v5",
+      "ecosystem": "Go",
+      "name": "github.com/go-git/go-git/v5",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v5.18.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v5.18.0"
+        ],
+        "support": {
+          "basis": "derived",
+          "rationale": "The Go Vulnerability Database identifies this exact v5 module and gives an unbounded introduction sentinel followed by fixed 5.18.0. The CNA independently states that versions prior to 5.18.0 are affected and 5.18.0 is patched. These agree on the exclusive upper endpoint and fix identity. The separately mentioned v6 release is not assigned to this module.",
+          "evidence": [
+            {
+              "source": "go_2026_5105",
+              "locator": "fragment:go_2026_5105.5"
+            },
+            {
+              "source": "go_2026_5105",
+              "locator": "fragment:go_2026_5105.6"
+            },
+            {
+              "source": "cve_2026_41506",
+              "locator": "fragment:cve_2026_41506.4"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "go_2026_5105",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-5105.json",
+      "title": "GO-2026-5105",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "cve_2026_41506",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-41506",
+      "title": "CVE-2026-41506",
+      "retrieved_on": "2026-12-09"
+    }
+  ],
+  "coverage": {
+    "mode": "complete_for_component_scope",
+    "description": "Covers the published smart-HTTP clone and fetch routes involving HTTP authentication credentials and cross-host redirects throughout the exact v5 module's published affected range.",
+    "support": {
+      "basis": "derived",
+      "rationale": "The CNA describes clone and fetch as the affected operations and identifies credential leakage while following redirects. Both database titles specify cross-host redirects. The Go record supplies the exact module, affected range and HTTP transport package. Separate scenarios preserve both documented operation routes without treating the metadata symbol NewClient as an exhaustive or mandatory entry point.",
+      "evidence": [
+        {
+          "source": "cve_2026_41506",
+          "locator": "fragment:cve_2026_41506.3"
+        },
+        {
+          "source": "cve_2026_41506",
+          "locator": "fragment:cve_2026_41506.4"
+        },
+        {
+          "source": "go_2026_5105",
+          "locator": "fragment:go_2026_5105.5"
+        },
+        {
+          "source": "go_2026_5105",
+          "locator": "fragment:go_2026_5105.6"
+        },
+        {
+          "source": "go_2026_5105",
+          "locator": "fragment:go_2026_5105.7"
+        }
+      ]
+    },
+    "known_gaps": [],
+    "component_refs": [
+      "go_git_v5"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "smart_http_clone_credentials",
+      "title": "HTTP authentication credential leakage during smart-HTTP clone redirects",
+      "effect": "credential_disclosure",
+      "component_refs": [
+        "go_git_v5"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build, including dependency packages."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "The selected application runtime."
+        },
+        {
+          "id": "exchange",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.http.exchange",
+            "context": "runtime"
+          },
+          "description": "One HTTP exchange during a particular smart-HTTP clone operation; credential and redirect observations must concern this exchange and its associated redirect."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "http_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "github.com/go-git/go-git/v5/plumbing/transport/http"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The Go database identifies this HTTP transport package for the defect; the CNA locates the clone route in smart-HTTP transport. Package inclusion is a build prerequisite, not evidence that a clone or redirect occurs.",
+            "evidence": [
+              {
+                "source": "go_2026_5105",
+                "locator": "fragment:go_2026_5105.7"
+              },
+              {
+                "source": "cve_2026_41506",
+                "locator": "fragment:cve_2026_41506.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "implementation",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "exchange",
+            "property": "web.http.implementation_module",
+            "operator": "eq",
+            "expected": {
+              "literal": "github.com/go-git/go-git/v5"
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The CNA attributes the affected smart-HTTP behavior to go-git, and the Go record identifies the exact v5 module. Attribution must be established at the smart-HTTP transport layer of this exchange.",
+            "evidence": [
+              {
+                "source": "cve_2026_41506",
+                "locator": "fragment:cve_2026_41506.4"
+              },
+              {
+                "source": "go_2026_5105",
+                "locator": "fragment:go_2026_5105.5"
+              }
+            ]
+          },
+          "manual_question": "Does github.com/go-git/go-git/v5 implement the smart-HTTP transport handling of this particular exchange?"
+        },
+        {
+          "id": "clone_route",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "exchange",
+            "fact": "This exchange is part of a smart-HTTP clone operation."
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The CNA explicitly identifies smart-HTTP clone operations as an affected usage route. The supplied symbol metadata does not identify a complete family of public clone entry points.",
+            "evidence": [
+              {
+                "source": "cve_2026_41506",
+                "locator": "fragment:cve_2026_41506.4"
+              }
+            ]
+          },
+          "manual_question": "Is this particular exchange performed as part of a smart-HTTP clone, including a clone initiated through a dependency?"
+        },
+        {
+          "id": "authentication_credentials",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "exchange",
+            "fact": "HTTP authentication credentials are supplied for authentication on this exchange before its redirect is followed."
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "Leakage of HTTP authentication credentials during this clone requires credentials associated with the same redirected exchange. The source does not limit this prerequisite to a particular credential representation.",
+            "evidence": [
+              {
+                "source": "cve_2026_41506",
+                "locator": "fragment:cve_2026_41506.4"
+              }
+            ]
+          },
+          "manual_question": "Are HTTP authentication credentials supplied for this exchange before redirect handling, independently of whether they are subsequently disclosed?"
+        },
+        {
+          "id": "cross_host_redirect",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "exchange",
+            "fact": "The smart-HTTP transport follows a redirect associated with this exchange to a different host."
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The CNA description requires following redirects during clone, and its title specifies the cross-host boundary. This observation concerns the actual associated transition, not merely a global redirect setting or an unrelated HTTP request.",
+            "evidence": [
+              {
+                "source": "cve_2026_41506",
+                "locator": "fragment:cve_2026_41506.3"
+              },
+              {
+                "source": "cve_2026_41506",
+                "locator": "fragment:cve_2026_41506.4"
+              }
+            ]
+          },
+          "manual_question": "Does the smart-HTTP transport follow this exchange's redirect to a host different from the original host under the effective configuration?"
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "http_package"
+          },
+          {
+            "condition": "implementation"
+          },
+          {
+            "condition": "clone_route"
+          },
+          {
+            "condition": "authentication_credentials"
+          },
+          {
+            "condition": "cross_host_redirect"
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "Necessity for exclusion: the published clone route uses the affected HTTP transport, credentials belonging to that operation, and a followed cross-host redirect. Positive sufficiency: given an affected version and joint confirmation of these facts on one exchange, the CNA's conditional claim establishes the possibility that go-git's smart-HTTP transport leaks those HTTP authentication credentials across the redirect's host boundary. This is a possibility claim, not a guarantee of leakage on every redirect. No particular public wrapper, credential encoding or attacker control of the entire clone operation is asserted.",
+        "evidence": [
+          {
+            "source": "cve_2026_41506",
+            "locator": "fragment:cve_2026_41506.3"
+          },
+          {
+            "source": "cve_2026_41506",
+            "locator": "fragment:cve_2026_41506.4"
+          },
+          {
+            "source": "go_2026_5105",
+            "locator": "fragment:go_2026_5105.7"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The supplied excerpts do not describe the credential-copying mechanism or enumerate clone wrappers. NewClient is an inspection lead from database metadata, not a necessary call in this formula.",
+        "All exchange observations require evidence for the same operation instance. Package membership alone supplies neither implementation attribution nor credential or redirect observations."
+      ]
+    },
+    {
+      "id": "smart_http_fetch_credentials",
+      "title": "HTTP authentication credential leakage during smart-HTTP fetch redirects",
+      "effect": "credential_disclosure",
+      "component_refs": [
+        "go_git_v5"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build, including dependency packages."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "The selected application runtime."
+        },
+        {
+          "id": "exchange",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.http.exchange",
+            "context": "runtime"
+          },
+          "description": "One HTTP exchange during a particular smart-HTTP fetch operation; credential and redirect observations must concern this exchange and its associated redirect."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "http_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "github.com/go-git/go-git/v5/plumbing/transport/http"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The Go database identifies this HTTP transport package for the defect; the CNA locates the fetch route in smart-HTTP transport. Package inclusion is a build prerequisite, not evidence that a fetch or redirect occurs.",
+            "evidence": [
+              {
+                "source": "go_2026_5105",
+                "locator": "fragment:go_2026_5105.7"
+              },
+              {
+                "source": "cve_2026_41506",
+                "locator": "fragment:cve_2026_41506.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "implementation",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "exchange",
+            "property": "web.http.implementation_module",
+            "operator": "eq",
+            "expected": {
+              "literal": "github.com/go-git/go-git/v5"
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The CNA attributes the affected smart-HTTP behavior to go-git, and the Go record identifies the exact v5 module. Attribution must be established at the smart-HTTP transport layer of this exchange.",
+            "evidence": [
+              {
+                "source": "cve_2026_41506",
+                "locator": "fragment:cve_2026_41506.4"
+              },
+              {
+                "source": "go_2026_5105",
+                "locator": "fragment:go_2026_5105.5"
+              }
+            ]
+          },
+          "manual_question": "Does github.com/go-git/go-git/v5 implement the smart-HTTP transport handling of this particular exchange?"
+        },
+        {
+          "id": "fetch_route",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "exchange",
+            "fact": "This exchange is part of a smart-HTTP fetch operation."
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The CNA explicitly identifies smart-HTTP fetch operations as an affected usage route. The supplied symbol metadata does not identify a complete family of public fetch entry points.",
+            "evidence": [
+              {
+                "source": "cve_2026_41506",
+                "locator": "fragment:cve_2026_41506.4"
+              }
+            ]
+          },
+          "manual_question": "Is this particular exchange performed as part of a smart-HTTP fetch, including a fetch initiated through a dependency?"
+        },
+        {
+          "id": "authentication_credentials",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "exchange",
+            "fact": "HTTP authentication credentials are supplied for authentication on this exchange before its redirect is followed."
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "Leakage of HTTP authentication credentials during this fetch requires credentials associated with the same redirected exchange. The source does not limit this prerequisite to a particular credential representation.",
+            "evidence": [
+              {
+                "source": "cve_2026_41506",
+                "locator": "fragment:cve_2026_41506.4"
+              }
+            ]
+          },
+          "manual_question": "Are HTTP authentication credentials supplied for this exchange before redirect handling, independently of whether they are subsequently disclosed?"
+        },
+        {
+          "id": "cross_host_redirect",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "exchange",
+            "fact": "The smart-HTTP transport follows a redirect associated with this exchange to a different host."
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The CNA description requires following redirects during fetch, and its title specifies the cross-host boundary. This observation concerns the actual associated transition, not merely a global redirect setting or an unrelated HTTP request.",
+            "evidence": [
+              {
+                "source": "cve_2026_41506",
+                "locator": "fragment:cve_2026_41506.3"
+              },
+              {
+                "source": "cve_2026_41506",
+                "locator": "fragment:cve_2026_41506.4"
+              }
+            ]
+          },
+          "manual_question": "Does the smart-HTTP transport follow this exchange's redirect to a host different from the original host under the effective configuration?"
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "http_package"
+          },
+          {
+            "condition": "implementation"
+          },
+          {
+            "condition": "fetch_route"
+          },
+          {
+            "condition": "authentication_credentials"
+          },
+          {
+            "condition": "cross_host_redirect"
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "Necessity for exclusion: the published fetch route uses the affected HTTP transport, credentials belonging to that operation, and a followed cross-host redirect. Positive sufficiency: given an affected version and joint confirmation of these facts on one exchange, the CNA's conditional claim establishes the possibility that go-git's smart-HTTP transport leaks those HTTP authentication credentials across the redirect's host boundary. This is a possibility claim, not a guarantee of leakage on every redirect. No particular public wrapper, credential encoding or attacker control of the entire fetch operation is asserted.",
+        "evidence": [
+          {
+            "source": "cve_2026_41506",
+            "locator": "fragment:cve_2026_41506.3"
+          },
+          {
+            "source": "cve_2026_41506",
+            "locator": "fragment:cve_2026_41506.4"
+          },
+          {
+            "source": "go_2026_5105",
+            "locator": "fragment:go_2026_5105.7"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The supplied excerpts do not describe the credential-copying mechanism or enumerate fetch wrappers. NewClient is an inspection lead from database metadata, not a necessary call in this formula.",
+        "All exchange observations require evidence for the same operation instance. Package membership alone supplies neither implementation attribution nor credential or redirect observations."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "store_version": 1,
+  "active": [
+    {
+      "cve": "CVE-2099-0120",
+      "component": "example.org/ci-trials",
+      "ecosystem": "Go",
+      "profile_id": "synthetic:stage3-control",
+      "revision": 1,
+      "path": "flow/1.json"
+    }
+  ]
+}

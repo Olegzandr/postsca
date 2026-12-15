@@ -1,0 +1,441 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.25",
+  "schema_version": "0.4.25",
+  "catalog_version": "0.3.21",
+  "profile_id": "cve-2026-81870:go:go.opentelemetry.io/otel/sdk",
+  "revision": 1,
+  "updated_on": "2026-12-09",
+  "vulnerability": {
+    "id": "CVE-2026-81870",
+    "aliases": [
+      "GHSA-8wmf-6v46-5gfg",
+      "GO-2026-6505"
+    ]
+  },
+  "components": [
+    {
+      "id": "otel_sdk",
+      "ecosystem": "Go",
+      "name": "go.opentelemetry.io/otel/sdk",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "lower": {
+              "value": "v1.5.0",
+              "inclusive": true
+            },
+            "upper": {
+              "value": "v1.44.0",
+              "inclusive": true
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v1.45.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The repository security advisory published by pellared explicitly identifies this SDK module and gives inclusive endpoints v1.5.0 and v1.44.0, with patched versions beginning at v1.45.0. These maintainer endpoints take precedence over the Go database interval [v1.5.0, v1.45.0). The external GHSA agrees with the maintainer endpoints and independently identifies v1.45.0 as the first patched release. The broader Go database upper interval is superseded for this exact module; exporter-module ranges are not transferred to the SDK.",
+          "evidence": [
+            {
+              "source": "upstream_3",
+              "locator": "fragment:upstream_3.5"
+            },
+            {
+              "source": "upstream_3",
+              "locator": "fragment:upstream_3.6"
+            },
+            {
+              "source": "upstream_3",
+              "locator": "fragment:upstream_3.7"
+            },
+            {
+              "source": "upstream_3",
+              "locator": "fragment:upstream_3.8"
+            },
+            {
+              "source": "go_2026_6505",
+              "locator": "fragment:go_2026_6505.5"
+            },
+            {
+              "source": "go_2026_6505",
+              "locator": "fragment:go_2026_6505.6"
+            },
+            {
+              "source": "ghsa_8wmf_6v46_5gfg",
+              "locator": "fragment:ghsa_8wmf_6v46_5gfg.6"
+            },
+            {
+              "source": "ghsa_8wmf_6v46_5gfg",
+              "locator": "fragment:ghsa_8wmf_6v46_5gfg.7"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghsa_8wmf_6v46_5gfg",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-8wmf-6v46-5gfg",
+      "title": "OpenTelemetry-Go: Exporter config logging may leak endpoint URLs in info logs",
+      "retrieved_on": "2026-11-28"
+    },
+    {
+      "id": "go_2026_6505",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-6505.json",
+      "title": "GO-2026-6505",
+      "retrieved_on": "2026-11-28"
+    },
+    {
+      "id": "cve_2026_81870",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-81870",
+      "title": "CVE-2026-81870: Exporter config logging may leak endpoint URLs in info logs",
+      "retrieved_on": "2026-11-28"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/open-telemetry/opentelemetry-go/commit/3a1412d2b3bc4e4231fbeac2ed42117ae541bb38",
+      "title": "sdk/trace: avoid logging exporter endpoint configuration (#8438)",
+      "retrieved_on": "2026-11-28",
+      "revision": "3a1412d2b3bc4e4231fbeac2ed42117ae541bb38"
+    },
+    {
+      "id": "upstream_2",
+      "kind": "advisory",
+      "url": "https://github.com/open-telemetry/opentelemetry-go/pull/8438",
+      "title": "sdk/trace: avoid logging exporter endpoint configuration",
+      "retrieved_on": "2026-11-28"
+    },
+    {
+      "id": "upstream_3",
+      "kind": "advisory",
+      "url": "https://github.com/open-telemetry/opentelemetry-go/security/advisories/GHSA-8wmf-6v46-5gfg",
+      "title": "Exporter config logging may leak endpoint URLs in info logs",
+      "retrieved_on": "2026-11-28"
+    }
+  ],
+  "coverage": {
+    "mode": "complete_for_component_scope",
+    "description": "Covers the published SDK NewTracerProvider diagnostic route throughout the component's affected range: recording collector configuration and the additional disclosure of credentials embedded in Zipkin URLs to log readers. OTLP gRPC, OTLP HTTP and Zipkin are configuration alternatives on this route. The default logger exception and the exclusion of OTLP authentication headers, TLS key material and span payloads are preserved. Independently versioned exporter modules are associated configuration dependencies, not additional target components.",
+    "support": {
+      "basis": "derived",
+      "rationale": "The CNA description identifies the SDK operation, effective logging prerequisite, exporter alternatives, logged information, reader consequence and exceptions. The upstream change description corroborates recursive logging through SDK span processors and the distinction between exporter type strings and configuration serialization. These sources establish the represented inventory without requiring an invented independent MarshalLog invocation route.",
+      "evidence": [
+        {
+          "source": "cve_2026_81870",
+          "locator": "fragment:cve_2026_81870.4"
+        },
+        {
+          "source": "upstream_2",
+          "locator": "fragment:upstream_2.2"
+        },
+        {
+          "source": "upstream_3",
+          "locator": "fragment:upstream_3.6"
+        }
+      ]
+    },
+    "known_gaps": [],
+    "component_refs": [
+      "otel_sdk"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "collector_configuration_logging",
+      "title": "TracerProvider creation records collector configuration in internal Info logs",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "The SDK NewTracerProvider diagnostic can record OTLP gRPC or HTTP collector endpoints, the OTLP HTTP Insecure flag, or complete Zipkin collector URLs in application logs, exposing collector configuration and potentially internal topology to readers of those logs.",
+        "support": {
+          "basis": "stated",
+          "rationale": "The published consequence is configuration information in logs. The recorded fields depend on the exporter associated with this provider. Log-reader access is required to learn the information, but recording it at the logging boundary does not require a reader to have already accessed it.",
+          "evidence": [
+            {
+              "source": "cve_2026_81870",
+              "locator": "fragment:cve_2026_81870.4"
+            }
+          ]
+        }
+      },
+      "component_refs": [
+        "otel_sdk"
+      ],
+      "bindings": [
+        {
+          "id": "create_provider",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "otel_sdk",
+            "package": "go.opentelemetry.io/otel/sdk/trace",
+            "names": [
+              "NewTracerProvider"
+            ]
+          },
+          "description": "One provider-construction invocation, including calls made through dependencies, with its own span processors and effective internal logger."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "creation_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "create_provider",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The advisory defines the SDK route at NewTracerProvider, which emits the TracerProvider created diagnostic. Reachability concerns a call from a selected entry point, not package membership.",
+            "evidence": [
+              {
+                "source": "cve_2026_81870",
+                "locator": "fragment:cve_2026_81870.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "info_logging_enabled",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "create_provider",
+            "fact": "At this NewTracerProvider invocation, the logger installed through otel.SetLogger is effectively configured to accept and record OpenTelemetry internal Info-level diagnostics."
+          },
+          "manual_question": "For this provider-construction call, does the logger installed through otel.SetLogger accept and record internal Info diagnostics after effective filtering and overrides?",
+          "support": {
+            "basis": "stated",
+            "rationale": "The CNA explicitly requires enabling internal Info logging through otel.SetLogger and states that the default logger does not emit this event. An unrelated SetLogger call or logger configuration at another time is insufficient.",
+            "evidence": [
+              {
+                "source": "cve_2026_81870",
+                "locator": "fragment:cve_2026_81870.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "associated_exporter_configuration",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "create_provider",
+            "fact": "A span processor configured on this NewTracerProvider invocation uses an OTLP gRPC, OTLP HTTP or Zipkin exporter/client whose selected MarshalLog implementations serialize collector endpoint configuration rather than only exporter/client type strings."
+          },
+          "manual_question": "Does a span processor of this provider use OTLP gRPC, OTLP HTTP or Zipkin with MarshalLog implementations that serialize collector configuration? Check the actual associated exporter/client implementations, including their independently selected versions.",
+          "support": {
+            "basis": "derived",
+            "rationale": "The CNA connects this invocation's span processor, exporter and client through recursive MarshalLog configuration serialization. The upstream change replaces recursive serialization with type strings and removes endpoint fields. Thus the relevant exporter configuration must belong to this provider and retain the documented serialization behavior; SDK version or unrelated exporter membership alone cannot establish that relation.",
+            "evidence": [
+              {
+                "source": "cve_2026_81870",
+                "locator": "fragment:cve_2026_81870.4"
+              },
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "creation_reachable"
+          },
+          {
+            "condition": "info_logging_enabled"
+          },
+          {
+            "condition": "associated_exporter_configuration"
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "Necessity: the documented SDK diagnostic route requires the provider-construction call, an effective Info logger, and an associated exporter configuration traversed by recursive serialization. Sufficiency: given an affected SDK and jointly confirmed conditions for the same invocation, the published behavior makes recording that exporter's collector configuration possible. The exporter alternatives change which documented fields are recorded, not the SDK entry route. Reader access is a subsequent use of the recorded information. No arbitrary input, network exposure, authentication-header logging or insecure-transport value is required.",
+        "evidence": [
+          {
+            "source": "cve_2026_81870",
+            "locator": "fragment:cve_2026_81870.4"
+          },
+          {
+            "source": "upstream_2",
+            "locator": "fragment:upstream_2.2"
+          }
+        ]
+      },
+      "known_gaps": [
+        "This scenario establishes possible configuration recording, not that anyone has read the logs. It does not establish disclosure of OTLP authentication headers, TLS key material or span payloads; the publication explicitly excludes them.",
+        "The same-invocation logger and exporter observations require project evidence. Missing observations remain UNKNOWN; package membership and the SDK version do not supply them."
+      ]
+    },
+    {
+      "id": "zipkin_credentials_to_log_reader",
+      "title": "Zipkin URL credentials become available to a reader of provider-creation logs",
+      "effect": "credential_disclosure",
+      "component_refs": [
+        "otel_sdk"
+      ],
+      "bindings": [
+        {
+          "id": "create_provider",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "otel_sdk",
+            "package": "go.opentelemetry.io/otel/sdk/trace",
+            "names": [
+              "NewTracerProvider"
+            ]
+          },
+          "description": "One provider-construction invocation with its associated Zipkin exporter, effective logger and destination logs."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "creation_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "create_provider",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The published credential exposure follows the diagnostic emitted by this SDK constructor, including when a dependency invokes it.",
+            "evidence": [
+              {
+                "source": "cve_2026_81870",
+                "locator": "fragment:cve_2026_81870.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "info_logging_enabled",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "create_provider",
+            "fact": "At this NewTracerProvider invocation, the logger installed through otel.SetLogger is effectively configured to accept and record OpenTelemetry internal Info-level diagnostics."
+          },
+          "manual_question": "Does the effective logger installed through otel.SetLogger accept and record internal Info diagnostics for this particular provider-construction call?",
+          "support": {
+            "basis": "stated",
+            "rationale": "Enabling internal Info logging is the published prerequisite; the default logger does not emit the event.",
+            "evidence": [
+              {
+                "source": "cve_2026_81870",
+                "locator": "fragment:cve_2026_81870.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "associated_zipkin_configuration",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "create_provider",
+            "fact": "A span processor configured on this NewTracerProvider invocation uses a Zipkin exporter whose selected MarshalLog implementation serializes its complete collector URL through the provider's recursive configuration logging."
+          },
+          "manual_question": "Does this provider's span processor use a Zipkin exporter whose actual MarshalLog implementation retains the complete collector URL in configuration serialization?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The CNA identifies complete Zipkin URLs in this provider's recursive configuration diagnostic. The upstream change removes URL fields and recursive serialization. This observation preserves the associated exporter implementation and does not infer its behavior from SDK version alone.",
+            "evidence": [
+              {
+                "source": "cve_2026_81870",
+                "locator": "fragment:cve_2026_81870.4"
+              },
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "zipkin_url_contains_secret",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "create_provider",
+            "fact": "The collector URL of the Zipkin exporter associated with this NewTracerProvider invocation contains credentials or tokens in its URL user information or query string."
+          },
+          "manual_question": "Does the same associated Zipkin collector URL contain credentials or tokens in user information or a query string? Record only the presence and location, not the secret value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The publication specifically limits credential recovery to credentials or tokens embedded in these parts of the Zipkin URL. OTLP authentication headers are expressly outside this path.",
+            "evidence": [
+              {
+                "source": "cve_2026_81870",
+                "locator": "fragment:cve_2026_81870.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "associated_logs_accessible",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "create_provider",
+            "fact": "A person or system has read access to the application log destination receiving internal Info diagnostics from this NewTracerProvider invocation."
+          },
+          "manual_question": "Can a person or system read the log destination that receives internal Info diagnostics from this same provider-construction call?",
+          "support": {
+            "basis": "stated",
+            "rationale": "The CNA makes access to those logs the prerequisite for recovering the embedded credentials. This checks access to the associated destination, not whether recovery has occurred.",
+            "evidence": [
+              {
+                "source": "cve_2026_81870",
+                "locator": "fragment:cve_2026_81870.4"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "creation_reachable"
+          },
+          {
+            "condition": "info_logging_enabled"
+          },
+          {
+            "condition": "associated_zipkin_configuration"
+          },
+          {
+            "condition": "zipkin_url_contains_secret"
+          },
+          {
+            "condition": "associated_logs_accessible"
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "Necessity: the published reader consequence requires the SDK constructor's logging route, enabled Info logging, its associated Zipkin configuration, credentials or tokens in that URL, and access to the receiving logs. Sufficiency: for an affected SDK, joint truth for one invocation establishes the publication's possibility of complete URL recording and recovery of embedded credentials by that log reader. The earlier configuration-recording effect does not itself require secrets or a reader; this scenario preserves the distinct credential-disclosure boundary. It claims neither successful use of the credentials nor unauthorized access to a collector.",
+        "evidence": [
+          {
+            "source": "cve_2026_81870",
+            "locator": "fragment:cve_2026_81870.4"
+          },
+          {
+            "source": "upstream_2",
+            "locator": "fragment:upstream_2.2"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The publication does not establish the log reader's authorization to use the embedded credential or successful access to any collector. Neither is claimed.",
+        "All configuration, URL and log-access observations must apply jointly to the selected provider invocation. Missing provenance remains UNKNOWN."
+      ]
+    }
+  ]
+}

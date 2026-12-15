@@ -1,0 +1,47 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "undecided_channel_deadlock": {
+      "status": "unverified",
+      "reason": "The formula establishes package membership, pending-channel state and the possibility of a synchronous dispatch wait. It does not establish that the peer can deliver the incomingRequests flood described by the advisory in this same context, or that this wait can lose progress rather than clear normally. The advisory establishes deadlock possibility for its stated flooding scenario, but not for every context satisfying these broader predicates. A numeric threshold or guaranteed downstream outage is not required; the missing link is from this formula to the documented blocking scenario.",
+      "evidence": [
+        {
+          "source": "go_2026_6354",
+          "locator": "fragment:go_2026_6354.4"
+        },
+        {
+          "source": "cve_2026_78662",
+          "locator": "fragment:cve_2026_78662.4"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "8bbbe6df70b629a235b47d5ffcd3a53d490fc2a182699f54be89a720026a7c5b",
+  "report_sha256": "169cf4ea2ecc6ce6a6f8ba1f74cbaae1e68630f119ab6ce2050f129d8dbc8317",
+  "manifest_sha256": "b789686dbdc9ef692b6a9156d67e2abf2206ad6c5c1b05eb9b44e53231af8029",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "undecided_channel_deadlock",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 26
+  },
+  "profile_id": "cve-2026-78662:go:golang.org/x/crypto",
+  "revision": 2,
+  "profile_path": "revisions/627ac21e38a94d6a52fdaac46bfd7e4580e8bd2a9021a8e40e837ab672b1b69e/2.json",
+  "decision_path": "revisions/627ac21e38a94d6a52fdaac46bfd7e4580e8bd2a9021a8e40e837ab672b1b69e/2.decision"
+}

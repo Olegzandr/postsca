@@ -1,0 +1,59 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "noncanonical_path_authorization": {
+      "status": "passed",
+      "reason": "Assuming an affected version and joint truth for one candidate, server_package establishes build scope; grpc_implementation, server_role, http2 and request_headers_processed identify the affected processing; untrusted_input and noncanonical_input_admitted establish the relevant accessible input domain after protections. raw_path_authorization, canonical_deny and fallback_allow establish the same peer's policy mismatch and effective permission to dispatch the same method. The CNA explicitly states possible bypass under these prerequisites. Registered unary, registered streaming and configured fallback handling preserve this implication. Reachable NewServer alone proves neither execution nor configuration, but those facts are independently supplied by the exchange leaves. No later handler harm is required.",
+      "evidence": [
+        {
+          "source": "cve_2026_33186",
+          "locator": "fragment:cve_2026_33186.4"
+        },
+        {
+          "source": "release_excerpt_1",
+          "locator": "fragment:release_excerpt_1.5"
+        },
+        {
+          "source": "release_excerpt_1",
+          "locator": "fragment:release_excerpt_1.10"
+        },
+        {
+          "source": "release_excerpt_1",
+          "locator": "fragment:release_excerpt_1.12"
+        },
+        {
+          "source": "release_excerpt_1",
+          "locator": "fragment:release_excerpt_1.13"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "5d150210e730e718d917984d0cf87b06284ca2a424ae5f13016879ab5d251bc6",
+  "report_sha256": "34afd72f43eb25322620477f3065d830915a3821502d9191f93ceb3bd0577d92",
+  "manifest_sha256": "2ea495f45b508dc78518a038694be1c01fb02a6f4cfced1b1cc5609c7de4de77",
+  "recommendation": "eligible_complete",
+  "scenarios": [
+    {
+      "scenario_id": "noncanonical_path_authorization",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "passed",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 47
+  },
+  "profile_id": "cve-2026-33186:go:google.golang.org/grpc",
+  "revision": 3,
+  "profile_path": "revisions/c743e2093530d0523438a4bec94031d85974468a8b966d5008fef916b38e3886/3.json",
+  "decision_path": "revisions/c743e2093530d0523438a4bec94031d85974468a8b966d5008fef916b38e3886/3.decision"
+}

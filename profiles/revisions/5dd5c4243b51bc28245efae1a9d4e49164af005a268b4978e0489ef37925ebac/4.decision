@@ -1,0 +1,74 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "global_response_blockage": {
+      "status": "passed",
+      "reason": "Assuming an affected version, the advisory directly links unsolicited responses filling this connection's buffer to possible read-loop blockage and a goroutine leak surviving Close. That establishes possibility at the declared boundary without a numeric threshold or downstream harm. The draft's caution about a selected application's outcome does not negate this source link; automated source_described evaluation remains UNKNOWN.",
+      "evidence": [
+        {
+          "source": "upstream_3",
+          "locator": "fragment:upstream_3.2"
+        },
+        {
+          "source": "go_2026_5017",
+          "locator": "fragment:go_2026_5017.4"
+        }
+      ]
+    },
+    "channel_response_deadlock": {
+      "status": "passed",
+      "reason": "The fix subject directly establishes that unexpected channel responses can cause deadlock, and the commit attributes that fix to this CVE. The formula binds a response delivered for processing on the affected channel, supporting possibility of that broad component effect. An exact blocked operation or leak after Close is unnecessary for this claim. The isolated err==nil assertions do not prove those narrower outcomes; automated source_described evaluation remains UNKNOWN.",
+      "evidence": [
+        {
+          "source": "upstream_2",
+          "locator": "fragment:upstream_2.3"
+        },
+        {
+          "source": "fix_upstream_2",
+          "locator": "fragment:fix_upstream_2.15"
+        },
+        {
+          "source": "fix_upstream_2",
+          "locator": "fragment:fix_upstream_2.8"
+        },
+        {
+          "source": "fix_upstream_2",
+          "locator": "fragment:fix_upstream_2.9"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "cab06f6acd89e3d480268c1f094616fa7ccdfd2690d9f38e7200479952974ae8",
+  "report_sha256": "7bb2fb38157bd6b132f7d70b97199d2a38e105b149c2515055a749bb057030ba",
+  "manifest_sha256": "ca72957412f3d311125b512636ad54a0fa379b26e640fc45baa2f35904767f53",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "global_response_blockage",
+      "status": "passed",
+      "blocking_check_ids": []
+    },
+    {
+      "scenario_id": "channel_response_deadlock",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 42
+  },
+  "profile_id": "cve-2026-39830:go:golang.org/x/crypto",
+  "revision": 4,
+  "profile_path": "revisions/5dd5c4243b51bc28245efae1a9d4e49164af005a268b4978e0489ef37925ebac/4.json",
+  "decision_path": "revisions/5dd5c4243b51bc28245efae1a9d4e49164af005a268b4978e0489ef37925ebac/4.decision"
+}

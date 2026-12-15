@@ -1,0 +1,604 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.7",
+  "schema_version": "0.4.7",
+  "catalog_version": "0.3.6",
+  "profile_id": "cve-2026-25680:go:golang.org/x/net",
+  "revision": 4,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "CVE-2026-25680",
+    "aliases": [
+      "GHSA-5cv4-jp36-h3mw",
+      "GO-2026-5028"
+    ]
+  },
+  "components": [
+    {
+      "id": "golang_net",
+      "ecosystem": "Go",
+      "name": "golang.org/x/net",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.55.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.55.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go advisory identifies this module and records an unbounded introduced sentinel of 0 with a fixed boundary at 0.55.0.",
+          "evidence": [
+            {
+              "source": "go_2026_5028",
+              "locator": "fragment:go_2026_5028.5"
+            },
+            {
+              "source": "go_2026_5028",
+              "locator": "fragment:go_2026_5028.6"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "cve_2026_25680",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-25680",
+      "title": "CVE-2026-25680",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_2026_5028",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-5028.json",
+      "title": "GO-2026-5028",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://go.dev/cl/781702",
+      "title": "html: improve Noah's Ark clause performance",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/golang/net/commit/08be507abce89191d78cd49da60f4501fc910472",
+      "title": "Fix observations in html/parse.go",
+      "retrieved_on": "2026-11-23",
+      "revision": "08be507abce89191d78cd49da60f4501fc910472"
+    },
+    {
+      "id": "ghsa_5cv4_jp36_h3mw",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-5cv4-jp36-h3mw",
+      "retrieved_on": "2026-11-23",
+      "title": "GHSA-5cv4-jp36-h3mw"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "Covers the published excessive CPU consumption during HTML parsing in golang.org/x/net/html across the component's affected range. Exclusion uses package membership and the documented parsing activity, without assuming an exhaustive list of public calls.",
+    "component_refs": [
+      "golang_net"
+    ],
+    "support": {
+      "basis": "derived",
+      "rationale": "The advisory identifies HTML parsing and the exact affected package. The fix is located in html/parse.go. These support a package prerequisite independently of the completeness of the advisory's symbol list.",
+      "evidence": [
+        {
+          "source": "go_2026_5028",
+          "locator": "fragment:go_2026_5028.4"
+        },
+        {
+          "source": "go_2026_5028",
+          "locator": "fragment:go_2026_5028.7"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.1"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The supplied fragments do not establish a complete public entry-point inventory or forwarding relationships. No exclusion based on absence of a finite list of calls is claimed.",
+      "The recorded fixed boundary is supported by the Go advisory; the supplied fix observations do not establish a complete implementation or regression contract."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "html_parsing_cpu",
+      "title": "Excessive CPU consumption during HTML parsing",
+      "effect": "excessive_cpu_consumption",
+      "component_refs": [
+        "golang_net"
+      ],
+      "manual_question": "Which application paths parse HTML using golang.org/x/net/html, and do existing observations show excessive CPU time in that parsing? Inspect Parse, ParseFragment, ParseFragmentWithOptions and ParseWithOptions as published leads; the advisory also lists parser.parse, without establishing an exhaustive public route inventory.",
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build's complete package graph, including dependencies."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected process or observation scope."
+        },
+        {
+          "id": "html_parse",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.parse",
+            "context": "runtime"
+          },
+          "description": "One HTML parsing operation in golang.org/x/net/html, including its specific input and resulting tree. Binding this object does not assert that parsing occurred."
+        },
+        {
+          "id": "op_parse",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "golang_net",
+            "package": "golang.org/x/net/html",
+            "names": [
+              "Parse"
+            ]
+          },
+          "description": "Go operation golang.org/x/net/html.Parse."
+        },
+        {
+          "id": "html_parse_at_op_parse",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.parse",
+            "context": "op_parse"
+          },
+          "description": "One HTML parsing operation in golang.org/x/net/html, including its specific input and resulting tree. Binding this object does not assert that parsing occurred."
+        },
+        {
+          "id": "op_parsefragment",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "golang_net",
+            "package": "golang.org/x/net/html",
+            "names": [
+              "ParseFragment"
+            ]
+          },
+          "description": "Go operation golang.org/x/net/html.ParseFragment."
+        },
+        {
+          "id": "html_parse_at_op_parsefragment",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.parse",
+            "context": "op_parsefragment"
+          },
+          "description": "One HTML parsing operation in golang.org/x/net/html, including its specific input and resulting tree. Binding this object does not assert that parsing occurred."
+        },
+        {
+          "id": "op_parsefragmentwithoptions",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "golang_net",
+            "package": "golang.org/x/net/html",
+            "names": [
+              "ParseFragmentWithOptions"
+            ]
+          },
+          "description": "Go operation golang.org/x/net/html.ParseFragmentWithOptions."
+        },
+        {
+          "id": "html_parse_at_op_parsefragmentwithoptions",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.parse",
+            "context": "op_parsefragmentwithoptions"
+          },
+          "description": "One HTML parsing operation in golang.org/x/net/html, including its specific input and resulting tree. Binding this object does not assert that parsing occurred."
+        },
+        {
+          "id": "op_parsewithoptions",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "golang_net",
+            "package": "golang.org/x/net/html",
+            "names": [
+              "ParseWithOptions"
+            ]
+          },
+          "description": "Go operation golang.org/x/net/html.ParseWithOptions."
+        },
+        {
+          "id": "html_parse_at_op_parsewithoptions",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.parse",
+            "context": "op_parsewithoptions"
+          },
+          "description": "One HTML parsing operation in golang.org/x/net/html, including its specific input and resulting tree. Binding this object does not assert that parsing occurred."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "html_package_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/net/html"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The documented behavior belongs to golang.org/x/net/html, and the fix modifies html/parse.go. Execution of this component's affected parsing behavior requires that exact package in the selected build.",
+            "evidence": [
+              {
+                "source": "go_2026_5028",
+                "locator": "fragment:go_2026_5028.3"
+              },
+              {
+                "source": "go_2026_5028",
+                "locator": "fragment:go_2026_5028.7"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "html_parsing",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "parse_html"
+            }
+          },
+          "manual_question": "For html_parse within runtime, what evidence establishes whether processing.action equals \"parse_html\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The application parses HTML using golang.org/x/net/html. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_5028",
+                "locator": "fragment:go_2026_5028.3"
+              },
+              {
+                "source": "go_2026_5028",
+                "locator": "fragment:go_2026_5028.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "op_parse_called",
+          "kind": "operation",
+          "parameters": {
+            "subject": "op_parse",
+            "state": "present"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "A source-identified typed call in this particular named route. Its absence alone does not exclude another applicable route.",
+            "evidence": [
+              {
+                "source": "go_2026_5028",
+                "locator": "fragment:go_2026_5028.3"
+              },
+              {
+                "source": "go_2026_5028",
+                "locator": "fragment:go_2026_5028.4"
+              },
+              {
+                "source": "go_2026_5028",
+                "locator": "fragment:go_2026_5028.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "html_parsing_at_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse_at_op_parse",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "parse_html"
+            }
+          },
+          "manual_question": "For html_parse_at_op_parse within op_parse, what evidence establishes whether processing.action equals \"parse_html\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The application parses HTML using golang.org/x/net/html. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_5028",
+                "locator": "fragment:go_2026_5028.3"
+              },
+              {
+                "source": "go_2026_5028",
+                "locator": "fragment:go_2026_5028.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "op_parsefragment_called",
+          "kind": "operation",
+          "parameters": {
+            "subject": "op_parsefragment",
+            "state": "present"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "A source-identified typed call in this particular named route. Its absence alone does not exclude another applicable route.",
+            "evidence": [
+              {
+                "source": "go_2026_5028",
+                "locator": "fragment:go_2026_5028.3"
+              },
+              {
+                "source": "go_2026_5028",
+                "locator": "fragment:go_2026_5028.4"
+              },
+              {
+                "source": "go_2026_5028",
+                "locator": "fragment:go_2026_5028.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "html_parsing_at_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse_at_op_parsefragment",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "parse_html"
+            }
+          },
+          "manual_question": "For html_parse_at_op_parsefragment within op_parsefragment, what evidence establishes whether processing.action equals \"parse_html\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The application parses HTML using golang.org/x/net/html. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_5028",
+                "locator": "fragment:go_2026_5028.3"
+              },
+              {
+                "source": "go_2026_5028",
+                "locator": "fragment:go_2026_5028.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "op_parsefragmentwithoptions_called",
+          "kind": "operation",
+          "parameters": {
+            "subject": "op_parsefragmentwithoptions",
+            "state": "present"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "A source-identified typed call in this particular named route. Its absence alone does not exclude another applicable route.",
+            "evidence": [
+              {
+                "source": "go_2026_5028",
+                "locator": "fragment:go_2026_5028.3"
+              },
+              {
+                "source": "go_2026_5028",
+                "locator": "fragment:go_2026_5028.4"
+              },
+              {
+                "source": "go_2026_5028",
+                "locator": "fragment:go_2026_5028.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "html_parsing_at_3",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse_at_op_parsefragmentwithoptions",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "parse_html"
+            }
+          },
+          "manual_question": "For html_parse_at_op_parsefragmentwithoptions within op_parsefragmentwithoptions, what evidence establishes whether processing.action equals \"parse_html\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The application parses HTML using golang.org/x/net/html. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_5028",
+                "locator": "fragment:go_2026_5028.3"
+              },
+              {
+                "source": "go_2026_5028",
+                "locator": "fragment:go_2026_5028.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "op_parsewithoptions_called",
+          "kind": "operation",
+          "parameters": {
+            "subject": "op_parsewithoptions",
+            "state": "present"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "A source-identified typed call in this particular named route. Its absence alone does not exclude another applicable route.",
+            "evidence": [
+              {
+                "source": "go_2026_5028",
+                "locator": "fragment:go_2026_5028.3"
+              },
+              {
+                "source": "go_2026_5028",
+                "locator": "fragment:go_2026_5028.4"
+              },
+              {
+                "source": "go_2026_5028",
+                "locator": "fragment:go_2026_5028.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "html_parsing_at_4",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse_at_op_parsewithoptions",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "parse_html"
+            }
+          },
+          "manual_question": "For html_parse_at_op_parsewithoptions within op_parsewithoptions, what evidence establishes whether processing.action equals \"parse_html\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The application parses HTML using golang.org/x/net/html. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_5028",
+                "locator": "fragment:go_2026_5028.3"
+              },
+              {
+                "source": "go_2026_5028",
+                "locator": "fragment:go_2026_5028.4"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "html_package_in_build"
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "condition": "op_parse_called"
+                  },
+                  {
+                    "condition": "html_parsing_at_1"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "op_parsefragment_called"
+                  },
+                  {
+                    "condition": "html_parsing_at_2"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "op_parsefragmentwithoptions_called"
+                  },
+                  {
+                    "condition": "html_parsing_at_3"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "op_parsewithoptions_called"
+                  },
+                  {
+                    "condition": "html_parsing_at_4"
+                  }
+                ]
+              },
+              {
+                "condition": "html_parsing"
+              }
+            ]
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "Both databases explicitly describe excessive CPU time during HTML parsing. This is the earliest documented component effect; denial of service is only a possible further consequence. The symbol metadata supplies inspection leads, not proof that any particular call is compulsory.",
+        "evidence": [
+          {
+            "source": "cve_2026_25680",
+            "locator": "fragment:cve_2026_25680.4"
+          },
+          {
+            "source": "go_2026_5028",
+            "locator": "fragment:go_2026_5028.4"
+          },
+          {
+            "source": "go_2026_5028",
+            "locator": "fragment:go_2026_5028.7"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The prerequisites are necessary but their conjunction does not establish excessive CPU consumption in a particular execution. The fragments do not specify a triggering input property, CPU threshold or actor access model.",
+        "Package presence establishes scope only. Absence supports exclusion only when the selected build's package graph is complete.",
+        "The relationship between parser.parse and the named public functions is not established. The formula does not depend on that relationship or exclude behavior through unenumerated wrappers.",
+        "The sources describe denial of service as possible; they do not establish whole-service unavailability, panic or process termination.",
+        "The scenario inherits the full component range. No supplied primary fragment establishes a distinct scenario-specific version boundary."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id":"urn:postsca:analysis:recorded-capabilities:1",
+  "type":"array","uniqueItems":true,"items":{"oneOf":[
+    {
+      "type":"object","additionalProperties":false,"required":["handler_id","kind","relation","binding"],
+      "properties":{
+        "handler_id":{"const":"sequence.recorded_order"},"kind":{"const":"sequence"},
+        "relation":{"enum":["precedes","immediately_precedes"]},"operand":{"enum":["all_in_stream","selected"]},
+        "binding":{"const":{"subject":"two_symbol_events","at":"runtime_trace","source":"recorded_order"}}
+      },
+      "if":{"properties":{"relation":{"const":"immediately_precedes"}}},
+      "then":{"required":["operand"]},"else":{"not":{"required":["operand"]}}
+    },
+    {
+      "type":"object","additionalProperties":false,"required":["handler_id","kind","feature","operator","operand","binding"],
+      "properties":{
+        "handler_id":{"const":"protection.finite_rejection"},"kind":{"const":"protection"},
+        "feature":{"const":"value.boolean"},"operator":{"enum":["eq","ne"]},"operand":{"const":"literal"},
+        "binding":{"type":"object","additionalProperties":false,"required":["symbol","subject","at","source"],
+          "properties":{"symbol":{"type":"object","additionalProperties":false,"required":["form"],
+            "properties":{"form":{"enum":["go_function","go_pointer_method"]}}},
+            "subject":{"const":"check_string_argument"},"at":{"const":"protected_string_argument"},"source":{"const":"finite_native_trials"}}}
+      }
+    }
+  ]}
+}

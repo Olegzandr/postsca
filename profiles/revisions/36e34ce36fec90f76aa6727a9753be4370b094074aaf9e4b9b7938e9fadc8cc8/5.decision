@@ -1,0 +1,74 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "certchecker_nil_authority_panic": {
+      "status": "passed",
+      "reason": "Assuming the recorded premises jointly hold, the advisory explicitly establishes possible panic for server CertChecker certificate processing with the relevant authority unset. The fix maps Authenticate to IsUserAuthority and CheckHostKey to IsHostAuthority. Each named branch binds its certificate and nil field to the executed call; the general branch binds certificate and selected missing authority to one invocation. No guaranteed panic or process termination is required.",
+      "evidence": [
+        {
+          "source": "go_2026_5015",
+          "locator": "fragment:go_2026_5015.4"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.2"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.5"
+        }
+      ]
+    },
+    "certchecker_nil_authority_panic_named": {
+      "status": "passed",
+      "reason": "Both alternatives combine executed certificate processing in the documented server callback context with the relevant nil field on that exact receiver. The advisory establishes possible panic, and the guards independently identify the corresponding field for each method. Reaching the panic on every execution and whole-service failure are not required conclusions.",
+      "evidence": [
+        {
+          "source": "go_2026_5015",
+          "locator": "fragment:go_2026_5015.4"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.2"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.5"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "06056647f70fca22f00d93cd8de57f727e7fdd59cae584c498f8a78dc17006fe",
+  "report_sha256": "dea1f6fbc2a53993571a5ec021ced174e503367cad1445bd8e8933d68a782aa4",
+  "manifest_sha256": "3875125dd94f1cbaf8473820f7767cded580a9aea1d15da3bdb81b2f0ec95150",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "certchecker_nil_authority_panic",
+      "status": "passed",
+      "blocking_check_ids": []
+    },
+    {
+      "scenario_id": "certchecker_nil_authority_panic_named",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 80
+  },
+  "profile_id": "cve-2026-39835:go:golang.org/x/crypto",
+  "revision": 5,
+  "profile_path": "revisions/36e34ce36fec90f76aa6727a9753be4370b094074aaf9e4b9b7938e9fadc8cc8/5.json",
+  "decision_path": "revisions/36e34ce36fec90f76aa6727a9753be4370b094074aaf9e4b9b7938e9fadc8cc8/5.decision"
+}

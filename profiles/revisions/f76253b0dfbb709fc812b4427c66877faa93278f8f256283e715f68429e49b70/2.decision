@@ -1,0 +1,51 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "incorrect_accessibility_report": {
+      "status": "passed",
+      "reason": "Assuming an affected version, the advisory directly states that Faccessat called with non-zero flags can incorrectly report accessibility. The formula binds execution and flags to that same call, supporting possibility of the declared component-boundary effect. Precise permission states or a guarantee on every execution are not required for this published possibility; the fix title does not establish an additional mandatory predicate. This evidence verdict does not change the automated UNKNOWN required for source_described.",
+      "evidence": [
+        {
+          "source": "go_2022_0493",
+          "locator": "fragment:go_2022_0493.4"
+        },
+        {
+          "source": "go_2022_0493",
+          "locator": "fragment:go_2022_0493.7"
+        },
+        {
+          "source": "upstream_2",
+          "locator": "fragment:upstream_2.3"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "e44abbc71d447c45be447ad20825bce8b7f947a599767d6782fee671c4a84cb8",
+  "report_sha256": "53b59d77155a10125fe5c384eaa6848af82d7e0ed7ef5681400d712578a7fdb1",
+  "manifest_sha256": "6e2c09d82920617bde3a6da6cdf532dc3082b158bd434943598de26978ed07af",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "incorrect_accessibility_report",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 22
+  },
+  "profile_id": "cve-2022-29526:go:golang.org/x/sys",
+  "revision": 2,
+  "profile_path": "revisions/f76253b0dfbb709fc812b4427c66877faa93278f8f256283e715f68429e49b70/2.json",
+  "decision_path": "revisions/f76253b0dfbb709fc812b4427c66877faa93278f8f256283e715f68429e49b70/2.decision"
+}

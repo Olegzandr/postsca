@@ -1,0 +1,21 @@
+{
+  "store_version": 1,
+  "active": [
+    {
+      "cve": "CVE-2099-0511",
+      "component": "example.org/postsca-label-check",
+      "ecosystem": "Go",
+      "profile_id": "synthetic:stage5-auth-bool",
+      "revision": 1,
+      "path": "bool/1.json"
+    },
+    {
+      "cve": "CVE-2099-0512",
+      "component": "example.org/postsca-preview-board",
+      "ecosystem": "Go",
+      "profile_id": "synthetic:stage5-auth-method",
+      "revision": 1,
+      "path": "method/1.json"
+    }
+  ]
+}

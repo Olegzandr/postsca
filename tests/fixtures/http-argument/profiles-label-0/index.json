@@ -1,0 +1,13 @@
+{
+  "store_version": 1,
+  "active": [
+    {
+      "cve": "CVE-2099-0710",
+      "component": "example.org/http-argument",
+      "ecosystem": "Go",
+      "profile_id": "synthetic:http-argument",
+      "revision": 1,
+      "path": "fixture/1.json"
+    }
+  ]
+}

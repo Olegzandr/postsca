@@ -1,0 +1,26 @@
+{
+  "description": "Synthetic capabilities for atomic matching tests only; they are not the production registry.",
+  "capabilities": [
+    {"handler_id": "test.first", "kind": "operation", "state": "present", "binding": {"symbol": {"form": "go_function", "names": ["First"]}}},
+    {"handler_id": "test.second", "kind": "operation", "state": "reachable", "binding": {"symbol": {"form": "go_function", "names": ["Second"]}}}
+  ],
+  "cases": [
+    {"state": "present", "symbol": "First", "handler_ids": ["test.first"]},
+    {"state": "reachable", "symbol": "Second", "handler_ids": ["test.second"]},
+    {"state": "present", "symbol": "Second", "handler_ids": []},
+    {"state": "reachable", "symbol": "First", "handler_ids": []},
+    {"state": "executed", "symbol": "First", "handler_ids": []}
+  ],
+  "identifier_cases": [
+    {"symbol": "First", "matches": true},
+    {"symbol": "_private2", "matches": true},
+    {"symbol": "Функция2", "matches": true},
+    {"symbol": "def", "matches": true},
+    {"symbol": "func", "matches": false},
+    {"symbol": "_", "matches": false},
+    {"symbol": "2First", "matches": false},
+    {"symbol": "(*Policy).Sanitize", "matches": false},
+    {"symbol": "Ⅻ", "matches": false},
+    {"symbol": "á", "matches": false}
+  ]
+}

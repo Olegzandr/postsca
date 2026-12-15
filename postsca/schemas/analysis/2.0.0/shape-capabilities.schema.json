@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:postsca:analysis:shape-capabilities:1",
+  "type": "array",
+  "uniqueItems": true,
+  "items": {
+    "type": "object", "additionalProperties": false,
+    "required": ["handler_id", "kind", "feature", "operator", "interpretation", "operand", "binding"],
+    "properties": {
+      "handler_id": {"const": "data_property.local_value"},
+      "kind": {"const": "data_property"},
+      "feature": {"const": "value.string"},
+      "operator": {"const": "matches_class"},
+      "interpretation": {"const": "feasible"},
+      "operand": {"const": "literal"},
+      "binding": {
+        "type": "object", "additionalProperties": false,
+        "required": ["symbol", "subject", "at"],
+        "properties": {
+          "symbol": {"type": "object", "additionalProperties": false, "required": ["form"],
+            "properties": {"form": {"enum": ["go_function", "go_value_method", "go_pointer_method"]}}},
+          "subject": {"const": "argument"}, "at": {"const": "same_operation"}
+        }
+      }
+    }
+  }
+}

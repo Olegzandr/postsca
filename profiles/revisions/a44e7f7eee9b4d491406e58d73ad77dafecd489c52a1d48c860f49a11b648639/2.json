@@ -1,0 +1,427 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.8",
+  "schema_version": "0.4.8",
+  "catalog_version": "0.3.7",
+  "profile_id": "cve-2026-97045:go:golang.org/x/net",
+  "revision": 2,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "CVE-2026-97045",
+    "aliases": [
+      "GO-2026-6866"
+    ]
+  },
+  "components": [
+    {
+      "id": "net",
+      "ecosystem": "Go",
+      "name": "golang.org/x/net",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.62.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.62.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go advisory identifies this module and records introduction at the unbounded sentinel 0 and a fix at 0.62.0.",
+          "evidence": [
+            {
+              "source": "go_2026_6866",
+              "locator": "fragment:go_2026_6866.5"
+            },
+            {
+              "source": "go_2026_6866",
+              "locator": "fragment:go_2026_6866.6"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "cve_2026_97045",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-97045",
+      "title": "CVE-2026-97045",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_2026_6866",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-6866.json",
+      "title": "GO-2026-6866",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://go.dev/cl/855121",
+      "title": "html: check all ancestor namespace transitions when rendering raw text",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/golang/net/commit/3de643db506517b3e652a13cc0b56034cea6b8e6",
+      "title": "Fix metadata for html/render.go",
+      "retrieved_on": "2026-11-23",
+      "revision": "3de643db506517b3e652a13cc0b56034cea6b8e6"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "Covers the documented raw-text rendering defect in golang.org/x/net/html over the advisory's full affected range. Absence of this package from a complete selected build graph excludes this scenario.",
+    "component_refs": [
+      "net"
+    ],
+    "support": {
+      "basis": "derived",
+      "rationale": "The advisory describes ancestor namespace checking during HTML rendering, identifies the html package, and the fix metadata places childTextNodesAreLiteral in html/render.go.",
+      "evidence": [
+        {
+          "source": "go_2026_6866",
+          "locator": "fragment:go_2026_6866.4"
+        },
+        {
+          "source": "go_2026_6866",
+          "locator": "fragment:go_2026_6866.7"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.1"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.2"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The supplied fragments do not inventory all public rendering entry points or forwarding paths. Symbol absence is therefore not used to exclude the scenario.",
+      "The supplied fix metadata lacks the implementation diff and substantive regression assertions establishing a broader rendering contract."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "literal_text_namespace_mismatch",
+      "title": "Literal-text output after incomplete ancestor namespace checks",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "The HTML renderer can emit literal text after stopping ancestor inspection at the nearest foreign ancestor with an HTML integration point, overlooking an outer foreign-namespace transition. The published consequence is rendered output whose subtree can resolve in a different foreign namespace when re-parsed. The documented correction checks every transition from a non-empty namespace along the full ancestor chain before emitting literal text.",
+        "support": {
+          "basis": "stated",
+          "rationale": "Both advisory descriptions explicitly connect the premature ancestor-walk termination to different namespace resolution upon re-parsing and state the corrected emission rule.",
+          "evidence": [
+            {
+              "source": "cve_2026_97045",
+              "locator": "fragment:cve_2026_97045.4"
+            },
+            {
+              "source": "go_2026_6866",
+              "locator": "fragment:go_2026_6866.4"
+            }
+          ]
+        }
+      },
+      "component_refs": [
+        "net"
+      ],
+      "manual_question": "Which application paths render HTML trees through golang.org/x/net/html, and what evidence exists about the ancestor namespaces of text nodes on those paths? Render and childTextNodesAreLiteral are published inspection leads, not an exhaustive list of mandatory application calls.",
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build's complete package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected process or observation scope."
+        },
+        {
+          "id": "op_childtextnodesareliteral",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "net",
+            "package": "golang.org/x/net/html",
+            "names": [
+              "childTextNodesAreLiteral"
+            ]
+          },
+          "description": "Go operation golang.org/x/net/html.childTextNodesAreLiteral."
+        },
+        {
+          "id": "html_render",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.render",
+            "context": "op_childtextnodesareliteral"
+          },
+          "description": "One HTML serialization in application or dependency code, its input node tree, emitted document and the associated consumer."
+        },
+        {
+          "id": "html_node",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.node",
+            "context": "html_render"
+          },
+          "description": "One node or tag in the input or result of the enclosing HTML parse or render observation."
+        },
+        {
+          "id": "html_render_at_runtime",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.render",
+            "context": "runtime"
+          },
+          "description": "One HTML serialization in application or dependency code, its input node tree, emitted document and the associated consumer."
+        },
+        {
+          "id": "html_node_at_html_render_at_runtime",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.node",
+            "context": "html_render_at_runtime"
+          },
+          "description": "One node or tag in the input or result of the enclosing HTML parse or render observation."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "html_package_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/net/html"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The documented rendering behavior belongs to the html package, as established by the advisory's exact import path and the fix's production file and function context. That package must be included for this component behavior to occur.",
+            "evidence": [
+              {
+                "source": "go_2026_6866",
+                "locator": "fragment:go_2026_6866.7"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.1"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "op_childtextnodesareliteral_called",
+          "kind": "operation",
+          "parameters": {
+            "subject": "op_childtextnodesareliteral",
+            "state": "present"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "A source-identified typed call in this particular named route. Its absence alone does not exclude another applicable route.",
+            "evidence": [
+              {
+                "source": "go_2026_6866",
+                "locator": "fragment:go_2026_6866.4"
+              },
+              {
+                "source": "go_2026_6866",
+                "locator": "fragment:go_2026_6866.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "literal_children_named",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node",
+            "property": "web.html.literal_children_decision",
+            "operator": "eq",
+            "expected": {
+              "literal": "literal_text"
+            }
+          },
+          "manual_question": "For html_node within html_render, what evidence establishes whether html.literal_children_decision equals \"literal_text\"? Inspect this fact: The serializer decision for children of this particular node in the observed serialization: emit literal text or apply normal escaping. Selecting a literal-capable path elsewhere does not determine this decision.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The application uses the HTML renderer's literal-text handling governed by childTextNodesAreLiteral. The serializer decision for children of this particular node in the observed serialization: emit literal text or apply normal escaping. Selecting a literal-capable path elsewhere does not determine this decision. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_6866",
+                "locator": "fragment:go_2026_6866.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ancestor_named",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node",
+            "property": "web.html.integration_point_has_fostered_foreign_ancestor",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "manual_question": "For html_node within html_render, what evidence establishes whether html.integration_point_has_fostered_foreign_ancestor equals true? Inspect this fact: Whether the nearest accepted HTML integration point for this node has an ancestor foster-parented into foreign content.",
+          "support": {
+            "basis": "stated",
+            "rationale": "In that rendering path, the HTML integration point accepted at the nearest foreign ancestor is itself a descendant of an element foster-parented into a foreign namespace. Whether the nearest accepted HTML integration point for this node has an ancestor foster-parented into foreign content. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "cve_2026_97045",
+                "locator": "fragment:cve_2026_97045.4"
+              },
+              {
+                "source": "go_2026_6866",
+                "locator": "fragment:go_2026_6866.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "literal_children_broader",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node_at_html_render_at_runtime",
+            "property": "web.html.literal_children_decision",
+            "operator": "eq",
+            "expected": {
+              "literal": "literal_text"
+            }
+          },
+          "manual_question": "For html_node_at_html_render_at_runtime within html_render_at_runtime, what evidence establishes whether html.literal_children_decision equals \"literal_text\"? Inspect this fact: The serializer decision for children of this particular node in the observed serialization: emit literal text or apply normal escaping. Selecting a literal-capable path elsewhere does not determine this decision.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The application uses the HTML renderer's literal-text handling governed by childTextNodesAreLiteral. The serializer decision for children of this particular node in the observed serialization: emit literal text or apply normal escaping. Selecting a literal-capable path elsewhere does not determine this decision. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_6866",
+                "locator": "fragment:go_2026_6866.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ancestor_broader",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node_at_html_render_at_runtime",
+            "property": "web.html.integration_point_has_fostered_foreign_ancestor",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "manual_question": "For html_node_at_html_render_at_runtime within html_render_at_runtime, what evidence establishes whether html.integration_point_has_fostered_foreign_ancestor equals true? Inspect this fact: Whether the nearest accepted HTML integration point for this node has an ancestor foster-parented into foreign content.",
+          "support": {
+            "basis": "stated",
+            "rationale": "In that rendering path, the HTML integration point accepted at the nearest foreign ancestor is itself a descendant of an element foster-parented into a foreign namespace. Whether the nearest accepted HTML integration point for this node has an ancestor foster-parented into foreign content. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "cve_2026_97045",
+                "locator": "fragment:cve_2026_97045.4"
+              },
+              {
+                "source": "go_2026_6866",
+                "locator": "fragment:go_2026_6866.4"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "html_package_in_build"
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "condition": "op_childtextnodesareliteral_called"
+                  },
+                  {
+                    "condition": "literal_children_named"
+                  },
+                  {
+                    "condition": "ancestor_named"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "literal_children_broader"
+                  },
+                  {
+                    "condition": "ancestor_broader"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The advisory documents literal-text rendering with an overlooked outer ancestor transition and possible namespace changes when the output is re-parsed. The scenario preserves that behavior without asserting browser execution or sanitizer-policy enforcement.",
+        "evidence": [
+          {
+            "source": "cve_2026_97045",
+            "locator": "fragment:cve_2026_97045.4"
+          },
+          {
+            "source": "go_2026_6866",
+            "locator": "fragment:go_2026_6866.4"
+          }
+        ]
+      },
+      "known_gaps": [
+        "These are necessary conditions for the documented branch, not evidence that they jointly suffice for a namespace mismatch in a particular application.",
+        "The fragments do not establish browser script execution, a sanitizer output policy violation, a panic, or service termination.",
+        "Actual re-parsing is needed to observe the described namespace reinterpretation; the profile's component-boundary claim concerns the emitted output before that downstream observation.",
+        "No complete public entry-point inventory is supplied. Render is an inspection lead from advisory metadata, not a mandatory call condition.",
+        "For source_described, the automated positive verdict remains UNKNOWN."
+      ]
+    }
+  ]
+}

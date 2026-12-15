@@ -1,0 +1,82 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "smart_http_clone_credentials": {
+      "status": "passed",
+      "reason": "Assuming an affected version and joint truth for one candidate, http_package establishes scope, implementation identifies the affected transport on exchange, clone_route establishes the published operation, and authentication_credentials plus cross_host_redirect establish its credential-bearing redirect context. The CNA explicitly states leakage is possible for this usage. No additional invocation identity, guaranteed triggering or downstream harm is needed for credential_disclosure.",
+      "evidence": [
+        {
+          "source": "go_2026_5105",
+          "locator": "fragment:go_2026_5105.5"
+        },
+        {
+          "source": "go_2026_5105",
+          "locator": "fragment:go_2026_5105.7"
+        },
+        {
+          "source": "cve_2026_41506",
+          "locator": "fragment:cve_2026_41506.3"
+        },
+        {
+          "source": "cve_2026_41506",
+          "locator": "fragment:cve_2026_41506.4"
+        }
+      ]
+    },
+    "smart_http_fetch_credentials": {
+      "status": "passed",
+      "reason": "For one jointly confirmed candidate at an affected version, http_package establishes scope, implementation identifies this module's transport on exchange, fetch_route establishes the published operation, and authentication_credentials with cross_host_redirect establishes its credential-bearing redirect context. The CNA expressly supports possible credential leakage for this usage. The formula need not guarantee leakage on every execution or prove subsequent misuse.",
+      "evidence": [
+        {
+          "source": "go_2026_5105",
+          "locator": "fragment:go_2026_5105.5"
+        },
+        {
+          "source": "go_2026_5105",
+          "locator": "fragment:go_2026_5105.7"
+        },
+        {
+          "source": "cve_2026_41506",
+          "locator": "fragment:cve_2026_41506.3"
+        },
+        {
+          "source": "cve_2026_41506",
+          "locator": "fragment:cve_2026_41506.4"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "6d8e858e80e0c02314c65ad316d498cbb89fb40cd9dcbd81303aedce47f5cb57",
+  "report_sha256": "756e6d052f32797652f33d28a489b1e69c7fe4428366fd2a34c1c9ac7f436d4a",
+  "manifest_sha256": "86738b661e2755361b6229c3d9a5e15f9f488c0352159a0371329f1565942fcd",
+  "recommendation": "eligible_complete",
+  "scenarios": [
+    {
+      "scenario_id": "smart_http_clone_credentials",
+      "status": "passed",
+      "blocking_check_ids": []
+    },
+    {
+      "scenario_id": "smart_http_fetch_credentials",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "passed",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 50
+  },
+  "profile_id": "cve-2026-41506:go:github.com/go-git/go-git/v5",
+  "revision": 1,
+  "profile_path": "revisions/32a5696fb8065bdce5f970c28d674fa5b31825a3863c9087782ae9c3625dcc4d/1.json",
+  "decision_path": "revisions/32a5696fb8065bdce5f970c28d674fa5b31825a3863c9087782ae9c3625dcc4d/1.decision"
+}

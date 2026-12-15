@@ -1,0 +1,47 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "grpc_receive_buffer_failure": {
+      "status": "passed",
+      "reason": "Assuming an affected version, transport_in_build supplies scope; grpc_implementation and http2 identify the receiving implementation and protocol; untrusted_input, data_received and grpc_stream_processing establish actual peer-controlled gRPC receipt; concurrent_stream_admission and peer_fragmentation_reaches_buffer establish the documented available usage on that same connection. The advisory links this usage to excessive tracking and queue overhead and possible runtime exhaustion, and the CNA explicitly supports panic or OOM termination. No particular public invocation is required by the excerpts. The conclusion is possibility, not inevitable failure or a numeric threshold; an ordinary benign execution does not refute it.",
+      "evidence": [
+        {
+          "source": "upstream_6",
+          "locator": "fragment:upstream_6.2"
+        },
+        {
+          "source": "cve_2026_84304",
+          "locator": "fragment:cve_2026_84304.4"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "5c8f192775ed67a2e4d3fa372d3b16e7d612b1d20892e162887265268183e3f3",
+  "report_sha256": "2b5a793d9ef6ea3f548fe6de2ec2dedd9b99f6bacf9cc87b520644f2781abefb",
+  "manifest_sha256": "3660e6e8af036b5bd3f3e4b0f4961b58e791bacb26dc3fd26b17787009468fb1",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "grpc_receive_buffer_failure",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 46
+  },
+  "profile_id": "cve-2026-84304:go:google.golang.org/grpc",
+  "revision": 2,
+  "profile_path": "revisions/dc114abd93ceb9f6ef460841c5f00d2977daba86dee39944e71797004e503992/2.json",
+  "decision_path": "revisions/dc114abd93ceb9f6ef460841c5f00d2977daba86dee39944e71797004e503992/2.decision"
+}

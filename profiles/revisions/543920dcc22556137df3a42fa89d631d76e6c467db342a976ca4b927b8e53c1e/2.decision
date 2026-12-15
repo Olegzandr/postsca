@@ -1,0 +1,55 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "multi_value_baggage_extraction": {
+      "status": "passed",
+      "reason": "Assuming an affected version and joint truth for one candidate, extraction_path identifies this module's reachable multi-value processing of the exchange's collection; accepted_header_collection preserves untrusted admission of many values at that same extraction; extract_reachable supplies the named operation's reachability. The CNA explicitly establishes possible CPU and allocation amplification for this usage, including values within the per-value limit. The code corroborates independent parsing and aggregation. A single-value carrier does not satisfy the written multi-value premise. Neither guaranteed triggering nor service failure is required for the stated component consequence.",
+      "evidence": [
+        {
+          "source": "cve_2026_29181",
+          "locator": "fragment:cve_2026_29181.4"
+        },
+        {
+          "source": "go_2026_5506",
+          "locator": "fragment:go_2026_5506.3"
+        },
+        {
+          "source": "release_excerpt_1",
+          "locator": "fragment:release_excerpt_1.1"
+        },
+        {
+          "source": "release_excerpt_1",
+          "locator": "fragment:release_excerpt_1.2"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "9db8cd137dcdbd4a8fbe15885bfc847afb4dfc658b9ca85ec98982c11e78c9f5",
+  "report_sha256": "ec52002e6f32730f52e9b58b4bad35c0c5917d055a6fe227245bb23a12c532db",
+  "manifest_sha256": "5221e0778a9ae1d8356e22c84c2662e26c6dc4d0342799aa7c92b2a8ff167f69",
+  "recommendation": "eligible_complete",
+  "scenarios": [
+    {
+      "scenario_id": "multi_value_baggage_extraction",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "passed",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 26
+  },
+  "profile_id": "cve-2026-29181:go:go.opentelemetry.io/otel",
+  "revision": 2,
+  "profile_path": "revisions/543920dcc22556137df3a42fa89d631d76e6c467db342a976ca4b927b8e53c1e/2.json",
+  "decision_path": "revisions/543920dcc22556137df3a42fa89d631d76e6c467db342a976ca4b927b8e53c1e/2.decision"
+}

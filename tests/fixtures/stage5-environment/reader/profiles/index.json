@@ -1,0 +1,13 @@
+{
+  "store_version": 1,
+  "active": [
+    {
+      "cve": "CVE-2099-0501",
+      "component": "example.org/stage5-reader",
+      "ecosystem": "Go",
+      "profile_id": "synthetic:environment-reader",
+      "revision": 1,
+      "path": "context/1.json"
+    }
+  ]
+}

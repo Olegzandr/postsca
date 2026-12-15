@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:vkr:evidence:verification-report:1.0.0",
+  "title": "Independent verification report for a draft CVE profile; not activation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format_version", "purpose", "run", "subject", "inputs", "tool_reports", "stages", "requested_groups", "checks", "pointer_coverage", "support_hints", "gates", "repair"],
+  "properties": {
+    "format_version": {"const": "1.0.0"},
+    "purpose": {"const": "independent_profile_review"},
+    "run": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "reviewer_invocation", "separate_from_generation", "generation_output_is_not_evidence", "model", "model_parameters", "started_at", "finished_at"],
+      "properties": {
+        "id": {"$ref": "#/$defs/text"},
+        "reviewer_invocation": {"$ref": "#/$defs/text"},
+        "separate_from_generation": {"const": true},
+        "generation_output_is_not_evidence": {"const": true},
+        "model": {"type": ["string", "null"]},
+        "model_parameters": {"type": ["object", "null"]},
+        "started_at": {"type": "string", "format": "date-time"},
+        "finished_at": {"type": "string", "format": "date-time"}
+      }
+    },
+    "subject": {
+      "type": "object", "additionalProperties": false,
+      "required": ["path", "sha256", "profile_id", "revision", "schema_version", "catalog_version"],
+      "properties": {
+        "path": {"$ref": "#/$defs/path"},
+        "sha256": {"$ref": "#/$defs/hash"},
+        "profile_id": {"type": ["string", "null"]},
+        "revision": {"type": ["integer", "null"], "minimum": 1},
+        "schema_version": {"type": ["string", "null"]},
+        "catalog_version": {"type": ["string", "null"]}
+      }
+    },
+    "inputs": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/artifact"}},
+    "tool_reports": {
+      "type": "object", "additionalProperties": false,
+      "required": ["package_integrity", "representation"],
+      "properties": {
+        "package_integrity": {"$ref": "#/$defs/tool_report"},
+        "representation": {"$ref": "#/$defs/tool_report"}
+      }
+    },
+    "stages": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema", "semantic", "content"],
+      "properties": {
+        "schema": {"$ref": "#/$defs/group_result"},
+        "semantic": {"$ref": "#/$defs/group_result"},
+        "content": {"$ref": "#/$defs/group_result"}
+      }
+    },
+    "requested_groups": {
+      "description": "The fixed checklist is required in full. Each group must cite actual checks, including explicit unverified results when necessary.",
+      "type": "object", "additionalProperties": false,
+      "required": ["source_integrity", "profile_identity", "affected_ranges", "symbols_and_components", "mechanism_and_effect", "bindings_and_references", "all_conditions", "full_formula_and_joint_context", "missing_mandatory_conditions", "coverage_claim", "support_and_evidence", "analyzer_hints"],
+      "properties": {
+        "source_integrity": {"$ref": "#/$defs/group_result"},
+        "profile_identity": {"$ref": "#/$defs/group_result"},
+        "affected_ranges": {"$ref": "#/$defs/group_result"},
+        "symbols_and_components": {"$ref": "#/$defs/group_result"},
+        "mechanism_and_effect": {"$ref": "#/$defs/group_result"},
+        "bindings_and_references": {"$ref": "#/$defs/group_result"},
+        "all_conditions": {"$ref": "#/$defs/group_result"},
+        "full_formula_and_joint_context": {"$ref": "#/$defs/group_result"},
+        "missing_mandatory_conditions": {"$ref": "#/$defs/group_result"},
+        "coverage_claim": {"$ref": "#/$defs/group_result"},
+        "support_and_evidence": {"$ref": "#/$defs/group_result"},
+        "analyzer_hints": {"$ref": "#/$defs/group_result"}
+      }
+    },
+    "checks": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/check"}},
+    "pointer_coverage": {
+      "description": "A controller must compare this inventory with the parsed profile; JSON Schema alone cannot prove cross-reference or inventory completeness.",
+      "type": "object", "additionalProperties": false,
+      "required": ["scope", "status", "inventory", "uncovered_pointers", "reason"],
+      "properties": {
+        "scope": {"const": "all_nodes_including_root_and_empty_containers"},
+        "status": {"$ref": "#/$defs/status"},
+        "inventory": {
+          "type": "array", "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["pointer", "node_type", "check_ids"],
+            "properties": {
+              "pointer": {"$ref": "#/$defs/pointer"},
+              "node_type": {"enum": ["object", "array", "string", "number", "boolean", "null"]},
+              "check_ids": {"$ref": "#/$defs/check_ids"}
+            }
+          }
+        },
+        "uncovered_pointers": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/pointer"}},
+        "reason": {"$ref": "#/$defs/text"}
+      },
+      "allOf": [{"if": {"properties": {"status": {"const": "passed"}}}, "then": {"properties": {"inventory": {"minItems": 1}, "uncovered_pointers": {"maxItems": 0}}}}]
+    },
+    "support_hints": {
+      "description": "One record per condition, outside the profile. Analyzer support is not evidence that the CVE condition is true, necessary, or complete.",
+      "type": "array", "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["condition_pointer", "representation", "analyzer_support", "check_ids", "reason"],
+        "properties": {
+          "condition_pointer": {"type": "string", "pattern": "^/scenarios/[0-9]+/conditions/[0-9]+$"},
+          "representation": {"enum": ["expressible", "requires_catalog_extension", "unverified"]},
+          "analyzer_support": {"enum": ["supported", "partial", "unsupported", "unknown"]},
+          "check_ids": {"$ref": "#/$defs/check_ids"},
+          "reason": {"$ref": "#/$defs/text"}
+        }
+      }
+    },
+    "gates": {
+      "description": "Scope-specific recommendations only. The external controller validates the report before admission; these tasks never activate a revision.",
+      "type": "object", "additionalProperties": false,
+      "required": ["decision_owner", "activation_allowed", "profile", "scenarios", "completeness", "recommendation"],
+      "properties": {
+        "decision_owner": {"const": "program"},
+        "activation_allowed": {"const": false},
+        "profile": {"$ref": "#/$defs/gate"},
+        "scenarios": {
+          "type": "array", "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["scenario_pointer", "scenario_id", "gate"],
+            "properties": {
+              "scenario_pointer": {"type": "string", "pattern": "^/scenarios/[0-9]+$"},
+              "scenario_id": {"$ref": "#/$defs/text"},
+              "gate": {"$ref": "#/$defs/gate"}
+            }
+          }
+        },
+        "completeness": {"$ref": "#/$defs/gate"},
+        "recommendation": {"enum": ["draft_only", "eligible_partial", "eligible_complete"]}
+      }
+    },
+    "repair": {
+      "type": "object", "additionalProperties": false,
+      "required": ["attempt", "max_attempts", "previous_report", "changed_pointers", "stop_reason"],
+      "properties": {
+        "attempt": {"type": "integer", "minimum": 0, "maximum": 2},
+        "max_attempts": {"const": 2},
+        "previous_report": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/artifact"}]},
+        "changed_pointers": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/pointer"}},
+        "stop_reason": {"enum": ["not_repair", "checks_completed", "needs_repair", "repeated_error_without_new_evidence", "materials_unavailable", "attempt_limit"]}
+      }
+    }
+  },
+  "$defs": {
+    "text": {"type": "string", "minLength": 1},
+    "status": {"enum": ["passed", "failed", "unverified"]},
+    "hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "path": {"type": "string", "minLength": 1, "pattern": "^(?!/)(?![A-Za-z]:)(?!.*\\\\)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"},
+    "pointer": {"type": "string", "pattern": "^(?:/(?:[^~/]|~0|~1)*)*$"},
+    "check_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+    "artifact": {
+      "type": "object", "additionalProperties": false, "required": ["path", "sha256"],
+      "properties": {"path": {"$ref": "#/$defs/path"}, "sha256": {"$ref": "#/$defs/hash"}}
+    },
+    "tool_report": {
+      "type": "object", "additionalProperties": false,
+      "required": ["command", "status", "exit_code", "artifact", "reason"],
+      "properties": {
+        "command": {"$ref": "#/$defs/text"}, "status": {"$ref": "#/$defs/status"},
+        "exit_code": {"type": ["integer", "null"]},
+        "artifact": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/artifact"}]},
+        "reason": {"$ref": "#/$defs/text"}
+      },
+      "allOf": [{"if": {"properties": {"status": {"const": "passed"}}}, "then": {"properties": {"exit_code": {"const": 0}, "artifact": {"$ref": "#/$defs/artifact"}}}}]
+    },
+    "group_result": {
+      "type": "object", "additionalProperties": false, "required": ["status", "check_ids", "reason"],
+      "properties": {"status": {"$ref": "#/$defs/status"}, "check_ids": {"$ref": "#/$defs/check_ids"}, "reason": {"$ref": "#/$defs/text"}}
+    },
+    "fragment": {
+      "type": "object", "additionalProperties": false, "required": ["source_id", "locator"],
+      "properties": {"source_id": {"$ref": "#/$defs/text"}, "locator": {"type": "string", "pattern": "^fragment:[^\\s]+$"}}
+    },
+    "context_evidence": {
+      "type": "object", "additionalProperties": false, "required": ["path", "sha256", "locator"],
+      "properties": {"path": {"$ref": "#/$defs/path"}, "sha256": {"$ref": "#/$defs/hash"}, "locator": {"$ref": "#/$defs/text"}}
+    },
+    "impact": {
+      "oneOf": [
+        {"type": "object", "additionalProperties": false, "required": ["scope"], "properties": {"scope": {"enum": ["profile", "completeness"]}}},
+        {"type": "object", "additionalProperties": false, "required": ["scope", "scenario_pointer"], "properties": {"scope": {"const": "scenario"}, "scenario_pointer": {"type": "string", "pattern": "^/scenarios/[0-9]+$"}}}
+      ]
+    },
+    "gate": {
+      "type": "object", "additionalProperties": false, "required": ["status", "blocking_check_ids", "reason"],
+      "properties": {"status": {"$ref": "#/$defs/status"}, "blocking_check_ids": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/text"}}, "reason": {"$ref": "#/$defs/text"}},
+      "allOf": [{"if": {"properties": {"status": {"const": "passed"}}}, "then": {"properties": {"blocking_check_ids": {"maxItems": 0}}}, "else": {"properties": {"blocking_check_ids": {"minItems": 1}}}}]
+    },
+    "check": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "stage", "category", "profile_pointer", "related_profile_pointers", "claim", "basis", "status", "source_fragments", "context_evidence", "reason", "impact", "required_correction"],
+      "properties": {
+        "id": {"$ref": "#/$defs/text"},
+        "stage": {"enum": ["schema", "semantic", "content"]},
+        "category": {"enum": ["schema", "semantic", "source_integrity", "profile_identity", "affected_ranges", "symbols_and_components", "mechanism_and_effect", "bindings_and_references", "all_conditions", "full_formula_and_joint_context", "missing_mandatory_conditions", "coverage_claim", "support_and_evidence", "analyzer_hints", "administrative"]},
+        "profile_pointer": {"$ref": "#/$defs/pointer"},
+        "related_profile_pointers": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/pointer"}},
+        "claim": {"$ref": "#/$defs/text"},
+        "basis": {"enum": ["stated", "derived", "hypothesis", "not_applicable"]},
+        "status": {"$ref": "#/$defs/status"},
+        "source_fragments": {"type": "array", "items": {"$ref": "#/$defs/fragment"}},
+        "context_evidence": {"type": "array", "items": {"$ref": "#/$defs/context_evidence"}},
+        "reason": {"$ref": "#/$defs/text"},
+        "impact": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/impact"}},
+        "required_correction": {"type": ["string", "null"], "minLength": 1}
+      },
+      "allOf": [
+        {"if": {"properties": {"basis": {"const": "hypothesis"}}}, "then": {"properties": {"status": {"enum": ["failed", "unverified"]}}}},
+        {"if": {"properties": {"status": {"enum": ["failed", "unverified"]}}}, "then": {"properties": {"required_correction": {"$ref": "#/$defs/text"}}}},
+        {"if": {"properties": {"stage": {"const": "content"}, "status": {"const": "passed"}, "category": {"enum": ["profile_identity", "affected_ranges", "symbols_and_components", "mechanism_and_effect", "bindings_and_references", "all_conditions", "full_formula_and_joint_context", "missing_mandatory_conditions", "coverage_claim", "support_and_evidence"]}}}, "then": {"properties": {"source_fragments": {"minItems": 1}}}}
+      ]
+    }
+  }
+}

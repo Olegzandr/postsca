@@ -1,0 +1,47 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "iterator_invalid_utf8_loop": {
+      "status": "passed",
+      "reason": "Assuming the affected version and jointly recorded premises, the formula identifies norm.Iter actually handling the same invalid UTF-8 input. The advisory explicitly establishes the possibility of an infinite loop for that usage; a guaranteed trigger or further application premise is unnecessary. This evidentiary determination does not change the automated UNKNOWN verdict required for source_described.",
+      "evidence": [
+        {
+          "source": "go_2026_5970",
+          "locator": "fragment:go_2026_5970.4"
+        },
+        {
+          "source": "cve_2026_56852",
+          "locator": "fragment:cve_2026_56852.4"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "cf953de8cabd23a3b474f2b95337d0260c8d822268dbfbf16aace27e7dee78e5",
+  "report_sha256": "fecd8ebd82dae51bfc6b572af64c136100f9ad4014a02e25a92fda4b7383d6a5",
+  "manifest_sha256": "690511b51335d1083b9454d82cd8654d2195cf1cc6625304af301a007ab020b9",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "iterator_invalid_utf8_loop",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 28
+  },
+  "profile_id": "cve-2026-56852:go:golang.org/x/text",
+  "revision": 4,
+  "profile_path": "revisions/5887598f27ee8218b68a79bde3a9013a91988474f26c5dd1e4c15a6876bb725a/4.json",
+  "decision_path": "revisions/5887598f27ee8218b68a79bde3a9013a91988474f26c5dd1e4c15a6876bb725a/4.decision"
+}

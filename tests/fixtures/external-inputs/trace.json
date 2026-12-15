@@ -1,0 +1,60 @@
+{
+  "protocol_version": "2.0.0",
+  "target_id": "example-app",
+  "build_id": "build-17",
+  "snapshot_id": "snapshot-17",
+  "run_id": "run-17",
+  "provenance": {
+    "source": "test-observer",
+    "locator": "run-17/trace"
+  },
+  "streams": [
+    "worker-1"
+  ],
+  "objects": [
+    {
+      "id": "doc-1",
+      "type": "Document"
+    }
+  ],
+  "events": [
+    {
+      "id": "e1",
+      "kind": "open",
+      "stream": "worker-1",
+      "objects": [
+        "doc-1"
+      ]
+    },
+    {
+      "id": "e2",
+      "kind": "close",
+      "stream": "worker-1",
+      "objects": [
+        "doc-1"
+      ]
+    }
+  ],
+  "order": [
+    {
+      "before": "e1",
+      "after": "e2"
+    }
+  ],
+  "coverage": [
+    {
+      "stream": "worker-1",
+      "event_kinds": [
+        "open",
+        "save",
+        "close"
+      ],
+      "completeness": "partial",
+      "window": {
+        "kind": "inclusive_events",
+        "first": "e1",
+        "last": "e2"
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "declared_before_execution": true,
+  "scope": "Static registry analysis only; no pathological YAML execution. HTTP joint requires one independently validated common witness; only raw also proves unrestricted choose.",
+  "cases": [
+    {
+      "name": "raw",
+      "mode": "raw",
+      "argument_index": 0,
+      "shape": "TRUE"
+    },
+    {
+      "name": "literal",
+      "mode": "literal",
+      "argument_index": 0,
+      "shape": "FALSE"
+    },
+    {
+      "name": "sufficient-bound",
+      "mode": "large",
+      "argument_index": 0,
+      "shape": "TRUE"
+    },
+    {
+      "name": "below-witness-bound",
+      "mode": "below",
+      "argument_index": 0,
+      "shape": "UNKNOWN"
+    },
+    {
+      "name": "one-byte-bound",
+      "mode": "tiny",
+      "argument_index": 0,
+      "shape": "FALSE"
+    },
+    {
+      "name": "suffix-not-witness",
+      "mode": "suffix",
+      "argument_index": 0,
+      "shape": "UNKNOWN"
+    },
+    {
+      "name": "suffix-newline",
+      "mode": "newline",
+      "argument_index": 0,
+      "shape": "TRUE"
+    },
+    {
+      "name": "unknown-transform",
+      "mode": "unknown",
+      "argument_index": 0,
+      "shape": "UNKNOWN"
+    },
+    {
+      "name": "other-argument",
+      "mode": "raw",
+      "argument_index": 1,
+      "shape": "UNKNOWN"
+    }
+  ],
+  "replacement": {
+    "shape": "UNKNOWN",
+    "reason": "unreviewed replacement"
+  }
+}

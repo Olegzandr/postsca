@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:postsca:analysis:http-path:1",
+  "type": "object", "additionalProperties": false,
+  "required": ["model", "path_id", "scope", "target_evidence", "chain_evidence"],
+  "properties": {
+    "model": {"enum": ["http-admitted-body/1", "http-request-input/1"]},
+    "path_id": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "scope": {"enum": ["admitted_request", "test_request"]},
+    "target_evidence": {"type": "integer", "minimum": 0},
+    "chain_evidence": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "integer", "minimum": 0}},
+    "argument_index": {"type": "integer", "minimum": 0},
+    "argument_evidence": {"type": "integer", "minimum": 0},
+    "byte_relation": {"enum": ["identity", "independent", "influence", "unknown"]}
+  },
+  "dependentRequired": {
+    "argument_index": ["argument_evidence", "byte_relation"],
+    "argument_evidence": ["argument_index", "byte_relation"],
+    "byte_relation": ["argument_index", "argument_evidence"]
+  }
+}

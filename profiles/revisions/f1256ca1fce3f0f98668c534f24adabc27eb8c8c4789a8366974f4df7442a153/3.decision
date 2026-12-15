@@ -1,0 +1,51 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "nickname_short_destination_panic": {
+      "status": "passed",
+      "reason": "Assuming an affected version, both alternatives establish actual Nickname processing with a short destination and insufficient space for the pending separator and following mapped unit at the same additional-mapping step. The advisory states panic possibility for this usage, and the fix explains the missing combined-space check. The named-call branch additionally identifies the corrected method. This supports possible component panic, without guaranteeing panic on every execution or claiming downstream service failure.",
+      "evidence": [
+        {
+          "source": "go_2026_6629",
+          "locator": "fragment:go_2026_6629.4"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.8"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.15"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "5db394ca55bfb0659d10847db5b9ac68061bdbdb8103fc780cffdc47dfd27d57",
+  "report_sha256": "df663e189f086395f8c9bd1fe07a12104da0cfb3c7db6eaf6ae0ea03e152a8db",
+  "manifest_sha256": "a3f02ab255cc2200406a4801d7eecbec5df6162b147230a89b92a2ef3404e7de",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "nickname_short_destination_panic",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 39
+  },
+  "profile_id": "cve-2026-56851:go:golang.org/x/text",
+  "revision": 3,
+  "profile_path": "revisions/f1256ca1fce3f0f98668c534f24adabc27eb8c8c4789a8366974f4df7442a153/3.json",
+  "decision_path": "revisions/f1256ca1fce3f0f98668c534f24adabc27eb8c8c4789a8366974f4df7442a153/3.decision"
+}

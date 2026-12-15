@@ -1,0 +1,854 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.16",
+  "schema_version": "0.4.16",
+  "catalog_version": "0.3.15",
+  "profile_id": "cve-2021-42836:go:github.com/tidwall/gjson",
+  "revision": 1,
+  "updated_on": "2026-11-26",
+  "vulnerability": {
+    "id": "CVE-2021-42836",
+    "aliases": [
+      "GHSA-ppj4-34rq-v8j9"
+    ]
+  },
+  "components": [
+    {
+      "id": "gjson",
+      "ecosystem": "Go",
+      "name": "github.com/tidwall/gjson",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v1.9.3",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v1.9.3"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The exact-module Go Vulnerability Database record specifies introduced:0 and fixed:1.9.3, establishing no lower bound and an exclusive upper bound. The target GHSA independently identifies this module, versions before 1.9.3, and first patched release 1.9.3. The target CNA agrees. The supplied upstream commit message makes no competing release-bound claim.",
+          "evidence": [
+            {
+              "source": "go_2021_0265",
+              "locator": "fragment:go_2021_0265.5"
+            },
+            {
+              "source": "go_2021_0265",
+              "locator": "fragment:go_2021_0265.6"
+            },
+            {
+              "source": "ghsa_ppj4_34rq_v8j9",
+              "locator": "fragment:ghsa_ppj4_34rq_v8j9.5"
+            },
+            {
+              "source": "ghsa_ppj4_34rq_v8j9",
+              "locator": "fragment:ghsa_ppj4_34rq_v8j9.6"
+            },
+            {
+              "source": "ghsa_ppj4_34rq_v8j9",
+              "locator": "fragment:ghsa_ppj4_34rq_v8j9.7"
+            },
+            {
+              "source": "cve_2021_42836",
+              "locator": "fragment:cve_2021_42836.3"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghsa_ppj4_34rq_v8j9",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-ppj4-34rq-v8j9",
+      "title": "GHSA-ppj4-34rq-v8j9",
+      "retrieved_on": "2026-11-25"
+    },
+    {
+      "id": "go_2021_0265",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2021-0265.json",
+      "title": "GO-2021-0265",
+      "retrieved_on": "2026-11-25"
+    },
+    {
+      "id": "cve_2021_42836",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2021-42836",
+      "title": "CVE-2021-42836",
+      "retrieved_on": "2026-11-25"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/tidwall/gjson/commit/77a57fda87dca6d0d7d4627d512a630f89a91c96",
+      "title": "Limit the complexity of like queries",
+      "retrieved_on": "2026-11-25",
+      "revision": "77a57fda87dca6d0d7d4627d512a630f89a91c96"
+    },
+    {
+      "id": "go_release",
+      "kind": "documentation",
+      "url": "https://github.com/tidwall/gjson/tree/v1.6.0",
+      "title": "GJSON v1.6.0 production declarations and identifier index",
+      "retrieved_on": "2026-11-25",
+      "revision": "v1.6.0"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/tidwall/gjson/commit/77a57fda87dca6d0d7d4627d512a630f89a91c96",
+      "title": "GJSON complexity-limit fix observations",
+      "retrieved_on": "2026-11-25",
+      "revision": "77a57fda87dca6d0d7d4627d512a630f89a91c96"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "The named external-input scenario and a broader runtime query observation retain the scope of the published Go advisory. The finite named route list is not used for component-wide exclusion.",
+    "component_refs": [
+      "gjson"
+    ],
+    "support": {
+      "basis": "derived",
+      "rationale": "The Go advisory describes Get and other query functions and identifies their package and symbols. Production declarations resolve the five public entry points, including the value receiver of Result.Get. The upstream message explains long-running pattern matches from arbitrary inputs. Neither the symbol metadata nor the supplied identifier index establishes exhaustive public-entry coverage.",
+      "evidence": [
+        {
+          "source": "go_2021_0265",
+          "locator": "fragment:go_2021_0265.4"
+        },
+        {
+          "source": "go_2021_0265",
+          "locator": "fragment:go_2021_0265.7"
+        },
+        {
+          "source": "go_release",
+          "locator": "fragment:go_release.2"
+        },
+        {
+          "source": "go_release",
+          "locator": "fragment:go_release.4"
+        },
+        {
+          "source": "go_release",
+          "locator": "fragment:go_release.5"
+        },
+        {
+          "source": "go_release",
+          "locator": "fragment:go_release.6"
+        },
+        {
+          "source": "go_release",
+          "locator": "fragment:go_release.7"
+        },
+        {
+          "source": "go_release",
+          "locator": "fragment:go_release.11"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.2"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The public API declarations cited here refer to v1.6.0. For the broader observation the admissible path domain remains a positive-sufficiency question."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "external_query_path",
+      "title": "Untrusted choice of the path supplied to a published query entry point",
+      "effect": "excessive_cpu_consumption",
+      "component_refs": [
+        "gjson"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "Selected Go build, including transitive dependencies."
+        },
+        {
+          "id": "actor",
+          "kind": "principal",
+          "selector": {
+            "kind": "role",
+            "role": "actor.untrusted"
+          },
+          "description": "Untrusted supplier of the query path."
+        },
+        {
+          "id": "get",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "gjson",
+            "package": "github.com/tidwall/gjson",
+            "names": [
+              "Get"
+            ]
+          },
+          "description": "One Get call in application or dependency code."
+        },
+        {
+          "id": "get_path",
+          "kind": "value",
+          "selector": {
+            "kind": "argument",
+            "of": "get",
+            "index": 1
+          },
+          "description": "The path string passed to this Get call."
+        },
+        {
+          "id": "get_bytes",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "gjson",
+            "package": "github.com/tidwall/gjson",
+            "names": [
+              "GetBytes"
+            ]
+          },
+          "description": "One GetBytes call in application or dependency code."
+        },
+        {
+          "id": "get_bytes_path",
+          "kind": "value",
+          "selector": {
+            "kind": "argument",
+            "of": "get_bytes",
+            "index": 1
+          },
+          "description": "The path string passed to this GetBytes call."
+        },
+        {
+          "id": "get_many",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "gjson",
+            "package": "github.com/tidwall/gjson",
+            "names": [
+              "GetMany"
+            ]
+          },
+          "description": "One GetMany call in application or dependency code."
+        },
+        {
+          "id": "get_many_paths",
+          "kind": "value",
+          "selector": {
+            "kind": "argument",
+            "of": "get_many",
+            "index": 1
+          },
+          "description": "The path ...string formal parameter of this GetMany invocation, resolved as the variadic path collection."
+        },
+        {
+          "id": "get_many_bytes",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "gjson",
+            "package": "github.com/tidwall/gjson",
+            "names": [
+              "GetManyBytes"
+            ]
+          },
+          "description": "One GetManyBytes call in application or dependency code."
+        },
+        {
+          "id": "get_many_bytes_paths",
+          "kind": "value",
+          "selector": {
+            "kind": "argument",
+            "of": "get_many_bytes",
+            "index": 1
+          },
+          "description": "The path ...string formal parameter of this GetManyBytes invocation, resolved as the variadic path collection."
+        },
+        {
+          "id": "result_get",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "gjson",
+            "package": "github.com/tidwall/gjson",
+            "names": [
+              "(Result).Get"
+            ]
+          },
+          "description": "One value-receiver Result.Get call."
+        },
+        {
+          "id": "result_path",
+          "kind": "value",
+          "selector": {
+            "kind": "argument",
+            "of": "result_get",
+            "index": 0
+          },
+          "description": "The path string supplied to this Result.Get call."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "package_present",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "github.com/tidwall/gjson"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The Go record identifies this exact affected import path.",
+            "evidence": [
+              {
+                "source": "go_2021_0265",
+                "locator": "fragment:go_2021_0265.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "get_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "get",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The advisory explicitly names Get as processing the affected paths; this branch selects a static path to that operation, including through dependencies.",
+            "evidence": [
+              {
+                "source": "go_2021_0265",
+                "locator": "fragment:go_2021_0265.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "get_path_chosen",
+          "kind": "data_control",
+          "parameters": {
+            "subject": "get_path",
+            "actor": "actor",
+            "extent": "choose",
+            "at": "get"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The advisory says a crafted path can cause excessive CPU; the fix describes arbitrary inputs. This selected external-input branch requires unrestricted choice of the exact path at Get, whose declaration identifies parameter 1.",
+            "evidence": [
+              {
+                "source": "go_2021_0265",
+                "locator": "fragment:go_2021_0265.4"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.4"
+              }
+            ]
+          },
+          "manual_question": "Can an untrusted actor choose the entire unfiltered path string at this reachable Get call?"
+        },
+        {
+          "id": "get_bytes_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "get_bytes",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The prose establishes the query family; the affected-symbol list and declaration identify GetBytes as this branch's entry point.",
+            "evidence": [
+              {
+                "source": "go_2021_0265",
+                "locator": "fragment:go_2021_0265.4"
+              },
+              {
+                "source": "go_2021_0265",
+                "locator": "fragment:go_2021_0265.7"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.5"
+              }
+            ]
+          }
+        },
+        {
+          "id": "get_bytes_path_chosen",
+          "kind": "data_control",
+          "parameters": {
+            "subject": "get_bytes_path",
+            "actor": "actor",
+            "extent": "choose",
+            "at": "get_bytes"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "Apply the published arbitrary crafted-path exposure to the exact path parameter of GetBytes, at parameter index 1.",
+            "evidence": [
+              {
+                "source": "go_2021_0265",
+                "locator": "fragment:go_2021_0265.4"
+              },
+              {
+                "source": "go_2021_0265",
+                "locator": "fragment:go_2021_0265.7"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.5"
+              }
+            ]
+          },
+          "manual_question": "Can an untrusted actor choose the entire unfiltered path string at this reachable GetBytes call?"
+        },
+        {
+          "id": "get_many_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "get_many",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The prose and affected-symbol list identify GetMany within the query family. The production index shows GetMany forwarding individual paths to Get.",
+            "evidence": [
+              {
+                "source": "go_2021_0265",
+                "locator": "fragment:go_2021_0265.4"
+              },
+              {
+                "source": "go_2021_0265",
+                "locator": "fragment:go_2021_0265.7"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.6"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.11"
+              }
+            ]
+          }
+        },
+        {
+          "id": "get_many_paths_chosen",
+          "kind": "data_control",
+          "parameters": {
+            "subject": "get_many_paths",
+            "actor": "actor",
+            "extent": "choose",
+            "at": "get_many"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "Unrestricted choice of the variadic path collection permits choosing a path in the advisory's affected domain. The declaration establishes the formal parameter position and the index shows per-path forwarding. Control of the whole collection is a selected sufficient exposure, not necessary control for every GetMany case.",
+            "evidence": [
+              {
+                "source": "go_2021_0265",
+                "locator": "fragment:go_2021_0265.4"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.6"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.11"
+              }
+            ]
+          },
+          "manual_question": "Can an untrusted actor choose the entire unfiltered variadic path collection supplied to this reachable GetMany invocation?"
+        },
+        {
+          "id": "get_many_bytes_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "get_many_bytes",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The advisory's family and affected-symbol list identify GetManyBytes. The production index shows forwarding individual paths to GetBytes.",
+            "evidence": [
+              {
+                "source": "go_2021_0265",
+                "locator": "fragment:go_2021_0265.4"
+              },
+              {
+                "source": "go_2021_0265",
+                "locator": "fragment:go_2021_0265.7"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.7"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.11"
+              }
+            ]
+          }
+        },
+        {
+          "id": "get_many_bytes_paths_chosen",
+          "kind": "data_control",
+          "parameters": {
+            "subject": "get_many_bytes_paths",
+            "actor": "actor",
+            "extent": "choose",
+            "at": "get_many_bytes"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "Unrestricted choice of the path collection permits supplying a qualifying path to this query-family member. The declaration identifies formal parameter 1 and the index shows individual forwarding.",
+            "evidence": [
+              {
+                "source": "go_2021_0265",
+                "locator": "fragment:go_2021_0265.4"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.7"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.11"
+              }
+            ]
+          },
+          "manual_question": "Can an untrusted actor choose the entire unfiltered variadic path collection supplied to this reachable GetManyBytes invocation?"
+        },
+        {
+          "id": "result_get_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "result_get",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The affected-symbol list identifies Result.Get; the production declaration resolves its value receiver. The index shows forwarding to Get with t.Raw and the same path.",
+            "evidence": [
+              {
+                "source": "go_2021_0265",
+                "locator": "fragment:go_2021_0265.4"
+              },
+              {
+                "source": "go_2021_0265",
+                "locator": "fragment:go_2021_0265.7"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.2"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.11"
+              }
+            ]
+          }
+        },
+        {
+          "id": "result_path_chosen",
+          "kind": "data_control",
+          "parameters": {
+            "subject": "result_path",
+            "actor": "actor",
+            "extent": "choose",
+            "at": "result_get"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The published path-control exposure is bound to parameter 0 of this value-receiver method. Its forwarding preserves that path.",
+            "evidence": [
+              {
+                "source": "go_2021_0265",
+                "locator": "fragment:go_2021_0265.4"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.2"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.11"
+              }
+            ]
+          },
+          "manual_question": "Can an untrusted actor choose the entire unfiltered path string supplied to this reachable Result.Get call?"
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "package_present"
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "condition": "get_reachable"
+                  },
+                  {
+                    "condition": "get_path_chosen"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "get_bytes_reachable"
+                  },
+                  {
+                    "condition": "get_bytes_path_chosen"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "get_many_reachable"
+                  },
+                  {
+                    "condition": "get_many_paths_chosen"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "get_many_bytes_reachable"
+                  },
+                  {
+                    "condition": "get_many_bytes_paths_chosen"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "result_get_reachable"
+                  },
+                  {
+                    "condition": "result_path_chosen"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "Positive sufficiency concerns possibility at the GJSON query boundary: within the affected range, a reachable published query operation and unrestricted external choice of its own path admit the crafted-path domain that the advisory explicitly says can consume excessive CPU and time. Each alternative connects control to its own invocation; the variadic alternatives select unrestricted control of the collection. The upstream explanation independently links arbitrary patterns to long-running matches. This does not claim every chosen path is costly, actual execution has occurred, or an entire service becomes unavailable.",
+        "evidence": [
+          {
+            "source": "go_2021_0265",
+            "locator": "fragment:go_2021_0265.4"
+          },
+          {
+            "source": "go_2021_0265",
+            "locator": "fragment:go_2021_0265.7"
+          },
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.2"
+          },
+          {
+            "source": "go_release",
+            "locator": "fragment:go_release.11"
+          },
+          {
+            "source": "ghsa_ppj4_34rq_v8j9",
+            "locator": "fragment:ghsa_ppj4_34rq_v8j9.4"
+          }
+        ]
+      },
+      "known_gaps": [
+        "These are named usage alternatives, not a proven exhaustive public-entry inventory. Their combined absence must not be used to exclude the entire advisory.",
+        "Full path control is deliberately scoped to this external-input scenario. Partial control or internally generated paths may still permit the broader documented effect.",
+        "Production signature and forwarding evidence is from v1.6.0. It does not establish a scenario-specific version bound or change the advisory's full affected range.",
+        "The published possibility is not a guarantee for every fixed JSON document or Result receiver. The fragments do not characterize the complete set of compatible documents and paths."
+      ]
+    },
+    {
+      "id": "broader_query_processing",
+      "title": "Broader published crafted-path query processing",
+      "effect": "excessive_cpu_consumption",
+      "component_refs": [
+        "gjson"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "Selected complete Go build graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Runtime context of the selected Go component."
+        },
+        {
+          "id": "query_instance",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "gjson.processing",
+            "component": "gjson",
+            "context": "runtime"
+          },
+          "description": "One GJSON processing observation using a path in the selected module, including a caller in a dependency."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "package_present",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "github.com/tidwall/gjson"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "All published affected symbols belong to this exact package.",
+            "evidence": [
+              {
+                "source": "go_2021_0265",
+                "locator": "fragment:go_2021_0265.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "path_used",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "query_instance",
+            "property": "gjson.processing.path_evaluated",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "manual_question": "Does this GJSON operation evaluate at least one supplied query path on its input?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The documented broader query usage requires an actual path evaluation on the selected processing instance, also when a wrapper supplies the path. A package declaration alone cannot establish this.",
+            "evidence": [
+              {
+                "source": "go_2021_0265",
+                "locator": "fragment:go_2021_0265.4"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "package_present"
+          },
+          {
+            "condition": "path_used"
+          }
+        ]
+      },
+      "manual_question": "For reachable query calls, including calls inside dependencies, can the paths actually admitted by the application reach the published costly pattern processing on the same query? Inspect Get, GetBytes, GetMany, GetManyBytes and Result.Get as published leads without treating this list as exhaustive.",
+      "support": {
+        "basis": "derived",
+        "rationale": "The broad case requires the component to process a query path. Neither import nor evaluation alone proves that the input policy permits the behavior described in the advisory.",
+        "evidence": [
+          {
+            "source": "go_2021_0265",
+            "locator": "fragment:go_2021_0265.4"
+          },
+          {
+            "source": "go_2021_0265",
+            "locator": "fragment:go_2021_0265.7"
+          },
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.2"
+          },
+          {
+            "source": "go_release",
+            "locator": "fragment:go_release.11"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The admissible paths at this observation are not established by package presence or by evaluation of a path. A restricted or fixed path needs separate assessment. The named API alternatives are covered in the other scenario."
+      ]
+    }
+  ]
+}

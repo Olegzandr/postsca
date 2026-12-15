@@ -1,0 +1,335 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.7",
+  "schema_version": "0.4.7",
+  "catalog_version": "0.3.6",
+  "profile_id": "cve-2026-46598:go:golang.org/x/crypto",
+  "revision": 3,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "CVE-2026-46598",
+    "aliases": [
+      "GHSA-9m57-25v3-79x9",
+      "GO-2026-5033"
+    ]
+  },
+  "components": [
+    {
+      "id": "crypto",
+      "ecosystem": "Go",
+      "name": "golang.org/x/crypto",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.52.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.52.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go advisory identifies this module and records all versions before the fixed release 0.52.0. The introduced value 0 is an unbounded-start sentinel.",
+          "evidence": [
+            {
+              "source": "go_2026_5033",
+              "locator": "fragment:go_2026_5033.5"
+            },
+            {
+              "source": "go_2026_5033",
+              "locator": "fragment:go_2026_5033.6"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "cve_2026_46598",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-46598",
+      "title": "CVE-2026-46598",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_2026_5033",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-5033.json",
+      "title": "GO-2026-5033",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://go.dev/cl/781360",
+      "title": "ssh/agent: prevent panic on pathological ed25519 inputs",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/golang/crypto/commit/e7c36ccb477ccdb9f0f9b77025a9384de23dcc9c",
+      "title": "SSH agent Ed25519 parsing fix fragments",
+      "retrieved_on": "2026-11-23",
+      "revision": "e7c36ccb477ccdb9f0f9b77025a9384de23dcc9c"
+    },
+    {
+      "id": "ghsa_9m57_25v3_79x9",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-9m57-25v3-79x9",
+      "retrieved_on": "2026-11-23",
+      "title": "GHSA-9m57-25v3-79x9"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "Covers the published panic when an ed25519.PrivateKey created by casting malformed wire bytes in ssh/agent is used. Package absence in a complete selected build graph supports exclusion of this documented scenario.",
+    "component_refs": [
+      "crypto"
+    ],
+    "support": {
+      "basis": "derived",
+      "rationale": "The advisory locates the defect in ssh/agent and describes malformed wire bytes being cast to a private key that panics when used. The upstream fix subject and server.go parser contexts corroborate the package scope.",
+      "evidence": [
+        {
+          "source": "go_2026_5033",
+          "locator": "fragment:go_2026_5033.3"
+        },
+        {
+          "source": "go_2026_5033",
+          "locator": "fragment:go_2026_5033.4"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.3"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.1"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.6"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.7"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The supplied fragments do not provide a complete inventory of public entry points or forwarding paths across affected releases. No exclusion depends on enumerating the advisory's named symbols."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "malformed_ed25519_key_panic",
+      "title": "Use of a private key cast from malformed agent wire bytes panics",
+      "effect": "panic_or_crash",
+      "component_refs": [
+        "crypto"
+      ],
+      "manual_question": "Which application paths process agent wire data and use the resulting Ed25519 private keys? Inspect ForwardToAgent and ServeAgent as published leads, and trace relevant parsing through parseEd25519Key or parseEd25519Cert without treating these names as an exhaustive entry-point list.",
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build's complete package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected application runtime."
+        },
+        {
+          "id": "key_use",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "ssh.agent_private_key_use",
+            "context": "runtime"
+          },
+          "description": "One use of an Ed25519 private key in ssh/agent, preserving the identity of the used key and the source of its backing bytes."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "agent_package_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/crypto/ssh/agent"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The documented defect belongs to ssh/agent, corroborated by the upstream fix in its server.go parsers. Inclusion of that exact package is necessary for this component behavior; inclusion alone does not establish execution.",
+            "evidence": [
+              {
+                "source": "go_2026_5033",
+                "locator": "fragment:go_2026_5033.3"
+              },
+              {
+                "source": "go_2026_5033",
+                "locator": "fragment:go_2026_5033.7"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.1"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.3"
+              }
+            ]
+          }
+        },
+        {
+          "id": "malformed_wire_key_used",
+          "support": {
+            "basis": "stated",
+            "rationale": "An ed25519.PrivateKey created by casting malformed wire bytes in ssh/agent is subsequently used. ",
+            "evidence": [
+              {
+                "source": "cve_2026_46598",
+                "locator": "fragment:cve_2026_46598.4"
+              },
+              {
+                "source": "go_2026_5033",
+                "locator": "fragment:go_2026_5033.4"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.2"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.4"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "key_use",
+            "property": "ssh.agent_private_key.origin",
+            "operator": "eq",
+            "expected": {
+              "literal": "direct_wire_conversion"
+            }
+          },
+          "manual_question": "For this exact key_use observation, is ssh.agent_private_key.origin eq \"direct_wire_conversion\"? Check the same object's state. Construction step from which the used private key originated."
+        },
+        {
+          "id": "malformed_wire_key_used_2",
+          "support": {
+            "basis": "derived",
+            "rationale": "The official fix rejects wire private-key fields that do not meet Ed25519's declared private-key size contract in both parseEd25519Key and parseEd25519Cert. This describes the size validity of the same key subsequently used. No particular downstream consumer is assumed.",
+            "evidence": [
+              {
+                "source": "cve_2026_46598",
+                "locator": "fragment:cve_2026_46598.4"
+              },
+              {
+                "source": "go_2026_5033",
+                "locator": "fragment:go_2026_5033.4"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.2"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.4"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "key_use",
+            "property": "ssh.agent_private_key.length_valid",
+            "operator": "eq",
+            "expected": {
+              "literal": false
+            }
+          },
+          "manual_question": "For this exact key_use observation, is ssh.agent_private_key.length_valid eq false? Check the same object's state. Whether the key backing byte length satisfies the Ed25519 private-key type's size contract at use."
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "agent_package_in_build"
+          },
+          {
+            "all": [
+              {
+                "condition": "malformed_wire_key_used"
+              },
+              {
+                "condition": "malformed_wire_key_used_2"
+              }
+            ]
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The published consequence is a panic when the malformed private key is used: normal completion of that key-use operation is interrupted, with a panic on its calling execution path. The advisory calls this a client panic but does not identify a particular observing public caller. It does not establish termination of the whole process or service. Listed symbols and fix parser contexts are inspection leads, not mandatory public calls.",
+        "evidence": [
+          {
+            "source": "cve_2026_46598",
+            "locator": "fragment:cve_2026_46598.3"
+          },
+          {
+            "source": "cve_2026_46598",
+            "locator": "fragment:cve_2026_46598.4"
+          },
+          {
+            "source": "go_2026_5033",
+            "locator": "fragment:go_2026_5033.7"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.6"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.7"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.2"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.4"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The sources say certain crafted inputs cause the panic but do not characterize the complete malformed-input class. The formula preserves necessary conditions without establishing their joint sufficiency.",
+        "The exact key-use operation, observing public caller, panic recovery behavior, and any wider availability impact are not established by the fragments.",
+        "The scenario inherits the full component range. The supplied parser contexts and test name do not establish separate historical version boundaries for key and certificate routes."
+      ]
+    }
+  ]
+}

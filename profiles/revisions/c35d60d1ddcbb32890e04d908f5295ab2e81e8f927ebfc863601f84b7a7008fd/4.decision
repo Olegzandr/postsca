@@ -1,0 +1,63 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "html_parsing_cpu": {
+      "status": "unverified",
+      "reason": "Every alternative establishes only HTML parsing, possibly through a named function. None establishes that the same parsing accepts arbitrary HTML or permits inputs exercising the costly behavior. Restricted parsing can satisfy the formula. The advisory supports the possibility for arbitrary HTML, but the formula does not preserve that scope. The fix's sorting and equality observations supply no missing input-policy link or regression assertion. A numeric CPU threshold or guaranteed service outage is not needed to resolve this gap.",
+      "evidence": [
+        {
+          "source": "go_2026_5028",
+          "locator": "fragment:go_2026_5028.4"
+        },
+        {
+          "source": "go_2026_5028",
+          "locator": "fragment:go_2026_5028.7"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.3"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.6"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.7"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.8"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "819651db691d9cb083e11494fdce927ba5b956ec8fa8b44ace0be94aa7ed5696",
+  "report_sha256": "ded1d6ce79a02cd42ff1218586e8d11899d137ddd9f94875e5a66fb5114f603c",
+  "manifest_sha256": "02ddb80e25dcc07a6a240dadf5cbbbbaf59a979f75808731c78d3df83b7414f0",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "html_parsing_cpu",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 45
+  },
+  "profile_id": "cve-2026-25680:go:golang.org/x/net",
+  "revision": 4,
+  "profile_path": "revisions/c35d60d1ddcbb32890e04d908f5295ab2e81e8f927ebfc863601f84b7a7008fd/4.json",
+  "decision_path": "revisions/c35d60d1ddcbb32890e04d908f5295ab2e81e8f927ebfc863601f84b7a7008fd/4.decision"
+}

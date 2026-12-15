@@ -1,0 +1,13 @@
+{
+  "store_version": 1,
+  "active": [
+    {
+      "cve": "CVE-2099-0711",
+      "component": "example.org/shape-registry",
+      "ecosystem": "Go",
+      "profile_id": "synthetic:shape-registry:label-feasible-0-byte",
+      "revision": 1,
+      "path": "fixture/1.json"
+    }
+  ]
+}

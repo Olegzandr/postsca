@@ -1,0 +1,55 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "confirmation_constraint_ignored": {
+      "status": "passed",
+      "reason": "Assuming an affected version, both alternatives establish an actual submission requesting ConfirmBeforeUse to a NewKeyring-created keyring. The advisory directly states that such keys were silently accepted with the constraint unenforced, supporting the possibility of the declared acceptance effect. A guarantee that every submission succeeds or that the application subsequently signs is unnecessary for this boundary. This evidentiary sufficiency does not change the UNKNOWN automated positive verdict for source_described.",
+      "evidence": [
+        {
+          "source": "go_2026_5005",
+          "locator": "fragment:go_2026_5005.4"
+        },
+        {
+          "source": "upstream_2",
+          "locator": "fragment:upstream_2.2"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.3"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.4"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "033c41969b05efec5ab72461e31b3775fec6c70330a8e76cb4062bfd3e4ba700",
+  "report_sha256": "ba676cdce57ba0208266de91fadc06340fb244d38ebc89c05615b2e48728b6b3",
+  "manifest_sha256": "6da5918998118d99221d322a21ce940e3ba0f889337f34398de3a1e9a6fc917a",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "confirmation_constraint_ignored",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 33
+  },
+  "profile_id": "cve-2026-39833:go:golang.org/x/crypto",
+  "revision": 5,
+  "profile_path": "revisions/d3613e25a20f1ed48ab558aff7c47ed02338c32f79266f78e7b5e81f65f3cdd8/5.json",
+  "decision_path": "revisions/d3613e25a20f1ed48ab558aff7c47ed02338c32f79266f78e7b5e81f65f3cdd8/5.decision"
+}

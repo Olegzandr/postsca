@@ -1,0 +1,13 @@
+{
+  "store_version": 1,
+  "active": [
+    {
+      "cve": "CVE-2021-42576",
+      "ecosystem": "Go",
+      "component": "github.com/microcosm-cc/bluemonday",
+      "profile_id": "cve-2021-42576:consistency",
+      "revision": 2,
+      "path": "CVE-2021-42576/2.json"
+    }
+  ]
+}

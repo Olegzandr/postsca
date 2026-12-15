@@ -1,0 +1,228 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.25",
+  "schema_version": "0.4.25",
+  "catalog_version": "0.3.21",
+  "profile_id": "cve-2026-45571:go:github.com/go-git/go-git/v5",
+  "revision": 1,
+  "updated_on": "2026-12-09",
+  "vulnerability": {
+    "id": "CVE-2026-45571",
+    "aliases": [
+      "GHSA-crhj-59gh-8x96",
+      "GO-2026-5336"
+    ]
+  },
+  "components": [
+    {
+      "id": "go_git_v5",
+      "ecosystem": "Go",
+      "name": "github.com/go-git/go-git/v5",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v5.19.1",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v5.19.1"
+        ],
+        "support": {
+          "basis": "derived",
+          "rationale": "The Go Vulnerability Database identifies this exact v5 module and gives an unbounded introduced:0 interval ending exclusively at fixed:5.19.1. The CVE CNA description independently states that versions prior to 5.19.1 are affected and that 5.19.1 fixes the issue. The separate 6.0.0-alpha.4 release is not transferred to the v5 module. Version strings are normalized to full Go tags.",
+          "evidence": [
+            {
+              "source": "go_2026_5336",
+              "locator": "fragment:go_2026_5336.5"
+            },
+            {
+              "source": "go_2026_5336",
+              "locator": "fragment:go_2026_5336.6"
+            },
+            {
+              "source": "cve_2026_45571",
+              "locator": "fragment:cve_2026_45571.4"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "go_2026_5336",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-5336.json",
+      "title": "GO-2026-5336",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "cve_2026_45571",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-45571",
+      "title": "CVE-2026-45571",
+      "retrieved_on": "2026-12-09"
+    }
+  ],
+  "coverage": {
+    "mode": "complete_for_component_scope",
+    "description": "Covers the published repository-data path-validation scenario throughout the affected v5 range: modification of files outside the intended checkout target, including main and submodule .git directories. The symbol metadata supplies inspection leads, not an exhaustive prerequisite disjunction. The supplied prose describes no distinct consumer effect, platform restriction, configuration exception or separate API-specific scenario.",
+    "support": {
+      "basis": "derived",
+      "rationale": "The CNA description establishes the checkout-target boundary and path-validation behavior. The Go record and CNA title explicitly include main and submodule .git directories within that consequence. These are retained together as the published repository-processing scenario rather than split by metadata symbols or by strengths of project evidence.",
+      "evidence": [
+        {
+          "source": "cve_2026_45571",
+          "locator": "fragment:cve_2026_45571.4"
+        },
+        {
+          "source": "cve_2026_45571",
+          "locator": "fragment:cve_2026_45571.3"
+        },
+        {
+          "source": "go_2026_5336",
+          "locator": "fragment:go_2026_5336.4"
+        },
+        {
+          "source": "go_2026_5336",
+          "locator": "fragment:go_2026_5336.7"
+        }
+      ]
+    },
+    "known_gaps": [],
+    "component_refs": [
+      "go_git_v5"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "repository_checkout_file_modification",
+      "title": "Crafted repository data can modify files outside the intended checkout target",
+      "effect": "arbitrary_file_write",
+      "component_refs": [
+        "go_git_v5"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build, including its dependency package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "The selected runtime context in which one repository-processing path and the repository data accepted on that same path are assessed."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "affected_package_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "github.com/go-git/go-git/v5"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The exact-module Go record identifies this import path as affected. Its presence includes transitive use and supplies build scope only.",
+            "evidence": [
+              {
+                "source": "go_2026_5336",
+                "locator": "fragment:go_2026_5336.5"
+              },
+              {
+                "source": "go_2026_5336",
+                "locator": "fragment:go_2026_5336.7"
+              }
+            ]
+          },
+          "manual_question": "Does the complete selected Go build graph include github.com/go-git/go-git/v5, directly or through dependencies?"
+        },
+        {
+          "id": "checkout_input_domain",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "There is a reachable repository checkout-processing path implemented by github.com/go-git/go-git/v5 whose accepted repository-data domain, after upstream restrictions, includes the advisory's crafted repository data."
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The CNA claim concerns crafted repository data processed by go-git at the intended checkout-target boundary. This observation binds the implementation, processing path and accepted data domain together within the selected runtime. Unrestricted choice of the complete repository data delivered to that processing path includes the published crafted case. Restricted sources also qualify if their permitted data still includes that case; lack of unrestricted choice alone does not establish false. The assertion concerns accepted input and use, not whether an out-of-target modification occurred.",
+            "evidence": [
+              {
+                "source": "cve_2026_45571",
+                "locator": "fragment:cve_2026_45571.4"
+              },
+              {
+                "source": "go_2026_5336",
+                "locator": "fragment:go_2026_5336.5"
+              },
+              {
+                "source": "go_2026_5336",
+                "locator": "fragment:go_2026_5336.4"
+              }
+            ]
+          },
+          "manual_question": "For one reachable checkout-processing path implemented by github.com/go-git/go-git/v5, what repository data can actually reach it after upstream restrictions? Can a caller choose that complete data freely, or is there evidence that the restricted domain still includes the published crafted-repository case? Assess the input and implementation on the same path; otherwise retain UNKNOWN."
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "affected_package_in_build"
+          },
+          {
+            "condition": "checkout_input_domain"
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "The publication's conditional claim is that crafted repository data processed by affected go-git can affect files outside the intended checkout target through a path-validation issue. The published title and Go description identify modification of main and submodule .git directories as included consequences. arbitrary_file_write represents this out-of-target file modification at the library's filesystem boundary; it does not assert unrestricted choice of every destination or file content, code execution, or a later consumer effect. Necessity for exclusion: this published branch requires the affected package and a repository-processing path whose accepted data includes the documented case. Positive sufficiency: given an affected version and joint confirmation of the formula, the same reachable go-git processing path admits the documented input class, and the CNA's stated behavior establishes the possibility of the published file modification. Package membership alone supplies neither processing nor input provenance.",
+        "evidence": [
+          {
+            "source": "cve_2026_45571",
+            "locator": "fragment:cve_2026_45571.4"
+          },
+          {
+            "source": "cve_2026_45571",
+            "locator": "fragment:cve_2026_45571.3"
+          },
+          {
+            "source": "go_2026_5336",
+            "locator": "fragment:go_2026_5336.4"
+          },
+          {
+            "source": "go_2026_5336",
+            "locator": "fragment:go_2026_5336.7"
+          }
+        ]
+      },
+      "manual_question": "Inspect repository-processing paths, including dependency calls. The Go record names Clone, CloneContext, PlainClone, PlainCloneContext, Submodule.Update, Submodule.UpdateContext, Submodules.Update, Submodules.UpdateContext, Worktree.Checkout, Worktree.Pull and Worktree.PullContext as leads. Which path uses this module and what repository-data domain reaches its checkout processing?",
+      "known_gaps": [
+        "The supplied excerpts do not characterize the crafted repository data more precisely. Unrestricted delivery of complete repository data supports inclusion of that case; a restricted domain requires evidence about its admitted values. A finite input limit or unknown provenance alone cannot establish exclusion.",
+        "The symbol list does not establish an exhaustive public-entry-point inventory or receiver declarations. No particular listed call is made mandatory, and absence from a limited application-code search cannot exclude dependency-mediated processing.",
+        "The source supports modification outside the intended checkout target, including main and submodule .git directories. It does not establish subsequent execution or compromise of another consumer."
+      ]
+    }
+  ]
+}

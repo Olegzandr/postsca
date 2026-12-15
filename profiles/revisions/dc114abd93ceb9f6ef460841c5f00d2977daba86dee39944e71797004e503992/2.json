@@ -1,0 +1,554 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.25",
+  "schema_version": "0.4.25",
+  "catalog_version": "0.3.21",
+  "profile_id": "cve-2026-84304:go:google.golang.org/grpc",
+  "revision": 2,
+  "updated_on": "2026-11-29",
+  "vulnerability": {
+    "id": "CVE-2026-84304",
+    "aliases": [
+      "GHSA-vp52-pcj8-j9qc",
+      "GO-2026-6348"
+    ]
+  },
+  "components": [
+    {
+      "id": "grpc",
+      "ecosystem": "Go",
+      "name": "google.golang.org/grpc",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v1.83.0",
+              "inclusive": true
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v1.83.1"
+        ],
+        "support": {
+          "basis": "derived",
+          "rationale": "The grpc/grpc-go repository advisory, published by easwars, identifies this exact module, states <=1.83.0, and publishes 1.83.1 as patched. Its inclusive upper bound is selected over the Go database's broader exclusive bound at 1.83.1, which also includes intervening prereleases. Neither record establishes a lower bound; OSV introduced:0 is an unbounded sentinel. The external GHSA agrees with the maintainer range. The release tag independently confirms the v1.83.1 release identity. The published fix metadata is retained, but the documented mitigation opt-out leaves configuration-specific exclusion unresolved.",
+          "evidence": [
+            {
+              "source": "upstream_6",
+              "locator": "fragment:upstream_6.5"
+            },
+            {
+              "source": "upstream_6",
+              "locator": "fragment:upstream_6.6"
+            },
+            {
+              "source": "upstream_6",
+              "locator": "fragment:upstream_6.7"
+            },
+            {
+              "source": "upstream_6",
+              "locator": "fragment:upstream_6.8"
+            },
+            {
+              "source": "upstream_6",
+              "locator": "fragment:upstream_6.2"
+            },
+            {
+              "source": "go_2026_6348",
+              "locator": "fragment:go_2026_6348.6"
+            },
+            {
+              "source": "ghsa_vp52_pcj8_j9qc",
+              "locator": "fragment:ghsa_vp52_pcj8_j9qc.6"
+            },
+            {
+              "source": "upstream_5",
+              "locator": "fragment:upstream_5.1"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "upstream_6",
+      "kind": "advisory",
+      "url": "https://github.com/grpc/grpc-go/security/advisories/GHSA-vp52-pcj8-j9qc",
+      "title": "Heap Memory Exhaustion (OOM) via HTTP/2 DATA Frame Fragmentation in gRPC-Go",
+      "retrieved_on": "2026-11-28"
+    },
+    {
+      "id": "go_2026_6348",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-6348.json",
+      "title": "GO-2026-6348",
+      "retrieved_on": "2026-11-28"
+    },
+    {
+      "id": "ghsa_vp52_pcj8_j9qc",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-vp52-pcj8-j9qc",
+      "title": "GHSA-vp52-pcj8-j9qc",
+      "retrieved_on": "2026-11-28"
+    },
+    {
+      "id": "cve_2026_84304",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-84304",
+      "title": "CVE-2026-84304",
+      "retrieved_on": "2026-11-28"
+    },
+    {
+      "id": "upstream_5",
+      "kind": "documentation",
+      "url": "https://github.com/grpc/grpc-go/releases/tag/v1.83.1",
+      "title": "gRPC-Go v1.83.1 release tag",
+      "retrieved_on": "2026-11-28"
+    },
+    {
+      "id": "release_notes_upstream_5",
+      "kind": "documentation",
+      "url": "https://github.com/grpc/grpc-go/releases/tag/v1.83.1",
+      "retrieved_on": "2026-11-28",
+      "title": "gRPC-Go v1.83.1 release notes"
+    },
+    {
+      "id": "fix_upstream_1",
+      "url": "https://github.com/grpc/grpc-go/commit/7354d9c8debb4bcf2225bf429857078de310c176",
+      "kind": "fix",
+      "retrieved_on": "2026-11-28",
+      "revision": "7354d9c8debb4bcf2225bf429857078de310c176",
+      "title": "Published fix evidence"
+    }
+  ],
+  "coverage": {
+    "mode": "limited_component_scope",
+    "component_refs": [
+      "grpc"
+    ],
+    "description": "Independently checked scenarios with explicit conservative boundaries for the open areas.",
+    "support": {
+      "basis": "derived",
+      "rationale": "The admitted formulas cover only the explicitly proved paths. The open areas preserve residual uncertainty without supporting a negative or positive outcome.",
+      "evidence": [
+        {
+          "source": "upstream_6",
+          "locator": "fragment:upstream_6.2"
+        },
+        {
+          "source": "upstream_6",
+          "locator": "fragment:upstream_6.8"
+        },
+        {
+          "source": "release_notes_upstream_5",
+          "locator": "fragment:release_notes_upstream_5.2"
+        },
+        {
+          "source": "go_2026_6348",
+          "locator": "fragment:go_2026_6348.4"
+        },
+        {
+          "source": "go_2026_6348",
+          "locator": "fragment:go_2026_6348.7"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.4"
+        }
+      ]
+    },
+    "known_gaps": [],
+    "open_areas": [
+      {
+        "id": "compaction_opt_out",
+        "kind": "version",
+        "component": "grpc",
+        "missing_fact": "Does another safeguard cover the receive-buffer failure when effective compaction is disabled?",
+        "support": {
+          "basis": "derived",
+          "rationale": "The developer identifies v1.83.1 as the patched release and its compaction as the mitigation, with an explicit opt-out. Preserve uncertainty in later versions until the target confirms that the effective compaction is enabled. An advisory default is not target evidence.",
+          "evidence": [
+            {
+              "source": "upstream_6",
+              "locator": "fragment:upstream_6.2"
+            },
+            {
+              "source": "upstream_6",
+              "locator": "fragment:upstream_6.8"
+            },
+            {
+              "source": "release_notes_upstream_5",
+              "locator": "fragment:release_notes_upstream_5.2"
+            }
+          ]
+        },
+        "versions": {
+          "lower": {
+            "value": "v1.83.1",
+            "inclusive": true
+          }
+        },
+        "protection": {
+          "root": "runtime",
+          "path": [
+            "go_modules",
+            "google.golang.org/grpc",
+            "receive_buffer_compaction_enabled"
+          ],
+          "value": true
+        }
+      },
+      {
+        "id": "failure_scope",
+        "kind": "scenario",
+        "component": "grpc",
+        "missing_fact": "Can a single stream alone cause the stated runtime failure, or is concurrency necessary?",
+        "support": {
+          "basis": "derived",
+          "rationale": "The advisory describes per-stream memory growth and a documented concurrent-stream failure. The separate growth observation alone does not establish another crash formula.",
+          "evidence": [
+            {
+              "source": "upstream_6",
+              "locator": "fragment:upstream_6.2"
+            },
+            {
+              "source": "go_2026_6348",
+              "locator": "fragment:go_2026_6348.4"
+            }
+          ]
+        }
+      },
+      {
+        "id": "client_receive_scope",
+        "kind": "scenario",
+        "component": "grpc",
+        "missing_fact": "Which listed client receive paths can produce the documented failure, and does the retained peer-initiation condition apply to them?",
+        "support": {
+          "basis": "derived",
+          "rationale": "GoDB includes client receive symbols and the fix includes client stream construction. Those references tie the client side to the affected implementation without proving that the retained server-side scenario describes all client usage.",
+          "evidence": [
+            {
+              "source": "go_2026_6348",
+              "locator": "fragment:go_2026_6348.7"
+            },
+            {
+              "source": "fix_upstream_1",
+              "locator": "fragment:fix_upstream_1.4"
+            },
+            {
+              "source": "upstream_6",
+              "locator": "fragment:upstream_6.2"
+            }
+          ]
+        }
+      },
+      {
+        "id": "buffer_helper_scope",
+        "kind": "scenario",
+        "component": "grpc",
+        "missing_fact": "Are the GoDB-listed mem operations only shared helpers for the affected transport paths, or does an independently usable path reach the documented failure?",
+        "support": {
+          "basis": "derived",
+          "rationale": "GoDB includes mem in the affected symbol list. The public inventory does not establish that use of those helpers has the same prerequisites or consequence outside the transport.",
+          "evidence": [
+            {
+              "source": "go_2026_6348",
+              "locator": "fragment:go_2026_6348.7"
+            },
+            {
+              "source": "upstream_6",
+              "locator": "fragment:upstream_6.2"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "grpc_receive_buffer_failure",
+      "title": "Fragmented gRPC receive buffering can exhaust process memory and cause runtime panic or OOM termination",
+      "effect": "panic_or_crash",
+      "component_refs": [
+        "grpc"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "Selected Go build, including transitive dependencies."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected receiving process."
+        },
+        {
+          "id": "connection",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.http.connection",
+            "context": "runtime"
+          },
+          "description": "One HTTP connection whose protocol, implementation, incoming data and gRPC stream admission are observed together. This catalog object declares no module field; implementation attribution is checked separately."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "transport_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "google.golang.org/grpc/internal/transport"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The CNA locates the described receive-buffer defect in internal/transport/transport.go, and the Go database identifies the exact import path. This path requires that package in the selected build, including when reached through dependencies. Membership establishes neither execution nor connection ownership.",
+            "evidence": [
+              {
+                "source": "cve_2026_84304",
+                "locator": "fragment:cve_2026_84304.4"
+              },
+              {
+                "source": "go_2026_6348",
+                "locator": "fragment:go_2026_6348.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "grpc_implementation",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "connection",
+            "property": "web.http.implementation_module",
+            "operator": "eq",
+            "expected": {
+              "literal": "google.golang.org/grpc"
+            }
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The affected receive buffering belongs to this exact gRPC-Go module. Attribution must concern the selected connection's receiving transport layer.",
+            "evidence": [
+              {
+                "source": "upstream_6",
+                "locator": "fragment:upstream_6.6"
+              },
+              {
+                "source": "cve_2026_84304",
+                "locator": "fragment:cve_2026_84304.4"
+              }
+            ]
+          },
+          "manual_question": "Does google.golang.org/grpc implement receive buffering for this specific connection, rather than merely being present in the build?"
+        },
+        {
+          "id": "http2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "connection",
+            "property": "web.http.version",
+            "operator": "eq",
+            "expected": {
+              "literal": "http2"
+            }
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The published path processes HTTP/2 DATA frames.",
+            "evidence": [
+              {
+                "source": "upstream_6",
+                "locator": "fragment:upstream_6.2"
+              }
+            ]
+          },
+          "manual_question": "Does this same receiving connection use HTTP/2?"
+        },
+        {
+          "id": "untrusted_input",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "connection",
+            "property": "web.input.origin",
+            "operator": "eq",
+            "expected": {
+              "literal": "untrusted_peer"
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The described remote peer controls incoming stream data. Authentication is not required by the advisory, but authentication alone also does not establish that a peer is trusted.",
+            "evidence": [
+              {
+                "source": "upstream_6",
+                "locator": "fragment:upstream_6.2"
+              }
+            ]
+          },
+          "manual_question": "Can an untrusted remote peer control data delivered to this connection after applicable upstream restrictions?"
+        },
+        {
+          "id": "data_received",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "connection",
+            "property": "web.http.application_data_received",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The receive-buffer behavior requires application data to reach the receiving transport on this connection; a listener or package alone does not establish receipt.",
+            "evidence": [
+              {
+                "source": "cve_2026_84304",
+                "locator": "fragment:cve_2026_84304.4"
+              }
+            ]
+          },
+          "manual_question": "Does application data actually reach the selected connection's receiving transport?"
+        },
+        {
+          "id": "grpc_stream_processing",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "connection",
+            "fact": "The incoming application data on this connection is processed as peer-initiated gRPC streams by its receiving transport."
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The advisory specifically describes a remote peer initiating a gRPC stream. HTTP/2 receipt alone does not establish this application protocol and stream-processing relation.",
+            "evidence": [
+              {
+                "source": "upstream_6",
+                "locator": "fragment:upstream_6.2"
+              }
+            ]
+          },
+          "manual_question": "Is the incoming data on this connection processed as peer-initiated gRPC streams by the attributed gRPC-Go transport?"
+        },
+        {
+          "id": "concurrent_stream_admission",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "connection",
+            "fact": "The effective admission policy on this connection permits the same remote peer to maintain concurrent multiplexed gRPC streams."
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "Concurrent multiplexed streams are the explicitly documented usage path to runtime memory exhaustion. This condition selects that path without claiming concurrency is necessary for every possible failure.",
+            "evidence": [
+              {
+                "source": "upstream_6",
+                "locator": "fragment:upstream_6.2"
+              },
+              {
+                "source": "cve_2026_84304",
+                "locator": "fragment:cve_2026_84304.4"
+              }
+            ]
+          },
+          "manual_question": "Does the effective policy allow this remote peer to maintain concurrent multiplexed gRPC streams on the selected connection?"
+        },
+        {
+          "id": "peer_fragmentation_reaches_buffer",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "connection",
+            "fact": "The receiving path permits the peer's choice of small DATA-frame fragmentation to reach gRPC receive buffering for the admitted streams on this connection."
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The described overhead depends on independently received fragments reaching the same streams' receive buffers. Peer control elsewhere is insufficient. The source states that payload flow-control windows do not by themselves prevent this behavior.",
+            "evidence": [
+              {
+                "source": "upstream_6",
+                "locator": "fragment:upstream_6.2"
+              },
+              {
+                "source": "cve_2026_84304",
+                "locator": "fragment:cve_2026_84304.4"
+              }
+            ]
+          },
+          "manual_question": "Does the deployed receiving path preserve peer-selected small-frame fragmentation through to gRPC receive buffering for these streams?"
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "transport_in_build"
+          },
+          {
+            "condition": "grpc_implementation"
+          },
+          {
+            "condition": "http2"
+          },
+          {
+            "condition": "untrusted_input"
+          },
+          {
+            "condition": "data_received"
+          },
+          {
+            "condition": "grpc_stream_processing"
+          },
+          {
+            "condition": "concurrent_stream_admission"
+          },
+          {
+            "condition": "peer_fragmentation_reaches_buffer"
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "At an affected version, joint truth selects the published path: the attributed gRPC-Go transport receives peer-controlled HTTP/2 application data as concurrent gRPC streams, with peer-selected fragmentation reaching their receive buffers. The CNA describes a separate recvMsg for each fragment; the maintainer states that tracking and queue overhead can exhaust runtime memory even within connection and stream payload windows. This establishes possibility of the stated failure, not failure on every execution. The failure boundary is the receiving gRPC process: runtime panic interrupts receiving work, and the separately documented OOM termination stops the process and its hosted service. Application callers and peers lose the receiving service in the termination case; no particular returned Go error is established. Whole-process termination is grounded in the CNA's OOM statement, not inferred from a recoverable panic. No particular public wrapper is mandatory because neither metadata symbols nor the supplied excerpts establish an exhaustive entry-point family.",
+        "evidence": [
+          {
+            "source": "upstream_6",
+            "locator": "fragment:upstream_6.2"
+          },
+          {
+            "source": "cve_2026_84304",
+            "locator": "fragment:cve_2026_84304.4"
+          },
+          {
+            "source": "go_2026_6348",
+            "locator": "fragment:go_2026_6348.7"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The sources establish qualitative possibility, not a universal failure threshold or failure on every execution. No numerical frame count, byte limit or stream limit is inferred as a prerequisite.",
+        "Absence of concurrent-stream admission excludes this selected concurrent path only. Whether a single stream can independently reach the same failure is not established by the supplied excerpts.",
+        "The supplied fragments do not establish a complete public-entry-point inventory. Listed internal transport and mem symbols are inspection leads, not an exhaustive disjunction of required calls.",
+        "The published mitigation's disabled configuration is unresolved outside the recorded affected range; this scenario must not justify a version-only safety conclusion for that configuration."
+      ]
+    }
+  ]
+}

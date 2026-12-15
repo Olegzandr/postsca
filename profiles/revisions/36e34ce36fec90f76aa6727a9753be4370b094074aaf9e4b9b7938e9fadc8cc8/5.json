@@ -1,0 +1,959 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.11",
+  "schema_version": "0.4.11",
+  "catalog_version": "0.3.10",
+  "profile_id": "cve-2026-39835:go:golang.org/x/crypto",
+  "revision": 5,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "CVE-2026-39835",
+    "aliases": [
+      "GHSA-78mq-xcr3-xm33",
+      "GO-2026-5015"
+    ]
+  },
+  "components": [
+    {
+      "id": "crypto",
+      "ecosystem": "Go",
+      "name": "golang.org/x/crypto",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.52.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.52.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go advisory identifies this module and an affected interval from the introduced sentinel 0 until fixed release 0.52.0. The sentinel supplies no lower bound; Go release tags are normalized with v.",
+          "evidence": [
+            {
+              "source": "go_2026_5015",
+              "locator": "fragment:go_2026_5015.5"
+            },
+            {
+              "source": "go_2026_5015",
+              "locator": "fragment:go_2026_5015.6"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "cve_2026_39835",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-39835",
+      "title": "CVE-2026-39835",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_2026_5015",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-5015.json",
+      "title": "GO-2026-5015",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://go.dev/cl/781660",
+      "title": "ssh: fix panic when authority callbacks are nil",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/golang/crypto/commit/ffd87b4878fa98ca2908ec534e1a410bf095a35e",
+      "title": "CertChecker fix observations in ssh/certs.go",
+      "retrieved_on": "2026-11-23",
+      "revision": "ffd87b4878fa98ca2908ec534e1a410bf095a35e"
+    },
+    {
+      "id": "ghsa_78mq_xcr3_xm33",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-78mq-xcr3-xm33",
+      "retrieved_on": "2026-11-23",
+      "title": "GHSA-78mq-xcr3-xm33"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "Covers the published SSH-server CertChecker panic. In each documented route, a missing authority field on the checker processing this certificate is necessary. A complete check showing both fields set on every applicable instance excludes this scenario. The general scenario remains in scope. The named subset is also assessed separately on the same evidence.",
+    "component_refs": [
+      "crypto"
+    ],
+    "support": {
+      "basis": "derived",
+      "rationale": "The advisory describes a certificate-triggered panic with nil authority callbacks and names the ssh package. Supplied fix observations locate changes in CheckHostKey and Authenticate but do not inventory every route to the behavior.",
+      "evidence": [
+        {
+          "source": "go_2026_5015",
+          "locator": "fragment:go_2026_5015.4"
+        },
+        {
+          "source": "go_2026_5015",
+          "locator": "fragment:go_2026_5015.7"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.1"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.8"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.9"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.2"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.5"
+        }
+      ]
+    },
+    "known_gaps": [
+      "Exhaustiveness of the named operations across earlier releases is not established. Exclusion based on method absence alone would require an inventory for the selected build."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "certchecker_nil_authority_panic",
+      "title": "Certificate processing through a server CertChecker callback can panic with unset authority callbacks",
+      "effect": "panic_or_crash",
+      "component_refs": [
+        "crypto"
+      ],
+      "manual_question": "For this certificate and checker instance, did Authenticate reach its IsUserAuthority call with that field nil, or did CheckHostKey reach its IsHostAuthority call with that field nil? Inspect the selected method and its actual receiver.",
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build and its complete package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected application runtime."
+        },
+        {
+          "id": "connection",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "ssh.connection",
+            "context": "runtime"
+          },
+          "description": "One golang.org/x/crypto/ssh connection in the selected process. Nested observations refer to this exact connection."
+        },
+        {
+          "id": "invocation",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "ssh.certchecker_invocation",
+            "context": "connection"
+          },
+          "description": "One invocation of a CertChecker used in an SSH server public-key callback, scoped to its parent connection."
+        },
+        {
+          "id": "user_checker_operation",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "crypto",
+            "package": "golang.org/x/crypto/ssh",
+            "names": [
+              "(*CertChecker).Authenticate"
+            ]
+          },
+          "description": "Documented CertChecker.Authenticate operation."
+        },
+        {
+          "id": "user_checker_call",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "ssh.certchecker_user_call",
+            "context": "user_checker_operation"
+          },
+          "description": "The actual receiver and credential of this same Authenticate call on this server callback path."
+        },
+        {
+          "id": "host_checker_operation",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "crypto",
+            "package": "golang.org/x/crypto/ssh",
+            "names": [
+              "(*CertChecker).CheckHostKey"
+            ]
+          },
+          "description": "Documented CertChecker.CheckHostKey operation."
+        },
+        {
+          "id": "host_checker_call",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "ssh.certchecker_host_call",
+            "context": "host_checker_operation"
+          },
+          "description": "The actual receiver and credential of this same CheckHostKey call on this server callback path."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "ssh_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/crypto/ssh"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The affected CertChecker behavior belongs to golang.org/x/crypto/ssh, corroborated by the fix location ssh/certs.go. This package must be included for the documented behavior to occur.",
+            "evidence": [
+              {
+                "source": "go_2026_5015",
+                "locator": "fragment:go_2026_5015.7"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "server_uses_certchecker",
+          "support": {
+            "basis": "stated",
+            "rationale": "The SSH server uses CertChecker as a public key callback. ",
+            "evidence": [
+              {
+                "source": "cve_2026_39835",
+                "locator": "fragment:cve_2026_39835.4"
+              },
+              {
+                "source": "go_2026_5015",
+                "locator": "fragment:go_2026_5015.4"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "connection",
+            "property": "ssh.connection.role",
+            "operator": "eq",
+            "expected": {
+              "literal": "server"
+            }
+          },
+          "manual_question": "For this exact connection observation, is ssh.connection.role eq \"server\"? Check the same object's state. Local SSH endpoint role on this connection."
+        },
+        {
+          "id": "client_presents_certificate",
+          "support": {
+            "basis": "stated",
+            "rationale": "A client presents a certificate to the server using that CertChecker public-key callback. ",
+            "evidence": [
+              {
+                "source": "cve_2026_39835",
+                "locator": "fragment:cve_2026_39835.4"
+              },
+              {
+                "source": "go_2026_5015",
+                "locator": "fragment:go_2026_5015.4"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "invocation",
+            "property": "ssh.certchecker.presented_type",
+            "operator": "eq",
+            "expected": {
+              "literal": "certificate"
+            }
+          },
+          "manual_question": "For this exact invocation observation, is ssh.certchecker.presented_type eq \"certificate\"? Check the same object's state. Kind of the client credential presented to this callback."
+        },
+        {
+          "id": "user_checker_operation_executed",
+          "kind": "operation",
+          "parameters": {
+            "subject": "user_checker_operation",
+            "state": "executed"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The verified fix shows Authenticate returning an error when its own authority field is nil. The observed checker and its presented credential are bound to the receiver and arguments of this exact method invocation inside the documented server callback.",
+            "evidence": [
+              {
+                "source": "go_2026_5015",
+                "locator": "fragment:go_2026_5015.4"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.5"
+              }
+            ]
+          }
+        },
+        {
+          "id": "user_presented_type",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "user_checker_call",
+            "property": "ssh.certchecker.presented_type",
+            "operator": "eq",
+            "expected": {
+              "literal": "certificate"
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The verified fix shows Authenticate returning an error when its own authority field is nil. The observed checker and its presented credential are bound to the receiver and arguments of this exact method invocation inside the documented server callback.",
+            "evidence": [
+              {
+                "source": "go_2026_5015",
+                "locator": "fragment:go_2026_5015.4"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.5"
+              }
+            ]
+          },
+          "manual_question": "Was a certificate presented in this same Authenticate call inside the SSH server public-key callback?"
+        },
+        {
+          "id": "user_user_authority_set",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "user_checker_call",
+            "property": "ssh.certchecker.user_authority_set",
+            "operator": "eq",
+            "expected": {
+              "literal": false
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The verified fix shows Authenticate returning an error when its own authority field is nil. The observed checker and its presented credential are bound to the receiver and arguments of this exact method invocation inside the documented server callback.",
+            "evidence": [
+              {
+                "source": "go_2026_5015",
+                "locator": "fragment:go_2026_5015.4"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.5"
+              }
+            ]
+          },
+          "manual_question": "Was the user authority callback nil on this same Authenticate receiver when it processed that credential?"
+        },
+        {
+          "id": "host_checker_operation_executed",
+          "kind": "operation",
+          "parameters": {
+            "subject": "host_checker_operation",
+            "state": "executed"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The verified fix shows CheckHostKey returning an error when its own authority field is nil. The observed checker and its presented credential are bound to the receiver and arguments of this exact method invocation inside the documented server callback.",
+            "evidence": [
+              {
+                "source": "go_2026_5015",
+                "locator": "fragment:go_2026_5015.4"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "host_presented_type",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "host_checker_call",
+            "property": "ssh.certchecker.presented_type",
+            "operator": "eq",
+            "expected": {
+              "literal": "certificate"
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The verified fix shows CheckHostKey returning an error when its own authority field is nil. The observed checker and its presented credential are bound to the receiver and arguments of this exact method invocation inside the documented server callback.",
+            "evidence": [
+              {
+                "source": "go_2026_5015",
+                "locator": "fragment:go_2026_5015.4"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.2"
+              }
+            ]
+          },
+          "manual_question": "Was a certificate presented in this same CheckHostKey call inside the SSH server public-key callback?"
+        },
+        {
+          "id": "host_host_authority_set",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "host_checker_call",
+            "property": "ssh.certchecker.host_authority_set",
+            "operator": "eq",
+            "expected": {
+              "literal": false
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The verified fix shows CheckHostKey returning an error when its own authority field is nil. The observed checker and its presented credential are bound to the receiver and arguments of this exact method invocation inside the documented server callback.",
+            "evidence": [
+              {
+                "source": "go_2026_5015",
+                "locator": "fragment:go_2026_5015.4"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.2"
+              }
+            ]
+          },
+          "manual_question": "Was the host authority callback nil on this same CheckHostKey receiver when it processed that credential?"
+        },
+        {
+          "id": "selected_callback_absent",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "invocation",
+            "property": "ssh.certchecker.selected_authority_configured",
+            "operator": "eq",
+            "expected": {
+              "literal": false
+            }
+          },
+          "manual_question": "Is the authority selected by this verification path configured on the receiver processing this certificate?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The published alternatives refer to the authority selected in the actual verification context. A missing unrelated field on that receiver is insufficient.",
+            "evidence": [
+              {
+                "source": "go_2026_5015",
+                "locator": "fragment:go_2026_5015.4"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "ssh_in_build"
+          },
+          {
+            "condition": "server_uses_certchecker"
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "condition": "user_checker_operation_executed"
+                  },
+                  {
+                    "condition": "user_presented_type"
+                  },
+                  {
+                    "condition": "user_user_authority_set"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "host_checker_operation_executed"
+                  },
+                  {
+                    "condition": "host_presented_type"
+                  },
+                  {
+                    "condition": "host_host_authority_set"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "selected_callback_absent"
+                  },
+                  {
+                    "condition": "client_presents_certificate"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The advisory reports a possible panic during certificate checking. Both fixed method guards return errors for their respective nil fields. Whole-process termination and joint occurrence in the application are separate questions.",
+        "evidence": [
+          {
+            "source": "cve_2026_39835",
+            "locator": "fragment:cve_2026_39835.3"
+          },
+          {
+            "source": "cve_2026_39835",
+            "locator": "fragment:cve_2026_39835.4"
+          },
+          {
+            "source": "go_2026_5015",
+            "locator": "fragment:go_2026_5015.4"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.4"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.7"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.2"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.5"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The two guarded methods are established at the fixed commit. Exhaustiveness of named methods across all historical releases and reaching the guard on the same invocation in an application require distinct evidence."
+      ]
+    },
+    {
+      "id": "certchecker_nil_authority_panic_named",
+      "title": "Certificate processing through a server CertChecker callback can panic with unset authority callbacks (named routes)",
+      "effect": "panic_or_crash",
+      "component_refs": [
+        "crypto"
+      ],
+      "manual_question": "For this certificate and checker instance, did Authenticate reach its IsUserAuthority call with that field nil, or did CheckHostKey reach its IsHostAuthority call with that field nil? Inspect the selected method and its actual receiver.",
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build and its complete package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected application runtime."
+        },
+        {
+          "id": "connection",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "ssh.connection",
+            "context": "runtime"
+          },
+          "description": "One golang.org/x/crypto/ssh connection in the selected process. Nested observations refer to this exact connection."
+        },
+        {
+          "id": "invocation",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "ssh.certchecker_invocation",
+            "context": "connection"
+          },
+          "description": "One invocation of a CertChecker used in an SSH server public-key callback, scoped to its parent connection."
+        },
+        {
+          "id": "user_checker_operation",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "crypto",
+            "package": "golang.org/x/crypto/ssh",
+            "names": [
+              "(*CertChecker).Authenticate"
+            ]
+          },
+          "description": "Documented CertChecker.Authenticate operation."
+        },
+        {
+          "id": "user_checker_call",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "ssh.certchecker_user_call",
+            "context": "user_checker_operation"
+          },
+          "description": "The actual receiver and credential of this same Authenticate call on this server callback path."
+        },
+        {
+          "id": "host_checker_operation",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "crypto",
+            "package": "golang.org/x/crypto/ssh",
+            "names": [
+              "(*CertChecker).CheckHostKey"
+            ]
+          },
+          "description": "Documented CertChecker.CheckHostKey operation."
+        },
+        {
+          "id": "host_checker_call",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "ssh.certchecker_host_call",
+            "context": "host_checker_operation"
+          },
+          "description": "The actual receiver and credential of this same CheckHostKey call on this server callback path."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "ssh_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/crypto/ssh"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The affected CertChecker behavior belongs to golang.org/x/crypto/ssh, corroborated by the fix location ssh/certs.go. This package must be included for the documented behavior to occur.",
+            "evidence": [
+              {
+                "source": "go_2026_5015",
+                "locator": "fragment:go_2026_5015.7"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "server_uses_certchecker",
+          "support": {
+            "basis": "stated",
+            "rationale": "The SSH server uses CertChecker as a public key callback. ",
+            "evidence": [
+              {
+                "source": "cve_2026_39835",
+                "locator": "fragment:cve_2026_39835.4"
+              },
+              {
+                "source": "go_2026_5015",
+                "locator": "fragment:go_2026_5015.4"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "connection",
+            "property": "ssh.connection.role",
+            "operator": "eq",
+            "expected": {
+              "literal": "server"
+            }
+          },
+          "manual_question": "For this exact connection observation, is ssh.connection.role eq \"server\"? Check the same object's state. Local SSH endpoint role on this connection."
+        },
+        {
+          "id": "user_checker_operation_executed",
+          "kind": "operation",
+          "parameters": {
+            "subject": "user_checker_operation",
+            "state": "executed"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The verified fix shows Authenticate returning an error when its own authority field is nil. The observed checker and its presented credential are bound to the receiver and arguments of this exact method invocation inside the documented server callback.",
+            "evidence": [
+              {
+                "source": "go_2026_5015",
+                "locator": "fragment:go_2026_5015.4"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.5"
+              }
+            ]
+          }
+        },
+        {
+          "id": "user_presented_type",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "user_checker_call",
+            "property": "ssh.certchecker.presented_type",
+            "operator": "eq",
+            "expected": {
+              "literal": "certificate"
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The verified fix shows Authenticate returning an error when its own authority field is nil. The observed checker and its presented credential are bound to the receiver and arguments of this exact method invocation inside the documented server callback.",
+            "evidence": [
+              {
+                "source": "go_2026_5015",
+                "locator": "fragment:go_2026_5015.4"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.5"
+              }
+            ]
+          },
+          "manual_question": "Was a certificate presented in this same Authenticate call inside the SSH server public-key callback?"
+        },
+        {
+          "id": "user_user_authority_set",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "user_checker_call",
+            "property": "ssh.certchecker.user_authority_set",
+            "operator": "eq",
+            "expected": {
+              "literal": false
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The verified fix shows Authenticate returning an error when its own authority field is nil. The observed checker and its presented credential are bound to the receiver and arguments of this exact method invocation inside the documented server callback.",
+            "evidence": [
+              {
+                "source": "go_2026_5015",
+                "locator": "fragment:go_2026_5015.4"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.5"
+              }
+            ]
+          },
+          "manual_question": "Was the user authority callback nil on this same Authenticate receiver when it processed that credential?"
+        },
+        {
+          "id": "host_checker_operation_executed",
+          "kind": "operation",
+          "parameters": {
+            "subject": "host_checker_operation",
+            "state": "executed"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The verified fix shows CheckHostKey returning an error when its own authority field is nil. The observed checker and its presented credential are bound to the receiver and arguments of this exact method invocation inside the documented server callback.",
+            "evidence": [
+              {
+                "source": "go_2026_5015",
+                "locator": "fragment:go_2026_5015.4"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "host_presented_type",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "host_checker_call",
+            "property": "ssh.certchecker.presented_type",
+            "operator": "eq",
+            "expected": {
+              "literal": "certificate"
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The verified fix shows CheckHostKey returning an error when its own authority field is nil. The observed checker and its presented credential are bound to the receiver and arguments of this exact method invocation inside the documented server callback.",
+            "evidence": [
+              {
+                "source": "go_2026_5015",
+                "locator": "fragment:go_2026_5015.4"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.2"
+              }
+            ]
+          },
+          "manual_question": "Was a certificate presented in this same CheckHostKey call inside the SSH server public-key callback?"
+        },
+        {
+          "id": "host_host_authority_set",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "host_checker_call",
+            "property": "ssh.certchecker.host_authority_set",
+            "operator": "eq",
+            "expected": {
+              "literal": false
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The verified fix shows CheckHostKey returning an error when its own authority field is nil. The observed checker and its presented credential are bound to the receiver and arguments of this exact method invocation inside the documented server callback.",
+            "evidence": [
+              {
+                "source": "go_2026_5015",
+                "locator": "fragment:go_2026_5015.4"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.2"
+              }
+            ]
+          },
+          "manual_question": "Was the host authority callback nil on this same CheckHostKey receiver when it processed that credential?"
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "ssh_in_build"
+          },
+          {
+            "condition": "server_uses_certchecker"
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "condition": "user_checker_operation_executed"
+                  },
+                  {
+                    "condition": "user_presented_type"
+                  },
+                  {
+                    "condition": "user_user_authority_set"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "host_checker_operation_executed"
+                  },
+                  {
+                    "condition": "host_presented_type"
+                  },
+                  {
+                    "condition": "host_host_authority_set"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "This subcase is restricted to the source-identified named alternatives. The advisory reports a possible panic during certificate checking. Both fixed method guards return errors for their respective nil fields. Whole-process termination and joint occurrence in the application are separate questions. Assessment here is limited to the individually identified routes.",
+        "evidence": [
+          {
+            "source": "cve_2026_39835",
+            "locator": "fragment:cve_2026_39835.3"
+          },
+          {
+            "source": "cve_2026_39835",
+            "locator": "fragment:cve_2026_39835.4"
+          },
+          {
+            "source": "go_2026_5015",
+            "locator": "fragment:go_2026_5015.4"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.4"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.7"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.2"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.5"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The two guarded methods are established at the fixed commit. Exhaustiveness of named methods across all historical releases and reaching the guard on the same invocation in an application require distinct evidence."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,757 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.16",
+  "schema_version": "0.4.16",
+  "catalog_version": "0.3.15",
+  "profile_id": "cve-2021-4235:go:gopkg.in/yaml.v2",
+  "revision": 1,
+  "updated_on": "2026-11-26",
+  "vulnerability": {
+    "id": "CVE-2021-4235",
+    "aliases": [
+      "GHSA-r88r-gmrh-7j83",
+      "GO-2021-0061"
+    ]
+  },
+  "components": [
+    {
+      "id": "yaml_v2",
+      "ecosystem": "Go",
+      "name": "gopkg.in/yaml.v2",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v2.2.3",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v2.2.3"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The exact-module Go Vulnerability Database record specifies introduced:0 and fixed:2.2.3. The introduction sentinel supplies no lower bound. GitHub independently identifies 2.2.3 as the first patched release, and the CNA record agrees on the exclusive upper endpoint. These records provide no competing endpoint claims. Versions are normalized to full Go tags.",
+          "evidence": [
+            {
+              "source": "go_2021_0061",
+              "locator": "fragment:go_2021_0061.5"
+            },
+            {
+              "source": "go_2021_0061",
+              "locator": "fragment:go_2021_0061.6"
+            },
+            {
+              "source": "ghsa_r88r_gmrh_7j83",
+              "locator": "fragment:ghsa_r88r_gmrh_7j83.6"
+            },
+            {
+              "source": "ghsa_r88r_gmrh_7j83",
+              "locator": "fragment:ghsa_r88r_gmrh_7j83.7"
+            },
+            {
+              "source": "cve_2021_4235",
+              "locator": "fragment:cve_2021_4235.7"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghsa_r88r_gmrh_7j83",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-r88r-gmrh-7j83",
+      "title": "YAML Go package vulnerable to denial of service",
+      "retrieved_on": "2026-11-25"
+    },
+    {
+      "id": "go_2021_0061",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2021-0061.json",
+      "title": "Denial of service in gopkg.in/yaml.v2",
+      "retrieved_on": "2026-11-25"
+    },
+    {
+      "id": "cve_2021_4235",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2021-4235",
+      "title": "CVE-2021-4235",
+      "retrieved_on": "2026-11-25"
+    },
+    {
+      "id": "upstream_2",
+      "kind": "fix",
+      "url": "https://github.com/go-yaml/yaml/commit/bb4e33bf68bf89cad44d386192cbed201f35b241",
+      "title": "Add logic to catch cases of alias abuse",
+      "retrieved_on": "2026-11-25",
+      "revision": "bb4e33bf68bf89cad44d386192cbed201f35b241"
+    },
+    {
+      "id": "go_release",
+      "kind": "documentation",
+      "url": "https://github.com/go-yaml/yaml/tree/v2.2.2",
+      "title": "Go YAML v2.2.2 production declarations and identifier index",
+      "retrieved_on": "2026-11-25",
+      "revision": "v2.2.2"
+    },
+    {
+      "id": "fix_upstream_2",
+      "kind": "fix",
+      "url": "https://github.com/go-yaml/yaml/commit/bb4e33bf68bf89cad44d386192cbed201f35b241",
+      "title": "Alias-abuse fix file and hunk contexts",
+      "retrieved_on": "2026-11-25",
+      "revision": "bb4e33bf68bf89cad44d386192cbed201f35b241"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "Preserves the general significant-resource-consumption consequence and the published user-input denial-of-service usage. Retains separate Unmarshal and UnmarshalStrict alternatives and models unrestricted external input consumed by a particular Decoder.Decode invocation. The general branch records necessary decoding observations without requiring external control. All scenarios inherit the full component affected range.",
+    "component_refs": [
+      "yaml_v2"
+    ],
+    "support": {
+      "basis": "derived",
+      "rationale": "The advisory describes significant system-resource consumption from unbounded alias chasing, with parsing user input as a possible denial-of-service vector. The Go record identifies the affected package and decoding symbols. The release declarations establish the concrete public names and signatures. Alias identities are confirmed by the Go record and its aliases.",
+      "evidence": [
+        {
+          "source": "go_2021_0061",
+          "locator": "fragment:go_2021_0061.1"
+        },
+        {
+          "source": "go_2021_0061",
+          "locator": "fragment:go_2021_0061.2"
+        },
+        {
+          "source": "go_2021_0061",
+          "locator": "fragment:go_2021_0061.4"
+        },
+        {
+          "source": "go_2021_0061",
+          "locator": "fragment:go_2021_0061.7"
+        },
+        {
+          "source": "go_release",
+          "locator": "fragment:go_release.5"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The general scenario supplies necessary conditions only. Actual decoding and alias resolution do not establish enough alias-expansion work to cause significant resource consumption.",
+      "The unrestricted-input scenarios identify supported cases to review first. Their absence does not exclude restricted external input or application-fixed documents covered by the broader consequence.",
+      "The v2.2.2 identifier index searches selected identifiers; it does not establish all wrappers, forwarding paths or build-selected variants. No exhaustive entry-point exclusion or exclusion_coverage is claimed.",
+      "The sources do not specify the resource type, a quantitative resource threshold, a panic, process termination or a guaranteed whole-service outage.",
+      "A finite document-size, nesting or alias-work limit alone is not evidence that significant resource consumption is impossible. No such limit is used as an automatic exclusion."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "user_chosen_byte_input",
+      "title": "Unrestricted user-chosen YAML at Unmarshal or UnmarshalStrict can consume significant resources",
+      "effect": "resource_exhaustion",
+      "component_refs": [
+        "yaml_v2"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "Selected Go build graph, including dependencies."
+        },
+        {
+          "id": "unmarshal",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "yaml_v2",
+            "package": "gopkg.in/yaml.v2",
+            "names": [
+              "Unmarshal"
+            ]
+          },
+          "description": "One Unmarshal call in application or dependency code."
+        },
+        {
+          "id": "unmarshal_document",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "yaml.decode",
+            "context": "unmarshal",
+            "component": "yaml_v2"
+          },
+          "description": "The document consumed by this particular Unmarshal invocation, after upstream restrictions."
+        },
+        {
+          "id": "unmarshal_strict",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "yaml_v2",
+            "package": "gopkg.in/yaml.v2",
+            "names": [
+              "UnmarshalStrict"
+            ]
+          },
+          "description": "One UnmarshalStrict call in application or dependency code."
+        },
+        {
+          "id": "strict_document",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "yaml.decode",
+            "context": "unmarshal_strict",
+            "component": "yaml_v2"
+          },
+          "description": "The document consumed by this particular UnmarshalStrict invocation, independently of any Unmarshal call."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "package_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "gopkg.in/yaml.v2"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The Go record identifies this exact affected import path. Presence includes direct and transitive dependencies.",
+            "evidence": [
+              {
+                "source": "go_2021_0061",
+                "locator": "fragment:go_2021_0061.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "unmarshal_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "unmarshal",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "This selected alternative is the affected Unmarshal parsing path. The published symbol list identifies it, and the production declaration verifies its exact name. Reachability denotes a static path to a call, not an import or declaration.",
+            "evidence": [
+              {
+                "source": "go_2021_0061",
+                "locator": "fragment:go_2021_0061.4"
+              },
+              {
+                "source": "go_2021_0061",
+                "locator": "fragment:go_2021_0061.7"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.5"
+              }
+            ]
+          }
+        },
+        {
+          "id": "unmarshal_input_unrestricted",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "unmarshal_document",
+            "property": "yaml.decode.input_origin",
+            "operator": "eq",
+            "expected": {
+              "literal": "externally_chosen_unrestricted"
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The advisory explicitly identifies parsing user input as a denial-of-service vector. This retained sufficient exposure case selects unrestricted choice of the complete bytes delivered to this Unmarshal invocation. Partial influence does not establish this condition, and unrestricted control is not asserted necessary across the advisory.",
+            "evidence": [
+              {
+                "source": "go_2021_0061",
+                "locator": "fragment:go_2021_0061.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.5"
+              }
+            ]
+          },
+          "manual_question": "Can an untrusted party choose the complete document bytes delivered to this same Unmarshal invocation after every upstream restriction?"
+        },
+        {
+          "id": "strict_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "unmarshal_strict",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "This alternative selects the affected UnmarshalStrict parsing path. The release declaration verifies its exact name as a distinct entry point.",
+            "evidence": [
+              {
+                "source": "go_2021_0061",
+                "locator": "fragment:go_2021_0061.4"
+              },
+              {
+                "source": "go_2021_0061",
+                "locator": "fragment:go_2021_0061.7"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.5"
+              }
+            ]
+          }
+        },
+        {
+          "id": "strict_input_unrestricted",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "strict_document",
+            "property": "yaml.decode.input_origin",
+            "operator": "eq",
+            "expected": {
+              "literal": "externally_chosen_unrestricted"
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The published user-input usage supports the selected case of unrestricted external choice of this UnmarshalStrict call's input. The binding refers only to the document delivered to this call, not another call's input.",
+            "evidence": [
+              {
+                "source": "go_2021_0061",
+                "locator": "fragment:go_2021_0061.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.5"
+              }
+            ]
+          },
+          "manual_question": "Can an untrusted party choose the complete document bytes delivered to this same UnmarshalStrict invocation after every upstream restriction?"
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "package_in_build"
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "condition": "unmarshal_reachable"
+                  },
+                  {
+                    "condition": "unmarshal_input_unrestricted"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "strict_reachable"
+                  },
+                  {
+                    "condition": "strict_input_unrestricted"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "Positive sufficiency is possibility at the affected YAML decoding boundary: either reachable affected entry point, together with unrestricted external choice of the bytes delivered to that very call, admits the input domain for which the advisory documents significant system-resource consumption from unbounded alias chasing. The advisory independently establishes the consequence and the user-input denial-of-service usage. The formula preserves the previously selected complete-input-control cases while distinguishing them from partial influence. It does not assert resource exhaustion for every input or termination of the caller's entire service.",
+        "evidence": [
+          {
+            "source": "go_2021_0061",
+            "locator": "fragment:go_2021_0061.4"
+          },
+          {
+            "source": "go_2021_0061",
+            "locator": "fragment:go_2021_0061.7"
+          },
+          {
+            "source": "go_release",
+            "locator": "fragment:go_release.5"
+          }
+        ]
+      },
+      "known_gaps": [
+        "Neither alternative is an exhaustive characterization of affected decoding. Failure to establish unrestricted control leaves other accepted-input cases open.",
+        "Missing provenance is UNKNOWN; a user-influenced argument does not establish unrestricted choice of its final bytes.",
+        "The declarations are from v2.2.2. They establish binding syntax, not a scenario-specific introduction boundary.",
+        "The public entry-point list has no exhaustive forwarding-path inventory and cannot support exclusion of the whole advisory by enumeration."
+      ]
+    },
+    {
+      "id": "decoder_stream",
+      "title": "Unrestricted user-chosen YAML consumed by Decoder.Decode can provide a denial-of-service vector",
+      "effect": "resource_exhaustion",
+      "component_refs": [
+        "yaml_v2"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "Selected Go build graph."
+        },
+        {
+          "id": "decode",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "yaml_v2",
+            "package": "gopkg.in/yaml.v2",
+            "names": [
+              "(*Decoder).Decode"
+            ]
+          },
+          "description": "One call to the affected pointer-receiver Decode method, including calls through dependencies."
+        },
+        {
+          "id": "stream_document",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "yaml.decode",
+            "context": "decode",
+            "component": "yaml_v2"
+          },
+          "description": "One document actually consumed by this Decode invocation from this invocation's Decoder receiver. Other readers, constructor calls and Decode invocations do not establish its provenance."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "package_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "gopkg.in/yaml.v2"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The affected Decode symbol is recorded under this exact import path.",
+            "evidence": [
+              {
+                "source": "go_2021_0061",
+                "locator": "fragment:go_2021_0061.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "decode_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "decode",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The affected-symbol record identifies Decoder.Decode and the production declaration verifies func (dec *Decoder) Decode(v interface{}) (err error). A reachable call is required on this selected API path.",
+            "evidence": [
+              {
+                "source": "go_2021_0061",
+                "locator": "fragment:go_2021_0061.7"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.5"
+              }
+            ]
+          }
+        },
+        {
+          "id": "document_consumed",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "stream_document",
+            "property": "yaml.decode.document_consumed",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The published consequence concerns parsing a YAML document. A reachable Decode that consumes no document does not establish that prerequisite. The observation is tied to this Decode invocation rather than inferred from NewDecoder's signature.",
+            "evidence": [
+              {
+                "source": "go_2021_0061",
+                "locator": "fragment:go_2021_0061.4"
+              },
+              {
+                "source": "go_2021_0061",
+                "locator": "fragment:go_2021_0061.7"
+              }
+            ]
+          },
+          "manual_question": "Does this exact Decode invocation parse a document from its receiver's stream?"
+        },
+        {
+          "id": "stream_input_unrestricted",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "stream_document",
+            "property": "yaml.decode.input_origin",
+            "operator": "eq",
+            "expected": {
+              "literal": "externally_chosen_unrestricted"
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The advisory's user-input usage and affected Decode path support the selected sufficient case where an external party can choose the complete document consumed at that invocation. This is a required project observation, not a fact inferred from an import, a constructor declaration or the Decode destination argument.",
+            "evidence": [
+              {
+                "source": "go_2021_0061",
+                "locator": "fragment:go_2021_0061.4"
+              },
+              {
+                "source": "go_2021_0061",
+                "locator": "fragment:go_2021_0061.7"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.5"
+              }
+            ]
+          },
+          "manual_question": "Can an untrusted party choose the complete bytes of the document consumed by this specific Decode invocation, after all restrictions on this receiver's input stream?"
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "package_in_build"
+          },
+          {
+            "condition": "decode_reachable"
+          },
+          {
+            "condition": "document_consumed"
+          },
+          {
+            "condition": "stream_input_unrestricted"
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "Positive sufficiency concerns the same Decode invocation throughout: it is reachable, consumes a document, and that document's complete bytes are externally selectable without restrictions. In an affected version, this admits the YAML input domain for which the advisory states that unbounded alias chasing can consume significant system resources. The listed affected Decode path connects that published consequence to this public API. The resulting consumption can provide the published user-input denial-of-service vector; no guaranteed service outage is asserted.",
+        "evidence": [
+          {
+            "source": "go_2021_0061",
+            "locator": "fragment:go_2021_0061.4"
+          },
+          {
+            "source": "go_2021_0061",
+            "locator": "fragment:go_2021_0061.7"
+          },
+          {
+            "source": "go_release",
+            "locator": "fragment:go_release.5"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The analyzer must establish the consumed document and its provenance at this invocation. Missing reader-to-invocation evidence leaves those observations UNKNOWN.",
+        "This selected sufficient case does not exclude resource consumption with restricted external input or application-fixed input.",
+        "The declaration NewDecoder(r io.Reader) *Decoder supplies no observation about a particular later Decode. No constructor is asserted mandatory, and no input provenance is attached to Decode's destination argument.",
+        "A finite input limit does not by itself establish that the documented resource consequence is impossible."
+      ]
+    },
+    {
+      "id": "general_yaml_resource_consumption",
+      "title": "General significant resource consumption from alias chasing during YAML decoding",
+      "effect": "resource_exhaustion",
+      "component_refs": [
+        "yaml_v2"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "Selected Go build graph, including dependencies."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Observation scope for the selected process; selecting it establishes no execution facts."
+        },
+        {
+          "id": "document",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "yaml.decode",
+            "context": "runtime",
+            "component": "yaml_v2"
+          },
+          "description": "One decoding of one document by gopkg.in/yaml.v2, regardless of public wrapper. Every property refers to this same observation."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "package_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "gopkg.in/yaml.v2"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The exact-module and import records identify the package containing the documented behavior. Its absence from a complete selected build graph excludes this component's scope without enumerating calls.",
+            "evidence": [
+              {
+                "source": "go_2021_0061",
+                "locator": "fragment:go_2021_0061.5"
+              },
+              {
+                "source": "go_2021_0061",
+                "locator": "fragment:go_2021_0061.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "document_consumed",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "document",
+            "property": "yaml.decode.document_consumed",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The advisory describes the consequence during YAML parsing. Actual processing of the selected document is necessary for this behavior; package inclusion or merely constructing a decoder does not establish processing.",
+            "evidence": [
+              {
+                "source": "go_2021_0061",
+                "locator": "fragment:go_2021_0061.4"
+              }
+            ]
+          },
+          "manual_question": "Does the selected application or dependency path actually parse this document with gopkg.in/yaml.v2?"
+        },
+        {
+          "id": "aliases_resolved",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "document",
+            "property": "yaml.decode.alias_resolution",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The published cause is unbounded alias chasing. Resolving alias references in the consumed document is a necessary part of that behavior. Merely accepting YAML syntax or resolving aliases in another invocation is insufficient evidence.",
+            "evidence": [
+              {
+                "source": "go_2021_0061",
+                "locator": "fragment:go_2021_0061.4"
+              },
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          },
+          "manual_question": "Does this same decoding resolve alias references in the document it consumes?"
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "package_in_build"
+          },
+          {
+            "condition": "document_consumed"
+          },
+          {
+            "condition": "aliases_resolved"
+          }
+        ]
+      },
+      "manual_question": "For this same decoding, do the accepted documents and effective controls permit enough alias-expansion work for the advisory's significant resource consumption, including when external control is restricted or absent?",
+      "support": {
+        "basis": "derived",
+        "rationale": "The advisory first states the general resource consequence and then identifies user-input parsing as a denial-of-service vector. Therefore complete external control is not necessary for the general consequence. The formula records source-established necessary facts: the affected package participates in the build, this module consumes a document, and that decoding resolves aliases. Positive sufficiency is not established by these facts alone: routine alias resolution need not consume significant resources. The documented consequence remains resource exhaustion rather than being replaced with the alias-resolution mechanism.",
+        "evidence": [
+          {
+            "source": "go_2021_0061",
+            "locator": "fragment:go_2021_0061.4"
+          },
+          {
+            "source": "go_2021_0061",
+            "locator": "fragment:go_2021_0061.7"
+          },
+          {
+            "source": "ghsa_r88r_gmrh_7j83",
+            "locator": "fragment:ghsa_r88r_gmrh_7j83.4"
+          }
+        ]
+      },
+      "known_gaps": [
+        "This formula is necessary, not sufficient. The missing positive fact is whether the same accepted document domain permits alias-expansion work capable of the published significant resource consumption. The catalog's alias_resolution property does not establish that fact.",
+        "The supplied fix message and hunk-context metadata provide no implementation or regression assertion defining a sufficient accepted-input contract. A positive conclusion on restricted or application-fixed documents remains UNKNOWN without additional evidence.",
+        "Neither external origin nor absence of a finite expansion, nesting or byte limit is made mandatory. The sources do not establish that every finite limit prevents the effect.",
+        "A negative observation for one document cannot exclude all decoding in a build. Such an exclusion requires complete coverage of relevant application and dependency paths.",
+        "No particular public wrapper is mandatory for this general branch, and the source inventory is not used as an exhaustive list.",
+        "The source supplies no resource threshold or guaranteed outage extent. This limitation does not invalidate exclusion when a necessary condition is conclusively false."
+      ]
+    }
+  ]
+}

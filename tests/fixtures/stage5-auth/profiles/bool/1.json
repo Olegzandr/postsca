@@ -1,0 +1,228 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.0",
+  "schema_version": "0.4.0",
+  "catalog_version": "0.3.0",
+  "profile_id": "synthetic:stage5-auth-bool",
+  "revision": 1,
+  "updated_on": "2026-11-19",
+  "vulnerability": {
+    "id": "CVE-2099-0511",
+    "aliases": []
+  },
+  "components": [
+    {
+      "id": "mod",
+      "ecosystem": "Go",
+      "name": "example.org/postsca-label-check",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "lower": {
+              "value": "v1.0.0",
+              "inclusive": true
+            },
+            "upper": {
+              "value": "v1.0.0",
+              "inclusive": true
+            }
+          }
+        ],
+        "fixed_releases": [],
+        "support": {
+          "basis": "hypothesis",
+          "rationale": "The local demo main module has no release version.",
+          "evidence": [
+            {
+              "source": "fixture",
+              "locator": "tests/fixtures/stage5-auth/bool/main.go"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "fixture",
+      "kind": "test",
+      "url": "urn:postsca:fixture:stage5-auth-bool",
+      "title": "Instrumented local demo viewer",
+      "retrieved_on": "2026-11-19"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "component_refs": [
+      "mod"
+    ],
+    "description": "One selected authorization check in one recorded run.",
+    "support": {
+      "basis": "stated",
+      "rationale": "Only the selected observation and direct call are measured.",
+      "evidence": [
+        {
+          "source": "fixture",
+          "locator": "tests/fixtures/stage5-auth/bool/main.go"
+        }
+      ]
+    },
+    "known_gaps": [
+      "Runtime instrumentation does not cover other checks or runs."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "access",
+      "title": "Observe the selected demo check",
+      "effect": "excessive_cpu_consumption",
+      "component_refs": [
+        "mod"
+      ],
+      "bindings": [
+        {
+          "id": "check",
+          "kind": "operation",
+          "description": "check",
+          "selector": {
+            "kind": "symbol",
+            "component": "mod",
+            "package": "example.org/postsca-label-check",
+            "names": [
+              "CheckLabel"
+            ]
+          }
+        },
+        {
+          "id": "session",
+          "kind": "context",
+          "description": "session",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          }
+        },
+        {
+          "id": "header",
+          "kind": "value",
+          "description": "header",
+          "selector": {
+            "kind": "member",
+            "of": "session",
+            "path": [
+              "demo",
+              "header"
+            ]
+          }
+        },
+        {
+          "id": "viewer",
+          "kind": "principal",
+          "description": "viewer",
+          "selector": {
+            "kind": "role",
+            "role": "actor.untrusted"
+          }
+        },
+        {
+          "id": "record",
+          "kind": "resource",
+          "description": "record",
+          "selector": {
+            "kind": "related",
+            "relation": "http.credential_resource",
+            "of": "header"
+          }
+        },
+        {
+          "id": "outcome",
+          "kind": "value",
+          "description": "outcome",
+          "selector": {
+            "kind": "result",
+            "of": "check",
+            "index": 0
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "id": "present",
+          "kind": "operation",
+          "parameters": {
+            "subject": "check",
+            "state": "present"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The selected call is present in this program.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage5-auth/bool/main.go"
+              }
+            ]
+          }
+        },
+        {
+          "id": "decision",
+          "kind": "authorization",
+          "parameters": {
+            "principal": "viewer",
+            "resource": "record",
+            "action": "write",
+            "at": "check",
+            "decision": "allowed",
+            "decision_source": {
+              "operation": "check",
+              "result": "outcome",
+              "principal_argument": 0,
+              "resource_argument": 1,
+              "action_argument": 2,
+              "allowed": [
+                true
+              ],
+              "denied": [
+                false
+              ]
+            }
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The native recorder emits the actual arguments and result of the selected instance.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage5-auth/bool/main.go"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "present"
+          },
+          {
+            "condition": "decision"
+          }
+        ]
+      },
+      "known_gaps": [
+        "Selected demo run and instance only."
+      ],
+      "support": {
+        "basis": "hypothesis",
+        "rationale": "This synthetic fixture measures a decision. No adverse effect has been demonstrated.",
+        "evidence": [
+          {
+            "source": "fixture",
+            "locator": "tests/fixtures/stage5-auth/bool/main.go"
+          }
+        ]
+      }
+    }
+  ]
+}

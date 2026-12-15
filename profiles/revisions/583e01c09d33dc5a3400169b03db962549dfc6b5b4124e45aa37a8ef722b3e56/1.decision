@@ -1,0 +1,47 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "boolean_selection_cpu_exhaustion": {
+      "status": "passed",
+      "reason": "Assuming an affected version and jointly satisfied premises at the same selection, the formula selects the usage for which the advisory explicitly states possible infinite looping and 100% CPU usage. That supports possible CPU resource exhaustion without proving every execution loops or a hosting service becomes unavailable. Reachability alone would not suffice, but the formula also requires the selection's actual Boolean result and true value.",
+      "evidence": [
+        {
+          "source": "go_2026_4526",
+          "locator": "fragment:go_2026_4526.4"
+        },
+        {
+          "source": "ghsa_65xw_vw82_r86x",
+          "locator": "fragment:ghsa_65xw_vw82_r86x.3"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "83c76e7b60e86ca0f424eaccf23409023766e8a6bbb9f400668617c68d05de93",
+  "report_sha256": "0951ba13aea0fea05fc460e1ca345f932ece296d58cc702ffa4e781d2c3c9750",
+  "manifest_sha256": "ffad78bfb860b3951301211091a304884644388034e8cacd8453b61e848ec14a",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "boolean_selection_cpu_exhaustion",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 26
+  },
+  "profile_id": "cve-2026-32287:go:github.com/antchfx/xpath",
+  "revision": 1,
+  "profile_path": "revisions/583e01c09d33dc5a3400169b03db962549dfc6b5b4124e45aa37a8ef722b3e56/1.json",
+  "decision_path": "revisions/583e01c09d33dc5a3400169b03db962549dfc6b5b4124e45aa37a8ef722b3e56/1.decision"
+}

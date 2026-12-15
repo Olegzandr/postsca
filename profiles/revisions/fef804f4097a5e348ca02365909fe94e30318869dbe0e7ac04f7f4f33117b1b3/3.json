@@ -1,0 +1,321 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.7",
+  "schema_version": "0.4.7",
+  "catalog_version": "0.3.6",
+  "profile_id": "cve-2026-39827:go:golang.org/x/crypto",
+  "revision": 3,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "CVE-2026-39827",
+    "aliases": [
+      "GHSA-qpw4-5x99-6vjp",
+      "GO-2026-5016"
+    ]
+  },
+  "components": [
+    {
+      "id": "crypto",
+      "ecosystem": "Go",
+      "name": "golang.org/x/crypto",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.52.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.52.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go database identifies this module and an interval from the unbounded introduced sentinel through, but excluding, the fixed release 0.52.0. GitHub independently records the same range and first patched release. Versions are normalized to Go tags.",
+          "evidence": [
+            {
+              "source": "go_2026_5016",
+              "locator": "fragment:go_2026_5016.5"
+            },
+            {
+              "source": "go_2026_5016",
+              "locator": "fragment:go_2026_5016.6"
+            },
+            {
+              "source": "ghsa_qpw4_5x99_6vjp",
+              "locator": "fragment:ghsa_qpw4_5x99_6vjp.6"
+            },
+            {
+              "source": "ghsa_qpw4_5x99_6vjp",
+              "locator": "fragment:ghsa_qpw4_5x99_6vjp.7"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "cve_2026_39827",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-39827",
+      "title": "CVE-2026-39827",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_2026_5016",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-5016.json",
+      "title": "GO-2026-5016",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "ghsa_qpw4_5x99_6vjp",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-qpw4-5x99-6vjp",
+      "title": "GHSA-qpw4-5x99-6vjp",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://go.dev/cl/781320",
+      "title": "ssh: prevent memory leak when rejecting channels",
+      "retrieved_on": "2026-11-23"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "Covers the published SSH server memory-growth scenario involving repeated rejection of an authenticated client's channels, throughout the component's recorded affected range.",
+    "support": {
+      "basis": "stated",
+      "rationale": "The advisory describes unbounded memory growth from repeated channel rejection and identifies golang.org/x/crypto/ssh as the affected package.",
+      "evidence": [
+        {
+          "source": "go_2026_5016",
+          "locator": "fragment:go_2026_5016.4"
+        },
+        {
+          "source": "go_2026_5016",
+          "locator": "fragment:go_2026_5016.7"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The supplied fragments contain no production-source inventory or regression assertions establishing exhaustive public entry points. Coverage follows the published behavior rather than an enumerated API surface."
+    ],
+    "component_refs": [
+      "crypto"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "rejected_channel_memory_growth",
+      "title": "Repeated rejection of an authenticated client's SSH channels causes unbounded server memory growth",
+      "effect": "resource_exhaustion",
+      "component_refs": [
+        "crypto"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build and its complete package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected application runtime."
+        },
+        {
+          "id": "connection",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "ssh.connection",
+            "context": "runtime"
+          },
+          "description": "One golang.org/x/crypto/ssh connection in the selected process. Nested observations refer to this exact connection."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "ssh_package_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/crypto/ssh"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The documented defect is in the module's SSH package. Its code must be included for the selected build to exhibit this behavior; package inclusion alone does not establish execution.",
+            "evidence": [
+              {
+                "source": "go_2026_5016",
+                "locator": "fragment:go_2026_5016.7"
+              },
+              {
+                "source": "go_2026_5016",
+                "locator": "fragment:go_2026_5016.4"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.3"
+              }
+            ]
+          }
+        },
+        {
+          "id": "authenticated_repeated_rejection",
+          "support": {
+            "basis": "stated",
+            "rationale": "An authenticated SSH client repeatedly opens channels that the server using golang.org/x/crypto/ssh rejects. More than one rejection records repetition only. No memory bound, exhaustion point or guaranteed crash is derived from this minimum.",
+            "evidence": [
+              {
+                "source": "go_2026_5016",
+                "locator": "fragment:go_2026_5016.4"
+              },
+              {
+                "source": "cve_2026_39827",
+                "locator": "fragment:cve_2026_39827.4"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "connection",
+            "property": "ssh.connection.role",
+            "operator": "eq",
+            "expected": {
+              "literal": "server"
+            }
+          },
+          "manual_question": "For this exact connection observation, is ssh.connection.role eq \"server\"? Check the same object's state. Local SSH endpoint role on this connection."
+        },
+        {
+          "id": "authenticated_repeated_rejection_2",
+          "support": {
+            "basis": "stated",
+            "rationale": "An authenticated SSH client repeatedly opens channels that the server using golang.org/x/crypto/ssh rejects. More than one rejection records repetition only. No memory bound, exhaustion point or guaranteed crash is derived from this minimum.",
+            "evidence": [
+              {
+                "source": "go_2026_5016",
+                "locator": "fragment:go_2026_5016.4"
+              },
+              {
+                "source": "cve_2026_39827",
+                "locator": "fragment:cve_2026_39827.4"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "connection",
+            "property": "ssh.connection.authenticated",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "manual_question": "For this exact connection observation, is ssh.connection.authenticated eq true? Check the same object's state. Whether authentication has completed on this SSH connection at the observation."
+        },
+        {
+          "id": "authenticated_repeated_rejection_3",
+          "support": {
+            "basis": "stated",
+            "rationale": "An authenticated SSH client repeatedly opens channels that the server using golang.org/x/crypto/ssh rejects. More than one rejection records repetition only. No memory bound, exhaustion point or guaranteed crash is derived from this minimum.",
+            "evidence": [
+              {
+                "source": "go_2026_5016",
+                "locator": "fragment:go_2026_5016.4"
+              },
+              {
+                "source": "cve_2026_39827",
+                "locator": "fragment:cve_2026_39827.4"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "connection",
+            "property": "ssh.connection.rejected_open_count",
+            "operator": "gt",
+            "expected": {
+              "literal": 1
+            }
+          },
+          "manual_question": "For this exact connection observation, is ssh.connection.rejected_open_count gt 1? Check the same object's state. Number of channel-open requests by the client that were rejected by the server on this same connection after authentication."
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "ssh_package_in_build"
+          },
+          {
+            "all": [
+              {
+                "condition": "authenticated_repeated_rejection"
+              },
+              {
+                "condition": "authenticated_repeated_rejection_2"
+              },
+              {
+                "condition": "authenticated_repeated_rejection_3"
+              }
+            ]
+          }
+        ]
+      },
+      "manual_question": "Which application channel-rejection paths handle authenticated clients, and do existing observations show retained channel state or growing memory there? The database's channel.Reject symbol is an inspection lead, not an exhaustive list of application entry points.",
+      "support": {
+        "basis": "stated",
+        "rationale": "The earliest documented effect is unbounded server memory growth as rejected channels remain in connection state instead of becoming available for garbage collection. The publication reports eventual server-process crashes affecting all connected users as a later consequence. The fix description says rejected channels are now removed from internal connection state and released for garbage collection; merged change metadata corroborates the memory-leak fix.",
+        "evidence": [
+          {
+            "source": "go_2026_5016",
+            "locator": "fragment:go_2026_5016.4"
+          },
+          {
+            "source": "cve_2026_39827",
+            "locator": "fragment:cve_2026_39827.4"
+          },
+          {
+            "source": "ghsa_qpw4_5x99_6vjp",
+            "locator": "fragment:ghsa_qpw4_5x99_6vjp.4"
+          },
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.3"
+          },
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.4"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The formula preserves necessary conditions for the published scenario, but their joint sufficiency in a selected deployment is not established. The fragments give no retention-duration, repetition-rate, or memory threshold that guarantees exhaustion or a crash.",
+        "go_2026_5016.7 names channel.Reject without its receiver declaration or evidence that a particular application call to it is necessary across the affected range. No mandatory typed operation or exhaustive entry-point exclusion is inferred from this metadata.",
+        "The published fix contract describes removal of rejected channels from connection state and release for garbage collection. The supplied fix metadata contains no implementation or regression assertions to refine that contract."
+      ]
+    }
+  ]
+}

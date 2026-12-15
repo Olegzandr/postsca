@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:postsca:analysis:capabilities-request:1.0.0",
+  "type": "object", "additionalProperties": false,
+  "required": ["protocol_version", "request_id", "query"],
+  "properties": {
+    "protocol_version": {"const": "1.0.0"},
+    "request_id": {"type": "string", "minLength": 1},
+    "query": {"const": "capabilities"}
+  }
+}

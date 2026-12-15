@@ -1,0 +1,421 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.7",
+  "schema_version": "0.4.7",
+  "catalog_version": "0.3.6",
+  "profile_id": "cve-2026-46597:go:golang.org/x/crypto",
+  "revision": 4,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "CVE-2026-46597",
+    "aliases": [
+      "GHSA-q4h4-gmj2-qvw2",
+      "GO-2026-5013"
+    ]
+  },
+  "components": [
+    {
+      "id": "crypto",
+      "ecosystem": "Go",
+      "name": "golang.org/x/crypto",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.52.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.52.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go advisory identifies this module and records an unbounded introduced sentinel of 0 with a fix at 0.52.0.",
+          "evidence": [
+            {
+              "source": "go_2026_5013",
+              "locator": "fragment:go_2026_5013.5"
+            },
+            {
+              "source": "go_2026_5013",
+              "locator": "fragment:go_2026_5013.6"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "cve_2026_46597",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-46597",
+      "title": "CVE-2026-46597",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_2026_5013",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-5013.json",
+      "title": "GO-2026-5013",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://go.dev/cl/781620",
+      "title": "ssh: fix incorrect operator order",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/golang/crypto/commit/abbc44d451a6f9236a2bbd26cbcd4d0fec473da3",
+      "title": "Fix context in ssh/cipher.go",
+      "retrieved_on": "2026-11-23",
+      "revision": "abbc44d451a6f9236a2bbd26cbcd4d0fec473da3"
+    },
+    {
+      "id": "ghsa_q4h4_gmj2_qvw2",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-q4h4-gmj2-qvw2",
+      "retrieved_on": "2026-11-23",
+      "title": "GHSA-q4h4-gmj2-qvw2"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "The documented server-side AES-GCM packet-decoder panic in golang.org/x/crypto/ssh, throughout the advisory's affected module range.",
+    "component_refs": [
+      "crypto"
+    ],
+    "support": {
+      "basis": "stated",
+      "rationale": "The published description establishes a server-side decoder panic, and the affected import metadata identifies the ssh package.",
+      "evidence": [
+        {
+          "source": "go_2026_5013",
+          "locator": "fragment:go_2026_5013.4"
+        },
+        {
+          "source": "go_2026_5013",
+          "locator": "fragment:go_2026_5013.7"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The supplied fragments do not establish a complete inventory of public entry points across affected releases. The symbol metadata supplies inspection leads, not mandatory public calls or additional documented client-side scenarios."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "server_aes_gcm_decoder_panic",
+      "title": "Server-side AES-GCM packet decoding can panic",
+      "effect": "panic_or_crash",
+      "component_refs": [
+        "crypto"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build and its complete package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected application runtime."
+        },
+        {
+          "id": "decode",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "ssh.packet_decode",
+            "context": "runtime"
+          },
+          "description": "One SSH incoming-packet decoding invocation and its endpoint on the associated SSH connection."
+        },
+        {
+          "id": "exact_decode",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "ssh.packet_decode",
+            "context": "packet_decoder"
+          },
+          "description": "One SSH incoming-packet decoding invocation and its endpoint on the associated SSH connection."
+        },
+        {
+          "id": "packet_decoder",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "crypto",
+            "package": "golang.org/x/crypto/ssh",
+            "names": [
+              "(*gcmCipher).readCipherPacket"
+            ]
+          },
+          "description": "Invocation of the source-documented declaration in the selected Go module."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "ssh_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/crypto/ssh"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The documented defect belongs to the ssh package; its absence from the complete selected build graph excludes this decoder scenario.",
+            "evidence": [
+              {
+                "source": "go_2026_5013",
+                "locator": "fragment:go_2026_5013.7"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.1"
+              },
+              {
+                "source": "cve_2026_46597",
+                "locator": "fragment:cve_2026_46597.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "server_decodes_aes_gcm_input",
+          "support": {
+            "basis": "stated",
+            "rationale": "The server processes incoming packet input using golang.org/x/crypto/ssh's AES-GCM packet decoder. The exact operation covers the source-identified implementation. The second alternative preserves the documented server-side behavior where symbol inventory is incomplete.",
+            "evidence": [
+              {
+                "source": "cve_2026_46597",
+                "locator": "fragment:cve_2026_46597.4"
+              },
+              {
+                "source": "go_2026_5013",
+                "locator": "fragment:go_2026_5013.4"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.2"
+              }
+            ]
+          },
+          "kind": "operation",
+          "parameters": {
+            "subject": "packet_decoder",
+            "state": "executed"
+          }
+        },
+        {
+          "id": "server_decodes_aes_gcm_input_2",
+          "support": {
+            "basis": "stated",
+            "rationale": "The server processes incoming packet input using golang.org/x/crypto/ssh's AES-GCM packet decoder. The exact operation covers the source-identified implementation. The second alternative preserves the documented server-side behavior where symbol inventory is incomplete.",
+            "evidence": [
+              {
+                "source": "cve_2026_46597",
+                "locator": "fragment:cve_2026_46597.4"
+              },
+              {
+                "source": "go_2026_5013",
+                "locator": "fragment:go_2026_5013.4"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.2"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "exact_decode",
+            "property": "ssh.decode.role",
+            "operator": "eq",
+            "expected": {
+              "literal": "server"
+            }
+          },
+          "manual_question": "For this exact exact_decode observation, is ssh.decode.role eq \"server\"? Check the same object's state. Local endpoint role receiving and decoding this packet."
+        },
+        {
+          "id": "server_decodes_aes_gcm_input_3",
+          "support": {
+            "basis": "stated",
+            "rationale": "The server processes incoming packet input using golang.org/x/crypto/ssh's AES-GCM packet decoder. The exact operation covers the source-identified implementation. The second alternative preserves the documented server-side behavior where symbol inventory is incomplete.",
+            "evidence": [
+              {
+                "source": "cve_2026_46597",
+                "locator": "fragment:cve_2026_46597.4"
+              },
+              {
+                "source": "go_2026_5013",
+                "locator": "fragment:go_2026_5013.4"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.2"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "exact_decode",
+            "property": "ssh.decode.cipher",
+            "operator": "eq",
+            "expected": {
+              "literal": "aes_gcm"
+            }
+          },
+          "manual_question": "For this exact exact_decode observation, is ssh.decode.cipher eq \"aes_gcm\"? Check the same object's state. Packet protection algorithm used to decode the selected inbound packet."
+        },
+        {
+          "id": "server_decodes_aes_gcm_input_4",
+          "support": {
+            "basis": "stated",
+            "rationale": "The server processes incoming packet input using golang.org/x/crypto/ssh's AES-GCM packet decoder. The exact operation covers the source-identified implementation. The second alternative preserves the documented server-side behavior where symbol inventory is incomplete.",
+            "evidence": [
+              {
+                "source": "cve_2026_46597",
+                "locator": "fragment:cve_2026_46597.4"
+              },
+              {
+                "source": "go_2026_5013",
+                "locator": "fragment:go_2026_5013.4"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.2"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "decode",
+            "property": "ssh.decode.role",
+            "operator": "eq",
+            "expected": {
+              "literal": "server"
+            }
+          },
+          "manual_question": "For this exact decode observation, is ssh.decode.role eq \"server\"? Check the same object's state. Local endpoint role receiving and decoding this packet."
+        },
+        {
+          "id": "server_decodes_aes_gcm_input_5",
+          "support": {
+            "basis": "stated",
+            "rationale": "The server processes incoming packet input using golang.org/x/crypto/ssh's AES-GCM packet decoder. The exact operation covers the source-identified implementation. The second alternative preserves the documented server-side behavior where symbol inventory is incomplete.",
+            "evidence": [
+              {
+                "source": "cve_2026_46597",
+                "locator": "fragment:cve_2026_46597.4"
+              },
+              {
+                "source": "go_2026_5013",
+                "locator": "fragment:go_2026_5013.4"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.2"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "decode",
+            "property": "ssh.decode.cipher",
+            "operator": "eq",
+            "expected": {
+              "literal": "aes_gcm"
+            }
+          },
+          "manual_question": "For this exact decode observation, is ssh.decode.cipher eq \"aes_gcm\"? Check the same object's state. Packet protection algorithm used to decode the selected inbound packet."
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "ssh_in_build"
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "condition": "server_decodes_aes_gcm_input"
+                  },
+                  {
+                    "condition": "server_decodes_aes_gcm_input_2"
+                  },
+                  {
+                    "condition": "server_decodes_aes_gcm_input_3"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "server_decodes_aes_gcm_input_4"
+                  },
+                  {
+                    "condition": "server_decodes_aes_gcm_input_5"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "manual_question": "For a server path that uses AES-GCM decoding, do existing failure records show a panic in the SSH packet decoder? Inspect (*gcmCipher).readCipherPacket as a published implementation lead; absence of such a record does not exclude the scenario.",
+      "support": {
+        "basis": "stated",
+        "rationale": "The publications report that an incorrectly placed bytes-to-int cast allows qualifying inputs to cause a server-side AES-GCM decoder panic. The boundary effect is interruption of normal packet decoding by panic, encountered on the server-side calling stack; no particular public caller or termination of the whole process or service is established. The fix context identifies (*gcmCipher).readCipherPacket without establishing a complete mandatory-call inventory.",
+        "evidence": [
+          {
+            "source": "cve_2026_46597",
+            "locator": "fragment:cve_2026_46597.4"
+          },
+          {
+            "source": "go_2026_5013",
+            "locator": "fragment:go_2026_5013.4"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.2"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The advisory limits the panic to 'well-crafted inputs' but defines neither a checkable input predicate nor a diagnostic signature. This input-class limitation remains part of the documented effect; the necessary conditions in the formula do not establish joint sufficiency.",
+        "The supplied evidence does not specify access or authentication requirements. No such prerequisite is asserted.",
+        "The fix fragments identify a file, function and pointer receiver but provide no changed arithmetic or regression assertions from which to derive a more precise input contract.",
+        "The supplied evidence does not identify the public caller observing the panic, recovery behavior, or whether a panic escapes to terminate a process. Whole-process or service failure is not established.",
+        "A missing observed decoder failure cannot establish absence of qualifying inputs or exclude the scenario."
+      ]
+    }
+  ]
+}

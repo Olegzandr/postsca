@@ -1,0 +1,604 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.25",
+  "schema_version": "0.4.25",
+  "catalog_version": "0.3.21",
+  "profile_id": "cve-2026-24051:go:go.opentelemetry.io/otel/sdk",
+  "revision": 2,
+  "updated_on": "2026-12-09",
+  "vulnerability": {
+    "id": "CVE-2026-24051",
+    "aliases": [
+      "GHSA-9h8m-3fm2-qjrq",
+      "GO-2026-4394"
+    ]
+  },
+  "components": [
+    {
+      "id": "otel_sdk",
+      "ecosystem": "Go",
+      "name": "go.opentelemetry.io/otel/sdk",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "lower": {
+              "value": "v1.21.0",
+              "inclusive": true
+            },
+            "upper": {
+              "value": "v1.39.0",
+              "inclusive": true
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v1.40.0"
+        ],
+        "support": {
+          "basis": "derived",
+          "rationale": "The direct maintainer repository advisory publishes >=1.21.0, <=1.39.0 and patched release 1.40.0 for the resource import path. The exact-module Go record and release excerpts establish that this package belongs to go.opentelemetry.io/otel/sdk, not a separate resource module. Preserve both maintainer endpoints and their inclusivity. This supersedes the CNA's v1.20.0 introduction and the Go database's exclusive v1.40.0 upper bound for the same scope. The database and CNA independently confirm the fixed release; its supplied production reader uses an absolute executable path. The resolved endpoint differences do not create an open version area.",
+          "evidence": [
+            {
+              "source": "maintainer_card_1",
+              "locator": "fragment:maintainer_card_1.1"
+            },
+            {
+              "source": "maintainer_card_1",
+              "locator": "fragment:maintainer_card_1.2"
+            },
+            {
+              "source": "maintainer_card_1",
+              "locator": "fragment:maintainer_card_1.3"
+            },
+            {
+              "source": "go_2026_4394",
+              "locator": "fragment:go_2026_4394.5"
+            },
+            {
+              "source": "go_2026_4394",
+              "locator": "fragment:go_2026_4394.6"
+            },
+            {
+              "source": "go_2026_4394",
+              "locator": "fragment:go_2026_4394.7"
+            },
+            {
+              "source": "cve_2026_24051",
+              "locator": "fragment:cve_2026_24051.4"
+            },
+            {
+              "source": "release_excerpt_9",
+              "locator": "fragment:release_excerpt_9.1"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "go_2026_4394",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-4394.json",
+      "title": "GO-2026-4394",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "cve_2026_24051",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-24051",
+      "title": "CVE-2026-24051",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "release_excerpt_1",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/go.opentelemetry.io/otel/sdk/@v/v1.21.0.zip",
+      "title": "v1.21.0 Darwin production host-ID reader selection",
+      "retrieved_on": "2026-12-09",
+      "revision": "v1.21.0"
+    },
+    {
+      "id": "release_excerpt_2",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/go.opentelemetry.io/otel/sdk/@v/v1.21.0.zip",
+      "title": "v1.21.0 external-command helper and build constraint",
+      "retrieved_on": "2026-12-09",
+      "revision": "v1.21.0"
+    },
+    {
+      "id": "release_excerpt_3",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/go.opentelemetry.io/otel/sdk/@v/v1.21.0.zip",
+      "title": "v1.21.0 Darwin host-ID read method",
+      "retrieved_on": "2026-12-09",
+      "revision": "v1.21.0"
+    },
+    {
+      "id": "release_excerpt_4",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/go.opentelemetry.io/otel/sdk/@v/v1.39.0.zip",
+      "title": "v1.39.0 Darwin production host-ID reader selection",
+      "retrieved_on": "2026-12-09",
+      "revision": "v1.39.0"
+    },
+    {
+      "id": "release_excerpt_5",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/go.opentelemetry.io/otel/sdk/@v/v1.39.0.zip",
+      "title": "v1.39.0 external-command helper and build constraint",
+      "retrieved_on": "2026-12-09",
+      "revision": "v1.39.0"
+    },
+    {
+      "id": "release_excerpt_6",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/go.opentelemetry.io/otel/sdk/@v/v1.39.0.zip",
+      "title": "v1.39.0 Darwin host-ID read method",
+      "retrieved_on": "2026-12-09",
+      "revision": "v1.39.0"
+    },
+    {
+      "id": "release_excerpt_7",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/go.opentelemetry.io/otel/sdk/@v/v1.40.0.zip",
+      "title": "v1.40.0 Darwin production host-ID reader selection",
+      "retrieved_on": "2026-12-09",
+      "revision": "v1.40.0"
+    },
+    {
+      "id": "release_excerpt_8",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/go.opentelemetry.io/otel/sdk/@v/v1.40.0.zip",
+      "title": "v1.40.0 external-command helper and build constraint",
+      "retrieved_on": "2026-12-09",
+      "revision": "v1.40.0"
+    },
+    {
+      "id": "release_excerpt_9",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/go.opentelemetry.io/otel/sdk/@v/v1.40.0.zip",
+      "title": "v1.40.0 absolute executable path in Darwin reader",
+      "retrieved_on": "2026-12-09",
+      "revision": "v1.40.0"
+    },
+    {
+      "id": "maintainer_card_1",
+      "kind": "advisory",
+      "url": "https://github.com/open-telemetry/opentelemetry-go/security/advisories/GHSA-9h8m-3fm2-qjrq",
+      "title": "Maintainer advisory package and version card",
+      "retrieved_on": "2026-12-09"
+    }
+  ],
+  "coverage": {
+    "mode": "complete_for_component_scope",
+    "description": "Covers the published local PATH-hijacking route during Darwin host-ID detection throughout the maintainer's affected interval. The platform alternatives include darwin and ios through Go's Darwin build-selection inheritance. Runtime provider use and effective PATH control remain separate conditions.",
+    "support": {
+      "basis": "derived",
+      "rationale": "The CNA describes one route and one application-context code-execution effect. The newly supplied production files select hostIDReaderDarwin with the external-command helper at v1.21.0 and v1.39.0; the helper's Darwin build constraint also admits ios under Go build-tag inheritance. This closes the former darwin_platform_scope area: compilation eligibility is represented without assuming that any particular deployment permits or performs external command execution. The other operating systems in the shared helper's constraint do not establish use of the Darwin reader or an additional advisory route. The maintainer supplies the covered interval; the release observations identify the implementation rather than asserting an exhaustive historical API inventory. No supplied primary source identifies another route or a material undocumented exception.",
+      "evidence": [
+        {
+          "source": "cve_2026_24051",
+          "locator": "fragment:cve_2026_24051.4"
+        },
+        {
+          "source": "maintainer_card_1",
+          "locator": "fragment:maintainer_card_1.2"
+        },
+        {
+          "source": "release_excerpt_1",
+          "locator": "fragment:release_excerpt_1.1"
+        },
+        {
+          "source": "release_excerpt_2",
+          "locator": "fragment:release_excerpt_2.1"
+        },
+        {
+          "source": "release_excerpt_4",
+          "locator": "fragment:release_excerpt_4.1"
+        },
+        {
+          "source": "release_excerpt_5",
+          "locator": "fragment:release_excerpt_5.1"
+        }
+      ]
+    },
+    "known_gaps": [],
+    "component_refs": [
+      "otel_sdk"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "darwin_resource_detection_path",
+      "title": "Local PATH control during Darwin host-resource detection",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "The SDK's Darwin host-resource detection can execute arbitrary code within the application's execution context when a local untrusted actor can modify the effective PATH used by its search-path-based invocation of ioreg.",
+        "support": {
+          "basis": "stated",
+          "rationale": "The CNA explicitly states local PATH modification can yield arbitrary code execution within the application context. Preserve that consequence. The catalog has no precise local arbitrary-code-execution category; remote_code_execution would assert an unsupported remote boundary.",
+          "evidence": [
+            {
+              "source": "cve_2026_24051",
+              "locator": "fragment:cve_2026_24051.4"
+            }
+          ]
+        }
+      },
+      "component_refs": [
+        "otel_sdk"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build and its complete dependency package graph."
+        },
+        {
+          "id": "read_host_id",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "otel_sdk",
+            "package": "go.opentelemetry.io/otel/sdk/resource",
+            "names": [
+              "(*hostIDReaderDarwin).read"
+            ]
+          },
+          "description": "One invocation of the documented Darwin host-ID reader, including invocation through dependencies or public wrappers."
+        },
+        {
+          "id": "detection",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "system.resource_detection",
+            "context": "read_host_id"
+          },
+          "description": "The host-resource detection attempt at this reader invocation; every provider, implementation, executable-lookup and PATH observation concerns this same attempt."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "resource_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "go.opentelemetry.io/otel/sdk/resource"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The maintainer names this import path and the Go database places it in the target SDK module. This code must be in the selected build, whether used directly or transitively.",
+            "evidence": [
+              {
+                "source": "maintainer_card_1",
+                "locator": "fragment:maintainer_card_1.1"
+              },
+              {
+                "source": "go_2026_4394",
+                "locator": "fragment:go_2026_4394.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "darwin_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.os",
+            "operator": "eq",
+            "expected": {
+              "literal": "darwin"
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The advisory names macOS/Darwin. The Darwin production file selects the affected reader and its helper is enabled by the Darwin build constraint.",
+            "evidence": [
+              {
+                "source": "cve_2026_24051",
+                "locator": "fragment:cve_2026_24051.4"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.1"
+              },
+              {
+                "source": "release_excerpt_2",
+                "locator": "fragment:release_excerpt_2.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ios_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.os",
+            "operator": "eq",
+            "expected": {
+              "literal": "ios"
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "Go's ios build selection also satisfies Darwin constraints, including the Darwin production reader file and the shared helper's darwin tag. The literal GOOS remains ios. This establishes build eligibility only; the remaining conditions independently require the selected external-provider behavior and local control of its effective PATH.",
+            "evidence": [
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.1"
+              },
+              {
+                "source": "release_excerpt_2",
+                "locator": "fragment:release_excerpt_2.1"
+              },
+              {
+                "source": "release_excerpt_4",
+                "locator": "fragment:release_excerpt_4.1"
+              },
+              {
+                "source": "release_excerpt_5",
+                "locator": "fragment:release_excerpt_5.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "reader_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "read_host_id",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The CNA locates the route in host-ID resource detection. Production selection and the supplied method bodies identify the specific pointer-receiver method that performs its command invocation. This mandatory operation represents that documented internal route, not a guessed mandatory public wrapper or a requirement to call it directly.",
+            "evidence": [
+              {
+                "source": "cve_2026_24051",
+                "locator": "fragment:cve_2026_24051.4"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.1"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.1"
+              },
+              {
+                "source": "release_excerpt_4",
+                "locator": "fragment:release_excerpt_4.1"
+              },
+              {
+                "source": "release_excerpt_6",
+                "locator": "fragment:release_excerpt_6.1"
+              }
+            ]
+          },
+          "manual_question": "Is there a static path from a selected application entry point, including through dependencies, to this (*hostIDReaderDarwin).read invocation?"
+        },
+        {
+          "id": "sdk_implements_detection",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "detection",
+            "property": "go.operation.implementation_module",
+            "operator": "eq",
+            "expected": {
+              "literal": "go.opentelemetry.io/otel/sdk"
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The primary description and release excerpts attribute this detection implementation to the SDK. Ownership must concern the same attempt as the provider and PATH observations; package membership supplies no such observation.",
+            "evidence": [
+              {
+                "source": "cve_2026_24051",
+                "locator": "fragment:cve_2026_24051.4"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.1"
+              },
+              {
+                "source": "release_excerpt_6",
+                "locator": "fragment:release_excerpt_6.1"
+              }
+            ]
+          },
+          "manual_question": "Does go.opentelemetry.io/otel/sdk implement this same host-resource detection attempt at the selected reader invocation?"
+        },
+        {
+          "id": "external_provider",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "detection",
+            "property": "system.resource_detection.provider",
+            "operator": "eq",
+            "expected": {
+              "literal": "external_tool"
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The publication describes execution of an external command. Production wiring selects execCommand, whose implementation invokes exec.Command and Output. The observation must identify the external executable provider actually used for this detection attempt; compiled helper availability alone is insufficient.",
+            "evidence": [
+              {
+                "source": "cve_2026_24051",
+                "locator": "fragment:cve_2026_24051.4"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.1"
+              },
+              {
+                "source": "release_excerpt_2",
+                "locator": "fragment:release_excerpt_2.2"
+              },
+              {
+                "source": "release_excerpt_4",
+                "locator": "fragment:release_excerpt_4.1"
+              },
+              {
+                "source": "release_excerpt_5",
+                "locator": "fragment:release_excerpt_5.2"
+              }
+            ]
+          },
+          "manual_question": "Does this detection attempt use an external executable as its provider in the selected deployment, rather than merely include the helper in the build?"
+        },
+        {
+          "id": "ioreg_search_lookup",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "detection",
+            "fact": "This detection attempt uses its production command helper to invoke ioreg with search-path resolution of the executable."
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The advisory specifies search-path resolution of ioreg. The affected release excerpts connect the reader to the production command helper and show the unqualified command name. This distinguishes the documented behavior from other external providers or a substituted reader helper.",
+            "evidence": [
+              {
+                "source": "cve_2026_24051",
+                "locator": "fragment:cve_2026_24051.4"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.1"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.1"
+              },
+              {
+                "source": "release_excerpt_4",
+                "locator": "fragment:release_excerpt_4.1"
+              },
+              {
+                "source": "release_excerpt_6",
+                "locator": "fragment:release_excerpt_6.1"
+              }
+            ]
+          },
+          "manual_question": "Does this same reader invocation use the production helper to resolve ioreg through its search path?"
+        },
+        {
+          "id": "local_path_control",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "detection",
+            "fact": "A local untrusted actor can modify the effective PATH environment variable used by this detection attempt to resolve its ioreg command."
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The CNA states the local PATH-modification prerequisite. Its value must be effective at this command lookup; control of an unrelated environment or a value replaced before detection does not satisfy the condition.",
+            "evidence": [
+              {
+                "source": "cve_2026_24051",
+                "locator": "fragment:cve_2026_24051.4"
+              }
+            ]
+          },
+          "manual_question": "Can a local untrusted actor modify the effective PATH consumed by this particular detection attempt after applicable environment selection and overrides?"
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "resource_package"
+          },
+          {
+            "any": [
+              {
+                "condition": "darwin_build"
+              },
+              {
+                "condition": "ios_build"
+              }
+            ]
+          },
+          {
+            "condition": "reader_reachable"
+          },
+          {
+            "condition": "sdk_implements_detection"
+          },
+          {
+            "condition": "external_provider"
+          },
+          {
+            "condition": "ioreg_search_lookup"
+          },
+          {
+            "condition": "local_path_control"
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "For an affected module version, the publication's conditional claim is local arbitrary code execution during search-path-based host-ID detection when the effective PATH is locally modifiable. The formula preserves that boundary and its prerequisites. Both platform alternatives select the Darwin implementation; neither establishes runtime execution permission by itself. The qualified reader operation, its production external provider, searched command and locally modifiable effective PATH must all describe one applicable candidate. Their joint truth establishes the published possibility at the application execution context, supported by the affected production wiring and command helper. The documented route implies these conditions, including package inclusion and reachability through any caller; no public-wrapper enumeration is used for exclusion. The v1.40.0 reader's absolute path corroborates the specific lookup boundary being corrected without changing the published affected interval.",
+        "evidence": [
+          {
+            "source": "cve_2026_24051",
+            "locator": "fragment:cve_2026_24051.4"
+          },
+          {
+            "source": "maintainer_card_1",
+            "locator": "fragment:maintainer_card_1.2"
+          },
+          {
+            "source": "release_excerpt_1",
+            "locator": "fragment:release_excerpt_1.1"
+          },
+          {
+            "source": "release_excerpt_2",
+            "locator": "fragment:release_excerpt_2.2"
+          },
+          {
+            "source": "release_excerpt_3",
+            "locator": "fragment:release_excerpt_3.1"
+          },
+          {
+            "source": "release_excerpt_4",
+            "locator": "fragment:release_excerpt_4.1"
+          },
+          {
+            "source": "release_excerpt_5",
+            "locator": "fragment:release_excerpt_5.2"
+          },
+          {
+            "source": "release_excerpt_6",
+            "locator": "fragment:release_excerpt_6.1"
+          },
+          {
+            "source": "release_excerpt_9",
+            "locator": "fragment:release_excerpt_9.1"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The production excerpts identify the reader and helper at the named releases, not an exhaustive public API inventory. Exclusion does not depend on enumerating public entry points.",
+        "Darwin build selection, including ios inheritance, does not establish runtime permission to launch executables, actual provider use or control of the effective PATH. Missing evidence for those same-attempt observations remains UNKNOWN.",
+        "The documented consequence is possible local arbitrary code execution within the application context. Remote access, additional privilege escalation and process or service termination are not established."
+      ]
+    }
+  ]
+}

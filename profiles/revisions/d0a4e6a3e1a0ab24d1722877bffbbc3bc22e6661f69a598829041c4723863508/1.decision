@@ -1,0 +1,47 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "reference_storage_write": {
+      "status": "passed",
+      "reason": "Assuming an affected version, dotgit_in_build establishes package scope and reference_write_accepts_crafted_names establishes a reachable write by this module whose own permitted input domain includes the published case. The CNA explicitly links those names, unsanitized path construction and possible outside-directory writes. Joint confirmation for one applicable project candidate therefore supports the declared component effect; package membership alone does not. No additional downstream outcome is required.",
+      "evidence": [
+        {
+          "source": "cve_2026_71557",
+          "locator": "fragment:cve_2026_71557.4"
+        },
+        {
+          "source": "go_2026_6214",
+          "locator": "fragment:go_2026_6214.7"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "37807cad30c996ac5dd5aedea9e3aa555bb9cb1ddc83a4242acabfcfcb5ca59c",
+  "report_sha256": "03fa19f672851832f8c138185ea0c04d8a2aad7589625e115069076850e52a2e",
+  "manifest_sha256": "3e185ef5ab23297046e7aee90a3b7bb24506c8d34ffad2117b7567ad1e50803c",
+  "recommendation": "eligible_complete",
+  "scenarios": [
+    {
+      "scenario_id": "reference_storage_write",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "passed",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 21
+  },
+  "profile_id": "cve-2026-71557:go:github.com/go-git/go-git/v5",
+  "revision": 1,
+  "profile_path": "revisions/d0a4e6a3e1a0ab24d1722877bffbbc3bc22e6661f69a598829041c4723863508/1.json",
+  "decision_path": "revisions/d0a4e6a3e1a0ab24d1722877bffbbc3bc22e6661f69a598829041c4723863508/1.decision"
+}

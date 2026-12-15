@@ -1,0 +1,75 @@
+{
+  "first_negative": {
+    "instances": 2,
+    "values": [
+      "FALSE",
+      "TRUE"
+    ],
+    "complete": true,
+    "verdict": "EXPLOITATION_POSSIBLE"
+  },
+  "multiple": {
+    "instances": 3,
+    "values": [
+      "FALSE",
+      "FALSE",
+      "TRUE"
+    ],
+    "complete": true,
+    "verdict": "EXPLOITATION_POSSIBLE"
+  },
+  "wrapper": {
+    "instances": 2,
+    "values": [
+      "FALSE",
+      "TRUE"
+    ],
+    "complete": true,
+    "verdict": "EXPLOITATION_POSSIBLE"
+  },
+  "incompatible": {
+    "instances": 2,
+    "complete": true,
+    "verdict": "EXCLUDED"
+  },
+  "no_calls": {
+    "instances": 0,
+    "complete": true,
+    "verdict": "EXCLUDED"
+  },
+  "unknown_continuation": {
+    "instances": 1,
+    "complete": false,
+    "verdict": "UNKNOWN"
+  },
+  "positive_unknown": {
+    "instances": 1,
+    "complete": false,
+    "verdict": "EXPLOITATION_POSSIBLE"
+  },
+  "dead": {
+    "instances": 0,
+    "complete": true,
+    "verdict": "EXCLUDED"
+  },
+  "unserved": {
+    "instances": 0,
+    "complete": true,
+    "verdict": "EXCLUDED"
+  },
+  "two_objects": {
+    "instances": 2,
+    "complete": true,
+    "verdict": "EXPLOITATION_POSSIBLE"
+  },
+  "routes": {
+    "instances": 4,
+    "complete": true,
+    "verdict": "EXPLOITATION_POSSIBLE"
+  },
+  "local": {
+    "instances": 2,
+    "complete": true,
+    "verdict": "UNKNOWN"
+  }
+}

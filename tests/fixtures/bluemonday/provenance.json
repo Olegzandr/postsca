@@ -1,0 +1,69 @@
+{
+  "archive": "bluemonday_Bplus_Bminus_experiment.zip",
+  "archive_sha256": "65f0b8230235843970395830c4c56abe4192c0ba7e3d86df193e9e8ffe916a97",
+  "files": [
+    {
+      "source_member": "bluemonday_probe/apps/plus/go.mod",
+      "path": "plus/go.mod",
+      "sha256": "703bd9c8b4a6eebb26e37d3393124f54d5ab1de821afafd0d885ab56aae1d2e6"
+    },
+    {
+      "source_member": "bluemonday_probe/apps/plus/go.sum",
+      "path": "plus/go.sum",
+      "sha256": "cb80659572a98a1a911c7e2df168655cd233074775b66f518343232fce304b26"
+    },
+    {
+      "source_member": "bluemonday_probe/apps/plus/main.go",
+      "path": "plus/main.go",
+      "sha256": "56c833d15ec2828c6ba1870e2bdef2102d11fb084cb94e24974b76bb5f1da2bf"
+    },
+    {
+      "source_member": "bluemonday_probe/apps/plus/main_test.go",
+      "path": "plus/main_test.go",
+      "sha256": "949dc57b099359dc4db813aacebf2cf3b9c8dc581f43088de2e2abe1b0ec5410"
+    },
+    {
+      "source_member": "bluemonday_probe/apps/minus/go.mod",
+      "path": "minus/go.mod",
+      "sha256": "703bd9c8b4a6eebb26e37d3393124f54d5ab1de821afafd0d885ab56aae1d2e6"
+    },
+    {
+      "source_member": "bluemonday_probe/apps/minus/go.sum",
+      "path": "minus/go.sum",
+      "sha256": "cb80659572a98a1a911c7e2df168655cd233074775b66f518343232fce304b26"
+    },
+    {
+      "source_member": "bluemonday_probe/apps/minus/main.go",
+      "path": "minus/main.go",
+      "sha256": "91344cd7047d2aa9b3e3609e721b29c41c5678b7c6c733b5f447a2b7dab97008"
+    },
+    {
+      "source_member": "bluemonday_probe/apps/minus/main_test.go",
+      "path": "minus/main_test.go",
+      "sha256": "949dc57b099359dc4db813aacebf2cf3b9c8dc581f43088de2e2abe1b0ec5410"
+    }
+  ],
+  "profile": {
+    "archive": "CVE_consistency_check.zip",
+    "archive_sha256": "7981298df42d219b8aa22d89cd953be4c72262e24e5a2bf265b6e31b5f2ca75e",
+    "source_member": "CVE_consistency_check/profiles/CVE-2021-42576.json",
+    "path": "profiles/CVE-2021-42576/1.json",
+    "sha256": "87558bc4f51943d5fdaf0ad8e78fe82e92f8d4b6830552f01c01764f79703ccc",
+    "schema_version": "0.1.1",
+    "revision": 1
+  },
+  "expected_before_analysis": {
+    "plus": {
+      "elements": "TRUE",
+      "scenario": "UNKNOWN",
+      "cve": "UNKNOWN"
+    },
+    "minus": {
+      "elements": "FALSE",
+      "candidate": "EXCLUDED",
+      "scenario": "UNKNOWN",
+      "cve": "UNKNOWN"
+    }
+  },
+  "scope_note": "Predeclared expectations for the new analyzer. Configuration facts refer to the exact Sanitize receiver. The complete nine-condition formula and selected_scenarios profile remain unchanged; browser/dataflow conditions are not proved. Search/state completeness is not claimed."
+}

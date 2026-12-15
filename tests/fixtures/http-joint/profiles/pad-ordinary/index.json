@@ -1,0 +1,13 @@
+{
+  "store_version": 1,
+  "active": [
+    {
+      "cve": "CVE-2099-0712",
+      "component": "example.org/http-joint-api",
+      "ecosystem": "Go",
+      "profile_id": "synthetic:http-joint:pad:ordinary",
+      "revision": 1,
+      "path": "fixture/1.json"
+    }
+  ]
+}

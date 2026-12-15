@@ -1,0 +1,23 @@
+[
+  {
+    "form": "authorization",
+    "field": ["decision_source", "denied"],
+    "value": ["deny", "allow"],
+    "error": "DECISION_OVERLAP",
+    "pointer": "/parameters/decision_source/denied/1"
+  },
+  {
+    "form": "data_property",
+    "field": ["expected", "literal"],
+    "value": "128",
+    "error": "LITERAL_TYPE",
+    "pointer": "/parameters/expected/literal"
+  },
+  {
+    "form": "sequence",
+    "field": ["stream", "events"],
+    "value": ["start", "finish"],
+    "error": "STREAM_EVENT",
+    "pointer": "/parameters/stream/intermediate/events/0"
+  }
+]

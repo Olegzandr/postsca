@@ -1,0 +1,21 @@
+{
+  "store_version": 1,
+  "active": [
+    {
+      "cve": "CVE-2099-0611",
+      "component": "example.org/postsca-demo-functions",
+      "ecosystem": "Go",
+      "profile_id": "synthetic:label-rejection-functions",
+      "revision": 1,
+      "path": "functions/1.json"
+    },
+    {
+      "cve": "CVE-2099-0612",
+      "component": "example.org/postsca-demo-methods",
+      "ecosystem": "Go",
+      "profile_id": "synthetic:label-rejection-methods",
+      "revision": 1,
+      "path": "methods/1.json"
+    }
+  ]
+}

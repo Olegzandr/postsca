@@ -1,0 +1,89 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "mixed_case_deny": {
+      "status": "passed",
+      "reason": "Assuming the affected version, package and implementation leaves locate the component; phase and route leaves establish actual xDS enforcement; the DENY, uppercase-name and request-policy leaves establish the same intended rejection lost through case-sensitive matching. The maintainer explicitly establishes possible admission at this boundary, and the fix message reports OK before versus PermissionDenied after. No additional downstream harm is claimed.",
+      "evidence": [
+        {
+          "source": "upstream_6",
+          "locator": "fragment:upstream_6.2"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.2"
+        }
+      ]
+    },
+    "a41_validation": {
+      "status": "passed",
+      "reason": "At the declared configuration boundary, the package, implementation, phase and route leaves identify the affected interpreter, while reserved_name_configuration supplies the case difference that defeats its comparison for either prohibited category. The publications directly establish incorrect acceptance. This evidentiary implication passes; source_described still requires an UNKNOWN automated positive verdict and establishes no later authorization outcome.",
+      "evidence": [
+        {
+          "source": "go_2026_6441",
+          "locator": "fragment:go_2026_6441.4"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.2"
+        },
+        {
+          "source": "cve_2026_84303",
+          "locator": "fragment:cve_2026_84303.4"
+        }
+      ]
+    },
+    "host_alias_normalization": {
+      "status": "passed",
+      "reason": "Assuming the affected version, the package and ownership leaves identify the implementation, phase and route identify its actual interpretation, and host_matcher_configuration supplies the same non-lowercase alias input. The fix message directly establishes the missed rewrite at that boundary. No later request premise is needed for this consequence; source_described nevertheless retains UNKNOWN for the automated positive verdict.",
+      "evidence": [
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.2"
+        },
+        {
+          "source": "cve_2026_84303",
+          "locator": "fragment:cve_2026_84303.4"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "139f58f95d6d63b02c6c771af1a2e81a1020940d010ac85fe76e6c520af0707b",
+  "report_sha256": "dffc5f8b9c1a7cf024dc53a8ec497ca1c6efda9fa91f9e029c1892062840d24d",
+  "manifest_sha256": "853310acf8aaef3fa558b728a5ac536a0290b6aa458989f7d1da6effb271287a",
+  "recommendation": "eligible_complete",
+  "scenarios": [
+    {
+      "scenario_id": "mixed_case_deny",
+      "status": "passed",
+      "blocking_check_ids": []
+    },
+    {
+      "scenario_id": "a41_validation",
+      "status": "passed",
+      "blocking_check_ids": []
+    },
+    {
+      "scenario_id": "host_alias_normalization",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "passed",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 82
+  },
+  "profile_id": "cve-2026-84303:go:google.golang.org/grpc",
+  "revision": 1,
+  "profile_path": "revisions/81aa84e636b05663bd3e58ac3bd430f701659eac1f0f56b6fb12639619598207/1.json",
+  "decision_path": "revisions/81aa84e636b05663bd3e58ac3bd430f701659eac1f0f56b6fb12639619598207/1.decision"
+}

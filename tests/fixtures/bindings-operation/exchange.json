@@ -1,0 +1,200 @@
+{
+  "cases": [
+    {
+      "name": "subpackage-called",
+      "request": {
+        "protocol_version": "1.0.0",
+        "request_id": "subpackage-called",
+        "project_ref": {
+          "directory": "tests/fixtures/bindings-operation",
+          "package": ".",
+          "tags": []
+        },
+        "condition": {
+          "id": "called",
+          "kind": "operation",
+          "state": "present",
+          "binding": {
+            "id": "target",
+            "component_id": "control",
+            "module": "example.org/bindings-control",
+            "package": "example.org/bindings-control/lib",
+            "symbol": "Called"
+          }
+        }
+      },
+      "expected": {
+        "status": "TRUE",
+        "code": "typed_call_present"
+      }
+    },
+    {
+      "name": "subpackage-notcalled",
+      "request": {
+        "protocol_version": "1.0.0",
+        "request_id": "subpackage-notcalled",
+        "project_ref": {
+          "directory": "tests/fixtures/bindings-operation",
+          "package": ".",
+          "tags": []
+        },
+        "condition": {
+          "id": "called",
+          "kind": "operation",
+          "state": "present",
+          "binding": {
+            "id": "target",
+            "component_id": "control",
+            "module": "example.org/bindings-control",
+            "package": "example.org/bindings-control/lib",
+            "symbol": "NotCalled"
+          }
+        }
+      },
+      "expected": {
+        "status": "FALSE",
+        "code": "typed_call_absent"
+      }
+    },
+    {
+      "name": "root-same-name",
+      "request": {
+        "protocol_version": "1.0.0",
+        "request_id": "root-same-name",
+        "project_ref": {
+          "directory": "tests/fixtures/bindings-operation",
+          "package": ".",
+          "tags": []
+        },
+        "condition": {
+          "id": "called",
+          "kind": "operation",
+          "state": "present",
+          "binding": {
+            "id": "target",
+            "component_id": "control",
+            "module": "example.org/bindings-control",
+            "package": "example.org/bindings-control",
+            "symbol": "Called"
+          }
+        }
+      },
+      "expected": {
+        "status": "FALSE",
+        "code": "typed_call_absent"
+      }
+    },
+    {
+      "name": "wrong-module",
+      "request": {
+        "protocol_version": "1.0.0",
+        "request_id": "wrong-module",
+        "project_ref": {
+          "directory": "tests/fixtures/bindings-operation",
+          "package": ".",
+          "tags": []
+        },
+        "condition": {
+          "id": "called",
+          "kind": "operation",
+          "state": "present",
+          "binding": {
+            "id": "target",
+            "component_id": "control",
+            "module": "example.org/another-module",
+            "package": "example.org/bindings-control/lib",
+            "symbol": "Called"
+          }
+        }
+      },
+      "expected": {
+        "status": "FALSE",
+        "code": "typed_call_absent"
+      }
+    },
+    {
+      "name": "reader-value-method",
+      "request": {
+        "protocol_version": "1.0.0",
+        "request_id": "reader-value-method",
+        "project_ref": {
+          "directory": "tests/fixtures/bindings-operation",
+          "package": ".",
+          "tags": []
+        },
+        "condition": {
+          "id": "called",
+          "kind": "operation",
+          "state": "present",
+          "binding": {
+            "id": "target",
+            "component_id": "control",
+            "module": "example.org/bindings-control",
+            "package": "example.org/bindings-control/lib",
+            "symbol": "(Reader).Read"
+          }
+        }
+      },
+      "expected": {
+        "status": "UNKNOWN",
+        "code": "unsupported"
+      }
+    },
+    {
+      "name": "reader-pointer-method",
+      "request": {
+        "protocol_version": "1.0.0",
+        "request_id": "reader-pointer-method",
+        "project_ref": {
+          "directory": "tests/fixtures/bindings-operation",
+          "package": ".",
+          "tags": []
+        },
+        "condition": {
+          "id": "called",
+          "kind": "operation",
+          "state": "present",
+          "binding": {
+            "id": "target",
+            "component_id": "control",
+            "module": "example.org/bindings-control",
+            "package": "example.org/bindings-control/lib",
+            "symbol": "(*Reader).Read"
+          }
+        }
+      },
+      "expected": {
+        "status": "UNKNOWN",
+        "code": "unsupported"
+      }
+    },
+    {
+      "name": "writer-value-method",
+      "request": {
+        "protocol_version": "1.0.0",
+        "request_id": "writer-value-method",
+        "project_ref": {
+          "directory": "tests/fixtures/bindings-operation",
+          "package": ".",
+          "tags": []
+        },
+        "condition": {
+          "id": "called",
+          "kind": "operation",
+          "state": "present",
+          "binding": {
+            "id": "target",
+            "component_id": "control",
+            "module": "example.org/bindings-control",
+            "package": "example.org/bindings-control/lib",
+            "symbol": "(Writer).Read"
+          }
+        }
+      },
+      "expected": {
+        "status": "UNKNOWN",
+        "code": "unsupported"
+      }
+    }
+  ]
+}

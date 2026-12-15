@@ -1,0 +1,6 @@
+mode: set
+example.org/joint-control/branches.go:7.13,9.15 2 1
+example.org/joint-control/branches.go:9.15,11.3 1 0
+example.org/joint-control/branches.go:11.8,13.3 1 1
+example.org/joint-device/device.go:8.26,8.27 0 0
+example.org/joint-device/device.go:9.26,9.27 0 1

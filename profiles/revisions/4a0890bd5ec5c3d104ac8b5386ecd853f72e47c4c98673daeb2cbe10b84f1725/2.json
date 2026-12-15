@@ -1,0 +1,423 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.7",
+  "schema_version": "0.4.7",
+  "catalog_version": "0.3.6",
+  "profile_id": "cve-2026-26958:go:filippo.io/edwards25519",
+  "revision": 2,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "CVE-2026-26958",
+    "aliases": [
+      "GHSA-fw7p-63qq-7hpr",
+      "GO-2026-4503"
+    ]
+  },
+  "components": [
+    {
+      "id": "edwards25519",
+      "ecosystem": "Go",
+      "name": "filippo.io/edwards25519",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v1.1.1",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v1.1.1"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go database identifies this module and records introduced:0 with fixed:1.1.1, establishing no lower bound and an exclusive upper bound of v1.1.1. GitHub independently records the same affected range and fixed release.",
+          "evidence": [
+            {
+              "source": "go_2026_4503",
+              "locator": "fragment:go_2026_4503.5"
+            },
+            {
+              "source": "go_2026_4503",
+              "locator": "fragment:go_2026_4503.6"
+            },
+            {
+              "source": "ghsa_fw7p_63qq_7hpr",
+              "locator": "fragment:ghsa_fw7p_63qq_7hpr.6"
+            },
+            {
+              "source": "ghsa_fw7p_63qq_7hpr",
+              "locator": "fragment:ghsa_fw7p_63qq_7hpr.7"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "cve_2026_26958",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-26958",
+      "title": "CVE-2026-26958",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_2026_4503",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-4503.json",
+      "title": "GO-2026-4503",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "ghsa_fw7p_63qq_7hpr",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-fw7p-63qq-7hpr",
+      "title": "GHSA-fw7p-63qq-7hpr",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/FiloSottile/edwards25519/commit/d1c650afb95fad0742b98d95f2eb2cf031393abb",
+      "title": "extra: initialize receiver in MultiScalarMult",
+      "retrieved_on": "2026-11-23",
+      "revision": "d1c650afb95fad0742b98d95f2eb2cf031393abb"
+    },
+    {
+      "id": "upstream_2",
+      "kind": "documentation",
+      "url": "https://github.com/FiloSottile/edwards25519/releases/tag/v1.1.1",
+      "title": "v1.1.1 tag",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_3",
+      "kind": "advisory",
+      "url": "https://github.com/FiloSottile/edwards25519/security/advisories/GHSA-fw7p-63qq-7hpr",
+      "title": "MultiScalarMult produces invalid results or undefined behavior if receiver is not the identity",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/FiloSottile/edwards25519/commit/d1c650afb95fad0742b98d95f2eb2cf031393abb",
+      "title": "MultiScalarMult fix observations",
+      "retrieved_on": "2026-11-23",
+      "revision": "d1c650afb95fad0742b98d95f2eb2cf031393abb"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "Covers the documented MultiScalarMult behavior for initialized non-identity receivers and uninitialized receivers, including the specified zero-value consequence. Both scenarios inherit the complete affected module range. The upstream advisory explicitly excludes applications whose only dependency on this module is through github.com/go-sql-driver/mysql.",
+    "component_refs": [
+      "edwards25519"
+    ],
+    "support": {
+      "basis": "stated",
+      "rationale": "The upstream advisory and fix message define the defect at the MultiScalarMult call and distinguish the receiver states. The advisory also states the mysql-only exclusion.",
+      "evidence": [
+        {
+          "source": "upstream_3",
+          "locator": "fragment:upstream_3.2"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.2"
+        },
+        {
+          "source": "go_2026_4503",
+          "locator": "fragment:go_2026_4503.6"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The documented component-boundary consequences do not establish signature-verification bypass, authorization bypass, panic, process termination or service unavailability.",
+      "The supplied fix observations identify a v.Set call inside MultiScalarMult, but include neither its arguments nor regression assertions; no more detailed repair contract is inferred from that observation.",
+      "For source_described effects, the automated positive verdict remains UNKNOWN. Application consequences require review of the actual call and use of its result."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "initialized_nonidentity_receiver",
+      "title": "Incorrect MultiScalarMult result for an initialized non-identity receiver",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "When (*Point).MultiScalarMult is called on an initialized point that is not the identity point, it produces an incorrect result observable by its caller. The published defect is failure to initialize the receiver.",
+        "support": {
+          "basis": "stated",
+          "rationale": "The upstream advisory and fix message explicitly describe this receiver state and the incorrect result at the API boundary.",
+          "evidence": [
+            {
+              "source": "upstream_3",
+              "locator": "fragment:upstream_3.2"
+            },
+            {
+              "source": "upstream_1",
+              "locator": "fragment:upstream_1.2"
+            }
+          ]
+        }
+      },
+      "component_refs": [
+        "edwards25519"
+      ],
+      "bindings": [
+        {
+          "id": "multiscalar",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "edwards25519",
+            "package": "filippo.io/edwards25519",
+            "names": [
+              "(*Point).MultiScalarMult"
+            ]
+          },
+          "description": "The MultiScalarMult operation whose result is under review, including invocation through application wrappers."
+        },
+        {
+          "id": "receiver",
+          "kind": "object",
+          "selector": {
+            "kind": "receiver",
+            "of": "multiscalar"
+          },
+          "description": "The receiver of this MultiScalarMult operation."
+        },
+        {
+          "id": "point_at_call",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "edwards.point_receiver",
+            "context": "multiscalar"
+          },
+          "description": "The receiver on entry to the selected Edwards25519 point method call."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "multiscalar_executed",
+          "kind": "operation",
+          "parameters": {
+            "subject": "multiscalar",
+            "state": "executed"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The advisory defines this branch as an incorrect result when this particular API method is called; the operation is necessary independently of how a caller reaches it.",
+            "evidence": [
+              {
+                "source": "upstream_3",
+                "locator": "fragment:upstream_3.2"
+              },
+              {
+                "source": "go_2026_4503",
+                "locator": "fragment:go_2026_4503.7"
+              }
+            ]
+          },
+          "manual_question": "Does the selected application's execution invoke filippo.io/edwards25519.(*Point).MultiScalarMult, directly or through a wrapper?"
+        },
+        {
+          "id": "receiver_initialized_nonidentity",
+          "support": {
+            "basis": "stated",
+            "rationale": "At entry to the selected MultiScalarMult call, its receiver is initialized and is not the identity point. ",
+            "evidence": [
+              {
+                "source": "upstream_3",
+                "locator": "fragment:upstream_3.2"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "point_at_call",
+            "property": "edwards.point.state",
+            "operator": "eq",
+            "expected": {
+              "literal": "nonidentity"
+            }
+          },
+          "manual_question": "For this exact point_at_call observation, is edwards.point.state eq \"nonidentity\"? Check the same object's state. On entry: uninitialized, initialized at the group identity, or initialized at a nonidentity group element."
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "multiscalar_executed"
+          },
+          {
+            "condition": "receiver_initialized_nonidentity"
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The primary sources jointly require a MultiScalarMult call and an initialized non-identity receiver for this documented branch. No particular scalar arguments or downstream cryptographic use are specified as prerequisites.",
+        "evidence": [
+          {
+            "source": "upstream_3",
+            "locator": "fragment:upstream_3.2"
+          },
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.2"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The sources describe an incorrect result without specifying its value or a downstream security decision. These prerequisites do not establish a particular application's security impact."
+      ]
+    },
+    {
+      "id": "uninitialized_receiver",
+      "title": "Undefined MultiScalarMult behavior for an uninitialized receiver",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "Calling (*Point).MultiScalarMult on an uninitialized receiver has undefined behavior. In the explicitly documented zero-value case, it returns an invalid point that compares Equal to every point. The invalid returned point is the specified component-boundary consequence; an actual subsequent Equal call is not required for its return.",
+        "support": {
+          "basis": "stated",
+          "rationale": "The advisory and fix message state the general uninitialized-receiver behavior and the more precise zero-value return behavior.",
+          "evidence": [
+            {
+              "source": "upstream_3",
+              "locator": "fragment:upstream_3.2"
+            },
+            {
+              "source": "upstream_1",
+              "locator": "fragment:upstream_1.2"
+            }
+          ]
+        }
+      },
+      "component_refs": [
+        "edwards25519"
+      ],
+      "bindings": [
+        {
+          "id": "multiscalar",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "edwards25519",
+            "package": "filippo.io/edwards25519",
+            "names": [
+              "(*Point).MultiScalarMult"
+            ]
+          },
+          "description": "The MultiScalarMult operation whose uninitialized receiver is under review."
+        },
+        {
+          "id": "receiver",
+          "kind": "object",
+          "selector": {
+            "kind": "receiver",
+            "of": "multiscalar"
+          },
+          "description": "The receiver of this MultiScalarMult operation."
+        },
+        {
+          "id": "point_at_call",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "edwards.point_receiver",
+            "context": "multiscalar"
+          },
+          "description": "The receiver on entry to the selected Edwards25519 point method call."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "multiscalar_executed",
+          "kind": "operation",
+          "parameters": {
+            "subject": "multiscalar",
+            "state": "executed"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The primary advisory defines the defect at invocation of this method, rather than merely listing an affected symbol.",
+            "evidence": [
+              {
+                "source": "upstream_3",
+                "locator": "fragment:upstream_3.2"
+              },
+              {
+                "source": "go_2026_4503",
+                "locator": "fragment:go_2026_4503.7"
+              }
+            ]
+          },
+          "manual_question": "Does the selected application's execution invoke filippo.io/edwards25519.(*Point).MultiScalarMult, directly or through a wrapper?"
+        },
+        {
+          "id": "receiver_uninitialized",
+          "support": {
+            "basis": "stated",
+            "rationale": "At entry to the selected MultiScalarMult call, its receiver is uninitialized. ",
+            "evidence": [
+              {
+                "source": "upstream_3",
+                "locator": "fragment:upstream_3.2"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "point_at_call",
+            "property": "edwards.point.state",
+            "operator": "eq",
+            "expected": {
+              "literal": "uninitialized"
+            }
+          },
+          "manual_question": "For this exact point_at_call observation, is edwards.point.state eq \"uninitialized\"? Check the same object's state. On entry: uninitialized, initialized at the group identity, or initialized at a nonidentity group element."
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "multiscalar_executed"
+          },
+          {
+            "condition": "receiver_uninitialized"
+          }
+        ]
+      },
+      "manual_question": "Is the uninitialized receiver of this MultiScalarMult call specifically the zero value, for which the advisory documents an invalid returned point comparing Equal to every point, and where does the application consume that result?",
+      "support": {
+        "basis": "stated",
+        "rationale": "The source documents uninitialized receivers as a branch in their own right. Zero value is a specified subcase with a more precise result, not a necessary restriction on the entire branch.",
+        "evidence": [
+          {
+            "source": "upstream_3",
+            "locator": "fragment:upstream_3.2"
+          },
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.2"
+          }
+        ]
+      },
+      "known_gaps": [
+        "For uninitialized receivers generally, the sources specify undefined behavior without establishing a concrete outcome beyond the zero-value subcase. The conditions are not sufficient to predict a particular return value or failure for every uninitialized state.",
+        "The invalid-point consequence is documented specifically for a zero-value receiver and must not be generalized to all uninitialized receivers.",
+        "The sources do not establish that an application uses the returned point in authentication, authorization or signature verification. The automated positive verdict remains UNKNOWN."
+      ]
+    }
+  ]
+}

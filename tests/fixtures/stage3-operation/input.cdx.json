@@ -1,0 +1,48 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "properties": [
+      {
+        "name": "postsca:fixture:kind",
+        "value": "synthetic"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "application",
+      "bom-ref": "component:app",
+      "name": "example.org/stage3-operation",
+      "purl": "pkg:golang/example.org/stage3-operation"
+    },
+    {
+      "type": "library",
+      "bom-ref": "component:device",
+      "name": "example.org/joint-device",
+      "version": "v1.0.0",
+      "purl": "pkg:golang/example.org/joint-device@v1.0.0"
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "id": "CVE-2099-0101",
+      "description": "Synthetic control finding for Record.",
+      "affects": [
+        {
+          "ref": "component:app"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2099-0102",
+      "description": "Synthetic control finding for (*Device).Begin.",
+      "affects": [
+        {
+          "ref": "component:device"
+        }
+      ]
+    }
+  ]
+}

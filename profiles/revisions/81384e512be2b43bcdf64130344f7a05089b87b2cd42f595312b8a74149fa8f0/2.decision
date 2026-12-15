@@ -1,0 +1,51 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "local_idx_memory_exhaustion": {
+      "status": "passed",
+      "reason": "Assuming an affected version and joint truth for one repository and processing path, idx_processing_reachable supplies access to the affected processing, local_git_write_access supplies the published access prerequisite, and crafted_idx_admissible preserves the qualifying input domain at that same operation. The CNA explicitly states that this usage can exhaust memory. processing_package adds build membership, not execution evidence. Reachability supports possible invocation; the advisory supplies the possible runtime consequence. Neither a guaranteed outcome nor downstream service failure is required.",
+      "evidence": [
+        {
+          "source": "go_2026_4910",
+          "locator": "fragment:go_2026_4910.4"
+        },
+        {
+          "source": "go_2026_4910",
+          "locator": "fragment:go_2026_4910.5"
+        },
+        {
+          "source": "cve_2026_34165",
+          "locator": "fragment:cve_2026_34165.4"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "bebe9ff8761cf8f308a9c4ae38f7fbdbedde5a776322bf727995f3304d8f6b96",
+  "report_sha256": "389126e2a23f95bc429468af48d6a1b4311de81dd3a1aba87ba1bd6cee3b4ba1",
+  "manifest_sha256": "6f4d8966c44fc1c571a32d3d1079d94487259df1b32858b70261f07b5cab17a0",
+  "recommendation": "eligible_complete",
+  "scenarios": [
+    {
+      "scenario_id": "local_idx_memory_exhaustion",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "passed",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 26
+  },
+  "profile_id": "cve-2026-34165:go:github.com/go-git/go-git/v5",
+  "revision": 2,
+  "profile_path": "revisions/81384e512be2b43bcdf64130344f7a05089b87b2cd42f595312b8a74149fa8f0/2.json",
+  "decision_path": "revisions/81384e512be2b43bcdf64130344f7a05089b87b2cd42f595312b8a74149fa8f0/2.decision"
+}

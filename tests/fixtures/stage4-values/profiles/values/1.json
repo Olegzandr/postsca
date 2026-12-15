@@ -1,0 +1,2227 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.0",
+  "schema_version": "0.4.0",
+  "catalog_version": "0.3.0",
+  "profile_id": "synthetic:stage4-properties",
+  "revision": 1,
+  "updated_on": "2026-11-19",
+  "vulnerability": {
+    "id": "CVE-2099-0401",
+    "aliases": []
+  },
+  "components": [
+    {
+      "id": "mod",
+      "ecosystem": "Go",
+      "name": "example.org/stage4-values",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "lower": {
+              "value": "v1.0.0",
+              "inclusive": true
+            },
+            "upper": {
+              "value": "v1.0.0",
+              "inclusive": true
+            }
+          }
+        ],
+        "fixed_releases": [],
+        "support": {
+          "basis": "hypothesis",
+          "rationale": "The local main module has no selected release version.",
+          "evidence": [
+            {
+              "source": "fixture",
+              "locator": "tests/fixtures/stage4-values/app/main.go"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "fixture",
+      "kind": "test",
+      "url": "urn:postsca:fixture:stage4-values",
+      "title": "Two local packet consumers",
+      "retrieved_on": "2026-11-19"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "component_refs": [
+      "mod"
+    ],
+    "description": "Actual values of fields and entries in two specific calls.",
+    "support": {
+      "basis": "stated",
+      "rationale": "The synthetic control observes a selected value at one typed call.",
+      "evidence": [
+        {
+          "source": "fixture",
+          "locator": "tests/fixtures/stage4-values/app/main.go"
+        }
+      ]
+    },
+    "known_gaps": [
+      "Only the selected build and call arguments are observed."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "alpha",
+      "title": "Properties at alpha.Accept",
+      "effect": "excessive_cpu_consumption",
+      "component_refs": [
+        "mod"
+      ],
+      "bindings": [
+        {
+          "id": "target",
+          "kind": "operation",
+          "description": "target",
+          "selector": {
+            "kind": "symbol",
+            "names": [
+              "Accept"
+            ],
+            "package": "example.org/stage4-values/alpha",
+            "component": "mod"
+          }
+        },
+        {
+          "id": "packet",
+          "kind": "value",
+          "description": "packet",
+          "selector": {
+            "of": "target",
+            "index": 0,
+            "kind": "argument"
+          }
+        },
+        {
+          "id": "key",
+          "kind": "value",
+          "description": "key",
+          "selector": {
+            "of": "target",
+            "index": 1,
+            "kind": "argument"
+          }
+        },
+        {
+          "id": "flag",
+          "kind": "value",
+          "description": "Flag field",
+          "selector": {
+            "kind": "member",
+            "of": "packet",
+            "path": [
+              "Flag"
+            ]
+          }
+        },
+        {
+          "id": "limit",
+          "kind": "value",
+          "description": "Limit field",
+          "selector": {
+            "kind": "member",
+            "of": "packet",
+            "path": [
+              "Limit"
+            ]
+          }
+        },
+        {
+          "id": "alternate",
+          "kind": "value",
+          "description": "Alternate field",
+          "selector": {
+            "kind": "member",
+            "of": "packet",
+            "path": [
+              "Alternate"
+            ]
+          }
+        },
+        {
+          "id": "text",
+          "kind": "value",
+          "description": "Text field",
+          "selector": {
+            "kind": "member",
+            "of": "packet",
+            "path": [
+              "Text"
+            ]
+          }
+        },
+        {
+          "id": "json_text",
+          "kind": "value",
+          "description": "JSON field",
+          "selector": {
+            "kind": "member",
+            "of": "packet",
+            "path": [
+              "JSON"
+            ]
+          }
+        },
+        {
+          "id": "labels",
+          "kind": "value",
+          "description": "Labels field",
+          "selector": {
+            "kind": "member",
+            "of": "packet",
+            "path": [
+              "Labels"
+            ]
+          }
+        },
+        {
+          "id": "by_key",
+          "kind": "value",
+          "description": "ByKey field",
+          "selector": {
+            "kind": "member",
+            "of": "packet",
+            "path": [
+              "ByKey"
+            ]
+          }
+        },
+        {
+          "id": "opaque",
+          "kind": "value",
+          "description": "Unknown field",
+          "selector": {
+            "kind": "member",
+            "of": "packet",
+            "path": [
+              "Unknown"
+            ]
+          }
+        },
+        {
+          "id": "entry_literal",
+          "kind": "value",
+          "description": "Selected element",
+          "selector": {
+            "kind": "element",
+            "of": "by_key",
+            "key": {
+              "literal": "key"
+            }
+          }
+        },
+        {
+          "id": "entry_binding",
+          "kind": "value",
+          "description": "Selected element",
+          "selector": {
+            "kind": "element",
+            "of": "by_key",
+            "key": {
+              "binding": "key"
+            }
+          }
+        },
+        {
+          "id": "at_one",
+          "kind": "value",
+          "description": "Selected element",
+          "selector": {
+            "kind": "element",
+            "of": "labels",
+            "key": {
+              "literal": 1
+            }
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "id": "present",
+          "kind": "operation",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "state": "present",
+            "subject": "target"
+          }
+        },
+        {
+          "id": "flag_eq",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "flag",
+            "feature": "value.boolean",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "flag_ne",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "flag",
+            "feature": "value.boolean",
+            "operator": "ne",
+            "expected": {
+              "literal": true
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "flag_in",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "flag",
+            "feature": "value.boolean",
+            "operator": "in",
+            "expected": {
+              "literal": [
+                false,
+                true
+              ]
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "limit_eq",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "limit",
+            "feature": "value.integer",
+            "operator": "eq",
+            "expected": {
+              "literal": 5
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "limit_ne",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "limit",
+            "feature": "value.integer",
+            "operator": "ne",
+            "expected": {
+              "literal": 6
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "limit_in",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "limit",
+            "feature": "value.integer",
+            "operator": "in",
+            "expected": {
+              "literal": [
+                1,
+                4
+              ]
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "limit_lt",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "limit",
+            "feature": "value.integer",
+            "operator": "lt",
+            "expected": {
+              "literal": 4
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "limit_le",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "limit",
+            "feature": "value.integer",
+            "operator": "le",
+            "expected": {
+              "literal": 5
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "limit_gt_operand",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "limit",
+            "feature": "value.integer",
+            "operator": "gt",
+            "expected": {
+              "binding": "alternate",
+              "feature": "value.integer"
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "limit_ge",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "limit",
+            "feature": "value.integer",
+            "operator": "ge",
+            "expected": {
+              "literal": 5
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "text_eq",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "text",
+            "feature": "value.string",
+            "operator": "eq",
+            "expected": {
+              "literal": "ёл"
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "text_ne",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "text",
+            "feature": "value.string",
+            "operator": "ne",
+            "expected": {
+              "literal": "ёл"
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "text_in",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "text",
+            "feature": "value.string",
+            "operator": "in",
+            "expected": {
+              "literal": [
+                "ёл",
+                "day"
+              ]
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "is_array",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "json_text",
+            "feature": "value.string",
+            "operator": "matches_class",
+            "expected": {
+              "literal": "json.array_of_strings"
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "invalid_json",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "text",
+            "feature": "value.string",
+            "operator": "matches_class",
+            "expected": {
+              "literal": "json.array_of_strings"
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "string_bytes",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "text",
+            "feature": "value.length",
+            "operator": "eq",
+            "expected": {
+              "literal": 4
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "slice_count",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "labels",
+            "feature": "value.length",
+            "operator": "ne",
+            "expected": {
+              "literal": 2
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "map_count",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "by_key",
+            "feature": "value.length",
+            "operator": "in",
+            "expected": {
+              "literal": [
+                2
+              ]
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "count_lt",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "labels",
+            "feature": "value.length",
+            "operator": "lt",
+            "expected": {
+              "literal": 4
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "count_le",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "by_key",
+            "feature": "value.length",
+            "operator": "le",
+            "expected": {
+              "literal": 2
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "count_gt",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "text",
+            "feature": "value.length",
+            "operator": "gt",
+            "expected": {
+              "literal": 5
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "count_ge",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "labels",
+            "feature": "value.length",
+            "operator": "ge",
+            "expected": {
+              "literal": 3
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "set_eq",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "labels",
+            "feature": "value.string_set",
+            "operator": "eq",
+            "expected": {
+              "literal": [
+                "red",
+                "blue"
+              ]
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "set_ne",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "labels",
+            "feature": "value.string_set",
+            "operator": "ne",
+            "expected": {
+              "literal": [
+                "blue",
+                "red"
+              ]
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "set_all",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "labels",
+            "feature": "value.string_set",
+            "operator": "contains_all",
+            "expected": {
+              "literal": [
+                "blue",
+                "red"
+              ]
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "set_any",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "labels",
+            "feature": "value.string_set",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "green"
+              ]
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "literal_key",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "entry_literal",
+            "feature": "value.string",
+            "operator": "eq",
+            "expected": {
+              "literal": "literal"
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "bound_key",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "entry_binding",
+            "feature": "value.string",
+            "operator": "eq",
+            "expected": {
+              "literal": "chosen"
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "by_index",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "at_one",
+            "feature": "value.string",
+            "operator": "eq",
+            "expected": {
+              "literal": "red"
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "runtime_value",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "opaque",
+            "feature": "value.string",
+            "operator": "ne",
+            "expected": {
+              "literal": "unavailable"
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "runtime_class",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "opaque",
+            "feature": "value.string",
+            "operator": "matches_class",
+            "expected": {
+              "literal": "json.array_of_strings"
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "present"
+          },
+          {
+            "condition": "flag_eq"
+          },
+          {
+            "condition": "flag_ne"
+          },
+          {
+            "condition": "flag_in"
+          },
+          {
+            "condition": "limit_eq"
+          },
+          {
+            "condition": "limit_ne"
+          },
+          {
+            "condition": "limit_in"
+          },
+          {
+            "condition": "limit_lt"
+          },
+          {
+            "condition": "limit_le"
+          },
+          {
+            "condition": "limit_gt_operand"
+          },
+          {
+            "condition": "limit_ge"
+          },
+          {
+            "condition": "text_eq"
+          },
+          {
+            "condition": "text_ne"
+          },
+          {
+            "condition": "text_in"
+          },
+          {
+            "condition": "is_array"
+          },
+          {
+            "condition": "invalid_json"
+          },
+          {
+            "condition": "string_bytes"
+          },
+          {
+            "condition": "slice_count"
+          },
+          {
+            "condition": "map_count"
+          },
+          {
+            "condition": "count_lt"
+          },
+          {
+            "condition": "count_le"
+          },
+          {
+            "condition": "count_gt"
+          },
+          {
+            "condition": "count_ge"
+          },
+          {
+            "condition": "set_eq"
+          },
+          {
+            "condition": "set_ne"
+          },
+          {
+            "condition": "set_all"
+          },
+          {
+            "condition": "set_any"
+          },
+          {
+            "condition": "literal_key"
+          },
+          {
+            "condition": "bound_key"
+          },
+          {
+            "condition": "by_index"
+          },
+          {
+            "condition": "runtime_value"
+          },
+          {
+            "condition": "runtime_class"
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The synthetic control observes a selected value at one typed call.",
+        "evidence": [
+          {
+            "source": "fixture",
+            "locator": "tests/fixtures/stage4-values/app/main.go"
+          }
+        ]
+      },
+      "known_gaps": [
+        "Only the named API call in this selected build was inspected."
+      ]
+    },
+    {
+      "id": "beta",
+      "title": "Properties at beta.Store",
+      "effect": "excessive_cpu_consumption",
+      "component_refs": [
+        "mod"
+      ],
+      "bindings": [
+        {
+          "id": "target",
+          "kind": "operation",
+          "description": "target",
+          "selector": {
+            "kind": "symbol",
+            "names": [
+              "Store"
+            ],
+            "package": "example.org/stage4-values/beta",
+            "component": "mod"
+          }
+        },
+        {
+          "id": "packet",
+          "kind": "value",
+          "description": "packet",
+          "selector": {
+            "of": "target",
+            "index": 0,
+            "kind": "argument"
+          }
+        },
+        {
+          "id": "key",
+          "kind": "value",
+          "description": "key",
+          "selector": {
+            "of": "target",
+            "index": 1,
+            "kind": "argument"
+          }
+        },
+        {
+          "id": "flag",
+          "kind": "value",
+          "description": "Flag field",
+          "selector": {
+            "kind": "member",
+            "of": "packet",
+            "path": [
+              "Flag"
+            ]
+          }
+        },
+        {
+          "id": "limit",
+          "kind": "value",
+          "description": "Limit field",
+          "selector": {
+            "kind": "member",
+            "of": "packet",
+            "path": [
+              "Limit"
+            ]
+          }
+        },
+        {
+          "id": "alternate",
+          "kind": "value",
+          "description": "Alternate field",
+          "selector": {
+            "kind": "member",
+            "of": "packet",
+            "path": [
+              "Alternate"
+            ]
+          }
+        },
+        {
+          "id": "text",
+          "kind": "value",
+          "description": "Text field",
+          "selector": {
+            "kind": "member",
+            "of": "packet",
+            "path": [
+              "Text"
+            ]
+          }
+        },
+        {
+          "id": "json_text",
+          "kind": "value",
+          "description": "JSON field",
+          "selector": {
+            "kind": "member",
+            "of": "packet",
+            "path": [
+              "JSON"
+            ]
+          }
+        },
+        {
+          "id": "labels",
+          "kind": "value",
+          "description": "Labels field",
+          "selector": {
+            "kind": "member",
+            "of": "packet",
+            "path": [
+              "Labels"
+            ]
+          }
+        },
+        {
+          "id": "by_key",
+          "kind": "value",
+          "description": "ByKey field",
+          "selector": {
+            "kind": "member",
+            "of": "packet",
+            "path": [
+              "ByKey"
+            ]
+          }
+        },
+        {
+          "id": "opaque",
+          "kind": "value",
+          "description": "Unknown field",
+          "selector": {
+            "kind": "member",
+            "of": "packet",
+            "path": [
+              "Unknown"
+            ]
+          }
+        },
+        {
+          "id": "entry_literal",
+          "kind": "value",
+          "description": "Selected element",
+          "selector": {
+            "kind": "element",
+            "of": "by_key",
+            "key": {
+              "literal": "key"
+            }
+          }
+        },
+        {
+          "id": "entry_binding",
+          "kind": "value",
+          "description": "Selected element",
+          "selector": {
+            "kind": "element",
+            "of": "by_key",
+            "key": {
+              "binding": "key"
+            }
+          }
+        },
+        {
+          "id": "at_one",
+          "kind": "value",
+          "description": "Selected element",
+          "selector": {
+            "kind": "element",
+            "of": "labels",
+            "key": {
+              "literal": 1
+            }
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "id": "present",
+          "kind": "operation",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "state": "present",
+            "subject": "target"
+          }
+        },
+        {
+          "id": "flag_eq",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "flag",
+            "feature": "value.boolean",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "flag_ne",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "flag",
+            "feature": "value.boolean",
+            "operator": "ne",
+            "expected": {
+              "literal": true
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "flag_in",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "flag",
+            "feature": "value.boolean",
+            "operator": "in",
+            "expected": {
+              "literal": [
+                false,
+                true
+              ]
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "limit_eq",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "limit",
+            "feature": "value.integer",
+            "operator": "eq",
+            "expected": {
+              "literal": 5
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "limit_ne",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "limit",
+            "feature": "value.integer",
+            "operator": "ne",
+            "expected": {
+              "literal": 6
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "limit_in",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "limit",
+            "feature": "value.integer",
+            "operator": "in",
+            "expected": {
+              "literal": [
+                1,
+                4
+              ]
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "limit_lt",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "limit",
+            "feature": "value.integer",
+            "operator": "lt",
+            "expected": {
+              "literal": 4
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "limit_le",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "limit",
+            "feature": "value.integer",
+            "operator": "le",
+            "expected": {
+              "literal": 5
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "limit_gt_operand",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "limit",
+            "feature": "value.integer",
+            "operator": "gt",
+            "expected": {
+              "binding": "alternate",
+              "feature": "value.integer"
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "limit_ge",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "limit",
+            "feature": "value.integer",
+            "operator": "ge",
+            "expected": {
+              "literal": 5
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "text_eq",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "text",
+            "feature": "value.string",
+            "operator": "eq",
+            "expected": {
+              "literal": "ёл"
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "text_ne",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "text",
+            "feature": "value.string",
+            "operator": "ne",
+            "expected": {
+              "literal": "ёл"
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "text_in",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "text",
+            "feature": "value.string",
+            "operator": "in",
+            "expected": {
+              "literal": [
+                "ёл",
+                "day"
+              ]
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "is_array",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "json_text",
+            "feature": "value.string",
+            "operator": "matches_class",
+            "expected": {
+              "literal": "json.array_of_strings"
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "invalid_json",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "text",
+            "feature": "value.string",
+            "operator": "matches_class",
+            "expected": {
+              "literal": "json.array_of_strings"
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "string_bytes",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "text",
+            "feature": "value.length",
+            "operator": "eq",
+            "expected": {
+              "literal": 4
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "slice_count",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "labels",
+            "feature": "value.length",
+            "operator": "ne",
+            "expected": {
+              "literal": 2
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "map_count",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "by_key",
+            "feature": "value.length",
+            "operator": "in",
+            "expected": {
+              "literal": [
+                2
+              ]
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "count_lt",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "labels",
+            "feature": "value.length",
+            "operator": "lt",
+            "expected": {
+              "literal": 4
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "count_le",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "by_key",
+            "feature": "value.length",
+            "operator": "le",
+            "expected": {
+              "literal": 2
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "count_gt",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "text",
+            "feature": "value.length",
+            "operator": "gt",
+            "expected": {
+              "literal": 5
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "count_ge",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "labels",
+            "feature": "value.length",
+            "operator": "ge",
+            "expected": {
+              "literal": 3
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "set_eq",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "labels",
+            "feature": "value.string_set",
+            "operator": "eq",
+            "expected": {
+              "literal": [
+                "red",
+                "blue"
+              ]
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "set_ne",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "labels",
+            "feature": "value.string_set",
+            "operator": "ne",
+            "expected": {
+              "literal": [
+                "blue",
+                "red"
+              ]
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "set_all",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "labels",
+            "feature": "value.string_set",
+            "operator": "contains_all",
+            "expected": {
+              "literal": [
+                "blue",
+                "red"
+              ]
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "set_any",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "labels",
+            "feature": "value.string_set",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "green"
+              ]
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "literal_key",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "entry_literal",
+            "feature": "value.string",
+            "operator": "eq",
+            "expected": {
+              "literal": "literal"
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "bound_key",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "entry_binding",
+            "feature": "value.string",
+            "operator": "eq",
+            "expected": {
+              "literal": "chosen"
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "by_index",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "at_one",
+            "feature": "value.string",
+            "operator": "eq",
+            "expected": {
+              "literal": "red"
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "runtime_value",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "opaque",
+            "feature": "value.string",
+            "operator": "ne",
+            "expected": {
+              "literal": "unavailable"
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "runtime_class",
+          "kind": "data_property",
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes a selected value at one typed call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-values/app/main.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "opaque",
+            "feature": "value.string",
+            "operator": "matches_class",
+            "expected": {
+              "literal": "json.array_of_strings"
+            },
+            "at": "target",
+            "interpretation": "actual"
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "present"
+          },
+          {
+            "condition": "flag_eq"
+          },
+          {
+            "condition": "flag_ne"
+          },
+          {
+            "condition": "flag_in"
+          },
+          {
+            "condition": "limit_eq"
+          },
+          {
+            "condition": "limit_ne"
+          },
+          {
+            "condition": "limit_in"
+          },
+          {
+            "condition": "limit_lt"
+          },
+          {
+            "condition": "limit_le"
+          },
+          {
+            "condition": "limit_gt_operand"
+          },
+          {
+            "condition": "limit_ge"
+          },
+          {
+            "condition": "text_eq"
+          },
+          {
+            "condition": "text_ne"
+          },
+          {
+            "condition": "text_in"
+          },
+          {
+            "condition": "is_array"
+          },
+          {
+            "condition": "invalid_json"
+          },
+          {
+            "condition": "string_bytes"
+          },
+          {
+            "condition": "slice_count"
+          },
+          {
+            "condition": "map_count"
+          },
+          {
+            "condition": "count_lt"
+          },
+          {
+            "condition": "count_le"
+          },
+          {
+            "condition": "count_gt"
+          },
+          {
+            "condition": "count_ge"
+          },
+          {
+            "condition": "set_eq"
+          },
+          {
+            "condition": "set_ne"
+          },
+          {
+            "condition": "set_all"
+          },
+          {
+            "condition": "set_any"
+          },
+          {
+            "condition": "literal_key"
+          },
+          {
+            "condition": "bound_key"
+          },
+          {
+            "condition": "by_index"
+          },
+          {
+            "condition": "runtime_value"
+          },
+          {
+            "condition": "runtime_class"
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The synthetic control observes a selected value at one typed call.",
+        "evidence": [
+          {
+            "source": "fixture",
+            "locator": "tests/fixtures/stage4-values/app/main.go"
+          }
+        ]
+      },
+      "known_gaps": [
+        "Only the named API call in this selected build was inspected."
+      ]
+    }
+  ]
+}

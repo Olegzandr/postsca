@@ -1,0 +1,272 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:5a64d239-e1b2-4884-bf9c-a1b3fcc6b611",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-04T17:31:43+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "manufacturer": {
+            "name": "Aqua Security Software Ltd."
+          },
+          "group": "aquasecurity",
+          "name": "trivy",
+          "version": "0.70.0"
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "43d47d53-9cbc-46a6-b1a5-6a9514404a7c",
+      "type": "application",
+      "name": ".",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:SchemaVersion",
+          "value": "2"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "3991deca-ee93-4485-b24b-af396f4d1417",
+      "type": "application",
+      "name": "go.mod",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:Class",
+          "value": "lang-pkgs"
+        },
+        {
+          "name": "aquasecurity:trivy:Type",
+          "value": "gomod"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/example.org/yaml-control",
+      "type": "library",
+      "name": "example.org/yaml-control",
+      "purl": "pkg:golang/example.org/yaml-control",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "example.org/yaml-control"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/gopkg.in/yaml.v2@v2.2.7",
+      "type": "library",
+      "name": "gopkg.in/yaml.v2",
+      "version": "v2.2.7",
+      "purl": "pkg:golang/gopkg.in/yaml.v2@v2.2.7",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "gopkg.in/yaml.v2@v2.2.7"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/sigs.k8s.io/yaml@v1.1.0",
+      "type": "library",
+      "name": "sigs.k8s.io/yaml",
+      "version": "v1.1.0",
+      "purl": "pkg:golang/sigs.k8s.io/yaml@v1.1.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "sigs.k8s.io/yaml@v1.1.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "3991deca-ee93-4485-b24b-af396f4d1417",
+      "dependsOn": [
+        "pkg:golang/example.org/yaml-control"
+      ]
+    },
+    {
+      "ref": "43d47d53-9cbc-46a6-b1a5-6a9514404a7c",
+      "dependsOn": [
+        "3991deca-ee93-4485-b24b-af396f4d1417"
+      ]
+    },
+    {
+      "ref": "pkg:golang/example.org/yaml-control",
+      "dependsOn": [
+        "pkg:golang/gopkg.in/yaml.v2@v2.2.7",
+        "pkg:golang/sigs.k8s.io/yaml@v1.1.0"
+      ]
+    },
+    {
+      "ref": "pkg:golang/gopkg.in/yaml.v2@v2.2.7",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/sigs.k8s.io/yaml@v1.1.0",
+      "dependsOn": []
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "id": "CVE-2019-11254",
+      "source": {
+        "name": "ghsa",
+        "url": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Ago"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "azure"
+          },
+          "severity": "medium"
+        },
+        {
+          "source": {
+            "name": "ghsa"
+          },
+          "score": 6.5,
+          "severity": "medium",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "source": {
+            "name": "k8s"
+          },
+          "score": 6.5,
+          "severity": "medium",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "source": {
+            "name": "nvd"
+          },
+          "score": 4,
+          "severity": "medium",
+          "method": "CVSSv2",
+          "vector": "AV:N/AC:L/Au:S/C:N/I:N/A:P"
+        },
+        {
+          "source": {
+            "name": "nvd"
+          },
+          "score": 6.5,
+          "severity": "medium",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "source": {
+            "name": "oracle-oval"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "redhat"
+          },
+          "score": 6.5,
+          "severity": "medium",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "cwes": [
+        1050
+      ],
+      "description": "The Kubernetes API Server component in versions 1.1-1.14, and versions prior to 1.15.10, 1.16.7 and 1.17.3 allows an authorized user who sends malicious YAML payloads to cause the kube-apiserver to consume excessive CPU cycles while parsing YAML.",
+      "recommendation": "Upgrade gopkg.in/yaml.v2 to version 2.2.8",
+      "advisories": [
+        {
+          "url": "https://avd.aquasec.com/nvd/cve-2019-11254"
+        },
+        {
+          "url": "https://access.redhat.com/security/cve/CVE-2019-11254"
+        },
+        {
+          "url": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=18496"
+        },
+        {
+          "url": "https://github.com/aquasecurity/vuln-list-k8s/pull/74"
+        },
+        {
+          "url": "https://github.com/go-yaml/yaml/commit/53403b58ad1b561927d19068c655246f2db79d48"
+        },
+        {
+          "url": "https://github.com/go-yaml/yaml/pull/555"
+        },
+        {
+          "url": "https://github.com/kubernetes/kubernetes/issues/89535"
+        },
+        {
+          "url": "https://github.com/kubernetes/kubernetes/pull/87467/commits/b86df2bec4f377afc0ca03482ffad2f0a49a83b8"
+        },
+        {
+          "url": "https://groups.google.com/d/msg/kubernetes-announce/ALL9s73E5ck/4yHe8J-PBAAJ"
+        },
+        {
+          "url": "https://groups.google.com/forum/#!topic/kubernetes-security-announce/wuwEwZigXBc"
+        },
+        {
+          "url": "https://linux.oracle.com/cve/CVE-2019-11254.html"
+        },
+        {
+          "url": "https://linux.oracle.com/errata/ELSA-2020-5653.html"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-11254"
+        },
+        {
+          "url": "https://pkg.go.dev/vuln/GO-2020-0036"
+        },
+        {
+          "url": "https://security.netapp.com/advisory/ntap-20200413-0003"
+        },
+        {
+          "url": "https://security.netapp.com/advisory/ntap-20200413-0003/"
+        },
+        {
+          "url": "https://www.cve.org/CVERecord?id=CVE-2019-11254"
+        },
+        {
+          "url": "https://www.cve.org/cverecord?id=CVE-2019-11254"
+        }
+      ],
+      "published": "2020-04-01T21:15:13+00:00",
+      "updated": "2026-06-17T02:12:37+00:00",
+      "affects": [
+        {
+          "ref": "pkg:golang/gopkg.in/yaml.v2@v2.2.7",
+          "versions": [
+            {
+              "version": "v2.2.7",
+              "status": "affected"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

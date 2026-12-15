@@ -1,0 +1,55 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "accept_language_parsing": {
+      "status": "unverified",
+      "reason": "Both alternatives can hold when only restricted, inexpensive attacker-controlled headers reach parsing. Neither establishes that the accepted input space includes content causing significant parsing time. The advisory establishes that such content exists, and the fix title identifies excessively large strings, but the supplied fragments do not connect either branch's unrestricted qualitative observations to acceptance of that content. The error comparisons provide neither that link nor a timing assertion. This gap concerns the component effect itself, not proof of whole-service denial of service.",
+      "evidence": [
+        {
+          "source": "go_2022_1059",
+          "locator": "fragment:go_2022_1059.4"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.3"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.7"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.8"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "be22cb9c8701169066c6fe3a9f85fd987445f955776052d98899b0d74a244ff2",
+  "report_sha256": "3bd4b9a49b8220dd695a996b4e6545b66dfcaa9c877fc6b0e12a77f731d78544",
+  "manifest_sha256": "3ce52d3d1e8114de1198f9c5e20ecdb0fdfdfde0d790a81138063b815e40477a",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "accept_language_parsing",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 33
+  },
+  "profile_id": "cve-2022-32149:go:golang.org/x/text",
+  "revision": 3,
+  "profile_path": "revisions/d3ecc36ebec73e455264077d88d5b0ac3faa067d4124a752a2e275f5d874a344/3.json",
+  "decision_path": "revisions/d3ecc36ebec73e455264077d88d5b0ac3faa067d4124a752a2e275f5d874a344/3.decision"
+}

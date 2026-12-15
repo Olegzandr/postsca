@@ -1,0 +1,47 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "http1_body_limit_header_race": {
+      "status": "passed",
+      "reason": "Assuming an affected version, the advisory directly establishes possible runtime-panic server failure when the same HTTP/1 handler uses either named limiter, crosses its limit and reads the body concurrently with explicit response-header writing. The shared exchange supplies the relevant runtime relationship; isolated call presence is not used as proof of execution. Scheduling need not guarantee a crash, and whole-process termination is not claimed.",
+      "evidence": [
+        {
+          "source": "cve_2026_97054",
+          "locator": "fragment:cve_2026_97054.4"
+        },
+        {
+          "source": "go_2026_6859",
+          "locator": "fragment:go_2026_6859.4"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "a9c76aeb1ba6aeecaed04d301cf4ebef9a77e80cfd93f47d7332d4c131dddc73",
+  "report_sha256": "34b6ac3089631597f28794d31dab58d9e0a4a3586c4674a1bfb3514b95a03134",
+  "manifest_sha256": "0fe16c8e5425bdaa3c806af88cb55c9f0e01c2a8a94f1f3ee7011fc809019d35",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "http1_body_limit_header_race",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 42
+  },
+  "profile_id": "cve-2026-97054:go:stdlib",
+  "revision": 2,
+  "profile_path": "revisions/8549499e931a1b701763de30ede0657cf18a5c4f153205144e22c870a0e43472/2.json",
+  "decision_path": "revisions/8549499e931a1b701763de30ede0657cf18a5c4f153205144e22c870a0e43472/2.decision"
+}

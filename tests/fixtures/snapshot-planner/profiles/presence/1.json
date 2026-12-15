@@ -1,0 +1,170 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.3.0",
+  "schema_version": "0.3.0",
+  "catalog_version": "0.3.0",
+  "profile_id": "synthetic:two-operation-presence",
+  "revision": 1,
+  "updated_on": "2026-11-18",
+  "vulnerability": {
+    "id": "CVE-2099-0001",
+    "aliases": []
+  },
+  "components": [
+    {
+      "id": "app",
+      "ecosystem": "Go",
+      "name": "example.org/postsca-operation-control",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v1.0.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [],
+        "support": {
+          "basis": "hypothesis",
+          "rationale": "Test metadata only. The main module has no selected release.",
+          "evidence": [
+            {
+              "source": "fixture",
+              "locator": "tests/fixtures/operation/go.mod"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "fixture",
+      "kind": "test",
+      "url": "urn:postsca:fixture:operation",
+      "title": "Local synthetic Go build",
+      "retrieved_on": "2026-11-18"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "component_refs": [
+      "app"
+    ],
+    "description": "One synthetic scenario for testing the condition planner.",
+    "support": {
+      "basis": "stated",
+      "rationale": "The synthetic scenario requests both independent typed call observations.",
+      "evidence": [
+        {
+          "source": "fixture",
+          "locator": "tests/fixtures/operation/main.go"
+        }
+      ]
+    },
+    "known_gaps": [
+      "No real CVE or claim of completeness."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "two_calls",
+      "title": "Presence of two named calls in the control build",
+      "effect": "excessive_cpu_consumption",
+      "component_refs": [
+        "app"
+      ],
+      "bindings": [
+        {
+          "id": "first",
+          "kind": "operation",
+          "description": "Top-level First function in the control module.",
+          "selector": {
+            "kind": "symbol",
+            "component": "app",
+            "package": "example.org/postsca-operation-control",
+            "names": [
+              "First"
+            ]
+          }
+        },
+        {
+          "id": "second",
+          "kind": "operation",
+          "description": "Top-level Second function in the control module.",
+          "selector": {
+            "kind": "symbol",
+            "component": "app",
+            "package": "example.org/postsca-operation-control",
+            "names": [
+              "Second"
+            ]
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "id": "first_present",
+          "kind": "operation",
+          "parameters": {
+            "subject": "first",
+            "state": "present"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic scenario requests both independent typed call observations.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/operation/main.go"
+              }
+            ]
+          }
+        },
+        {
+          "id": "second_present",
+          "kind": "operation",
+          "parameters": {
+            "subject": "second",
+            "state": "present"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic scenario requests both independent typed call observations.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/operation/main.go"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "first_present"
+          },
+          {
+            "condition": "second_present"
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The synthetic scenario requests both independent typed call observations.",
+        "evidence": [
+          {
+            "source": "fixture",
+            "locator": "tests/fixtures/operation/main.go"
+          }
+        ]
+      },
+      "known_gaps": [
+        "Call presence alone does not establish an execution path or effect."
+      ]
+    }
+  ]
+}

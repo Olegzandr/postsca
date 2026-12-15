@@ -1,0 +1,441 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.17",
+  "schema_version": "0.4.17",
+  "catalog_version": "0.3.16",
+  "profile_id": "cve-2026-41568:go:github.com/docker/docker",
+  "revision": 1,
+  "updated_on": "2026-11-28",
+  "vulnerability": {
+    "id": "CVE-2026-41568",
+    "aliases": [
+      "GHSA-vp62-88p7-qqf5",
+      "GO-2026-5668"
+    ]
+  },
+  "components": [
+    {
+      "id": "docker",
+      "ecosystem": "Go",
+      "name": "github.com/docker/docker",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v28.5.2",
+              "inclusive": true
+            }
+          }
+        ],
+        "fixed_releases": [],
+        "support": {
+          "basis": "derived",
+          "rationale": "The Moby repository advisory, published by vvoland, explicitly scopes the legacy daemon package to versions <= v28.5.2 and records no patched release. The Go database identifies that package as belonging to github.com/docker/docker; the exact-module GHSA independently gives the same inclusive endpoint. Select the maintainer's explicit endpoint over the Go database's unbounded introduced:0 range. No lower bound is documented. Docker Engine 29.5.1 and github.com/moby/moby/v2/daemon v2.0.0-beta.14 are separately named product/module scopes and are not fixed releases of this target module.",
+          "evidence": [
+            {
+              "source": "upstream_1",
+              "locator": "fragment:upstream_1.5"
+            },
+            {
+              "source": "upstream_1",
+              "locator": "fragment:upstream_1.9"
+            },
+            {
+              "source": "upstream_1",
+              "locator": "fragment:upstream_1.10"
+            },
+            {
+              "source": "upstream_1",
+              "locator": "fragment:upstream_1.11"
+            },
+            {
+              "source": "go_2026_5668",
+              "locator": "fragment:go_2026_5668.5"
+            },
+            {
+              "source": "go_2026_5668",
+              "locator": "fragment:go_2026_5668.6"
+            },
+            {
+              "source": "go_2026_5668",
+              "locator": "fragment:go_2026_5668.7"
+            },
+            {
+              "source": "ghsa_vp62_88p7_qqf5",
+              "locator": "fragment:ghsa_vp62_88p7_qqf5.5"
+            },
+            {
+              "source": "ghsa_vp62_88p7_qqf5",
+              "locator": "fragment:ghsa_vp62_88p7_qqf5.6"
+            },
+            {
+              "source": "upstream_1",
+              "locator": "fragment:upstream_1.6"
+            },
+            {
+              "source": "upstream_1",
+              "locator": "fragment:upstream_1.8"
+            },
+            {
+              "source": "upstream_1",
+              "locator": "fragment:upstream_1.12"
+            },
+            {
+              "source": "upstream_1",
+              "locator": "fragment:upstream_1.14"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghsa_vp62_88p7_qqf5",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-vp62-88p7-qqf5",
+      "title": "GHSA-vp62-88p7-qqf5",
+      "retrieved_on": "2026-11-28"
+    },
+    {
+      "id": "go_2026_5668",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-5668.json",
+      "title": "GO-2026-5668",
+      "retrieved_on": "2026-11-28"
+    },
+    {
+      "id": "cve_2026_41568",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-41568",
+      "title": "CVE-2026-41568",
+      "retrieved_on": "2026-11-28"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "advisory",
+      "url": "https://github.com/moby/moby/security/advisories/GHSA-vp62-88p7-qqf5",
+      "title": "Race condition in docker cp allows creation of arbitrary empty files on the host via symlink swap",
+      "retrieved_on": "2026-11-28"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "Passive package-level triage of the mountpoint-creation defect in the legacy Docker daemon, preserving the docker cp, archive PUT and archive HEAD usage paths. All scenarios inherit the component range. The subsequent mount-syscall race belongs to a separate advisory.",
+    "support": {
+      "basis": "derived",
+      "rationale": "The maintainer identifies three alternative initiating operations for the same mountpoint-creation defect. The Go record locates the affected Linux-specific implementation in the daemon package. Consequently each documented path requires that exact package in the selected build. A complete build graph can establish its absence without enumerating public entry points. Alias identity is confirmed by the Go record and repository advisory.",
+      "evidence": [
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.2"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.3"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.4"
+        },
+        {
+          "source": "go_2026_5668",
+          "locator": "fragment:go_2026_5668.1"
+        },
+        {
+          "source": "go_2026_5668",
+          "locator": "fragment:go_2026_5668.2"
+        },
+        {
+          "source": "go_2026_5668",
+          "locator": "fragment:go_2026_5668.4"
+        },
+        {
+          "source": "go_2026_5668",
+          "locator": "fragment:go_2026_5668.7"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The formulas intentionally encode only necessary package applicability within the component version range. They do not establish invocation, runtime configuration or the documented effect.",
+      "Package absence supports exclusion only with a complete selected build graph, including dependencies. Missing graph evidence remains UNKNOWN.",
+      "The catalog has no named effect for persistent denial of service through creation of new empty filesystem objects. source_described preserves that consequence and its restricted filesystem capability; automated positive verdicts remain UNKNOWN."
+    ],
+    "component_refs": [
+      "docker"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "copy_into_container",
+      "title": "Persistent host disruption through docker cp mountpoint creation",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "During docker cp into a container, the daemon can create new empty files or directories outside the container root at arbitrary host paths with root privileges. The advisory states this can cause persistent denial of service, including preventing daemon restart, user logins or host-service operation. It explicitly limits the capability to creation of new empty objects, without read or write access to existing host files.",
+        "support": {
+          "basis": "stated",
+          "rationale": "The maintainer's summary, impact and conditions describe this consequence at the daemon-to-host-filesystem boundary. This does not assert arbitrary file contents, resource exhaustion or a process crash.",
+          "evidence": [
+            {
+              "source": "upstream_1",
+              "locator": "fragment:upstream_1.2"
+            }
+          ]
+        }
+      },
+      "component_refs": [
+        "docker"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build, including its complete dependency package graph."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "daemon_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "github.com/docker/docker/daemon"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The copy path uses daemon mountpoint setup; the Go record explicitly locates the affected code in this exact package. Its presence is necessary for this component's documented path, including use through dependencies, but proves no call.",
+            "evidence": [
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              },
+              {
+                "source": "go_2026_5668",
+                "locator": "fragment:go_2026_5668.4"
+              },
+              {
+                "source": "go_2026_5668",
+                "locator": "fragment:go_2026_5668.7"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "condition": "daemon_in_build"
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "The documented copy-into-container branch necessarily uses the affected daemon package. The source additionally requires a running container with volume mounts and a container process capable of concurrent changes to the mount destination; the implementation is Linux-specific. These facts concern the same container and mount setup. They are retained as unencoded prerequisites under the requested package-only triage scope. Positive sufficiency is not established by the formula: the advisory supports possibility under its full conditions, not from package inclusion alone.",
+        "evidence": [
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.2"
+          },
+          {
+            "source": "go_2026_5668",
+            "locator": "fragment:go_2026_5668.4"
+          }
+        ]
+      },
+      "manual_question": "Does this deployment use the Linux daemon to copy into running containers with volume mounts and untrusted workloads?",
+      "known_gaps": [
+        "Unencoded prerequisites: Linux daemon execution, copying into the relevant running container, volume mounts, and concurrent container-controlled mount-destination changes during that setup. Package membership does not establish any of these facts.",
+        "Persistent disruption additionally depends on the created host object interfering with host functionality, as described in upstream_1.2. The formula does not establish that deployment-specific consequence.",
+        "The impact text's reference to overwriting conflicts with its explicit restriction to new empty objects. This scenario relies only on the independently stated creation capability and persistent-disruption claim."
+      ]
+    },
+    {
+      "id": "archive_put",
+      "title": "Persistent host disruption through archive PUT mountpoint creation",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "The documented PUT /containers/{id}/archive path can expose the mountpoint-creation defect: new empty files or directories can be created at arbitrary host paths as root, enabling persistent denial of service affecting daemon restart, logins or host services. The supported capability is creation of new empty objects, not access to existing host-file contents.",
+        "support": {
+          "basis": "stated",
+          "rationale": "The maintainer explicitly names archive PUT as an alternative initiating operation for the published filesystem consequence and persistent denial of service.",
+          "evidence": [
+            {
+              "source": "upstream_1",
+              "locator": "fragment:upstream_1.2"
+            }
+          ]
+        }
+      },
+      "component_refs": [
+        "docker"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build and its dependency package graph."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "daemon_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "github.com/docker/docker/daemon"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "Archive PUT is a documented route to the same daemon mountpoint-creation defect, whose exact package is identified by the Go database. Package inclusion is a necessary applicability condition, not evidence that the endpoint is used.",
+            "evidence": [
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              },
+              {
+                "source": "go_2026_5668",
+                "locator": "fragment:go_2026_5668.4"
+              },
+              {
+                "source": "go_2026_5668",
+                "locator": "fragment:go_2026_5668.7"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "condition": "daemon_in_build"
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "This branch preserves archive PUT independently of CLI use. It shares the daemon package prerequisite because the maintainer identifies it as another route to the same mount setup. The published prerequisites also concern Linux daemon execution and one running, volume-mounted container with concurrent container-controlled mount-destination changes. Positive sufficiency remains unknown because the package-only formula does not establish those facts or host disruption.",
+        "evidence": [
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.2"
+          },
+          {
+            "source": "go_2026_5668",
+            "locator": "fragment:go_2026_5668.4"
+          }
+        ]
+      },
+      "manual_question": "Is archive PUT used against running, volume-mounted containers with untrusted workloads in this Linux daemon deployment?",
+      "known_gaps": [
+        "The package-only formula omits endpoint use, Linux execution, the same container's running state and volume mounts, and concurrent container-controlled mount-destination changes. These documented prerequisites limit positive sufficiency, not the soundness of package-absence exclusion.",
+        "The formula does not establish that a resulting new host object disrupts host functionality. The advisory supports that possibility under its described circumstances.",
+        "No claim of overwriting existing files is made because upstream_1.2 also explicitly denies access to existing host files."
+      ]
+    },
+    {
+      "id": "archive_head",
+      "title": "Persistent host disruption through archive HEAD mountpoint creation",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "The documented HEAD /containers/{id}/archive path can expose the mountpoint-creation defect: new empty files or directories can be created at arbitrary host paths as root, enabling persistent denial of service affecting daemon restart, logins or host services. The supported capability is limited to new empty objects.",
+        "support": {
+          "basis": "stated",
+          "rationale": "The maintainer explicitly includes archive HEAD among the alternative initiating operations for this defect and its published impact.",
+          "evidence": [
+            {
+              "source": "upstream_1",
+              "locator": "fragment:upstream_1.2"
+            }
+          ]
+        }
+      },
+      "component_refs": [
+        "docker"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build and its dependency package graph."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "daemon_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "github.com/docker/docker/daemon"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The maintainer identifies archive HEAD as a route to the same mount setup; the Go record places that affected implementation in the exact daemon package. No CLI invocation or PUT request is mandatory on this branch.",
+            "evidence": [
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              },
+              {
+                "source": "go_2026_5668",
+                "locator": "fragment:go_2026_5668.4"
+              },
+              {
+                "source": "go_2026_5668",
+                "locator": "fragment:go_2026_5668.7"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "condition": "daemon_in_build"
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "Archive HEAD is preserved as its own documented usage path. It necessarily uses the affected daemon package, while package presence alone does not establish the request or its configuration. The source's running-container, volume-mount and concurrent mount-destination-change prerequisites concern that same mount setup. Linux specificity comes from the Go record. The formula is necessary-only; the source supports the effect under fuller conditions that are outside this batch's package-only formula.",
+        "evidence": [
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.2"
+          },
+          {
+            "source": "go_2026_5668",
+            "locator": "fragment:go_2026_5668.4"
+          }
+        ]
+      },
+      "manual_question": "Is archive HEAD used against running, volume-mounted containers with untrusted workloads in this Linux daemon deployment?",
+      "known_gaps": [
+        "Linux daemon execution, archive HEAD use, the same container's running state and volume mounts, and concurrent container-controlled mount-destination changes remain outside the package-only formula.",
+        "Positive sufficiency also requires the published link from new host-object creation to disruption of host functionality in the selected deployment. Package presence cannot establish it.",
+        "The scenario preserves new empty-object creation without adopting the contradictory overwriting example in upstream_1.2."
+      ]
+    }
+  ]
+}

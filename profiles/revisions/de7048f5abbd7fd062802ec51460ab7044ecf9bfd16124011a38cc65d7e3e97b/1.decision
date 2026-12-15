@@ -1,0 +1,51 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "proxy_module_cache_integrity": {
+      "status": "passed",
+      "reason": "Assuming an affected version and joint confirmation for one selected build/runtime, tlog_in_build establishes package scope and proxy_input_path establishes the relevant implementation, proxy control of related content and tiles, admission of the published input class, GOSUMDB checking and cache destination in one acquisition. The advisory explicitly states that this usage can bypass verification and persist the controlled content without transparency-log detection. This establishes possibility of the full stated consequence, not merely invocation or success on every execution.",
+      "evidence": [
+        {
+          "source": "go_2026_6179",
+          "locator": "fragment:go_2026_6179.4"
+        },
+        {
+          "source": "go_2026_6179",
+          "locator": "fragment:go_2026_6179.7"
+        },
+        {
+          "source": "cve_2026_56865",
+          "locator": "fragment:cve_2026_56865.4"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "b6e872db19daccbde0d9bc38ad7eac024e4b17873e030727d0282974e704e5d4",
+  "report_sha256": "233aed5e5fb478bfe2b536fed93940c21a079e71a8d432c9a7a6199bd5436a65",
+  "manifest_sha256": "c4cba01fcc15733fbb62c4f03729178547dee51c3612553aebcf1390047eef29",
+  "recommendation": "eligible_complete",
+  "scenarios": [
+    {
+      "scenario_id": "proxy_module_cache_integrity",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "passed",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 20
+  },
+  "profile_id": "cve-2026-56865:go:golang.org/x/mod",
+  "revision": 1,
+  "profile_path": "revisions/de7048f5abbd7fd062802ec51460ab7044ecf9bfd16124011a38cc65d7e3e97b/1.json",
+  "decision_path": "revisions/de7048f5abbd7fd062802ec51460ab7044ecf9bfd16124011a38cc65d7e3e97b/1.decision"
+}

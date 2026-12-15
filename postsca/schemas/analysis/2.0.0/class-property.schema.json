@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:postsca:analysis:class-property:1",
+  "description": "Negotiated shape/1 proof; no joint scenario assertion. Byte bounds constrain the source before appending suffix.",
+  "type": "object", "additionalProperties": false,
+  "required": ["model", "class_id", "interpretation", "argument_index", "path_id", "scope", "domain", "constraints", "target_evidence", "argument_evidence", "chain_evidence", "reason"],
+  "properties": {
+    "model": {"const": "class-domain/1"},
+    "class_id": {"const": "json.array_of_strings"},
+    "interpretation": {"enum": ["actual", "feasible"]},
+    "argument_index": {"type": "integer", "minimum": 0},
+    "path_id": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "scope": {"enum": ["local_main", "admitted_request", "test_request"]},
+    "domain": {"oneOf": [
+      {"type": "object", "additionalProperties": false, "required": ["kind", "complete", "value"],
+        "properties": {"kind": {"const": "singleton"}, "complete": {"const": true}, "value": {"type": "string"}}},
+      {"type": "object", "additionalProperties": false, "required": ["kind", "complete"],
+        "properties": {"kind": {"const": "all_strings"}, "complete": {"const": true}}},
+      {"type": "object", "additionalProperties": false, "required": ["kind", "complete"],
+        "properties": {"kind": {"const": "http_body"}, "complete": {"const": true},
+          "min_bytes": {"type": "integer", "minimum": 0, "maximum": 2147483647},
+          "max_bytes": {"type": "integer", "minimum": 0, "maximum": 2147483647},
+          "suffix": {"type": "string"}}},
+      {"type": "object", "additionalProperties": false, "required": ["kind", "complete"],
+        "properties": {"kind": {"const": "unknown"}, "complete": {"const": false}}}
+    ]},
+    "constraints": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "witness_value": {"type": "string"},
+    "witness_source": {"type": "string"},
+    "target_evidence": {"type": "integer", "minimum": 0},
+    "argument_evidence": {"type": "integer", "minimum": 0},
+    "chain_evidence": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "integer", "minimum": 0}},
+    "reason": {"type": "string", "minLength": 1}
+  }
+}

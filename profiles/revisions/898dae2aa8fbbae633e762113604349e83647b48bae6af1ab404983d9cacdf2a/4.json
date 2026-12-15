@@ -1,0 +1,438 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.12",
+  "schema_version": "0.4.12",
+  "catalog_version": "0.3.11",
+  "profile_id": "cve-2024-45337:go:golang.org/x/crypto",
+  "revision": 4,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "CVE-2024-45337",
+    "aliases": [
+      "GHSA-v778-237x-gjrc",
+      "GO-2024-3321"
+    ]
+  },
+  "components": [
+    {
+      "id": "crypto",
+      "ecosystem": "Go",
+      "name": "golang.org/x/crypto",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.31.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.31.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go database identifies this module and an unbounded introduced sentinel ending exclusively at v0.31.0. This release supplies a partial mitigation, not a remedy for every misuse of authentication callback state.",
+          "evidence": [
+            {
+              "source": "go_2024_3321",
+              "locator": "fragment:go_2024_3321.5"
+            },
+            {
+              "source": "go_2024_3321",
+              "locator": "fragment:go_2024_3321.6"
+            },
+            {
+              "source": "upstream_3",
+              "locator": "fragment:upstream_3.2"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "go_2024_3321",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2024-3321.json",
+      "title": "GO-2024-3321",
+      "retrieved_on": "2026-11-22"
+    },
+    {
+      "id": "upstream_3",
+      "kind": "advisory",
+      "url": "https://go.dev/issue/70779",
+      "title": "x/crypto/ssh: misuse of ServerConfig.PublicKeyCallback may cause authorization bypass",
+      "retrieved_on": "2026-11-22"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/golang/crypto/commit/b4f1988a35dee11ec3e05d6bf3e90b695fbd8909",
+      "title": "ssh: make the public key cache a 1-entry FIFO cache",
+      "retrieved_on": "2026-11-22",
+      "revision": "b4f1988a35dee11ec3e05d6bf3e90b695fbd8909"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/golang/crypto/commit/b4f1988a35dee11ec3e05d6bf3e90b695fbd8909",
+      "title": "Public key cache fix and last-seen-key regression assertions",
+      "retrieved_on": "2026-11-23",
+      "revision": "b4f1988a35dee11ec3e05d6bf3e90b695fbd8909"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "component_refs": [
+      "crypto"
+    ],
+    "description": "Covers authorization decisions based on keys or derived information retained from golang.org/x/crypto/ssh ServerConfig.PublicKeyCallback. The recorded range ends at the release that corrects last-callback-key correspondence for successful public-key authentication.",
+    "support": {
+      "basis": "stated",
+      "rationale": "The advisory identifies callback-state misuse and limits the mitigation to public-key authentication; the database names the ssh package and NewServerConn.",
+      "evidence": [
+        {
+          "source": "upstream_3",
+          "locator": "fragment:upstream_3.2"
+        },
+        {
+          "source": "go_2024_3321",
+          "locator": "fragment:go_2024_3321.7"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The v0.31.0 boundary describes the recorded library mitigation. It does not exclude incorrect application authorization when the connection uses PasswordCallback, KeyboardInteractiveCallback or NoClientAuth, or when Permissions is shared across authentication attempts.",
+      "The supplied sources do not establish exhaustive coverage of every third-party library's handling of callback state or Permissions."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "callback_state_authorization",
+      "title": "Authorization based on an offered key instead of the authenticated connection's state",
+      "effect": "authorization_bypass",
+      "component_refs": [
+        "crypto"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "Selected Go build's package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected application runtime."
+        },
+        {
+          "id": "connection",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "ssh.connection",
+            "context": "runtime"
+          },
+          "description": "One golang.org/x/crypto/ssh connection in the selected process. Nested observations refer to this exact connection."
+        },
+        {
+          "id": "decision",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "ssh.authorization_decision",
+            "context": "connection"
+          },
+          "description": "One application authorization decision for the parent SSH connection."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "ssh_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/crypto/ssh"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The Go advisory identifies golang.org/x/crypto/ssh as the affected import path.",
+            "evidence": [
+              {
+                "source": "go_2024_3321",
+                "locator": "fragment:go_2024_3321.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "callback_key_retained",
+          "support": {
+            "basis": "stated",
+            "rationale": "For the selected server connection, the application stores keys passed to ServerConfig.PublicKeyCallback, or information derived from those keys. ",
+            "evidence": [
+              {
+                "source": "upstream_3",
+                "locator": "fragment:upstream_3.2"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "decision",
+            "property": "ssh.authorization.identity_source",
+            "operator": "eq",
+            "expected": {
+              "literal": "retained_callback_key"
+            }
+          },
+          "manual_question": "For this exact decision observation, is ssh.authorization.identity_source eq \"retained_callback_key\"? Check the same object's state. Origin of the identity material used for this access decision. The retained alternatives refer to the same connection's ServerConfig.PublicKeyCallback argument and an application value saved across that callback return."
+        },
+        {
+          "id": "callback_key_retained_2",
+          "support": {
+            "basis": "stated",
+            "rationale": "For the selected server connection, the application stores keys passed to ServerConfig.PublicKeyCallback, or information derived from those keys. ",
+            "evidence": [
+              {
+                "source": "upstream_3",
+                "locator": "fragment:upstream_3.2"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "decision",
+            "property": "ssh.authorization.identity_source",
+            "operator": "eq",
+            "expected": {
+              "literal": "derived_from_retained_callback_argument"
+            }
+          },
+          "manual_question": "For this exact decision observation, is ssh.authorization.identity_source eq \"derived_from_retained_callback_argument\"? Check the same object's state. Origin of the identity material used for this access decision. The retained alternatives refer to the same connection's ServerConfig.PublicKeyCallback argument and an application value saved across that callback return."
+        },
+        {
+          "id": "connection_established",
+          "support": {
+            "basis": "stated",
+            "rationale": "The same server connection is successfully established after the public-key callback activity; successful authentication need not use the last key offered to that callback. ",
+            "evidence": [
+              {
+                "source": "upstream_3",
+                "locator": "fragment:upstream_3.2"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "connection",
+            "property": "ssh.connection.role",
+            "operator": "eq",
+            "expected": {
+              "literal": "server"
+            }
+          },
+          "manual_question": "For this exact connection observation, is ssh.connection.role eq \"server\"? Check the same object's state. Local SSH endpoint role on this connection."
+        },
+        {
+          "id": "connection_established_2",
+          "support": {
+            "basis": "stated",
+            "rationale": "The same server connection is successfully established after the public-key callback activity; successful authentication need not use the last key offered to that callback. ",
+            "evidence": [
+              {
+                "source": "upstream_3",
+                "locator": "fragment:upstream_3.2"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "decision",
+            "property": "ssh.authorization.connection_phase",
+            "operator": "eq",
+            "expected": {
+              "literal": "established"
+            }
+          },
+          "manual_question": "For this exact decision observation, is ssh.authorization.connection_phase eq \"established\"? Check the same object's state. State of this connection at the instant of the authorization decision."
+        },
+        {
+          "id": "retained_state_used_for_authorization",
+          "support": {
+            "basis": "stated",
+            "rationale": "After that connection is established, the application makes authorization decisions using the retained callback key or derived information under an assumption that the offered key represents the authenticated client. ",
+            "evidence": [
+              {
+                "source": "upstream_3",
+                "locator": "fragment:upstream_3.2"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "decision",
+            "property": "ssh.authorization.credential_treatment",
+            "operator": "eq",
+            "expected": {
+              "literal": "authenticated_identity"
+            }
+          },
+          "manual_question": "For this exact decision observation, is ssh.authorization.credential_treatment eq \"authenticated_identity\"? Check the same object's state. Whether the decision treats its selected identity material as the authenticated client identity or as an unauthenticated offer."
+        },
+        {
+          "id": "audit_retained_state_used_for_authorization_identity_binding_enforced",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "decision",
+            "property": "ssh.authorization.identity_binding_enforced",
+            "operator": "eq",
+            "expected": {
+              "literal": false
+            }
+          },
+          "manual_question": "Is the identity retained by the application independently bound to the principal actually authenticated on this connection?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The advisory concerns applications treating a key observed in the callback as authentication evidence. Independently checking it against the actually authenticated identity removes the substitution on this decision.",
+            "evidence": [
+              {
+                "source": "go_2024_3321",
+                "locator": "fragment:go_2024_3321.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "audit_retained_state_used_for_authorization_callback_entitlements_subset",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "decision",
+            "property": "ssh.authorization.callback_entitlements_subset",
+            "operator": "eq",
+            "expected": {
+              "literal": false
+            }
+          },
+          "manual_question": "Does the access policy admit a grant for a possible callback-derived identity outside the grants of the authenticated principal?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The documented bypass concerns authorization: replacing the authenticated identity can select permissions unavailable to the actual principal. A difference in names with equivalent or lesser grants cannot produce this stated effect.",
+            "evidence": [
+              {
+                "source": "go_2024_3321",
+                "locator": "fragment:go_2024_3321.4"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "ssh_in_build"
+          },
+          {
+            "any": [
+              {
+                "condition": "callback_key_retained"
+              },
+              {
+                "condition": "callback_key_retained_2"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "condition": "connection_established"
+              },
+              {
+                "condition": "connection_established_2"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "all": [
+                  {
+                    "condition": "retained_state_used_for_authorization"
+                  },
+                  {
+                    "condition": "audit_retained_state_used_for_authorization_callback_entitlements_subset"
+                  }
+                ]
+              },
+              {
+                "condition": "audit_retained_state_used_for_authorization_identity_binding_enforced"
+              }
+            ]
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The documented security effect is application authorization bypass caused by treating offered callback keys as authenticated identity. At the library boundary, v0.31.0 guarantees that successful public-key authentication leaves the authenticating key as the last key passed to PublicKeyCallback. The fix sets maxCachedPubKeys to 1. TestPublicKeyCallbackLastSeen expects successful completion and equality between the marshalled last-seen key and expectedPublicKey. These assertions support that specific correspondence contract, not all application authorization decisions. The advisory directs applications to retrieve successful-attempt state through ServerConn.Permissions rather than external callback state.",
+        "evidence": [
+          {
+            "source": "upstream_3",
+            "locator": "fragment:upstream_3.2"
+          },
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.2"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.2"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.4"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.5"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.6"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.7"
+          }
+        ]
+      },
+      "known_gaps": [
+        "These are necessary conditions for the documented misuse, not jointly sufficient proof of authorization bypass. A positive outcome depends on the actual callback state, authentication outcome and application's authorization policy.",
+        "Package inclusion establishes scope only, and a reachable NewServerConn call does not establish callback execution or a successful connection.",
+        "The regression assertions test last-seen-key correspondence for public-key authentication. They do not establish that the client controls the last callback key when another authentication method establishes the connection.",
+        "The source warns about sharing Permissions across attempts but supplies no specific third-party implementation or separate defect contract for that misuse."
+      ]
+    }
+  ]
+}

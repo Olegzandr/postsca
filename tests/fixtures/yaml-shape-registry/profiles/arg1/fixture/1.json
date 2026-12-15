@@ -1,0 +1,250 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.1.2",
+  "schema_version": "0.1.2",
+  "catalog_version": "0.1.1",
+  "profile_id": "test:yaml-parser-shape:arg1",
+  "revision": 1,
+  "updated_on": "2026-11-07",
+  "vulnerability": {
+    "id": "CVE-2019-11254",
+    "aliases": [
+      "GO-2020-0036",
+      "GHSA-wxc4-f4m6-wwqv"
+    ]
+  },
+  "components": [
+    {
+      "id": "yaml",
+      "ecosystem": "Go",
+      "name": "gopkg.in/yaml.v2",
+      "purl": "pkg:golang/gopkg.in/yaml.v2",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v2.2.8",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v2.2.8"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "Диапазон задан для точного пути gopkg.in/yaml.v2; одноименные модули и обертки не подменяют этот компонент.",
+          "evidence": [
+            {
+              "source": "go_db",
+              "locator": "Affected Packages: gopkg.in/yaml.v2, before v2.2.8"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "go_db",
+      "kind": "database",
+      "url": "https://pkg.go.dev/vuln/GO-2020-0036",
+      "title": "Go Vulnerability Database GO-2020-0036",
+      "retrieved_on": "2026-11-01"
+    },
+    {
+      "id": "fix",
+      "kind": "fix",
+      "url": "https://github.com/go-yaml/yaml/commit/53403b58ad1b561927d19068c655246f2db79d48",
+      "title": "Fix excessive resource use in scanner",
+      "retrieved_on": "2026-11-01",
+      "revision": "53403b58ad1b561927d19068c655246f2db79d48"
+    },
+    {
+      "id": "discussion",
+      "kind": "advisory",
+      "url": "https://github.com/go-yaml/yaml/pull/555",
+      "title": "Upstream discussion and fix of scanner resource use",
+      "retrieved_on": "2026-11-01"
+    },
+    {
+      "id": "advisory",
+      "kind": "advisory",
+      "url": "https://github.com/kubernetes/kubernetes/issues/89535",
+      "title": "CVE-2019-11254: kube-apiserver Denial of Service vulnerability from malicious YAML payloads",
+      "retrieved_on": "2026-11-01"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "component_refs": [
+      "yaml"
+    ],
+    "description": "Частичный профиль: сценарий чрезмерных затрат CPU в сканере при разборе через Unmarshal. Применимость относится к точному компоненту yaml и его affected-диапазону.",
+    "support": {
+      "basis": "derived",
+      "rationale": "Источник описывает конкретный механизм исправления. Профиль охватывает вход через Unmarshal, а не все затронутые API и способы использования компонента.",
+      "evidence": [
+        {
+          "source": "fix",
+          "locator": "scannerc.go changes"
+        },
+        {
+          "source": "go_db",
+          "locator": "Affected symbols"
+        }
+      ]
+    },
+    "known_gaps": [
+      "Decoder.Decode и UnmarshalStrict не представлены отдельными сценариями.",
+      "Краткое описание Go DB упоминает unbounded aliasing; рассматриваемый сценарий связан с механизмом сканера в исправлении. Эти формулировки не считаются доказательством единого исчерпывающего класса входов.",
+      "Не заявляется, что чрезмерные затраты одного разбора всегда приводят к отказу всей службы."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "scanner_cpu",
+      "title": "Чрезмерные затраты CPU при разборе контролируемого YAML через Unmarshal",
+      "effect": "excessive_cpu_consumption",
+      "component_refs": [
+        "yaml"
+      ],
+      "bindings": [
+        {
+          "id": "unmarshal",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "yaml",
+            "names": [
+              "Unmarshal"
+            ]
+          },
+          "description": "Конкретный вызов gopkg.in/yaml.v2.Unmarshal, включая вызов из транзитивно подключенной обертки."
+        },
+        {
+          "id": "input",
+          "kind": "value",
+          "selector": {
+            "kind": "argument",
+            "of": "unmarshal",
+            "index": 1
+          },
+          "description": "Байты первого аргумента именно выбранного вызова Unmarshal."
+        },
+        {
+          "id": "actor",
+          "kind": "principal",
+          "selector": {
+            "kind": "role",
+            "role": "actor.untrusted"
+          },
+          "description": "Субъект вне границы доверия приложения, рассматриваемый для выбранного значения input."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "called",
+          "kind": "operation",
+          "parameters": {
+            "subject": "unmarshal",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "Механизм может проявиться при достижении затронутого разбора, а не от одного присутствия модуля в зависимостях.",
+            "evidence": [
+              {
+                "source": "go_db",
+                "locator": "Affected symbols: Unmarshal"
+              }
+            ]
+          }
+        },
+        {
+          "id": "controlled",
+          "kind": "data_control",
+          "parameters": {
+            "subject": "input",
+            "actor": "actor",
+            "extent": "choose",
+            "at": "unmarshal"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "Для рассматриваемого сценария нарушитель должен выбирать входные байты, поступающие в разбор. HTTP является только одним способом доставки; чтение из файла не опровергает более ранний внешний контроль.",
+            "evidence": [
+              {
+                "source": "go_db",
+                "locator": "Description: parsing user supplied input"
+              }
+            ]
+          }
+        },
+        {
+          "id": "shape",
+          "kind": "data_property",
+          "parameters": {
+            "subject": "input",
+            "feature": "yaml.input",
+            "operator": "matches_class",
+            "expected": {
+              "literal": "yaml.scanner_pathological_nesting"
+            },
+            "at": "unmarshal",
+            "interpretation": "feasible"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "Существенно, допускает ли входной путь структуру с патологической вложенностью потоковых коллекций для этого сканера. Из наличия внешнего входа это не следует автоматически; обычный короткий YAML является только функциональным контролем.",
+            "evidence": [
+              {
+                "source": "fix",
+                "locator": "scannerc.go: simple-key maintenance and flow nesting changes"
+              },
+              {
+                "source": "discussion",
+                "locator": "discussion of nested flow collections and scanner resource consumption"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "called"
+          },
+          {
+            "condition": "controlled"
+          },
+          {
+            "condition": "shape"
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "Сценарий соединяет затронутую операцию, контроль именно ее аргумента и допустимость структуры, активирующей описанный механизм затрат CPU. Авторизация пользователя в Kubernetes относится к конкретному приложению и не переносится как обязательное условие библиотеки.",
+        "evidence": [
+          {
+            "source": "go_db",
+            "locator": "Affected symbol and user-supplied input"
+          },
+          {
+            "source": "fix",
+            "locator": "scanner correction"
+          },
+          {
+            "source": "advisory",
+            "locator": "Description / opening paragraph: excessive CPU cycles while parsing YAML"
+          }
+        ]
+      },
+      "known_gaps": [
+        "Сценарий ограничен Unmarshal и механизмом сканера; это не утверждение полноты CVE."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+[
+  {
+    "id": "theme",
+    "root": "deployment",
+    "path": [
+      "ui",
+      "theme"
+    ],
+    "value": "day",
+    "provenance": {
+      "origin": "target",
+      "source": "fixture-theme",
+      "locator": "tests/fixtures/stage5-environment/reader/observations.json#/0"
+    }
+  },
+  {
+    "id": "threshold",
+    "root": "deployment",
+    "path": [
+      "ui",
+      "threshold"
+    ],
+    "value": 9007199254740993,
+    "provenance": {
+      "origin": "target",
+      "source": "fixture-threshold",
+      "locator": "tests/fixtures/stage5-environment/reader/observations.json#/1"
+    }
+  },
+  {
+    "id": "peer",
+    "root": "deployment",
+    "path": [
+      "ui",
+      "peer"
+    ],
+    "value": 9007199254740992,
+    "provenance": {
+      "origin": "target",
+      "source": "fixture-peer",
+      "locator": "tests/fixtures/stage5-environment/reader/observations.json#/2"
+    }
+  },
+  {
+    "id": "settings-a",
+    "root": "deployment",
+    "path": [
+      "ui",
+      "duplicate"
+    ],
+    "value": true,
+    "provenance": {
+      "origin": "target",
+      "source": "fixture-settings-a",
+      "locator": "tests/fixtures/stage5-environment/reader/observations.json#/3"
+    }
+  },
+  {
+    "id": "settings-b",
+    "root": "deployment",
+    "path": [
+      "ui",
+      "duplicate"
+    ],
+    "value": true,
+    "provenance": {
+      "origin": "target",
+      "source": "fixture-settings-b",
+      "locator": "tests/fixtures/stage5-environment/reader/observations.json#/4"
+    }
+  },
+  {
+    "id": "sensor-a",
+    "root": "deployment",
+    "path": [
+      "ui",
+      "clashing"
+    ],
+    "value": 2,
+    "provenance": {
+      "origin": "target",
+      "source": "fixture-sensor-a",
+      "locator": "tests/fixtures/stage5-environment/reader/observations.json#/5"
+    }
+  },
+  {
+    "id": "sensor-b",
+    "root": "deployment",
+    "path": [
+      "ui",
+      "clashing"
+    ],
+    "value": 3,
+    "provenance": {
+      "origin": "target",
+      "source": "fixture-sensor-b",
+      "locator": "tests/fixtures/stage5-environment/reader/observations.json#/6"
+    }
+  },
+  {
+    "id": "workstation",
+    "root": "runtime",
+    "path": [
+      "unlinked"
+    ],
+    "value": true,
+    "provenance": {
+      "origin": "analyzer_host",
+      "source": "fixture-workstation",
+      "locator": "tests/fixtures/stage5-environment/reader/observations.json#/7"
+    }
+  },
+  {
+    "id": "verified-host",
+    "root": "runtime",
+    "path": [
+      "linked"
+    ],
+    "value": true,
+    "provenance": {
+      "origin": "analyzer_host",
+      "source": "fixture-verified-host",
+      "locator": "tests/fixtures/stage5-environment/reader/observations.json#/8"
+    }
+  },
+  {
+    "id": "os-claim",
+    "root": "build",
+    "path": [
+      "GOOS"
+    ],
+    "value": "example-non-goos",
+    "provenance": {
+      "origin": "target",
+      "source": "fixture-os-claim",
+      "locator": "tests/fixtures/stage5-environment/reader/observations.json#/9"
+    }
+  }
+]

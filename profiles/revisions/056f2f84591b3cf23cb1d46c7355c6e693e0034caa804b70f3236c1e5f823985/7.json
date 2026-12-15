@@ -1,0 +1,1519 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.24",
+  "schema_version": "0.4.24",
+  "catalog_version": "0.3.21",
+  "profile_id": "cve-2025-22872:go:golang.org/x/net",
+  "revision": 7,
+  "updated_on": "2026-12-08",
+  "vulnerability": {
+    "id": "CVE-2025-22872",
+    "aliases": [
+      "GHSA-vvgc-356p-c3xw",
+      "GO-2025-3595"
+    ]
+  },
+  "components": [
+    {
+      "id": "x_net",
+      "ecosystem": "Go",
+      "name": "golang.org/x/net",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.38.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.38.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go record identifies this module and an interval from the introduced sentinel 0 to fixed 0.38.0. The sentinel supplies no lower bound. GitHub independently records the same exclusive upper bound and first patched release; versions are normalized to Go tags.",
+          "evidence": [
+            {
+              "source": "go_2025_3595",
+              "locator": "fragment:go_2025_3595.5"
+            },
+            {
+              "source": "go_2025_3595",
+              "locator": "fragment:go_2025_3595.6"
+            },
+            {
+              "source": "ghsa_vvgc_356p_c3xw",
+              "locator": "fragment:ghsa_vvgc_356p_c3xw.6"
+            },
+            {
+              "source": "ghsa_vvgc_356p_c3xw",
+              "locator": "fragment:ghsa_vvgc_356p_c3xw.7"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "cve_2025_22872",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2025-22872",
+      "title": "CVE-2025-22872",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_2025_3595",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2025-3595.json",
+      "title": "GO-2025-3595",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "ghsa_vvgc_356p_c3xw",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-vvgc-356p-c3xw",
+      "title": "GHSA-vvgc-356p-c3xw",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_release",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/golang.org/x/net/@v/v0.0.0-20210726213435-c6fcb2dbf985.zip",
+      "retrieved_on": "2026-11-24",
+      "revision": "v0.0.0-20210726213435-c6fcb2dbf985",
+      "title": "Pinned golang.org/x/net/html Go release with declarations and production identifier inventory"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "Covers incorrect self-closing classification during direct Tokenizer use and incorrect DOM scope through the documented Parse family in golang.org/x/net/html. Both scenarios inherit the full component range.",
+    "support": {
+      "basis": "stated",
+      "rationale": "The advisory distinguishes direct tokenization from DOM construction, and the Go record identifies the affected package and Parse family members.",
+      "evidence": [
+        {
+          "source": "go_2025_3595",
+          "locator": "fragment:go_2025_3595.4"
+        },
+        {
+          "source": "go_2025_3595",
+          "locator": "fragment:go_2025_3595.7"
+        }
+      ]
+    },
+    "known_gaps": [
+      "Negative conclusions based on API enumeration are guarded by the exact release, Go checksum and typed-build coverage in both branches. The affected version range continues to apply to both scenarios.",
+      "The documented component effects are incorrect classification and DOM construction, not sanitizer policy enforcement. Neither establishes downstream browser execution.",
+      "Both source_described scenarios retain an automated positive verdict of UNKNOWN."
+    ],
+    "component_refs": [
+      "x_net"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "direct_tokenizer_classification",
+      "title": "Direct Tokenizer use incorrectly marks a tag as self-closing",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "When directly using Tokenizer, tags with unquoted attribute values ending in a solidus can incorrectly be marked as self-closing, exposing an incorrect classification to the tokenizer's caller.",
+        "support": {
+          "basis": "stated",
+          "rationale": "The published description explicitly states the incorrect classification at the direct Tokenizer boundary. No named catalog effect precisely describes this return-level parsing error.",
+          "evidence": [
+            {
+              "source": "go_2025_3595",
+              "locator": "fragment:go_2025_3595.4"
+            },
+            {
+              "source": "cve_2025_22872",
+              "locator": "fragment:cve_2025_22872.4"
+            }
+          ]
+        }
+      },
+      "component_refs": [
+        "x_net"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build, including dependency packages."
+        },
+        {
+          "id": "next",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "x_net",
+            "package": "golang.org/x/net/html",
+            "names": [
+              "(*Tokenizer).Next"
+            ]
+          },
+          "description": "Token classification through the published method; callers may be in the application or its dependencies."
+        },
+        {
+          "id": "html_token",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.token",
+            "context": "next"
+          },
+          "description": "One token read, including the source bytes and classification returned to the consumer of that same read."
+        },
+        {
+          "id": "html_node",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.node",
+            "context": "html_token"
+          },
+          "description": "One node or tag in the input or result of the enclosing HTML parse or render observation."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "html_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/net/html"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The Go record locates the documented tokenizer defect in this exact package. Its code must be included for this branch, whether called by application code or a dependency; inclusion alone proves no invocation.",
+            "evidence": [
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.4"
+              },
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "next_present",
+          "kind": "operation",
+          "parameters": {
+            "subject": "next",
+            "state": "present"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "A use of the tokenizer classification interface requires an actual call to the affected method. The published symbol list and the pinned production declarations identify (*Tokenizer).Next. This operation checks for a typed call site in the selected build, including dependency code. The call location identifies its immediate caller. Presence alone leaves its reachability from the program entry, the consumer interface and the input to that path open.",
+            "evidence": [
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.4"
+              },
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.7"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.7"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.8"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.9"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.11"
+              }
+            ]
+          }
+        },
+        {
+          "id": "next_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "next",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The advisory lists Tokenizer.Next and Tokenizer.readStartTag. The pinned package declares (*Tokenizer).Next. The production inventory shows that Next is the sole caller of the private classifier readStartTag. Its method invocation must be reachable for the affected direct tokenizer behavior in a running build, including when the immediate caller is a dependency. Static reachability alone does not show which input arrives or that execution occurred.",
+            "evidence": [
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.4"
+              },
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.7"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.7"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.8"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.9"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.11"
+              }
+            ]
+          }
+        },
+        {
+          "id": "tokenizer_consumer",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_token",
+            "property": "web.html.token_recipient",
+            "operator": "eq",
+            "expected": {
+              "literal": "direct_tokenizer_client"
+            }
+          },
+          "manual_question": "For html_token within next, what evidence establishes whether html.token_recipient equals \"direct_tokenizer_client\"? Inspect this fact: Consumer of this token classification.",
+          "support": {
+            "basis": "stated",
+            "rationale": "On the input path in question the classification is returned to a direct user of the tokenizer interface in application or dependency code. Consumer of this token classification. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.4"
+              },
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.7"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.11"
+              }
+            ]
+          }
+        },
+        {
+          "id": "unquoted_solidus_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node",
+            "property": "web.html.attribute_value_quoting",
+            "operator": "eq",
+            "expected": {
+              "literal": "unquoted"
+            }
+          },
+          "manual_question": "For html_node within html_token, what evidence establishes whether html.attribute_value_quoting equals \"unquoted\"? Inspect this fact: Quoting on the particular attribute value in the source tag.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The input processed by that direct Tokenizer use contains tags with unquoted attribute values ending in a solidus character (/). Quoting on the particular attribute value in the source tag. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "unquoted_solidus_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node",
+            "property": "web.html.attribute_final_character",
+            "operator": "eq",
+            "expected": {
+              "literal": "solidus"
+            }
+          },
+          "manual_question": "For html_node within html_token, what evidence establishes whether html.attribute_final_character equals \"solidus\"? Inspect this fact: Character category at the end of that same attribute value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The input processed by that direct Tokenizer use contains tags with unquoted attribute values ending in a solidus character (/). Character category at the end of that same attribute value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "unquoted_solidus_at_tag_close",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "html_node",
+            "fact": "In the source bytes of this start tag, the final slash of this same unquoted attribute value immediately precedes the closing greater-than sign."
+          },
+          "manual_question": "In this start tag at this operation, is the slash ending the unquoted attribute value the byte immediately before the closing greater-than sign?",
+          "support": {
+            "basis": "derived",
+            "evidence": [
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.11"
+              }
+            ],
+            "rationale": "GO-2025-3595 identifies the unquoted trailing solidus. In the archived html/token.go, readStartTag lines 805–810 classify on z.buf[z.raw.end-2]. A slash on an earlier attribute or separated from the end of the tag does not satisfy this lexical condition."
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "html_package"
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "condition": "next_present"
+                  },
+                  {
+                    "condition": "next_reachable"
+                  }
+                ]
+              }
+            ],
+            "exclusion_coverage": {
+              "component": "x_net",
+              "version": "v0.0.0-20210726213435-c6fcb2dbf985",
+              "go_sum": "h1:4CSI6oo7cOjJKajidEljs9h+uP0rRZBPPPhcCbj5mw8=",
+              "entry_points": [
+                "next"
+              ],
+              "support": {
+                "basis": "derived",
+                "rationale": "In this exact archive every production reference to readStartTag is its private declaration or the call within (*Tokenizer).Next. The checksum-bound group permits an exclusion by this API only for this release and complete selected-build call coverage.",
+                "evidence": [
+                  {
+                    "source": "go_2025_3595",
+                    "locator": "fragment:go_2025_3595.4"
+                  },
+                  {
+                    "source": "go_2025_3595",
+                    "locator": "fragment:go_2025_3595.7"
+                  },
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.7"
+                  },
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.8"
+                  },
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.9"
+                  },
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.11"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "condition": "tokenizer_consumer"
+          },
+          {
+            "all": [
+              {
+                "condition": "unquoted_solidus_1"
+              },
+              {
+                "condition": "unquoted_solidus_2"
+              },
+              {
+                "condition": "unquoted_solidus_at_tag_close"
+              }
+            ]
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The advisory explicitly distinguishes direct tokenizer misclassification from the Parse-family DOM effect. The foreign-content restriction is stated for the DOM effect and is not imposed on direct tokenizer classification.",
+        "evidence": [
+          {
+            "source": "go_2025_3595",
+            "locator": "fragment:go_2025_3595.4"
+          }
+        ]
+      },
+      "known_gaps": [
+        "A reachable call alone does not establish use of the direct tokenizer interface by the consumer on the input path. The reviewed inventory is for one exact Go release.",
+        "The automated positive verdict is UNKNOWN.",
+        "Incorrect token classification alone establishes neither browser execution nor a sanitizer output policy violation."
+      ]
+    },
+    {
+      "id": "parse_foreign_content_scope",
+      "title": "Parse-family use places following content in the wrong DOM scope",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "When using the Parse functions, misclassification of tags with unquoted attribute values ending in a solidus can place following content in the wrong scope during DOM construction, only when those tags are in foreign content. The parser's caller receives the incorrectly scoped DOM.",
+        "support": {
+          "basis": "stated",
+          "rationale": "The advisory states an incorrect DOM-construction result at the parser boundary. The catalog has no named effect for this parsing error.",
+          "evidence": [
+            {
+              "source": "go_2025_3595",
+              "locator": "fragment:go_2025_3595.4"
+            },
+            {
+              "source": "ghsa_vvgc_356p_c3xw",
+              "locator": "fragment:ghsa_vvgc_356p_c3xw.4"
+            }
+          ]
+        }
+      },
+      "component_refs": [
+        "x_net"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build, including dependency packages."
+        },
+        {
+          "id": "parse",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "x_net",
+            "package": "golang.org/x/net/html",
+            "names": [
+              "Parse"
+            ]
+          },
+          "description": "A call to Parse in application or dependency code."
+        },
+        {
+          "id": "parse_fragment",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "x_net",
+            "package": "golang.org/x/net/html",
+            "names": [
+              "ParseFragment"
+            ]
+          },
+          "description": "A call to ParseFragment in application or dependency code."
+        },
+        {
+          "id": "parse_fragment_options",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "x_net",
+            "package": "golang.org/x/net/html",
+            "names": [
+              "ParseFragmentWithOptions"
+            ]
+          },
+          "description": "A call to ParseFragmentWithOptions in application or dependency code."
+        },
+        {
+          "id": "parse_options",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "x_net",
+            "package": "golang.org/x/net/html",
+            "names": [
+              "ParseWithOptions"
+            ]
+          },
+          "description": "A call to ParseWithOptions in application or dependency code."
+        },
+        {
+          "id": "html_parse",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.parse",
+            "context": "parse"
+          },
+          "description": "One HTML parsing operation in golang.org/x/net/html, including its specific input and resulting tree. Binding this object does not assert that parsing occurred."
+        },
+        {
+          "id": "html_node",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.node",
+            "context": "html_parse"
+          },
+          "description": "One node or tag in the input or result of the enclosing HTML parse or render observation."
+        },
+        {
+          "id": "html_parse_at_parse_fragment",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.parse",
+            "context": "parse_fragment"
+          },
+          "description": "One HTML parsing operation in golang.org/x/net/html, including its specific input and resulting tree. Binding this object does not assert that parsing occurred."
+        },
+        {
+          "id": "html_node_at_html_parse_at_parse_fragment",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.node",
+            "context": "html_parse_at_parse_fragment"
+          },
+          "description": "One node or tag in the input or result of the enclosing HTML parse or render observation."
+        },
+        {
+          "id": "html_parse_at_parse_fragment_options",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.parse",
+            "context": "parse_fragment_options"
+          },
+          "description": "One HTML parsing operation in golang.org/x/net/html, including its specific input and resulting tree. Binding this object does not assert that parsing occurred."
+        },
+        {
+          "id": "html_node_at_html_parse_at_parse_fragment_options",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.node",
+            "context": "html_parse_at_parse_fragment_options"
+          },
+          "description": "One node or tag in the input or result of the enclosing HTML parse or render observation."
+        },
+        {
+          "id": "html_parse_at_parse_options",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.parse",
+            "context": "parse_options"
+          },
+          "description": "One HTML parsing operation in golang.org/x/net/html, including its specific input and resulting tree. Binding this object does not assert that parsing occurred."
+        },
+        {
+          "id": "html_node_at_html_parse_at_parse_options",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.node",
+            "context": "html_parse_at_parse_options"
+          },
+          "description": "One node or tag in the input or result of the enclosing HTML parse or render observation."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "html_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/net/html"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The Go record places the documented Parse-family behavior in this exact package, whose code must be in the selected build for this branch.",
+            "evidence": [
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.4"
+              },
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "calls_parse",
+          "kind": "operation",
+          "parameters": {
+            "subject": "parse",
+            "state": "present"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The prose identifies use of the Parse functions; the symbol list identifies Parse as one member. This call is required only on its own alternative.",
+            "evidence": [
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.4"
+              },
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "calls_parse_fragment",
+          "kind": "operation",
+          "parameters": {
+            "subject": "parse_fragment",
+            "state": "present"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The prose identifies use of the Parse functions; the symbol list identifies ParseFragment as one member. This call is required only on its own alternative.",
+            "evidence": [
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.4"
+              },
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "calls_parse_fragment_options",
+          "kind": "operation",
+          "parameters": {
+            "subject": "parse_fragment_options",
+            "state": "present"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The prose identifies use of the Parse functions; the symbol list identifies ParseFragmentWithOptions as one member. This call is required only on its own alternative.",
+            "evidence": [
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.4"
+              },
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "calls_parse_options",
+          "kind": "operation",
+          "parameters": {
+            "subject": "parse_options",
+            "state": "present"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The prose identifies use of the Parse functions; the symbol list identifies ParseWithOptions as one member. This call is required only on its own alternative.",
+            "evidence": [
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.4"
+              },
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "observed_parse",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "parse_html"
+            }
+          },
+          "manual_question": "For html_parse within parse, what evidence establishes whether processing.action equals \"parse_html\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The selected DOM operation processes this parser input. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "parse_input_syntax_at_parse_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node",
+            "property": "web.html.attribute_value_quoting",
+            "operator": "eq",
+            "expected": {
+              "literal": "unquoted"
+            }
+          },
+          "manual_question": "For html_node within html_parse, what evidence establishes whether html.attribute_value_quoting equals \"unquoted\"? Inspect this fact: Quoting on the particular attribute value in the source tag.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The input processed by the selected Parse-family call contains tags with unquoted attribute values ending in a solidus character (/). Quoting on the particular attribute value in the source tag. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "parse_input_syntax_at_parse_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node",
+            "property": "web.html.attribute_final_character",
+            "operator": "eq",
+            "expected": {
+              "literal": "solidus"
+            }
+          },
+          "manual_question": "For html_node within html_parse, what evidence establishes whether html.attribute_final_character equals \"solidus\"? Inspect this fact: Character category at the end of that same attribute value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The input processed by the selected Parse-family call contains tags with unquoted attribute values ending in a solidus character (/). Character category at the end of that same attribute value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "parse_input_syntax_at_parse_at_tag_close",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "html_node",
+            "fact": "In the source bytes of this start tag, the final slash of this same unquoted attribute value immediately precedes the closing greater-than sign."
+          },
+          "manual_question": "In this start tag at this operation, is the slash ending the unquoted attribute value the byte immediately before the closing greater-than sign?",
+          "support": {
+            "basis": "derived",
+            "evidence": [
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.11"
+              }
+            ],
+            "rationale": "GO-2025-3595 identifies the unquoted trailing solidus. In the archived html/token.go, readStartTag lines 805–810 classify on z.buf[z.raw.end-2]. A slash on an earlier attribute or separated from the end of the tag does not satisfy this lexical condition."
+          }
+        },
+        {
+          "id": "foreign_content_at_parse",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node",
+            "property": "web.html.namespace",
+            "operator": "eq",
+            "expected": {
+              "literal": "foreign"
+            }
+          },
+          "manual_question": "For html_node within html_parse, what evidence establishes whether html.namespace equals \"foreign\"? Inspect this fact: Namespace applying to this node in the enclosing HTML processing context.",
+          "support": {
+            "basis": "stated",
+            "rationale": "Those same tags are in foreign content during DOM construction by that selected Parse-family call. Namespace applying to this node in the enclosing HTML processing context. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "following_content_at_parse",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node",
+            "property": "web.html.content_follows",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "manual_question": "For html_node within html_parse, what evidence establishes whether html.content_follows equals true? Inspect this fact: Whether the parser input contains further content following this tag.",
+          "support": {
+            "basis": "stated",
+            "rationale": "Content follows those tags in the input processed by that same selected Parse-family call. Whether the parser input contains further content following this tag. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "observed_parse_fragment",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse_at_parse_fragment",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "parse_html"
+            }
+          },
+          "manual_question": "For html_parse_at_parse_fragment within parse_fragment, what evidence establishes whether processing.action equals \"parse_html\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The selected DOM operation processes this parser input. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "parse_input_syntax_at_parse_fragment_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node_at_html_parse_at_parse_fragment",
+            "property": "web.html.attribute_value_quoting",
+            "operator": "eq",
+            "expected": {
+              "literal": "unquoted"
+            }
+          },
+          "manual_question": "For html_node_at_html_parse_at_parse_fragment within html_parse_at_parse_fragment, what evidence establishes whether html.attribute_value_quoting equals \"unquoted\"? Inspect this fact: Quoting on the particular attribute value in the source tag.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The input processed by the selected Parse-family call contains tags with unquoted attribute values ending in a solidus character (/). Quoting on the particular attribute value in the source tag. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "parse_input_syntax_at_parse_fragment_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node_at_html_parse_at_parse_fragment",
+            "property": "web.html.attribute_final_character",
+            "operator": "eq",
+            "expected": {
+              "literal": "solidus"
+            }
+          },
+          "manual_question": "For html_node_at_html_parse_at_parse_fragment within html_parse_at_parse_fragment, what evidence establishes whether html.attribute_final_character equals \"solidus\"? Inspect this fact: Character category at the end of that same attribute value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The input processed by the selected Parse-family call contains tags with unquoted attribute values ending in a solidus character (/). Character category at the end of that same attribute value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "parse_input_syntax_at_parse_fragment_at_tag_close",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "html_node_at_html_parse_at_parse_fragment",
+            "fact": "In the source bytes of this start tag, the final slash of this same unquoted attribute value immediately precedes the closing greater-than sign."
+          },
+          "manual_question": "In this start tag at this operation, is the slash ending the unquoted attribute value the byte immediately before the closing greater-than sign?",
+          "support": {
+            "basis": "derived",
+            "evidence": [
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.11"
+              }
+            ],
+            "rationale": "GO-2025-3595 identifies the unquoted trailing solidus. In the archived html/token.go, readStartTag lines 805–810 classify on z.buf[z.raw.end-2]. A slash on an earlier attribute or separated from the end of the tag does not satisfy this lexical condition."
+          }
+        },
+        {
+          "id": "foreign_content_at_parse_fragment",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node_at_html_parse_at_parse_fragment",
+            "property": "web.html.namespace",
+            "operator": "eq",
+            "expected": {
+              "literal": "foreign"
+            }
+          },
+          "manual_question": "For html_node_at_html_parse_at_parse_fragment within html_parse_at_parse_fragment, what evidence establishes whether html.namespace equals \"foreign\"? Inspect this fact: Namespace applying to this node in the enclosing HTML processing context.",
+          "support": {
+            "basis": "stated",
+            "rationale": "Those same tags are in foreign content during DOM construction by that selected Parse-family call. Namespace applying to this node in the enclosing HTML processing context. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "following_content_at_parse_fragment",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node_at_html_parse_at_parse_fragment",
+            "property": "web.html.content_follows",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "manual_question": "For html_node_at_html_parse_at_parse_fragment within html_parse_at_parse_fragment, what evidence establishes whether html.content_follows equals true? Inspect this fact: Whether the parser input contains further content following this tag.",
+          "support": {
+            "basis": "stated",
+            "rationale": "Content follows those tags in the input processed by that same selected Parse-family call. Whether the parser input contains further content following this tag. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "observed_parse_fragment_options",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse_at_parse_fragment_options",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "parse_html"
+            }
+          },
+          "manual_question": "For html_parse_at_parse_fragment_options within parse_fragment_options, what evidence establishes whether processing.action equals \"parse_html\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The selected DOM operation processes this parser input. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "parse_input_syntax_at_parse_fragment_options_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node_at_html_parse_at_parse_fragment_options",
+            "property": "web.html.attribute_value_quoting",
+            "operator": "eq",
+            "expected": {
+              "literal": "unquoted"
+            }
+          },
+          "manual_question": "For html_node_at_html_parse_at_parse_fragment_options within html_parse_at_parse_fragment_options, what evidence establishes whether html.attribute_value_quoting equals \"unquoted\"? Inspect this fact: Quoting on the particular attribute value in the source tag.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The input processed by the selected Parse-family call contains tags with unquoted attribute values ending in a solidus character (/). Quoting on the particular attribute value in the source tag. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "parse_input_syntax_at_parse_fragment_options_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node_at_html_parse_at_parse_fragment_options",
+            "property": "web.html.attribute_final_character",
+            "operator": "eq",
+            "expected": {
+              "literal": "solidus"
+            }
+          },
+          "manual_question": "For html_node_at_html_parse_at_parse_fragment_options within html_parse_at_parse_fragment_options, what evidence establishes whether html.attribute_final_character equals \"solidus\"? Inspect this fact: Character category at the end of that same attribute value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The input processed by the selected Parse-family call contains tags with unquoted attribute values ending in a solidus character (/). Character category at the end of that same attribute value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "parse_input_syntax_at_parse_fragment_options_at_tag_close",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "html_node_at_html_parse_at_parse_fragment_options",
+            "fact": "In the source bytes of this start tag, the final slash of this same unquoted attribute value immediately precedes the closing greater-than sign."
+          },
+          "manual_question": "In this start tag at this operation, is the slash ending the unquoted attribute value the byte immediately before the closing greater-than sign?",
+          "support": {
+            "basis": "derived",
+            "evidence": [
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.11"
+              }
+            ],
+            "rationale": "GO-2025-3595 identifies the unquoted trailing solidus. In the archived html/token.go, readStartTag lines 805–810 classify on z.buf[z.raw.end-2]. A slash on an earlier attribute or separated from the end of the tag does not satisfy this lexical condition."
+          }
+        },
+        {
+          "id": "foreign_content_at_parse_fragment_options",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node_at_html_parse_at_parse_fragment_options",
+            "property": "web.html.namespace",
+            "operator": "eq",
+            "expected": {
+              "literal": "foreign"
+            }
+          },
+          "manual_question": "For html_node_at_html_parse_at_parse_fragment_options within html_parse_at_parse_fragment_options, what evidence establishes whether html.namespace equals \"foreign\"? Inspect this fact: Namespace applying to this node in the enclosing HTML processing context.",
+          "support": {
+            "basis": "stated",
+            "rationale": "Those same tags are in foreign content during DOM construction by that selected Parse-family call. Namespace applying to this node in the enclosing HTML processing context. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "following_content_at_parse_fragment_options",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node_at_html_parse_at_parse_fragment_options",
+            "property": "web.html.content_follows",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "manual_question": "For html_node_at_html_parse_at_parse_fragment_options within html_parse_at_parse_fragment_options, what evidence establishes whether html.content_follows equals true? Inspect this fact: Whether the parser input contains further content following this tag.",
+          "support": {
+            "basis": "stated",
+            "rationale": "Content follows those tags in the input processed by that same selected Parse-family call. Whether the parser input contains further content following this tag. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "observed_parse_options",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse_at_parse_options",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "parse_html"
+            }
+          },
+          "manual_question": "For html_parse_at_parse_options within parse_options, what evidence establishes whether processing.action equals \"parse_html\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The selected DOM operation processes this parser input. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "parse_input_syntax_at_parse_options_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node_at_html_parse_at_parse_options",
+            "property": "web.html.attribute_value_quoting",
+            "operator": "eq",
+            "expected": {
+              "literal": "unquoted"
+            }
+          },
+          "manual_question": "For html_node_at_html_parse_at_parse_options within html_parse_at_parse_options, what evidence establishes whether html.attribute_value_quoting equals \"unquoted\"? Inspect this fact: Quoting on the particular attribute value in the source tag.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The input processed by the selected Parse-family call contains tags with unquoted attribute values ending in a solidus character (/). Quoting on the particular attribute value in the source tag. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "parse_input_syntax_at_parse_options_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node_at_html_parse_at_parse_options",
+            "property": "web.html.attribute_final_character",
+            "operator": "eq",
+            "expected": {
+              "literal": "solidus"
+            }
+          },
+          "manual_question": "For html_node_at_html_parse_at_parse_options within html_parse_at_parse_options, what evidence establishes whether html.attribute_final_character equals \"solidus\"? Inspect this fact: Character category at the end of that same attribute value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The input processed by the selected Parse-family call contains tags with unquoted attribute values ending in a solidus character (/). Character category at the end of that same attribute value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "parse_input_syntax_at_parse_options_at_tag_close",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "html_node_at_html_parse_at_parse_options",
+            "fact": "In the source bytes of this start tag, the final slash of this same unquoted attribute value immediately precedes the closing greater-than sign."
+          },
+          "manual_question": "In this start tag at this operation, is the slash ending the unquoted attribute value the byte immediately before the closing greater-than sign?",
+          "support": {
+            "basis": "derived",
+            "evidence": [
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.11"
+              }
+            ],
+            "rationale": "GO-2025-3595 identifies the unquoted trailing solidus. In the archived html/token.go, readStartTag lines 805–810 classify on z.buf[z.raw.end-2]. A slash on an earlier attribute or separated from the end of the tag does not satisfy this lexical condition."
+          }
+        },
+        {
+          "id": "foreign_content_at_parse_options",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node_at_html_parse_at_parse_options",
+            "property": "web.html.namespace",
+            "operator": "eq",
+            "expected": {
+              "literal": "foreign"
+            }
+          },
+          "manual_question": "For html_node_at_html_parse_at_parse_options within html_parse_at_parse_options, what evidence establishes whether html.namespace equals \"foreign\"? Inspect this fact: Namespace applying to this node in the enclosing HTML processing context.",
+          "support": {
+            "basis": "stated",
+            "rationale": "Those same tags are in foreign content during DOM construction by that selected Parse-family call. Namespace applying to this node in the enclosing HTML processing context. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "following_content_at_parse_options",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node_at_html_parse_at_parse_options",
+            "property": "web.html.content_follows",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "manual_question": "For html_node_at_html_parse_at_parse_options within html_parse_at_parse_options, what evidence establishes whether html.content_follows equals true? Inspect this fact: Whether the parser input contains further content following this tag.",
+          "support": {
+            "basis": "stated",
+            "rationale": "Content follows those tags in the input processed by that same selected Parse-family call. Whether the parser input contains further content following this tag. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2025_3595",
+                "locator": "fragment:go_2025_3595.4"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "html_package"
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "condition": "calls_parse"
+                  },
+                  {
+                    "condition": "observed_parse"
+                  },
+                  {
+                    "all": [
+                      {
+                        "condition": "parse_input_syntax_at_parse_1"
+                      },
+                      {
+                        "condition": "parse_input_syntax_at_parse_2"
+                      },
+                      {
+                        "condition": "parse_input_syntax_at_parse_at_tag_close"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "foreign_content_at_parse"
+                  },
+                  {
+                    "condition": "following_content_at_parse"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "calls_parse_fragment"
+                  },
+                  {
+                    "condition": "observed_parse_fragment"
+                  },
+                  {
+                    "all": [
+                      {
+                        "condition": "parse_input_syntax_at_parse_fragment_1"
+                      },
+                      {
+                        "condition": "parse_input_syntax_at_parse_fragment_2"
+                      },
+                      {
+                        "condition": "parse_input_syntax_at_parse_fragment_at_tag_close"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "foreign_content_at_parse_fragment"
+                  },
+                  {
+                    "condition": "following_content_at_parse_fragment"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "calls_parse_fragment_options"
+                  },
+                  {
+                    "condition": "observed_parse_fragment_options"
+                  },
+                  {
+                    "all": [
+                      {
+                        "condition": "parse_input_syntax_at_parse_fragment_options_1"
+                      },
+                      {
+                        "condition": "parse_input_syntax_at_parse_fragment_options_2"
+                      },
+                      {
+                        "condition": "parse_input_syntax_at_parse_fragment_options_at_tag_close"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "foreign_content_at_parse_fragment_options"
+                  },
+                  {
+                    "condition": "following_content_at_parse_fragment_options"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "calls_parse_options"
+                  },
+                  {
+                    "condition": "observed_parse_options"
+                  },
+                  {
+                    "all": [
+                      {
+                        "condition": "parse_input_syntax_at_parse_options_1"
+                      },
+                      {
+                        "condition": "parse_input_syntax_at_parse_options_2"
+                      },
+                      {
+                        "condition": "parse_input_syntax_at_parse_options_at_tag_close"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "foreign_content_at_parse_options"
+                  },
+                  {
+                    "condition": "following_content_at_parse_options"
+                  }
+                ]
+              }
+            ],
+            "exclusion_coverage": {
+              "component": "x_net",
+              "version": "v0.0.0-20210726213435-c6fcb2dbf985",
+              "go_sum": "h1:4CSI6oo7cOjJKajidEljs9h+uP0rRZBPPPhcCbj5mw8=",
+              "entry_points": [
+                "parse",
+                "parse_fragment",
+                "parse_fragment_options",
+                "parse_options"
+              ],
+              "support": {
+                "basis": "derived",
+                "rationale": "The exact archive indexes all non-test package files and every production reference to the parser loop parse, the tokenizer Next operation and the public entries. The only callers of the private loop are ParseWithOptions and ParseFragmentWithOptions; Parse and ParseFragment forward to these two. The loop reads tokens and feeds them to parseCurrentToken. ParseOptionEnableScripting is an option constructor and has no call to this loop. The group stays open for another release, unchecked sources or incomplete build coverage.",
+                "evidence": [
+                  {
+                    "source": "go_2025_3595",
+                    "locator": "fragment:go_2025_3595.4"
+                  },
+                  {
+                    "source": "go_2025_3595",
+                    "locator": "fragment:go_2025_3595.7"
+                  },
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.8"
+                  },
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.9"
+                  },
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.11"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "evidence": [
+          {
+            "source": "go_2025_3595",
+            "locator": "fragment:go_2025_3595.4"
+          },
+          {
+            "source": "go_2025_3595",
+            "locator": "fragment:go_2025_3595.7"
+          },
+          {
+            "source": "go_release",
+            "locator": "fragment:go_release.8"
+          },
+          {
+            "source": "go_release",
+            "locator": "fragment:go_release.9"
+          },
+          {
+            "source": "go_release",
+            "locator": "fragment:go_release.11"
+          }
+        ],
+        "rationale": "The bulletin separates the DOM branch and its foreign-content prerequisite. The release inventory independently resolves the public entries to the tokenizer-based DOM loop. Enum-based exclusion is conditional on that exact release, checksum and complete selected-build coverage."
+      },
+      "known_gaps": [
+        "Call-site presence does not establish reachability or execution. Input and foreign-content qualifiers must be checked for the same selected call, including calls through dependencies.",
+        "The four entry points are a reviewed inventory for the pinned module archive only. A different version or incomplete selected-build coverage leaves this disjunction open when no public call has been established.",
+        "The automated positive verdict is UNKNOWN.",
+        "The returned DOM error does not itself establish a sanitizer policy violation or browser execution."
+      ]
+    }
+  ]
+}

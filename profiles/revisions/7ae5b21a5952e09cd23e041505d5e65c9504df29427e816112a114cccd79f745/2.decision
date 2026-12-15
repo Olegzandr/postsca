@@ -1,0 +1,104 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "local_object_panic": {
+      "status": "passed",
+      "reason": "Assuming an affected version and joint truth for one invocation, local_processing establishes reachable module parsing, local_alteration supplies control of its local input, and local_input_domain preserves admission of the published crafted case. The advisory explicitly supports possible panic for this usage. processing_package adds build membership, not execution evidence. Whole-process failure is unnecessary to this conclusion.",
+      "evidence": [
+        {
+          "source": "ghsa_w5pp_99ch_qj29",
+          "locator": "fragment:ghsa_w5pp_99ch_qj29.3"
+        },
+        {
+          "source": "go_2026_5693",
+          "locator": "fragment:go_2026_5693.4"
+        }
+      ]
+    },
+    "local_object_resources": {
+      "status": "passed",
+      "reason": "For one affected-version candidate, local_processing supplies reachable parsing, local_alteration supplies control of that input, and local_input_domain preserves admission of the published crafted case. Together they support the advisory's possibility of excessive resource consumption. processing_package supplies only build scope. Neither a quantitative exhaustion threshold nor guaranteed application unavailability is required.",
+      "evidence": [
+        {
+          "source": "ghsa_w5pp_99ch_qj29",
+          "locator": "fragment:ghsa_w5pp_99ch_qj29.2"
+        },
+        {
+          "source": "ghsa_w5pp_99ch_qj29",
+          "locator": "fragment:ghsa_w5pp_99ch_qj29.3"
+        }
+      ]
+    },
+    "remote_object_panic": {
+      "status": "passed",
+      "reason": "For one affected-version candidate, remote_processing establishes reachable module parsing, remote_source connects untrusted remote data to it, and remote_input_domain establishes admission of the published crafted case at that parser. The advisory explicitly states possible panic for the remote alternative. The package leaf contributes membership only; whole-service failure and a particular triggering structure are not required.",
+      "evidence": [
+        {
+          "source": "ghsa_w5pp_99ch_qj29",
+          "locator": "fragment:ghsa_w5pp_99ch_qj29.3"
+        },
+        {
+          "source": "go_2026_5693",
+          "locator": "fragment:go_2026_5693.4"
+        }
+      ]
+    },
+    "remote_object_resources": {
+      "status": "passed",
+      "reason": "Assuming the affected version, remote_processing establishes reachable parsing, remote_source connects untrusted remote data to that invocation, and remote_input_domain preserves the published crafted-data possibility after restrictions. The advisory directly supports possible excessive resource consumption for this usage. processing_package contributes only build scope; no additional downstream consumer outcome or numeric threshold is needed.",
+      "evidence": [
+        {
+          "source": "ghsa_w5pp_99ch_qj29",
+          "locator": "fragment:ghsa_w5pp_99ch_qj29.2"
+        },
+        {
+          "source": "ghsa_w5pp_99ch_qj29",
+          "locator": "fragment:ghsa_w5pp_99ch_qj29.3"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "557d24bf16ccd9ba6156371778de1d00439bfed3a8518b3f043f77f3078afcfd",
+  "report_sha256": "55c96a5793a7eeca8cc848c13b601f7752c927d6cd9ca88e21f6fe1e230cd856",
+  "manifest_sha256": "43c91ec59ed8f6107b339ec08d01ca794fa16385c54c5ca8e917de8524102a55",
+  "recommendation": "eligible_complete",
+  "scenarios": [
+    {
+      "scenario_id": "local_object_panic",
+      "status": "passed",
+      "blocking_check_ids": []
+    },
+    {
+      "scenario_id": "local_object_resources",
+      "status": "passed",
+      "blocking_check_ids": []
+    },
+    {
+      "scenario_id": "remote_object_panic",
+      "status": "passed",
+      "blocking_check_ids": []
+    },
+    {
+      "scenario_id": "remote_object_resources",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "passed",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 80
+  },
+  "profile_id": "ghsa-w5pp-99ch-qj29:go:github.com/go-git/go-git/v5",
+  "revision": 2,
+  "profile_path": "revisions/7ae5b21a5952e09cd23e041505d5e65c9504df29427e816112a114cccd79f745/2.json",
+  "decision_path": "revisions/7ae5b21a5952e09cd23e041505d5e65c9504df29427e816112a114cccd79f745/2.decision"
+}

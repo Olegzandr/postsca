@@ -1,0 +1,29 @@
+{
+  "version": "1",
+  "run_id": "f002a42fef544a748e8e166b16c65142",
+  "target_id": "example.org/ci-trials",
+  "snapshot_id": "sha256:839b34b1f3ea8dc7649dd5853a52ce40fca8a8bb271b21d756ebedfbc071e177",
+  "build_id": "sha256:0e4bb430a8872fda0b4dac6e5aa620658a53b6e67466f3b6b3c982f364987772",
+  "source": {
+    "module": "example.org/ci-trials",
+    "package": "example.org/ci-trials/input",
+    "symbol": "Read"
+  },
+  "fixed_controls_id": "ci:direct",
+  "actor": "actor.untrusted",
+  "authority": "writable",
+  "complete": true,
+  "isolated": true,
+  "source_domain": [
+    "360f84035942243c6a36537ae2f8673485e6c04455a0a85a0db19690f2541480",
+    "27042f4e6eca7d0b2a7ee4026df2ecfa51d3339e6d122aa099118ecd8563bad9"
+  ],
+  "target_domain": [
+    "360f84035942243c6a36537ae2f8673485e6c04455a0a85a0db19690f2541480",
+    "27042f4e6eca7d0b2a7ee4026df2ecfa51d3339e6d122aa099118ecd8563bad9"
+  ],
+  "provenance": {
+    "source": "postsca.local-control-trials/v1",
+    "locator": "sha256:87fea97048b5755286620489c500410f4c963ad0260386129dc27a7f9293500d"
+  }
+}

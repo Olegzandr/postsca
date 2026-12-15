@@ -1,0 +1,51 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "span_attribute_length_limit_bypass": {
+      "status": "passed",
+      "reason": "Assuming an affected release and joint truth for one project candidate, attrnorm_in_build establishes package scope and qualifying_span_attribute_path establishes an available SDK processing path accepting the published value class beyond its own effective limit. The CNA explicitly links that usage to failure to count replacement characters, possible bound violation and increased retained memory/pipeline pressure. Package inclusion alone would not suffice. Attacker control increases security relevance but is not essential to this component accounting failure; no later service failure is claimed.",
+      "evidence": [
+        {
+          "source": "cve_2026_128085",
+          "locator": "fragment:cve_2026_128085.4"
+        },
+        {
+          "source": "upstream_2",
+          "locator": "fragment:upstream_2.1"
+        },
+        {
+          "source": "go_2026_6974",
+          "locator": "fragment:go_2026_6974.7"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "39b703c96e773614d942817a7a4d1fb7977ae42efbf6c641716088fbf67c6f81",
+  "report_sha256": "7b5931bebddf443964d8f97a19bac869f2fd5d270dcd64b5f87bb2e637f19c00",
+  "manifest_sha256": "90767e968899281cb5e8fd30f2dbd4b62db14f52cd5c8078f21ff817209890dc",
+  "recommendation": "eligible_complete",
+  "scenarios": [
+    {
+      "scenario_id": "span_attribute_length_limit_bypass",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "passed",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 22
+  },
+  "profile_id": "cve-2026-128085:go:go.opentelemetry.io/otel/sdk",
+  "revision": 1,
+  "profile_path": "revisions/df7a67a6626e69507588cd04524c8d397fcf381e94be413c00e2b25d59067cb2/1.json",
+  "decision_path": "revisions/df7a67a6626e69507588cd04524c8d397fcf381e94be413c00e2b25d59067cb2/1.decision"
+}

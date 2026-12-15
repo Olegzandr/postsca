@@ -1,0 +1,309 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.7",
+  "schema_version": "0.4.7",
+  "catalog_version": "0.3.6",
+  "profile_id": "cve-2026-39828:go:golang.org/x/crypto",
+  "revision": 4,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "CVE-2026-39828",
+    "aliases": [
+      "GHSA-45gg-vh54-h5m9",
+      "GO-2026-5014"
+    ]
+  },
+  "components": [
+    {
+      "id": "crypto",
+      "ecosystem": "Go",
+      "name": "golang.org/x/crypto",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.52.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.52.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go database identifies this module and records introduction at the unbounded sentinel 0 and a fix at 0.52.0. GitHub independently records the same exclusive upper bound and fixed release.",
+          "evidence": [
+            {
+              "source": "go_2026_5014",
+              "locator": "fragment:go_2026_5014.5"
+            },
+            {
+              "source": "go_2026_5014",
+              "locator": "fragment:go_2026_5014.6"
+            },
+            {
+              "source": "ghsa_45gg_vh54_h5m9",
+              "locator": "fragment:ghsa_45gg_vh54_h5m9.6"
+            },
+            {
+              "source": "ghsa_45gg_vh54_h5m9",
+              "locator": "fragment:ghsa_45gg_vh54_h5m9.7"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "go_2026_5014",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-5014.json",
+      "title": "GO-2026-5014",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "ghsa_45gg_vh54_h5m9",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-45gg-vh54-h5m9",
+      "title": "GHSA-45gg-vh54-h5m9",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_2",
+      "kind": "advisory",
+      "url": "https://go.dev/issue/79562",
+      "title": "x/crypto/ssh: bypass of certificate restrictions",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/golang/crypto/commit/b25012b37bb33a8d0a59388aad6b32e43ce87225",
+      "title": "Supplied SSH fix and regression observations",
+      "retrieved_on": "2026-11-23",
+      "revision": "b25012b37bb33a8d0a59388aad6b32e43ce87225"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "Covers the documented discard of non-nil Permissions returned together with PartialSuccessError during SSH server authentication, throughout the component's recorded affected range.",
+    "component_refs": [
+      "crypto"
+    ],
+    "support": {
+      "basis": "stated",
+      "rationale": "The upstream advisory describes permission discard at the authentication boundary and potential subsequent certificate-restriction loss. The database identifies the affected SSH package and module range.",
+      "evidence": [
+        {
+          "source": "upstream_2",
+          "locator": "fragment:upstream_2.2"
+        },
+        {
+          "source": "go_2026_5014",
+          "locator": "fragment:go_2026_5014.6"
+        },
+        {
+          "source": "go_2026_5014",
+          "locator": "fragment:go_2026_5014.7"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The supplied fragments do not inventory all public authentication entry points. Exclusion uses exact package membership and the documented callback behavior, not an assumed exhaustive list of calls.",
+      "Potential downstream certificate-restriction loss does not establish that an application permits a prohibited action."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "partial_success_permissions_discard",
+      "title": "SSH server authentication silently discards partial-success permissions",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "During affected SSH server authentication, non-nil Permissions returned by an authentication callback together with PartialSuccessError are silently discarded. This is the earliest documented component effect. The published fix rejects that paired return with a connection error.",
+        "support": {
+          "basis": "stated",
+          "rationale": "The upstream advisory explicitly states both the discarded-permissions behavior and the replacement connection-error contract. Permission discard alone does not establish application authorization bypass, and no more precise catalog effect describes this boundary behavior.",
+          "evidence": [
+            {
+              "source": "upstream_2",
+              "locator": "fragment:upstream_2.2"
+            },
+            {
+              "source": "go_2026_5014",
+              "locator": "fragment:go_2026_5014.4"
+            }
+          ]
+        }
+      },
+      "manual_question": "In the selected application's SSH server authentication path, where are callback permissions consumed? Inspect NewServerConn and connection.serverAuthenticate as published inspection leads, and any existing observation of a callback returning PartialSuccessError together with non-nil Permissions.",
+      "component_refs": [
+        "crypto"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build's complete package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected application runtime."
+        },
+        {
+          "id": "connection",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "ssh.connection",
+            "context": "runtime"
+          },
+          "description": "One golang.org/x/crypto/ssh connection in the selected process. Nested observations refer to this exact connection."
+        },
+        {
+          "id": "returned",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "ssh.auth_callback_return",
+            "context": "connection"
+          },
+          "description": "One invocation and return of a server authentication callback on its parent SSH connection."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "ssh_package_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/crypto/ssh"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The primary advisory locates the documented server authentication behavior in x/crypto/ssh, and the Go database supplies its exact import path. This package must be included for that component behavior to occur; presence alone establishes neither execution nor permission discard.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.1"
+              },
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              },
+              {
+                "source": "go_2026_5014",
+                "locator": "fragment:go_2026_5014.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "paired_callback_return",
+          "support": {
+            "basis": "stated",
+            "rationale": "An authentication callback during golang.org/x/crypto/ssh server authentication returns PartialSuccessError together with non-nil Permissions in the same callback result. ",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "returned",
+            "property": "ssh.auth_callback.error_kind",
+            "operator": "eq",
+            "expected": {
+              "literal": "partial_success"
+            }
+          },
+          "manual_question": "For this exact returned observation, is ssh.auth_callback.error_kind eq \"partial_success\"? Check the same object's state. Concrete error category returned by this callback invocation."
+        },
+        {
+          "id": "paired_callback_return_2",
+          "support": {
+            "basis": "stated",
+            "rationale": "An authentication callback during golang.org/x/crypto/ssh server authentication returns PartialSuccessError together with non-nil Permissions in the same callback result. ",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "returned",
+            "property": "ssh.auth_callback.permissions_present",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "manual_question": "For this exact returned observation, is ssh.auth_callback.permissions_present eq true? Check the same object's state. Whether the Permissions pointer returned by this same invocation is non-nil."
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "ssh_package_in_build"
+          },
+          {
+            "all": [
+              {
+                "condition": "paired_callback_return"
+              },
+              {
+                "condition": "paired_callback_return_2"
+              }
+            ]
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The upstream publication directly supports discard when the paired return occurs. It describes later restriction loss only as potential after a second factor succeeds; that later success is not a prerequisite to the earlier discard. The supplemental regression observation links NewClientConn's error result to a non-nil expectation in TestPartialSuccessWithNonNilPerms, consistent with the published connection-error contract. That fixed-test assertion is separate from prerequisites in affected builds; the release boundary comes from the database.",
+        "evidence": [
+          {
+            "source": "upstream_2",
+            "locator": "fragment:upstream_2.2"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.9"
+          },
+          {
+            "source": "go_2026_5014",
+            "locator": "fragment:go_2026_5014.6"
+          }
+        ]
+      },
+      "known_gaps": [
+        "For source_described, the automated positive verdict remains UNKNOWN. Package presence and callback capability do not establish that the paired return actually occurs in a selected application.",
+        "The advisory supports discard upon the actual paired return, but does not establish sufficient conditions for downstream application authorization bypass. Potential certificate-restriction loss additionally concerns restrictions in those permissions and subsequent second-factor success in the same authentication; independent application enforcement is unspecified.",
+        "The database's named symbols are inspection leads, not evidence that execution of NewServerConn is necessary across every documented route.",
+        "The supplemental regression fragment establishes an expected non-nil NewClientConn error in the named test, but does not supply the complete test setup or establish every authentication route. The connection-error contract is supported by the advisory, and the fixed release by the database."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "store_version": 1,
+  "active": [
+    {
+      "cve": "CVE-2099-0702",
+      "component": "example.org/label-review",
+      "ecosystem": "Go",
+      "profile_id": "synthetic:label-bytes",
+      "revision": 1,
+      "path": "labels/1.json"
+    }
+  ]
+}

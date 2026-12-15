@@ -1,0 +1,63 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "malformed_ed25519_key_panic": {
+      "status": "passed",
+      "reason": "Assuming an affected version, the formula includes actual use of the same invalid-length Ed25519 key created directly from wire bytes. The advisory explicitly connects malformed wire conversion and subsequent use to a possible panic; the two size guards identify the relevant malformed property. This supports possibility at the component boundary without requiring every invalid length or every use to panic. The isolated err-versus-nil test observations do not establish a stronger assertion, but no stronger assertion is needed.",
+      "evidence": [
+        {
+          "source": "go_2026_5033",
+          "locator": "fragment:go_2026_5033.4"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.2"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.4"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.9"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.10"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.11"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "68d0087964674ed59d353939c4ee8ef2f515c079d3c2903d54f6a7f24cdf17ea",
+  "report_sha256": "b223c14dd62880a7c8299cd776567b733463f850f3ed085ab37bb8e6c82d2a2a",
+  "manifest_sha256": "3fb7ed3a00bd813e9bb288288c1ed39dd0239e0832cb9c973aeb685fecd76639",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "malformed_ed25519_key_panic",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 24
+  },
+  "profile_id": "cve-2026-46598:go:golang.org/x/crypto",
+  "revision": 3,
+  "profile_path": "revisions/e3930dc7f41f29a7ceae1a3dcd6fa3a2dbcaab7ce27b5358f74a0f3e08841952/3.json",
+  "decision_path": "revisions/e3930dc7f41f29a7ceae1a3dcd6fa3a2dbcaab7ce27b5358f74a0f3e08841952/3.decision"
+}

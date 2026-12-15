@@ -1,0 +1,52 @@
+{
+  "protocol_version": "2.0.0",
+  "target_id": "example.org/joint-control",
+  "snapshot_id": "sha256:e522646b6694b96a18cba6b4e4af96527385c9fc47e3cf2be963236d531e5f14",
+  "build_id": "sha256:4d2cfdddcd4d081efdd187a06c33d0ce2599ef9ff2de563d635c9ba32707305e",
+  "run_id": "55fa1b1b679b45a89e316fb095024c2b",
+  "provenance": {
+    "source": "go.coverage.set/v1",
+    "locator": "sha256:c9832a7d703d7590e5e3eb137cd59eaede5b6b14189eb4aced034bc954c45c3c"
+  },
+  "streams": [
+    "go-coverage"
+  ],
+  "objects": [],
+  "events": [
+    {
+      "id": "hit-0",
+      "kind": "go-cover:example.org/joint-control/branches.go:11.8",
+      "stream": "go-coverage",
+      "objects": []
+    },
+    {
+      "id": "hit-1",
+      "kind": "go-cover:example.org/joint-control/branches.go:7.13",
+      "stream": "go-coverage",
+      "objects": []
+    },
+    {
+      "id": "hit-2",
+      "kind": "go-cover:example.org/joint-device/device.go:9.26",
+      "stream": "go-coverage",
+      "objects": []
+    }
+  ],
+  "order": [],
+  "coverage": [
+    {
+      "stream": "go-coverage",
+      "event_kinds": [
+        "go-cover:example.org/joint-control/branches.go:11.8",
+        "go-cover:example.org/joint-control/branches.go:7.13",
+        "go-cover:example.org/joint-control/branches.go:9.15",
+        "go-cover:example.org/joint-device/device.go:8.26",
+        "go-cover:example.org/joint-device/device.go:9.26"
+      ],
+      "completeness": "complete",
+      "window": {
+        "kind": "whole_run"
+      }
+    }
+  ]
+}

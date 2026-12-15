@@ -1,0 +1,311 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.16",
+  "schema_version": "0.4.16",
+  "catalog_version": "0.3.15",
+  "profile_id": "cve-2026-41567:go:github.com/docker/docker",
+  "revision": 1,
+  "updated_on": "2026-11-27",
+  "vulnerability": {
+    "id": "CVE-2026-41567",
+    "aliases": [
+      "GHSA-x86f-5xw2-fm2r",
+      "GO-2026-5746"
+    ]
+  },
+  "components": [
+    {
+      "id": "docker",
+      "ecosystem": "Go",
+      "name": "github.com/docker/docker",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "fixed_releases": [],
+        "intervals": [
+          {
+            "upper": {
+              "value": "v28.5.2",
+              "inclusive": true
+            }
+          }
+        ],
+        "support": {
+          "basis": "derived",
+          "rationale": "The maintainer advisory names the exact old daemon import and reports versions through v28.5.2 inclusive with no patched version under that path. GoDB maps that import to this exact module and gives an unbounded range; the explicit maintainer upper endpoint takes precedence. The separate product and renamed-module fixes do not change this range.",
+          "evidence": [
+            {
+              "source": "upstream_1",
+              "locator": "fragment:upstream_1.5"
+            },
+            {
+              "source": "upstream_1",
+              "locator": "fragment:upstream_1.9"
+            },
+            {
+              "source": "upstream_1",
+              "locator": "fragment:upstream_1.10"
+            },
+            {
+              "source": "upstream_1",
+              "locator": "fragment:upstream_1.11"
+            },
+            {
+              "source": "go_2026_5746",
+              "locator": "fragment:go_2026_5746.5"
+            },
+            {
+              "source": "go_2026_5746",
+              "locator": "fragment:go_2026_5746.6"
+            },
+            {
+              "source": "go_2026_5746",
+              "locator": "fragment:go_2026_5746.7"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghsa_x86f_5xw2_fm2r",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-x86f-5xw2-fm2r",
+      "title": "GHSA-x86f-5xw2-fm2r",
+      "retrieved_on": "2026-11-27"
+    },
+    {
+      "id": "go_2026_5746",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-5746.json",
+      "title": "GO-2026-5746",
+      "retrieved_on": "2026-11-27"
+    },
+    {
+      "id": "cve_2026_41567",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-41567",
+      "title": "CVE-2026-41567",
+      "retrieved_on": "2026-11-27"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "advisory",
+      "url": "https://github.com/moby/moby/security/advisories/GHSA-x86f-5xw2-fm2r",
+      "retrieved_on": "2026-11-27",
+      "title": "Moby repository advisory GHSA-x86f-5xw2-fm2r"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "Covers the documented daemon archive API and CLI archive transfer into that daemon. Both formulas test the necessary package in the complete selected daemon build.",
+    "component_refs": [
+      "docker"
+    ],
+    "support": {
+      "basis": "derived",
+      "rationale": "The CNA identifies both as interfaces to the same daemon defect. GoDB locates the defect in the daemon package of this exact module. The client workflow is assessed against the daemon receiving the transfer.",
+      "evidence": [
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.1"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.9"
+        },
+        {
+          "source": "go_2026_5746",
+          "locator": "fragment:go_2026_5746.4"
+        },
+        {
+          "source": "go_2026_5746",
+          "locator": "fragment:go_2026_5746.7"
+        },
+        {
+          "source": "cve_2026_41567",
+          "locator": "fragment:cve_2026_41567.4"
+        }
+      ]
+    },
+    "known_gaps": [
+      "Package absence from a client build gives no conclusion about a separate daemon build.",
+      "Package presence establishes neither a transfer nor the decompression behavior in that transfer.",
+      "No exclusion test depends on receiver syntax or an inventory of Go call sites."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "archive_endpoint",
+      "title": "Container archive extraction can execute container code on the host",
+      "effect": "remote_code_execution",
+      "component_refs": [
+        "docker"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build, including its transitive package graph."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "daemon_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "github.com/docker/docker/daemon"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The maintainer places the archive API defect in the daemon and GoDB identifies the exact import. The described API path requires this package in the selected daemon build.",
+            "evidence": [
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.1"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.9"
+              },
+              {
+                "source": "go_2026_5746",
+                "locator": "fragment:go_2026_5746.7"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "condition": "daemon_package"
+      },
+      "manual_question": "Does this daemon serve the affected archive upload operation, and can the same extraction select an external decompressor from the target container?",
+      "support": {
+        "basis": "derived",
+        "rationale": "The CNA documents the affected archive API and host execution with daemon privileges when the same extraction uses an external decompressor from the target container in the documented compressed-archive case. GoDB names the Unix-like scope and exact daemon package; its higher-level control description is scoped by the CNA's more specific account of the extraction.",
+        "evidence": [
+          {
+            "source": "cve_2026_41567",
+            "locator": "fragment:cve_2026_41567.4"
+          },
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.9"
+          },
+          {
+            "source": "go_2026_5746",
+            "locator": "fragment:go_2026_5746.4"
+          },
+          {
+            "source": "go_2026_5746",
+            "locator": "fragment:go_2026_5746.7"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The formula tests neither the relevant daemon extraction nor the decompressor's source in that extraction.",
+        "GoDB documents a Unix-like scope. The formula does not impose a GOOS enumeration or claim host root."
+      ]
+    },
+    {
+      "id": "compressed_archive_cli",
+      "title": "Command-line archive transfer can reach host execution with daemon privileges",
+      "effect": "remote_code_execution",
+      "component_refs": [
+        "docker"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected daemon Go build, including dependencies."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "daemon_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "github.com/docker/docker/daemon"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The documented CLI route reaches the same affected daemon package. The package is necessary in the receiving daemon, without any assumption about the client executable's import graph.",
+            "evidence": [
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.1"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.9"
+              },
+              {
+                "source": "cve_2026_41567",
+                "locator": "fragment:cve_2026_41567.4"
+              },
+              {
+                "source": "go_2026_5746",
+                "locator": "fragment:go_2026_5746.7"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "condition": "daemon_package"
+      },
+      "manual_question": "Does the documented CLI workflow reach the affected extraction on this daemon, and can that same extraction select an external decompressor from the target container?",
+      "support": {
+        "basis": "derived",
+        "rationale": "The CNA describes the specific CLI archive transfer as another route into the same daemon extraction, with the same archive and decompressor restrictions. Ordinary CLI file copy does not establish this behavior. The claimed effect occurs in the receiving daemon.",
+        "evidence": [
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.1"
+          },
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.9"
+          },
+          {
+            "source": "cve_2026_41567",
+            "locator": "fragment:cve_2026_41567.4"
+          },
+          {
+            "source": "go_2026_5746",
+            "locator": "fragment:go_2026_5746.7"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The recorded package condition establishes neither the CLI-to-daemon transfer nor same-extraction provenance.",
+        "A client-only graph does not resolve which daemon receives the transfer."
+      ]
+    }
+  ]
+}

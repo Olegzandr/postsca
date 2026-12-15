@@ -1,0 +1,66 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "server_request_trailers": {
+      "status": "passed",
+      "reason": "Assuming an affected version, http3_package supplies build scope; implementation, http3 and server identify the receiving component; peer_input and request_trailers_processed establish the relevant processing; trailer_input_admitted supplies admission of the source-described input characteristics on that same exchange. The maintainer directly links this usage to excessive allocation and possible memory exhaustion because decoded trailer size is not limited. No guaranteed crash, exact threshold or later consumer is required for this component-level possibility.",
+      "evidence": [
+        {
+          "source": "upstream_4",
+          "locator": "fragment:upstream_4.2"
+        },
+        {
+          "source": "cve_2026_40898",
+          "locator": "fragment:cve_2026_40898.4"
+        }
+      ]
+    },
+    "client_response_trailers": {
+      "status": "passed",
+      "reason": "Assuming an affected version, http3_package establishes scope; implementation, http3 and client select the affected receiving client; peer_input and response_trailers_processed establish relevant processing; trailer_input_admitted links the documented admissible trailer characteristics to decoding on that exchange. The maintainer explicitly states that symmetric client header construction can produce excessive allocation and memory exhaustion. This supports possibility at the client boundary without guaranteed termination, a numeric threshold or later consumer behavior.",
+      "evidence": [
+        {
+          "source": "upstream_4",
+          "locator": "fragment:upstream_4.2"
+        },
+        {
+          "source": "cve_2026_40898",
+          "locator": "fragment:cve_2026_40898.4"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "4419384b0c67e56095c967f7fc3ba8ebf93a8172491dec0693b354ae400c4c17",
+  "report_sha256": "29400d1b3aa6fb0e332f924e6266c5e30ee10a3b08690f42e44e012b87c1b195",
+  "manifest_sha256": "7a18065692f7824242d1f725b1e900f8b1e9249eb676bda2d2ea565c0dac197e",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "server_request_trailers",
+      "status": "passed",
+      "blocking_check_ids": []
+    },
+    {
+      "scenario_id": "client_response_trailers",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 62
+  },
+  "profile_id": "cve-2026-40898:go:github.com/quic-go/quic-go",
+  "revision": 1,
+  "profile_path": "revisions/50d9020edab3911f0afb2591783c536fbf57ad31f8d2045eafd6a7b8c79b6732/1.json",
+  "decision_path": "revisions/50d9020edab3911f0afb2591783c536fbf57ad31f8d2045eafd6a7b8c79b6732/1.decision"
+}

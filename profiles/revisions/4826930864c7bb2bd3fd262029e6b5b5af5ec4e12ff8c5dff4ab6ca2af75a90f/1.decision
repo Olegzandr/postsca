@@ -1,0 +1,66 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "audience_verification": {
+      "status": "passed",
+      "reason": "Assuming the recorded premises jointly hold for one invocation, the Go advisory explicitly establishes possible audience-verification bypass. No downstream access grant is needed for this boundary. This evidentiary sufficiency does not change the required UNKNOWN automated positive verdict for source_described.",
+      "evidence": [
+        {
+          "source": "go_2020_0017",
+          "locator": "fragment:go_2020_0017.4"
+        }
+      ]
+    },
+    "service_access_bypass": {
+      "status": "passed",
+      "reason": "Assuming joint satisfaction on the same token and access path, the Go record establishes the verification bypass and GHSA/CNA explicitly establish possible bypass of intended access restrictions when the token is presented to a service lacking its own audience check. The formula retains that qualification. Guaranteed grants, unrestricted byte control or a demonstrated application-specific harm are not additional published premises.",
+      "evidence": [
+        {
+          "source": "go_2020_0017",
+          "locator": "fragment:go_2020_0017.4"
+        },
+        {
+          "source": "ghsa_w73w_5m7g_f7qc",
+          "locator": "fragment:ghsa_w73w_5m7g_f7qc.4"
+        },
+        {
+          "source": "cve_2020_26160",
+          "locator": "fragment:cve_2020_26160.3"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "cb7458477720cd236659dce4c0f8549504a16c2ad33a4814140042fa47b393b2",
+  "report_sha256": "9df59388c804c8861e980b9fddb09c37b6280fbe87226fb359699986ffdfc271",
+  "manifest_sha256": "52962c58d9c0909262f388b6c3da218355a0943b3b2df9be05624dcfd630e039",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "audience_verification",
+      "status": "passed",
+      "blocking_check_ids": []
+    },
+    {
+      "scenario_id": "service_access_bypass",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 47
+  },
+  "profile_id": "cve-2020-26160:go:github.com/dgrijalva/jwt-go",
+  "revision": 1,
+  "profile_path": "revisions/4826930864c7bb2bd3fd262029e6b5b5af5ec4e12ff8c5dff4ab6ca2af75a90f/1.json",
+  "decision_path": "revisions/4826930864c7bb2bd3fd262029e6b5b5af5ec4e12ff8c5dff4ab6ca2af75a90f/1.decision"
+}

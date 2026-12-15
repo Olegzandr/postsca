@@ -1,0 +1,487 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.7",
+  "schema_version": "0.4.7",
+  "catalog_version": "0.3.6",
+  "profile_id": "cve-2026-39833:go:golang.org/x/crypto",
+  "revision": 5,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "CVE-2026-39833",
+    "aliases": [
+      "GHSA-jppx-rxg9-jmrx",
+      "GO-2026-5005"
+    ]
+  },
+  "components": [
+    {
+      "id": "crypto",
+      "ecosystem": "Go",
+      "name": "golang.org/x/crypto",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.52.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.52.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go database identifies golang.org/x/crypto and records introduced:0 through fixed:0.52.0. The sentinel supplies no lower bound; v0.52.0 is excluded from the affected interval.",
+          "evidence": [
+            {
+              "source": "go_2026_5005",
+              "locator": "fragment:go_2026_5005.5"
+            },
+            {
+              "source": "go_2026_5005",
+              "locator": "fragment:go_2026_5005.6"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "cve_2026_39833",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-39833",
+      "title": "CVE-2026-39833",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_2026_5005",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-5005.json",
+      "title": "GO-2026-5005",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://go.dev/cl/778642",
+      "title": "ssh/agent: reject keys with unsupported confirm constraint",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_2",
+      "kind": "advisory",
+      "url": "https://go.dev/issue/79436",
+      "title": "x/crypto/ssh/agent: `lifetime` without `confirm` constraint",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/golang/crypto/commit/0fb843a472225645e917c84f1f9744757f0bab14",
+      "title": "Keyring implementation and regression observations",
+      "retrieved_on": "2026-11-23",
+      "revision": "0fb843a472225645e917c84f1f9744757f0bab14"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "The documented in-memory ssh/agent keyring confirmation-constraint failure, beginning with silent acceptance of a constrained key.",
+    "component_refs": [
+      "crypto"
+    ],
+    "support": {
+      "basis": "stated",
+      "rationale": "The advisory identifies the keyring returned by NewKeyring and its failure to enforce ConfirmBeforeUse; the Go database identifies the affected package and module range.",
+      "evidence": [
+        {
+          "source": "upstream_2",
+          "locator": "fragment:upstream_2.2"
+        },
+        {
+          "source": "go_2026_5005",
+          "locator": "fragment:go_2026_5005.7"
+        },
+        {
+          "source": "go_2026_5005",
+          "locator": "fragment:go_2026_5005.6"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The supplied fragments do not inventory all public wrappers across the affected range. This profile does not make exclusion depend on an exhaustive list of submission or signing entry points."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "confirmation_constraint_ignored",
+      "title": "In-memory keyring silently accepts an unenforced confirmation constraint",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "The in-memory keyring returned by NewKeyring silently accepts keys requesting ConfirmBeforeUse without indicating to the submitting caller that the constraint is ineffective. This acceptance is the earliest documented component-boundary failure. The publication further reports that the accepted key signs without a confirmation prompt.",
+        "support": {
+          "basis": "stated",
+          "rationale": "The advisory and Go database explicitly describe silent acceptance, lack of notice to the caller, and subsequent signing without confirmation. These facts establish a library constraint-enforcement failure, without establishing an application authorization decision.",
+          "evidence": [
+            {
+              "source": "upstream_2",
+              "locator": "fragment:upstream_2.2"
+            },
+            {
+              "source": "go_2026_5005",
+              "locator": "fragment:go_2026_5005.4"
+            }
+          ]
+        }
+      },
+      "component_refs": [
+        "crypto"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected application's Go build package graph, including dependencies."
+        },
+        {
+          "id": "new_keyring",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "crypto",
+            "package": "golang.org/x/crypto/ssh/agent",
+            "names": [
+              "NewKeyring"
+            ]
+          },
+          "description": "Construction of the in-memory keyring involved in the documented constraint failure."
+        },
+        {
+          "id": "added_key",
+          "kind": "object",
+          "selector": {
+            "kind": "argument",
+            "of": "add_key",
+            "index": 0
+          },
+          "description": "The AddedKey argument at this exact keyring.Add invocation."
+        },
+        {
+          "id": "confirm_flag",
+          "kind": "value",
+          "selector": {
+            "kind": "member",
+            "of": "added_key",
+            "path": [
+              "ConfirmBeforeUse"
+            ]
+          },
+          "description": "The ConfirmBeforeUse field of this invocation's AddedKey."
+        },
+        {
+          "id": "named_submission",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "ssh.agent_key_submission",
+            "context": "add_key"
+          },
+          "description": "One key addition by golang.org/x/crypto/ssh/agent. At an Add invocation the recipient is that invocation's receiver. At NewKeyring the recipient is that invocation's exact returned keyring. In a runtime context use the same submitted key and recipient for every property."
+        },
+        {
+          "id": "submission",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "ssh.agent_key_submission",
+            "context": "new_keyring"
+          },
+          "description": "One key addition by golang.org/x/crypto/ssh/agent. At an Add invocation the recipient is that invocation's receiver. At NewKeyring the recipient is that invocation's exact returned keyring. In a runtime context use the same submitted key and recipient for every property."
+        },
+        {
+          "id": "add_key",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "crypto",
+            "package": "golang.org/x/crypto/ssh/agent",
+            "names": [
+              "(*keyring).Add"
+            ]
+          },
+          "description": "Invocation of the source-documented declaration in the selected Go module."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "agent_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/crypto/ssh/agent"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The documented in-memory keyring belongs to this exact package, so its code must be included in the selected build for this behavior to occur. Establishing absence requires a complete package graph.",
+            "evidence": [
+              {
+                "source": "go_2026_5005",
+                "locator": "fragment:go_2026_5005.7"
+              },
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "keyring_constructed",
+          "kind": "operation",
+          "parameters": {
+            "subject": "new_keyring",
+            "state": "executed"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The published scenario concerns the in-memory keyring returned by NewKeyring. The production declaration confirms the constructor selector and its Agent return type.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "confirmation_requested",
+          "support": {
+            "basis": "stated",
+            "rationale": "A key requesting ConfirmBeforeUse is submitted to the in-memory keyring returned by the selected NewKeyring invocation. ",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.3"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.4"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.9"
+              }
+            ]
+          },
+          "kind": "operation",
+          "parameters": {
+            "subject": "add_key",
+            "state": "executed"
+          }
+        },
+        {
+          "id": "confirmation_requested_2",
+          "support": {
+            "basis": "stated",
+            "rationale": "A key requesting ConfirmBeforeUse is submitted to the in-memory keyring returned by the selected NewKeyring invocation. ",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.3"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.4"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.9"
+              }
+            ]
+          },
+          "kind": "data_property",
+          "parameters": {
+            "subject": "confirm_flag",
+            "feature": "value.boolean",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            },
+            "at": "add_key",
+            "interpretation": "actual"
+          }
+        },
+        {
+          "id": "confirmation_requested_3",
+          "support": {
+            "basis": "stated",
+            "rationale": "A key requesting ConfirmBeforeUse is submitted to the in-memory keyring returned by the selected NewKeyring invocation. ",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.3"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.4"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.9"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "named_submission",
+            "property": "ssh.agent_submission.recipient_origin",
+            "operator": "eq",
+            "expected": {
+              "literal": "returned_by_newkeyring"
+            }
+          },
+          "manual_question": "For this exact named_submission observation, is ssh.agent_submission.recipient_origin eq \"returned_by_newkeyring\"? Check the same object's state. How the receiver of this Add invocation was constructed."
+        },
+        {
+          "id": "confirmation_requested_4",
+          "support": {
+            "basis": "stated",
+            "rationale": "A key requesting ConfirmBeforeUse is submitted to the in-memory keyring returned by the selected NewKeyring invocation. ",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.3"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.4"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.9"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "submission",
+            "property": "ssh.agent_submission.confirm_before_use",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "manual_question": "For this exact submission observation, is ssh.agent_submission.confirm_before_use eq true? Check the same object's state. Value of the submitted key's ConfirmBeforeUse constraint at this submission."
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "agent_package"
+          },
+          {
+            "condition": "keyring_constructed"
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "condition": "confirmation_requested"
+                  },
+                  {
+                    "condition": "confirmation_requested_2"
+                  },
+                  {
+                    "condition": "confirmation_requested_3"
+                  }
+                ]
+              },
+              {
+                "condition": "confirmation_requested_4"
+              }
+            ]
+          }
+        ]
+      },
+      "manual_question": "For this application's NewKeyring-created keyring, inspect constrained-key submission and its observed result, using (*keyring).Add as a published inspection lead. Is the key accepted without notice that confirmation is unsupported, and is that same key subsequently available for signing?",
+      "support": {
+        "basis": "derived",
+        "rationale": "The formula retains package membership, construction and constrained-key submission to the same keyring as necessary conditions for the earliest documented effect. It does not require subsequent signing to establish silent acceptance. The fixed production declarations distinguish NewKeyring() Agent from (*keyring).Add(AddedKey) error. The production guard in Add checks key.ConfirmBeforeUse and returns a non-nil error; TestAddKeyWithConfirmBeforeUse expects a non-nil result from agent.Add. Together these establish rejection at the Add boundary in the fixed commit, correcting the narrative's constructor attribution. They do not establish that a particular wrapper is mandatory across every submission route. The database supplies the advisory-wide fixed release v0.52.0.",
+        "evidence": [
+          {
+            "source": "upstream_2",
+            "locator": "fragment:upstream_2.2"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.2"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.3"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.4"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.5"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.9"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.13"
+          },
+          {
+            "source": "go_2026_5005",
+            "locator": "fragment:go_2026_5005.6"
+          }
+        ]
+      },
+      "known_gaps": [
+        "These conditions are necessary, not a complete acceptance predicate. Their conjunction does not establish that a particular submitted key is accepted or that signing is available or occurs in the application.",
+        "The source_described effect retains an UNKNOWN automated positive verdict.",
+        "Signing without confirmation is documented, but application access to signing and application authorization decisions are unspecified. No application-level authorization bypass or private-key disclosure is established.",
+        "The fixed production guard and regression observation establish rejection of ConfirmBeforeUse at Add in the cited commit. They do not establish successful prompting, enforcement of application authorization, or rejection behavior for every other possible constraint."
+      ]
+    }
+  ]
+}

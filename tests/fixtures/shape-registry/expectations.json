@@ -1,0 +1,163 @@
+{
+  "declared_before_execution": true,
+  "purpose": "Safe synthetic functional controls, not CVE exploitation",
+  "default_cve_verdict": "UNKNOWN",
+  "class_id": "json.array_of_strings",
+  "cases": [
+    {
+      "name": "literal-valid-actual",
+      "mode": "literalvalid",
+      "interpretation": "actual",
+      "argument_index": 0,
+      "shape": "TRUE",
+      "apis": [
+        "label",
+        "pad"
+      ]
+    },
+    {
+      "name": "literal-valid-feasible",
+      "mode": "literalvalid",
+      "interpretation": "feasible",
+      "argument_index": 0,
+      "shape": "TRUE",
+      "apis": [
+        "label",
+        "pad"
+      ]
+    },
+    {
+      "name": "literal-invalid-actual",
+      "mode": "literalinvalid",
+      "interpretation": "actual",
+      "argument_index": 0,
+      "shape": "FALSE",
+      "apis": [
+        "label",
+        "pad"
+      ]
+    },
+    {
+      "name": "literal-invalid-feasible",
+      "mode": "literalinvalid",
+      "interpretation": "feasible",
+      "argument_index": 0,
+      "shape": "FALSE",
+      "apis": [
+        "label",
+        "pad"
+      ]
+    },
+    {
+      "name": "raw-actual",
+      "mode": "raw",
+      "interpretation": "actual",
+      "argument_index": 0,
+      "shape": "UNKNOWN",
+      "apis": [
+        "label",
+        "pad"
+      ]
+    },
+    {
+      "name": "raw-feasible",
+      "mode": "raw",
+      "interpretation": "feasible",
+      "argument_index": 0,
+      "shape": "TRUE",
+      "apis": [
+        "label",
+        "pad"
+      ]
+    },
+    {
+      "name": "suffix-feasible",
+      "mode": "suffix",
+      "interpretation": "feasible",
+      "argument_index": 0,
+      "shape": "FALSE",
+      "apis": [
+        "label",
+        "pad"
+      ]
+    },
+    {
+      "name": "short-bound-feasible",
+      "mode": "small",
+      "interpretation": "feasible",
+      "argument_index": 0,
+      "shape": "FALSE",
+      "apis": [
+        "label",
+        "pad"
+      ]
+    },
+    {
+      "name": "permissive-bound-feasible",
+      "mode": "large",
+      "interpretation": "feasible",
+      "argument_index": 0,
+      "shape": "TRUE",
+      "apis": [
+        "label",
+        "pad"
+      ]
+    },
+    {
+      "name": "unknown-transform",
+      "mode": "unknown",
+      "interpretation": "feasible",
+      "argument_index": 0,
+      "shape": "UNKNOWN",
+      "apis": [
+        "label",
+        "pad"
+      ]
+    },
+    {
+      "name": "no-service",
+      "cve_verdict": "EXCLUDED",
+      "mode": "unserved",
+      "interpretation": "feasible",
+      "argument_index": 0,
+      "shape": "UNKNOWN",
+      "apis": [
+        "label",
+        "pad"
+      ]
+    },
+    {
+      "name": "unknown-branch",
+      "mode": "branch",
+      "interpretation": "feasible",
+      "argument_index": 0,
+      "shape": "UNKNOWN",
+      "apis": [
+        "label",
+        "pad"
+      ]
+    },
+    {
+      "name": "neighbor-argument",
+      "mode": "raw",
+      "interpretation": "feasible",
+      "argument_index": 1,
+      "shape": "FALSE",
+      "apis": [
+        "label",
+        "pad"
+      ]
+    },
+    {
+      "name": "byte-argument",
+      "mode": "byte",
+      "interpretation": "feasible",
+      "argument_index": 0,
+      "shape": "UNKNOWN",
+      "apis": [
+        "label",
+        "pad"
+      ]
+    }
+  ]
+}

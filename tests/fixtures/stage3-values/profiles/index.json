@@ -1,0 +1,13 @@
+{
+  "store_version": 1,
+  "active": [
+    {
+      "cve": "CVE-2099-0110",
+      "component": "example.org/stage3-values",
+      "ecosystem": "Go",
+      "profile_id": "synthetic:stage3-values",
+      "revision": 1,
+      "path": "flow/1.json"
+    }
+  ]
+}

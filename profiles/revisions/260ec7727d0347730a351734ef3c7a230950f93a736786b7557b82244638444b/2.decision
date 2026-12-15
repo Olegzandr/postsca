@@ -1,0 +1,55 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "http2_transport_continuation_loop": {
+      "status": "passed",
+      "reason": "Assuming an affected version and joint truth for one connection, the common leaves identify the affected HTTP/2 client implementation. The first alternative establishes consumption of the exact published setting and value on that connection; the advisory directly links this usage to the infinite writing loop. The second establishes effective admission of the same case, including during header writing, and therefore supports its possibility. Neither alternative relies on package presence alone. The conclusion is resource exhaustion at the transport boundary, not guaranteed service-wide failure.",
+      "evidence": [
+        {
+          "source": "go_2026_4918",
+          "locator": "fragment:go_2026_4918.4"
+        },
+        {
+          "source": "cve_2026_33814",
+          "locator": "fragment:cve_2026_33814.4"
+        },
+        {
+          "source": "go_2026_4918",
+          "locator": "fragment:go_2026_4918.7"
+        },
+        {
+          "source": "upstream_2",
+          "locator": "fragment:upstream_2.3"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "23ae8568b45e28ec2d6cf327e6c054ac38419c01c59dd2e75cca98903cf5b919",
+  "report_sha256": "3dcea885a96b7e9a70a67909c508d0268ab73c8b9cda17fdc3ca5f5a1f73c02a",
+  "manifest_sha256": "58a5b96b61155a7b719070a8676e13e8eae385e195aae42ed1f6eadc0e5d6b58",
+  "recommendation": "eligible_complete",
+  "scenarios": [
+    {
+      "scenario_id": "http2_transport_continuation_loop",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "passed",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 36
+  },
+  "profile_id": "cve-2026-33814:go:golang.org/x/net",
+  "revision": 2,
+  "profile_path": "revisions/260ec7727d0347730a351734ef3c7a230950f93a736786b7557b82244638444b/2.json",
+  "decision_path": "revisions/260ec7727d0347730a351734ef3c7a230950f93a736786b7557b82244638444b/2.decision"
+}

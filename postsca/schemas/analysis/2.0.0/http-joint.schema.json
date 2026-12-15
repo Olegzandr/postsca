@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:postsca:analysis:http-joint:1",
+  "type": "object", "additionalProperties": false,
+  "required": ["model", "case_refs", "cases", "bindings", "constraints", "seed", "argument_index", "outcome_code", "common_witness"],
+  "properties": {
+    "model": {"const": "http-admitted-joint/1"},
+    "case_refs": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "cases": {"type": "array", "minItems": 1, "items": {
+      "type": "object", "additionalProperties": false, "required": ["case_ref", "request_id", "request", "response"],
+      "properties": {"case_ref": {"type": "string", "minLength": 1}, "request_id": {"type": "string", "minLength": 1},
+        "request": {"type": "object"}, "response": {"type": "object"}}
+    }},
+    "bindings": {"type": "object", "additionalProperties": {"type": "string", "minLength": 1}},
+    "constraints": {"type": "array", "items": {"type": "object"}},
+    "seed": {"anyOf": [{"type": "null"}, {"$ref": "urn:postsca:analysis:http-case:1#/$defs/seed"}]},
+    "argument_index": {"type": ["integer", "null"], "minimum": 0},
+    "outcome_code": {"type": "string", "minLength": 1},
+    "common_witness": {"oneOf": [{"type": "null"}, {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "byte_length", "sha256", "source_byte_length", "source_sha256"],
+      "properties": {
+        "kind": {"enum": ["json", "parser_recipe", "admitted_bytes"]},
+        "value_base64": {"type": "string"}, "recipe_id": {"type": "string", "minLength": 1},
+        "byte_length": {"type": "integer", "minimum": 0}, "source_byte_length": {"type": "integer", "minimum": 0},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}, "source_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      }
+    }]}
+  }
+}

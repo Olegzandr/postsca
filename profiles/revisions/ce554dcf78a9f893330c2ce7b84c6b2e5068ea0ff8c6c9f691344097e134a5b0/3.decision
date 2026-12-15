@@ -1,0 +1,47 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "legacy_rsa_host_key_crash": {
+      "status": "passed",
+      "reason": "Assuming an affected version, the formula includes actual host-key registration and the same configuration's rsa-sha2 negotiation without a compatible signer. The fix message expressly links these circumstances to failure to find a signing host key and a server crash. Negotiation supplies the relevant handshake context; separate proof of guaranteed triggering, peer access in a particular deployment or process termination is unnecessary for this component-boundary possibility. The draft's broader sufficiency caveat is therefore overly conservative.",
+      "evidence": [
+        {
+          "source": "upstream_2",
+          "locator": "fragment:upstream_2.2"
+        },
+        {
+          "source": "go_2021_0356",
+          "locator": "fragment:go_2021_0356.4"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "0f1a0e37e5d8926f33dc87d393c8ceb59a804f4e2e446a0d795a4d463326c881",
+  "report_sha256": "0367316dc3d57c8ba49e5f708646480429d8e600e679ba7724e3af7b1aeb9220",
+  "manifest_sha256": "499355e6983d6c559e2ad9b3294e3709ba8a75ac96c5e3c29e733058365eb40e",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "legacy_rsa_host_key_crash",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 32
+  },
+  "profile_id": "cve-2022-27191:go:golang.org/x/crypto",
+  "revision": 3,
+  "profile_path": "revisions/ce554dcf78a9f893330c2ce7b84c6b2e5068ea0ff8c6c9f691344097e134a5b0/3.json",
+  "decision_path": "revisions/ce554dcf78a9f893330c2ce7b84c6b2e5068ea0ff8c6c9f691344097e134a5b0/3.decision"
+}

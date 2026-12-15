@@ -1,0 +1,432 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.7",
+  "schema_version": "0.4.7",
+  "catalog_version": "0.3.6",
+  "profile_id": "cve-2022-30636:go:golang.org/x/crypto",
+  "revision": 2,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "CVE-2022-30636",
+    "aliases": [
+      "GO-2024-2961"
+    ]
+  },
+  "components": [
+    {
+      "id": "crypto",
+      "ecosystem": "Go",
+      "name": "golang.org/x/crypto",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.0.0-20220525230936-793ad666bf5e",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.0.0-20220525230936-793ad666bf5e"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go advisory identifies this module and records an introduced sentinel of 0 with this exclusive fixed boundary; the sentinel supplies no lower bound.",
+          "evidence": [
+            {
+              "source": "go_2024_2961",
+              "locator": "fragment:go_2024_2961.5"
+            },
+            {
+              "source": "go_2024_2961",
+              "locator": "fragment:go_2024_2961.6"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "cve_2022_30636",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2022-30636",
+      "title": "Limited directory traversal vulnerability on Windows in golang.org/x/crypto",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_2024_2961",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2024-2961.json",
+      "title": "GO-2024-2961",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://go.dev/cl/408694",
+      "title": "acme/autocert: properly clean DirCache paths",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_2",
+      "kind": "advisory",
+      "url": "https://go.dev/issue/53082",
+      "title": "x/crypto/acme/autocert: httpTokenCacheKey allows limited directory traversal on windows",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/golang/crypto/commit/793ad666bf5ec61392092b27061be9618e4e219b",
+      "title": "DirCache path-cleaning fix observations",
+      "retrieved_on": "2026-11-23",
+      "revision": "793ad666bf5ec61392092b27061be9618e4e219b"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "The documented Windows HTTP-01 token lookup through autocert DirCache, allowing reads outside the cache directory limited to filenames ending in +http-01.",
+    "support": {
+      "basis": "stated",
+      "rationale": "The upstream advisory describes this limited file-read behavior, and the Go advisory identifies the affected package.",
+      "evidence": [
+        {
+          "source": "upstream_2",
+          "locator": "fragment:upstream_2.2"
+        },
+        {
+          "source": "go_2024_2961",
+          "locator": "fragment:go_2024_2961.7"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The supplied fragments do not establish a complete inventory of public wrappers or build-selected forwarding paths. Exclusion therefore does not depend on enumerating public calls.",
+      "Fix observations identify path cleaning in Get, Put and Delete but do not include regression assertions or establish separate write or deletion consequences."
+    ],
+    "component_refs": [
+      "crypto"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "windows_http_token_file_read",
+      "title": "Windows HTTP-01 DirCache lookup can read outside the cache directory",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "During HTTP-01 token lookup on Windows, a user-controlled relative path survives path.Base extraction and is joined with the DirCache directory after appending +http-01. The resulting file access can escape the cache directory and read files whose names end in +http-01.",
+        "support": {
+          "basis": "stated",
+          "rationale": "The upstream advisory explicitly describes the path extraction, suffix, cache-directory join and limited arbitrary file read. The catalog has no named effect for this file-read boundary.",
+          "evidence": [
+            {
+              "source": "upstream_2",
+              "locator": "fragment:upstream_2.2"
+            },
+            {
+              "source": "cve_2022_30636",
+              "locator": "fragment:cve_2022_30636.4"
+            }
+          ]
+        }
+      },
+      "manual_question": "Which application path performs the documented autocert HTTP-01 token lookup through DirCache, and what existing configuration or observations show that user-controlled request paths reach that lookup?",
+      "component_refs": [
+        "crypto"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build and its complete package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected application runtime."
+        },
+        {
+          "id": "lookup",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "acme.http_cache_lookup",
+            "context": "runtime"
+          },
+          "description": "One authorization challenge cache lookup, its token origin, selected cache and filesystem target."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "autocert_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/crypto/acme/autocert"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The upstream advisory locates the documented behavior in acme/autocert, and the database gives its exact import path. This package must belong to the selected build for that behavior to occur.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.1"
+              },
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              },
+              {
+                "source": "go_2024_2961",
+                "locator": "fragment:go_2024_2961.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "windows_execution",
+          "support": {
+            "basis": "stated",
+            "rationale": "The documented directory traversal occurs on Windows, whose path separator differs from that used by path.Base. ",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              },
+              {
+                "source": "go_2024_2961",
+                "locator": "fragment:go_2024_2961.7"
+              }
+            ]
+          },
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.os",
+            "operator": "eq",
+            "expected": {
+              "literal": "windows"
+            },
+            "at": "build"
+          }
+        },
+        {
+          "id": "http_token_dircache_lookup",
+          "support": {
+            "basis": "stated",
+            "rationale": "An HTTP-01 token value extracted by httpTokenCacheKey is looked up using the DirCache implementation. ",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "lookup",
+            "property": "acme.cache.challenge",
+            "operator": "eq",
+            "expected": {
+              "literal": "http_01"
+            }
+          },
+          "manual_question": "For this exact lookup observation, is acme.cache.challenge eq \"http_01\"? Check the same object's state. Challenge scheme that supplied this lookup's key."
+        },
+        {
+          "id": "http_token_dircache_lookup_2",
+          "support": {
+            "basis": "stated",
+            "rationale": "An HTTP-01 token value extracted by httpTokenCacheKey is looked up using the DirCache implementation. ",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "lookup",
+            "property": "acme.cache.implementation",
+            "operator": "eq",
+            "expected": {
+              "literal": "dircache"
+            }
+          },
+          "manual_question": "For this exact lookup observation, is acme.cache.implementation eq \"dircache\"? Check the same object's state. Concrete autocert cache implementation used for this lookup."
+        },
+        {
+          "id": "user_controlled_relative_path",
+          "support": {
+            "basis": "stated",
+            "rationale": "A user can supply a relative path that survives HTTP-01 token extraction by path.Base and traverses outside the cache directory when interpreted as a Windows path. ",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "lookup",
+            "property": "acme.cache.key_origin",
+            "operator": "eq",
+            "expected": {
+              "literal": "client_request_path"
+            }
+          },
+          "manual_question": "For this exact lookup observation, is acme.cache.key_origin eq \"client_request_path\"? Check the same object's state. Source of the token used to construct the lookup key."
+        },
+        {
+          "id": "user_controlled_relative_path_2",
+          "support": {
+            "basis": "stated",
+            "rationale": "A user can supply a relative path that survives HTTP-01 token extraction by path.Base and traverses outside the cache directory when interpreted as a Windows path. ",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "lookup",
+            "property": "acme.cache.input_path_kind",
+            "operator": "eq",
+            "expected": {
+              "literal": "relative"
+            }
+          },
+          "manual_question": "For this exact lookup observation, is acme.cache.input_path_kind eq \"relative\"? Check the same object's state. Path form of the client-controlled token before directory resolution during this lookup."
+        },
+        {
+          "id": "user_controlled_relative_path_3",
+          "support": {
+            "basis": "stated",
+            "rationale": "A user can supply a relative path that survives HTTP-01 token extraction by path.Base and traverses outside the cache directory when interpreted as a Windows path. ",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "lookup",
+            "property": "acme.cache.target_location",
+            "operator": "eq",
+            "expected": {
+              "literal": "outside"
+            }
+          },
+          "manual_question": "For this exact lookup observation, is acme.cache.target_location eq \"outside\"? Check the same object's state. Location of the resolved target of this lookup with respect to its configured cache directory."
+        },
+        {
+          "id": "file_suffix",
+          "support": {
+            "basis": "stated",
+            "rationale": "Files read through the documented traversal must have names ending in +http-01 because that suffix is appended before opening. ",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              },
+              {
+                "source": "go_2024_2961",
+                "locator": "fragment:go_2024_2961.4"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "lookup",
+            "property": "acme.cache.target_suffix",
+            "operator": "eq",
+            "expected": {
+              "literal": "plus_http_01"
+            }
+          },
+          "manual_question": "For this exact lookup observation, is acme.cache.target_suffix eq \"plus_http_01\"? Check the same object's state. Suffix of the actual target filename after the HTTP cache key is formed."
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "autocert_in_build"
+          },
+          {
+            "condition": "windows_execution"
+          },
+          {
+            "all": [
+              {
+                "condition": "http_token_dircache_lookup"
+              },
+              {
+                "condition": "http_token_dircache_lookup_2"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "condition": "user_controlled_relative_path"
+              },
+              {
+                "condition": "user_controlled_relative_path_2"
+              },
+              {
+                "condition": "user_controlled_relative_path_3"
+              }
+            ]
+          },
+          {
+            "condition": "file_suffix"
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The upstream description establishes the Windows, HTTP-01, DirCache, user-controlled relative-path and filename-suffix prerequisites together. The scenario inherits the advisory's full component range.",
+        "evidence": [
+          {
+            "source": "upstream_2",
+            "locator": "fragment:upstream_2.2"
+          },
+          {
+            "source": "go_2024_2961",
+            "locator": "fragment:go_2024_2961.6"
+          }
+        ]
+      },
+      "known_gaps": [
+        "These necessary conditions do not establish their joint sufficiency in a selected deployment; successful file access and the actual application path require existing project evidence.",
+        "The supplied symbol metadata is an inspection aid, not proof that a particular public call or finite list of calls is mandatory. The formula does not require a direct application call to an internal operation.",
+        "The fragments establish a limited file-read consequence, but do not identify the contents of candidate files or establish credential disclosure.",
+        "The fixed version is established by the Go database range. The supplied fix observations do not provide a full patch or regression assertions from which to specify a stronger tested contract.",
+        "For source_described, the automated positive verdict remains UNKNOWN."
+      ]
+    }
+  ]
+}

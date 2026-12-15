@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:vkr:evidence:generation-report:1.0.0",
+  "title": "Provisional generation record; not independent verification or admission",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format_version", "status", "activation_allowed", "run", "inputs", "draft", "claims", "unresolved", "support_hints", "repair_attempt", "next_step"],
+  "properties": {
+    "format_version": {"const": "1.0.0"},
+    "status": {"enum": ["draft_ready_for_review", "blocked"]},
+    "activation_allowed": {"const": false},
+    "run": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "model", "model_parameters", "started_at", "finished_at"],
+      "properties": {
+        "id": {"$ref": "#/$defs/text"},
+        "model": {"type": ["string", "null"]},
+        "model_parameters": {"type": ["object", "null"]},
+        "started_at": {"type": "string", "format": "date-time"},
+        "finished_at": {"type": "string", "format": "date-time"}
+      }
+    },
+    "inputs": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/artifact"}},
+    "draft": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/artifact"}]},
+    "claims": {
+      "type": "array", "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "profile_pointer", "statement", "basis", "evidence", "rationale"],
+        "properties": {
+          "id": {"$ref": "#/$defs/text"},
+          "profile_pointer": {"type": ["string", "null"], "pattern": "^(?:/(?:[^~/]|~0|~1)*)*$"},
+          "statement": {"$ref": "#/$defs/text"},
+          "basis": {"enum": ["stated", "derived", "hypothesis"]},
+          "evidence": {"type": "array", "items": {"$ref": "#/$defs/fragment"}},
+          "rationale": {"$ref": "#/$defs/text"}
+        },
+        "allOf": [{"if": {"properties": {"basis": {"enum": ["stated", "derived"]}}}, "then": {"properties": {"evidence": {"minItems": 1}}}}]
+      }
+    },
+    "unresolved": {
+      "type": "array", "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "scope", "profile_pointer", "statement", "reason", "needed_evidence", "evidence"],
+        "properties": {
+          "id": {"$ref": "#/$defs/text"},
+          "scope": {"enum": ["profile", "scenario", "completeness"]},
+          "profile_pointer": {"type": ["string", "null"], "pattern": "^(?:/(?:[^~/]|~0|~1)*)*$"},
+          "statement": {"$ref": "#/$defs/text"},
+          "reason": {"$ref": "#/$defs/text"},
+          "needed_evidence": {"$ref": "#/$defs/text"},
+          "evidence": {"type": "array", "items": {"$ref": "#/$defs/fragment"}}
+        }
+      }
+    },
+    "support_hints": {
+      "type": "array", "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["condition_pointer", "representation", "analyzer_support", "reason"],
+        "properties": {
+          "condition_pointer": {"type": ["string", "null"], "pattern": "^/scenarios/[0-9]+/conditions/[0-9]+$"},
+          "representation": {"enum": ["expressible", "requires_catalog_extension", "unverified"]},
+          "analyzer_support": {"enum": ["supported", "partial", "unsupported", "unknown"]},
+          "reason": {"$ref": "#/$defs/text"}
+        }
+      }
+    },
+    "repair_attempt": {"type": "integer", "minimum": 0, "maximum": 2},
+    "next_step": {"$ref": "#/$defs/text"}
+  },
+  "allOf": [{"if": {"properties": {"status": {"const": "draft_ready_for_review"}}}, "then": {"properties": {"draft": {"$ref": "#/$defs/artifact"}, "claims": {"minItems": 1}}}}],
+  "$defs": {
+    "text": {"type": "string", "minLength": 1},
+    "path": {"type": "string", "minLength": 1, "pattern": "^(?!/)(?![A-Za-z]:)(?!.*\\\\)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"},
+    "artifact": {
+      "type": "object", "additionalProperties": false, "required": ["path", "sha256"],
+      "properties": {"path": {"$ref": "#/$defs/path"}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}
+    },
+    "fragment": {
+      "type": "object", "additionalProperties": false, "required": ["source_id", "locator"],
+      "properties": {"source_id": {"$ref": "#/$defs/text"}, "locator": {"type": "string", "pattern": "^fragment:[^\\s]+$"}}
+    }
+  }
+}

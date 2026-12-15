@@ -1,0 +1,442 @@
+{
+    "$schema": "urn:vkr:cve-profile:schema:0.4.24",
+    "schema_version": "0.4.24",
+    "catalog_version": "0.3.21",
+    "profile_id": "cve-2026-78659:go:golang.org/x/net",
+    "revision": 1,
+    "updated_on": "2026-11-28",
+    "vulnerability": {
+      "id": "CVE-2026-78659",
+      "aliases": [
+        "GO-2026-6603"
+      ]
+    },
+    "components": [
+      {
+        "id": "x_net",
+        "ecosystem": "Go",
+        "name": "golang.org/x/net",
+        "affected": {
+          "scheme": "go",
+          "mode": "ranges",
+          "intervals": [
+            {
+              "upper": {
+                "value": "v0.60.0",
+                "inclusive": false
+              }
+            }
+          ],
+          "fixed_releases": [
+            "v0.60.0"
+          ],
+          "support": {
+            "basis": "stated",
+            "rationale": "The exact-module Go Vulnerability Database record identifies golang.org/x/net with introduced:0 and fixed:0.60.0. The sentinel supplies no lower bound; the fixed event establishes the exclusive upper bound and fixed release. The CVE record independently agrees for golang.org/x/net/http2. No competing endpoint is supplied.",
+            "evidence": [
+              {
+                "source": "go_2026_6603",
+                "locator": "fragment:go_2026_6603.5"
+              },
+              {
+                "source": "go_2026_6603",
+                "locator": "fragment:go_2026_6603.6"
+              },
+              {
+                "source": "cve_2026_78659",
+                "locator": "fragment:cve_2026_78659.5"
+              },
+              {
+                "source": "cve_2026_78659",
+                "locator": "fragment:cve_2026_78659.7"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      {
+        "id": "go_2026_6603",
+        "kind": "database",
+        "url": "https://vuln.go.dev/ID/GO-2026-6603.json",
+        "title": "GO-2026-6603",
+        "retrieved_on": "2026-11-28"
+      },
+      {
+        "id": "cve_2026_78659",
+        "kind": "database",
+        "url": "https://cveawg.mitre.org/api/cve/CVE-2026-78659",
+        "title": "CVE-2026-78659",
+        "retrieved_on": "2026-11-28"
+      },
+      {
+        "id": "upstream_1",
+        "kind": "fix",
+        "url": "https://go.dev/cl/847185",
+        "title": "http2: apply header limits to Trailer headers too",
+        "retrieved_on": "2026-11-28"
+      },
+      {
+        "id": "upstream_3",
+        "kind": "advisory",
+        "url": "https://go.dev/issue/81857",
+        "title": "net/http: HTTP/2 server memory exhaustion due to Trailer headers",
+        "retrieved_on": "2026-11-28"
+      },
+      {
+        "id": "fix_upstream_1",
+        "kind": "fix",
+        "url": "https://github.com/golang/net/commit/57f4235f83712a299328015548240512213a3852",
+        "title": "Fix commit referencing CVE-2026-78659",
+        "retrieved_on": "2026-11-28",
+        "revision": "57f4235f83712a299328015548240512213a3852"
+      }
+    ],
+    "coverage": {
+      "mode": "selected_scenarios",
+      "description": "The documented HTTP/2 server request-trailer-declaration memory-exhaustion scenario in golang.org/x/net/http2. HTTP/1 is expressly outside this scenario. The profile does not transfer this module's version range to the standard library.",
+      "component_refs": [
+        "x_net"
+      ],
+      "support": {
+        "basis": "derived",
+        "rationale": "The Go record connects the published HTTP/2 server behavior to the exact golang.org/x/net module and http2 package. The CVE is PUBLISHED, and the Go record confirms its alias. The descriptions identify one server-side consequence; client-related names in the metadata do not establish additional client scenarios.",
+        "evidence": [
+          {
+            "source": "go_2026_6603",
+            "locator": "fragment:go_2026_6603.1"
+          },
+          {
+            "source": "go_2026_6603",
+            "locator": "fragment:go_2026_6603.2"
+          },
+          {
+            "source": "go_2026_6603",
+            "locator": "fragment:go_2026_6603.4"
+          },
+          {
+            "source": "go_2026_6603",
+            "locator": "fragment:go_2026_6603.5"
+          },
+          {
+            "source": "go_2026_6603",
+            "locator": "fragment:go_2026_6603.7"
+          },
+          {
+            "source": "cve_2026_78659",
+            "locator": "fragment:cve_2026_78659.2"
+          }
+        ]
+      },
+      "known_gaps": [
+        "Coverage establishes the published server memory-exhaustion possibility, not a particular process termination, service-wide outage, or quantitative memory threshold."
+      ]
+    },
+    "scenarios": [
+      {
+        "id": "http2_trailer_memory_exhaustion",
+        "title": "HTTP/2 server memory exhaustion while constructing Request.Trailer",
+        "effect": "resource_exhaustion",
+        "component_refs": [
+          "x_net"
+        ],
+        "bindings": [
+          {
+            "id": "build",
+            "kind": "context",
+            "selector": {
+              "kind": "root_context",
+              "name": "build"
+            },
+            "description": "The selected Go build, including dependency packages."
+          },
+          {
+            "id": "runtime",
+            "kind": "context",
+            "selector": {
+              "kind": "root_context",
+              "name": "runtime"
+            },
+            "description": "The selected application's runtime observation scope."
+          },
+          {
+            "id": "exchange",
+            "kind": "object",
+            "selector": {
+              "kind": "domain_object",
+              "type": "web.http.exchange",
+              "context": "runtime"
+            },
+            "description": "One server-side HTTP transaction and its request on a particular connection. All HTTP conditions concern this same exchange and implementation layer."
+          }
+        ],
+        "conditions": [
+          {
+            "id": "http2_package",
+            "kind": "environment",
+            "parameters": {
+              "subject": "build",
+              "feature": "go.build.packages",
+              "operator": "contains_any",
+              "expected": {
+                "literal": [
+                  "golang.org/x/net/http2"
+                ]
+              },
+              "at": "build"
+            },
+            "support": {
+              "basis": "derived",
+              "rationale": "The exact-module record locates the affected behavior in golang.org/x/net/http2. This package must be in the selected build for this module's server behavior, including use through dependencies. Its presence alone establishes neither an invocation nor the implementation of the selected exchange.",
+              "evidence": [
+                {
+                  "source": "go_2026_6603",
+                  "locator": "fragment:go_2026_6603.5"
+                },
+                {
+                  "source": "go_2026_6603",
+                  "locator": "fragment:go_2026_6603.7"
+                }
+              ]
+            }
+          },
+          {
+            "id": "exchange_implementation",
+            "kind": "domain_property",
+            "parameters": {
+              "subject": "exchange",
+              "property": "web.http.implementation_module",
+              "operator": "eq",
+              "expected": {
+                "literal": "golang.org/x/net"
+              }
+            },
+            "support": {
+              "basis": "derived",
+              "rationale": "The server behavior must occur in the exact module identified by the affected record. The package mapping connects the advisory prose to golang.org/x/net/http2; a selected build containing that package does not independently attribute a particular HTTP exchange to it.",
+              "evidence": [
+                {
+                  "source": "go_2026_6603",
+                  "locator": "fragment:go_2026_6603.4"
+                },
+                {
+                  "source": "go_2026_6603",
+                  "locator": "fragment:go_2026_6603.5"
+                },
+                {
+                  "source": "go_2026_6603",
+                  "locator": "fragment:go_2026_6603.7"
+                }
+              ]
+            },
+            "manual_question": "Does golang.org/x/net implement HTTP/2 request processing for this exact exchange, as established by its handling path?"
+          },
+          {
+            "id": "http2_protocol",
+            "kind": "domain_property",
+            "parameters": {
+              "subject": "exchange",
+              "property": "web.http.version",
+              "operator": "eq",
+              "expected": {
+                "literal": "http2"
+              }
+            },
+            "support": {
+              "basis": "stated",
+              "rationale": "The advisory applies to HTTP/2 servers and explicitly excludes HTTP/1 servers.",
+              "evidence": [
+                {
+                  "source": "go_2026_6603",
+                  "locator": "fragment:go_2026_6603.4"
+                }
+              ]
+            },
+            "manual_question": "Is the negotiated protocol for this exchange HTTP/2?"
+          },
+          {
+            "id": "server_role",
+            "kind": "domain_property",
+            "parameters": {
+              "subject": "exchange",
+              "property": "web.http.endpoint_role",
+              "operator": "eq",
+              "expected": {
+                "literal": "server"
+              }
+            },
+            "support": {
+              "basis": "stated",
+              "rationale": "The affected endpoint receives client requests and constructs Request.Trailer for its server handler. This concerns the receiving server layer, including that layer in an application that also proxies requests.",
+              "evidence": [
+                {
+                  "source": "go_2026_6603",
+                  "locator": "fragment:go_2026_6603.4"
+                }
+              ]
+            },
+            "manual_question": "Does the affected endpoint act as the receiving HTTP server on this exchange?"
+          },
+          {
+            "id": "untrusted_request",
+            "kind": "domain_property",
+            "parameters": {
+              "subject": "exchange",
+              "property": "web.input.origin",
+              "operator": "eq",
+              "expected": {
+                "literal": "untrusted_peer"
+              }
+            },
+            "support": {
+              "basis": "stated",
+              "rationale": "The published scenario concerns client-controlled Trailer header values delivered to the HTTP/2 server.",
+              "evidence": [
+                {
+                  "source": "go_2026_6603",
+                  "locator": "fragment:go_2026_6603.4"
+                }
+              ]
+            },
+            "manual_question": "Can an untrusted client control the request data delivered to this exchange after preceding restrictions?"
+          },
+          {
+            "id": "trailer_declarations_processed",
+            "kind": "domain_property",
+            "parameters": {
+              "subject": "exchange",
+              "property": "web.http.message_part_processed",
+              "operator": "eq",
+              "expected": {
+                "literal": "request_trailer_declarations"
+              }
+            },
+            "support": {
+              "basis": "stated",
+              "rationale": "The affected processing consumes declarations in the request's Trailer header to populate Request.Trailer. It does not require reading subsequent request trailer values or response trailers.",
+              "evidence": [
+                {
+                  "source": "go_2026_6603",
+                  "locator": "fragment:go_2026_6603.4"
+                },
+                {
+                  "source": "upstream_3",
+                  "locator": "fragment:upstream_3.2"
+                }
+              ]
+            },
+            "manual_question": "Does this exchange process request Trailer declarations when constructing Request.Trailer?"
+          },
+          {
+            "id": "trailer_accounting_missing",
+            "kind": "domain_property",
+            "parameters": {
+              "subject": "exchange",
+              "property": "web.http.trailer_entries_count_toward_header_limits",
+              "operator": "eq",
+              "expected": {
+                "literal": false
+              }
+            },
+            "support": {
+              "basis": "derived",
+              "rationale": "The advisory describes trailer-field declarations bypassing Server.MaxHeaderValueCount and Server.MaxHeaderBytes. The upstream announcement states that these limits are now applied to the declared trailer fields. Together these establish the missing accounting at Request.Trailer construction in the affected behavior.",
+              "evidence": [
+                {
+                  "source": "go_2026_6603",
+                  "locator": "fragment:go_2026_6603.4"
+                },
+                {
+                  "source": "upstream_3",
+                  "locator": "fragment:upstream_3.2"
+                }
+              ]
+            },
+            "manual_question": "At Request.Trailer construction for this exchange, are the declared trailer names omitted from the applicable header-limit accounting?"
+          },
+          {
+            "id": "large_declaration_set_admissible",
+            "kind": "manual_observation",
+            "parameters": {
+              "subject": "exchange",
+              "fact": "The effective request-admission configuration for this exchange permits a client-controlled Trailer declaration containing a large number of field names to reach Request.Trailer construction."
+            },
+            "support": {
+              "basis": "derived",
+              "rationale": "The published qualitative prerequisite is a large number of declared trailer fields reaching the server's map construction. This observation preserves that prerequisite at the same exchange under effective restrictions. The catalog has no equivalent property for the admissible number of trailer declarations; generic input control and missing accounting do not alone establish it.",
+              "evidence": [
+                {
+                  "source": "go_2026_6603",
+                  "locator": "fragment:go_2026_6603.4"
+                },
+                {
+                  "source": "cve_2026_78659",
+                  "locator": "fragment:cve_2026_78659.4"
+                }
+              ]
+            },
+            "manual_question": "Do the effective admission rules on this request path allow a large number of client-declared trailer field names to reach this exchange's Request.Trailer construction? Assess the published qualitative scope; a finite header-byte limit alone does not establish exclusion."
+          }
+        ],
+        "logic": {
+          "all": [
+            {
+              "condition": "http2_package"
+            },
+            {
+              "condition": "exchange_implementation"
+            },
+            {
+              "condition": "http2_protocol"
+            },
+            {
+              "condition": "server_role"
+            },
+            {
+              "condition": "untrusted_request"
+            },
+            {
+              "condition": "trailer_declarations_processed"
+            },
+            {
+              "condition": "trailer_accounting_missing"
+            },
+            {
+              "condition": "large_declaration_set_admissible"
+            }
+          ]
+        },
+        "support": {
+          "basis": "derived",
+          "rationale": "Necessity for exclusion: the documented branch requires the affected http2 package, an HTTP/2 receiving server implemented by this module, and client-controlled request trailer declarations reaching map construction without the relevant accounting. The qualitative large-declaration prerequisite is retained explicitly in logic. HTTP/1 is expressly excluded. No particular public wrapper or metadata symbol is made mandatory: the supplied symbol list does not establish an exhaustive invocation route. Positive sufficiency: given an affected version and joint truth of these conditions on the same exchange, the advisory establishes that constructing Request.Trailer incurs per-entry map overhead and can allocate disproportionate memory despite the named header limits. This supports the published server memory-exhaustion possibility at the module's request-processing boundary. Header-limit bypass explains this consequence; it is not substituted for the consequence. The source does not require application handler use of the resulting map or a subsequent body/trailer read.",
+          "evidence": [
+            {
+              "source": "go_2026_6603",
+              "locator": "fragment:go_2026_6603.3"
+            },
+            {
+              "source": "go_2026_6603",
+              "locator": "fragment:go_2026_6603.4"
+            },
+            {
+              "source": "go_2026_6603",
+              "locator": "fragment:go_2026_6603.5"
+            },
+            {
+              "source": "go_2026_6603",
+              "locator": "fragment:go_2026_6603.7"
+            },
+            {
+              "source": "upstream_3",
+              "locator": "fragment:upstream_3.2"
+            }
+          ]
+        },
+        "known_gaps": [
+          "The source establishes possible disproportionate server memory allocation and memory exhaustion, not a guaranteed process crash or service-wide outage on every qualifying request.",
+          "The published large-number prerequisite is qualitative. The profile preserves that scope without inventing a numeric threshold; absent evidence about effective admission on the selected exchange leaves the manual observation UNKNOWN."
+        ]
+      }
+    ]
+  }

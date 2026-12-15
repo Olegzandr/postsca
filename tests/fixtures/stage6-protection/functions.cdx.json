@@ -1,0 +1,32 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "properties": [
+      {
+        "name": "postsca:fixture:kind",
+        "value": "synthetic"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "application",
+      "bom-ref": "component:app",
+      "name": "example.org/postsca-demo-functions",
+      "purl": "pkg:golang/example.org/postsca-demo-functions"
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "id": "CVE-2099-0611",
+      "description": "Synthetic SCA input for finite local label trials.",
+      "affects": [
+        {
+          "ref": "component:app"
+        }
+      ]
+    }
+  ]
+}

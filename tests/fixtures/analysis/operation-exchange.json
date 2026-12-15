@@ -1,0 +1,24 @@
+{
+  "request": {
+    "protocol_version": "1.0.0",
+    "request_id": "shared-operation-fixture",
+    "project_ref": {"directory": "tests/fixtures/operation", "package": ".", "tags": []},
+    "condition": {
+      "id": "called", "kind": "operation", "state": "present",
+      "binding": {
+        "id": "target", "component_id": "control",
+        "module": "example.org/postsca-operation-control",
+        "package": "example.org/postsca-operation-control", "symbol": "First"
+      }
+    }
+  },
+  "response": {
+    "protocol_version": "1.0.0",
+    "request_id": "shared-operation-fixture",
+    "status": "UNKNOWN",
+    "basis": {
+      "code": "fixture_only", "reason": "Serialization example; execute the request to collect real facts.",
+      "evidence": []
+    }
+  }
+}

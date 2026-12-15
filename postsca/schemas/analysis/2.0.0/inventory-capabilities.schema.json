@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:postsca:analysis:inventory-capabilities:1",
+  "type": "array",
+  "uniqueItems": true,
+  "items": {
+    "const": {
+      "handler_id": "configuration.receiver_inventory",
+      "kind": "configuration",
+      "feature": "bluemonday.policy.allowed_elements",
+      "operator": "contains_all",
+      "operand": "literal",
+      "binding": {
+        "symbol": {
+          "form": "go_pointer_method",
+          "names": [
+            "(*Policy).Sanitize"
+          ]
+        },
+        "subject": "receiver",
+        "at": "same_operation",
+        "source": "bluemonday.UGCPolicy/v1.0.15"
+      }
+    }
+  }
+}

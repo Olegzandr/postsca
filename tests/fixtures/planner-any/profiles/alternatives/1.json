@@ -1,0 +1,220 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.3.0",
+  "schema_version": "0.3.0",
+  "catalog_version": "0.3.0",
+  "profile_id": "synthetic:planner-any",
+  "revision": 1,
+  "updated_on": "2026-11-19",
+  "vulnerability": {
+    "id": "CVE-2099-0017",
+    "aliases": []
+  },
+  "components": [
+    {
+      "id": "mod",
+      "ecosystem": "Go",
+      "name": "golang.org/x/sync",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "lower": {
+              "value": "v0.24.0",
+              "inclusive": true
+            },
+            "upper": {
+              "value": "v0.24.0",
+              "inclusive": true
+            }
+          }
+        ],
+        "fixed_releases": [],
+        "support": {
+          "basis": "stated",
+          "rationale": "The control stipulates applicability to the exact pinned release. This is test data for a fabricated finding.",
+          "evidence": [
+            {
+              "source": "fixture",
+              "locator": "tests/fixtures/planner-any/app/go.mod"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "fixture",
+      "kind": "test",
+      "url": "urn:postsca:fixture:planner-any",
+      "title": "Synthetic version and alternatives control",
+      "retrieved_on": "2026-11-19"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "component_refs": [
+      "mod"
+    ],
+    "description": "Two synthetic scenarios for alternative conditions and session interruption.",
+    "support": {
+      "basis": "stated",
+      "rationale": "The control specifies one alternative expression and a follow-up session probe.",
+      "evidence": [
+        {
+          "source": "fixture",
+          "locator": "tests/fixtures/planner-any/app/main.go"
+        }
+      ]
+    },
+    "known_gaps": [
+      "No real CVE or claim of completeness."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "alternatives",
+      "title": "One present or reachable semaphore call",
+      "effect": "excessive_cpu_consumption",
+      "component_refs": [
+        "mod"
+      ],
+      "bindings": [
+        {
+          "id": "target",
+          "kind": "operation",
+          "description": "The selected function in the semaphore subpackage.",
+          "selector": {
+            "kind": "symbol",
+            "component": "mod",
+            "package": "golang.org/x/sync/semaphore",
+            "names": [
+              "NewWeighted"
+            ]
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "id": "is_present",
+          "kind": "operation",
+          "parameters": {
+            "subject": "target",
+            "state": "present"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "Test specification requires this condition on the selected function.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/planner-any/app/main.go"
+              }
+            ]
+          }
+        },
+        {
+          "id": "is_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "target",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "Test specification requires this condition on the selected function.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/planner-any/app/main.go"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "any": [
+          {
+            "condition": "is_present"
+          },
+          {
+            "condition": "is_reachable"
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "This synthetic scenario exercises the planner on an ordinary API call.",
+        "evidence": [
+          {
+            "source": "fixture",
+            "locator": "tests/fixtures/planner-any/app/main.go"
+          }
+        ]
+      },
+      "known_gaps": [
+        "Static call presence does not establish runtime feasibility or an actual vulnerability."
+      ]
+    },
+    {
+      "id": "session_probe",
+      "title": "Independent follow-up check for session interruption",
+      "effect": "excessive_cpu_consumption",
+      "component_refs": [
+        "mod"
+      ],
+      "bindings": [
+        {
+          "id": "target",
+          "kind": "operation",
+          "description": "The selected function in the errgroup subpackage.",
+          "selector": {
+            "kind": "symbol",
+            "component": "mod",
+            "package": "golang.org/x/sync/errgroup",
+            "names": [
+              "WithContext"
+            ]
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "id": "second_present",
+          "kind": "operation",
+          "parameters": {
+            "subject": "target",
+            "state": "present"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "Test specification requires this condition on the selected function.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/planner-any/app/main.go"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "condition": "second_present"
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "This synthetic scenario exercises the planner on an ordinary API call.",
+        "evidence": [
+          {
+            "source": "fixture",
+            "locator": "tests/fixtures/planner-any/app/main.go"
+          }
+        ]
+      },
+      "known_gaps": [
+        "Static call presence does not establish runtime feasibility or an actual vulnerability."
+      ]
+    }
+  ]
+}

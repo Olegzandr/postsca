@@ -1,0 +1,59 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "verified_callback_permissions": {
+      "status": "passed",
+      "reason": "Assuming an affected version, an invoked VerifiedPublicKeyCallback whose consumed permissions contain source-address makes the stated skipped library validation possible. The target title identifies this enforcement failure; the target-linked fix validates that returned CriticalOptions entry using the connection's remote address. This supports the component effect without requiring proof of a rejected address, subsequent application authorization violation or guaranteed connection acceptance. The draft's conservative gap does not negate this source-supported possibility; automated source_described verdicts still remain UNKNOWN.",
+      "evidence": [
+        {
+          "source": "upstream_2",
+          "locator": "fragment:upstream_2.1"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.3"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.2"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.3"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.8"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "029d59e4bafd16a10bdacf5e58e9b839466c6bd685d0587501d78ef547182e45",
+  "report_sha256": "b7ce8f6f618b0cdc898490b3b74c17c7a3bbcced479f52ed8f14f60e4225b898",
+  "manifest_sha256": "a0d72784a5e835cc257b9444496ebb0251326eef3a3fd812edb3e7a96aa71055",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "verified_callback_permissions",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 30
+  },
+  "profile_id": "cve-2026-46595:go:golang.org/x/crypto",
+  "revision": 7,
+  "profile_path": "revisions/c1cbb35e61f747d44daf87c4574bf1d92149898183b7c9c80303d314e0eb2ecc/7.json",
+  "decision_path": "revisions/c1cbb35e61f747d44daf87c4574bf1d92149898183b7c9c80303d314e0eb2ecc/7.decision"
+}

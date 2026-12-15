@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:postsca:analysis:recorded-evidence:1",
+  "title": "One negotiated recorded-checks/1 addition to a v2 response basis",
+  "type": "object", "additionalProperties": false, "minProperties": 1, "maxProperties": 1,
+  "properties": {
+    "sequence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["run_id","context_binding","first_binding","second_binding","trace_sha256","raw_sha256","pairs"],
+      "properties": {
+        "run_id":{"$ref":"#/$defs/id"}, "context_binding":{"$ref":"#/$defs/id"},
+        "first_binding":{"$ref":"#/$defs/id"}, "second_binding":{"$ref":"#/$defs/id"},
+        "trace_sha256":{"$ref":"#/$defs/hash"}, "raw_sha256":{"$ref":"#/$defs/hash"},
+        "pairs":{"type":"array","items":{
+          "type":"object","additionalProperties":false,
+          "required":["first","second","first_stream","second_stream","first_objects","second_objects","status","reason","source_pointers"],
+          "properties":{
+            "first":{"$ref":"#/$defs/id"},"second":{"$ref":"#/$defs/id"},
+            "first_stream":{"$ref":"#/$defs/id"},"second_stream":{"$ref":"#/$defs/id"},
+            "first_objects":{"$ref":"#/$defs/ids"},"second_objects":{"$ref":"#/$defs/ids"},
+            "status":{"enum":["TRUE","FALSE","UNKNOWN"]},"reason":{"$ref":"#/$defs/id"},
+            "source_pointers":{"type":"array","items":{"type":"string","pattern":"^/(events|objects|order|coverage)/(0|[1-9][0-9]*)$"}}
+          }
+        }}
+      }
+    },
+    "protection": {
+      "type":"object","additionalProperties":false,
+      "required":["scope_id","run_id","domain","observed_instances","blocked_instances","reached_instances","cases"],
+      "properties":{
+        "scope_id":{"$ref":"#/$defs/id"},"run_id":{"$ref":"#/$defs/id"},
+        "domain":{"type":"array","items":{"type":"string"}},"observed_instances":{"$ref":"#/$defs/ids"},
+        "blocked_instances":{"$ref":"#/$defs/ids"},"reached_instances":{"$ref":"#/$defs/ids"},
+        "cases":{"type":"array","items":{
+          "type":"object","additionalProperties":false,"required":["instance_id","object_id","input","rejected"],
+          "properties":{"instance_id":{"$ref":"#/$defs/id"},"object_id":{"$ref":"#/$defs/id"},
+            "input":{"type":"string"},"rejected":{"type":"boolean"},"checked_input":{"type":"string"},
+            "outcome":{"type":"boolean"},"predicate":{"type":"boolean"},"operation_input":{"type":"string"},
+            "check_step":{"type":"integer","minimum":1},"reject_step":{"type":"integer","minimum":1},
+            "operation_step":{"type":"integer","minimum":1}}
+        }}
+      }
+    }
+  },
+  "$defs":{
+    "id":{"type":"string","minLength":1},"ids":{"type":"array","items":{"$ref":"#/$defs/id"}},
+    "hash":{"type":"string","pattern":"^[0-9a-f]{64}$"}
+  }
+}

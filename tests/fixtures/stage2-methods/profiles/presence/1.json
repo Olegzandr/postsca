@@ -1,0 +1,272 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.3.0",
+  "schema_version": "0.3.0",
+  "catalog_version": "0.3.0",
+  "profile_id": "synthetic:method-presence",
+  "revision": 1,
+  "updated_on": "2026-11-18",
+  "vulnerability": {
+    "id": "CVE-2099-0001",
+    "aliases": []
+  },
+  "components": [
+    {
+      "id": "app",
+      "ecosystem": "Go",
+      "name": "example.org/method-control",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v1.0.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [],
+        "support": {
+          "basis": "hypothesis",
+          "rationale": "Test metadata only. The main module has no selected release.",
+          "evidence": [
+            {
+              "source": "fixture",
+              "locator": "tests/fixtures/stage2-methods/app/go.mod"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "fixture",
+      "kind": "test",
+      "url": "urn:postsca:fixture:operation",
+      "title": "Local synthetic Go build",
+      "retrieved_on": "2026-11-18"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "component_refs": [
+      "app"
+    ],
+    "description": "One test scenario for concrete Go method calls.",
+    "support": {
+      "basis": "stated",
+      "rationale": "Selected declarations distinguish receiver identity and dispatch in the synthetic source.",
+      "evidence": [
+        {
+          "source": "fixture",
+          "locator": "tests/fixtures/stage2-methods/app/main.go"
+        }
+      ]
+    },
+    "known_gaps": [
+      "No real CVE or claim of completeness."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "methods",
+      "title": "Concrete receiver identity and interface dispatch",
+      "effect": "excessive_cpu_consumption",
+      "component_refs": [
+        "app"
+      ],
+      "bindings": [
+        {
+          "id": "target",
+          "kind": "operation",
+          "description": "Profile-selected Close declaration.",
+          "selector": {
+            "kind": "symbol",
+            "component": "app",
+            "package": "example.org/method-control",
+            "names": [
+              "(A).Close"
+            ]
+          }
+        },
+        {
+          "id": "address",
+          "kind": "operation",
+          "description": "Declaration (*A).Refresh",
+          "selector": {
+            "kind": "symbol",
+            "component": "app",
+            "package": "example.org/method-control",
+            "names": [
+              "(*A).Refresh"
+            ]
+          }
+        },
+        {
+          "id": "stored",
+          "kind": "operation",
+          "description": "Declaration (A).StoredOnly",
+          "selector": {
+            "kind": "symbol",
+            "component": "app",
+            "package": "example.org/method-control",
+            "names": [
+              "(A).StoredOnly"
+            ]
+          }
+        },
+        {
+          "id": "dynamic",
+          "kind": "operation",
+          "description": "Declaration (A).Signal",
+          "selector": {
+            "kind": "symbol",
+            "component": "app",
+            "package": "example.org/method-control",
+            "names": [
+              "(A).Signal"
+            ]
+          }
+        },
+        {
+          "id": "wrong_receiver",
+          "kind": "operation",
+          "description": "Declaration (A).Refresh",
+          "selector": {
+            "kind": "symbol",
+            "component": "app",
+            "package": "example.org/method-control",
+            "names": [
+              "(A).Refresh"
+            ]
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "id": "target_present",
+          "kind": "operation",
+          "parameters": {
+            "subject": "target",
+            "state": "present"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "Selected declarations distinguish receiver identity and dispatch in the synthetic source.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage2-methods/app/main.go"
+              }
+            ]
+          }
+        },
+        {
+          "id": "address_present",
+          "kind": "operation",
+          "parameters": {
+            "subject": "address",
+            "state": "present"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "Selected declarations distinguish receiver identity and dispatch in the synthetic source.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage2-methods/app/main.go"
+              }
+            ]
+          }
+        },
+        {
+          "id": "stored_present",
+          "kind": "operation",
+          "parameters": {
+            "subject": "stored",
+            "state": "present"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "Selected declarations distinguish receiver identity and dispatch in the synthetic source.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage2-methods/app/main.go"
+              }
+            ]
+          }
+        },
+        {
+          "id": "dynamic_present",
+          "kind": "operation",
+          "parameters": {
+            "subject": "dynamic",
+            "state": "present"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "Selected declarations distinguish receiver identity and dispatch in the synthetic source.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage2-methods/app/main.go"
+              }
+            ]
+          }
+        },
+        {
+          "id": "wrong_receiver_present",
+          "kind": "operation",
+          "parameters": {
+            "subject": "wrong_receiver",
+            "state": "present"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "Selected declarations distinguish receiver identity and dispatch in the synthetic source.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage2-methods/app/main.go"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "target_present"
+          },
+          {
+            "condition": "address_present"
+          },
+          {
+            "condition": "stored_present"
+          },
+          {
+            "condition": "dynamic_present"
+          },
+          {
+            "condition": "wrong_receiver_present"
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "Selected declarations distinguish receiver identity and dispatch in the synthetic source.",
+        "evidence": [
+          {
+            "source": "fixture",
+            "locator": "tests/fixtures/stage2-methods/app/main.go"
+          }
+        ]
+      },
+      "known_gaps": [
+        "Call presence alone does not establish an execution path or effect."
+      ]
+    }
+  ]
+}

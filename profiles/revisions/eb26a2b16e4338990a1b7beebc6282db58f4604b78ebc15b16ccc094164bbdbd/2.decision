@@ -1,0 +1,77 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "object_parsing": {
+      "status": "passed",
+      "reason": "Assuming an affected version and joint truth for one project candidate, the package leaves establish build scope and parsing_input_domain establishes a reachable use of this module admitting the published header forms. The CNA explicitly states that this usage may produce the exact decoded-value discrepancy. Package presence alone would not suffice.",
+      "evidence": [
+        {
+          "source": "cve_2026_45022",
+          "locator": "fragment:cve_2026_45022.4"
+        },
+        {
+          "source": "go_2026_5074",
+          "locator": "fragment:go_2026_5074.7"
+        }
+      ]
+    },
+    "commit_signing": {
+      "status": "passed",
+      "reason": "For one applicable candidate, signing_input_domain establishes a reachable signing use of this module's parsed representation and the published input qualifier on its associated commit; processing_package supplies only build scope. The CNA directly connects that signing behavior to a potentially different payload and the stated metadata discrepancy. No guaranteed trigger or later authorization decision is required.",
+      "evidence": [
+        {
+          "source": "cve_2026_45022",
+          "locator": "fragment:cve_2026_45022.4"
+        }
+      ]
+    },
+    "commit_verification": {
+      "status": "passed",
+      "reason": "Assuming an affected version and joint truth for one candidate, verification_input_domain preserves the published verification use, associated parsed commit and qualitative input prerequisite. The CNA explicitly states the possibility of verification over a different reconstructed payload and the resulting apparently valid signature with differing metadata. The package leaf supplies scope; no additional downstream harm is claimed.",
+      "evidence": [
+        {
+          "source": "cve_2026_45022",
+          "locator": "fragment:cve_2026_45022.4"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "d9561dc94c36c7105b1f1bb0dc1462d5489cc9eb94d2d1f47826ed586092043d",
+  "report_sha256": "1b4d47992329faa80ee0f287761dab2848e4572a1d760dd65da5e9cff8b6708d",
+  "manifest_sha256": "890e10dfaea94c4a2442749ed41509d96f1f0cbbbb6c5400bc9867e88b2d1a9c",
+  "recommendation": "eligible_complete",
+  "scenarios": [
+    {
+      "scenario_id": "object_parsing",
+      "status": "passed",
+      "blocking_check_ids": []
+    },
+    {
+      "scenario_id": "commit_signing",
+      "status": "passed",
+      "blocking_check_ids": []
+    },
+    {
+      "scenario_id": "commit_verification",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "passed",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 49
+  },
+  "profile_id": "cve-2026-45022:go:github.com/go-git/go-git/v5",
+  "revision": 2,
+  "profile_path": "revisions/eb26a2b16e4338990a1b7beebc6282db58f4604b78ebc15b16ccc094164bbdbd/2.json",
+  "decision_path": "revisions/eb26a2b16e4338990a1b7beebc6282db58f4604b78ebc15b16ccc094164bbdbd/2.decision"
+}

@@ -1,0 +1,337 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.2.0",
+  "schema_version": "0.2.0",
+  "catalog_version": "0.2.0",
+  "profile_id": "task4:representation-controls",
+  "revision": 1,
+  "updated_on": "2026-11-07",
+  "vulnerability": {
+    "id": "CVE-2019-11254",
+    "aliases": [
+      "GO-2020-0036",
+      "GHSA-wxc4-f4m6-wwqv"
+    ]
+  },
+  "components": [
+    {
+      "id": "yaml",
+      "ecosystem": "Go",
+      "name": "gopkg.in/yaml.v2",
+      "purl": "pkg:golang/gopkg.in/yaml.v2",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v2.2.8",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v2.2.8"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "Диапазон задан для точного пути gopkg.in/yaml.v2; одноименные модули и обертки не подменяют этот компонент.",
+          "evidence": [
+            {
+              "source": "go_db",
+              "locator": "Affected Packages: gopkg.in/yaml.v2, before v2.2.8"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "go_db",
+      "kind": "database",
+      "url": "https://pkg.go.dev/vuln/GO-2020-0036",
+      "title": "Go Vulnerability Database GO-2020-0036",
+      "retrieved_on": "2026-11-01"
+    },
+    {
+      "id": "fix",
+      "kind": "fix",
+      "url": "https://github.com/go-yaml/yaml/commit/53403b58ad1b561927d19068c655246f2db79d48",
+      "title": "Fix excessive resource use in scanner",
+      "retrieved_on": "2026-11-01",
+      "revision": "53403b58ad1b561927d19068c655246f2db79d48"
+    },
+    {
+      "id": "discussion",
+      "kind": "advisory",
+      "url": "https://github.com/go-yaml/yaml/pull/555",
+      "title": "Upstream discussion and fix of scanner resource use",
+      "retrieved_on": "2026-11-01"
+    },
+    {
+      "id": "advisory",
+      "kind": "advisory",
+      "url": "https://github.com/kubernetes/kubernetes/issues/89535",
+      "title": "CVE-2019-11254: kube-apiserver Denial of Service vulnerability from malicious YAML payloads",
+      "retrieved_on": "2026-11-01"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "component_refs": [
+      "yaml"
+    ],
+    "description": "Representation-only controls for profile 0.2.0; never admitted as a vulnerability profile.",
+    "support": {
+      "basis": "hypothesis",
+      "rationale": "Synthetic representation test. Existing source identities are retained only to exercise reference validation, not as evidence for these artificial conditions.",
+      "evidence": [
+        {
+          "source": "go_db",
+          "locator": "Affected symbol and user-supplied input"
+        },
+        {
+          "source": "fix",
+          "locator": "scanner correction"
+        },
+        {
+          "source": "advisory",
+          "locator": "Description / opening paragraph: excessive CPU cycles while parsing YAML"
+        }
+      ]
+    },
+    "known_gaps": [
+      "Artificial binding and condition combinations, with no asserted CVE applicability."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "binding_forms",
+      "title": "Representation-only binding controls; not a CVE exploitation claim",
+      "effect": "excessive_cpu_consumption",
+      "component_refs": [
+        "yaml"
+      ],
+      "bindings": [
+        {
+          "id": "unmarshal",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "yaml",
+            "package": "gopkg.in/yaml.v2",
+            "names": [
+              "Unmarshal"
+            ]
+          },
+          "description": "Representation control: unmarshal"
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Representation control: runtime"
+        },
+        {
+          "id": "render_context",
+          "kind": "context",
+          "selector": {
+            "kind": "member",
+            "of": "runtime",
+            "path": [
+              "browser",
+              "rendering"
+            ]
+          },
+          "description": "Representation control: render_context"
+        },
+        {
+          "id": "lookup_key",
+          "kind": "value",
+          "selector": {
+            "kind": "member",
+            "of": "runtime",
+            "path": [
+              "request_key"
+            ]
+          },
+          "description": "Representation control: lookup_key"
+        },
+        {
+          "id": "request_object",
+          "kind": "object",
+          "selector": {
+            "kind": "member",
+            "of": "runtime",
+            "path": [
+              "request"
+            ]
+          },
+          "description": "Representation control: request_object"
+        },
+        {
+          "id": "other_request",
+          "kind": "object",
+          "selector": {
+            "kind": "element",
+            "of": "request_object",
+            "key": {
+              "binding": "lookup_key"
+            }
+          },
+          "description": "Representation control: other_request"
+        },
+        {
+          "id": "literal_lookup",
+          "kind": "value",
+          "selector": {
+            "kind": "element",
+            "of": "request_object",
+            "key": {
+              "literal": "lookup_key"
+            }
+          },
+          "description": "Representation control: literal_lookup"
+        },
+        {
+          "id": "actor",
+          "kind": "principal",
+          "selector": {
+            "kind": "role",
+            "role": "actor.untrusted"
+          },
+          "description": "Representation control: actor"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "called",
+          "kind": "operation",
+          "parameters": {
+            "subject": "unmarshal",
+            "state": "present"
+          },
+          "support": {
+            "basis": "hypothesis",
+            "rationale": "Synthetic representation test. Existing source identities are retained only to exercise reference validation, not as evidence for these artificial conditions.",
+            "evidence": [
+              {
+                "source": "go_db",
+                "locator": "Affected symbol and user-supplied input"
+              },
+              {
+                "source": "fix",
+                "locator": "scanner correction"
+              },
+              {
+                "source": "advisory",
+                "locator": "Description / opening paragraph: excessive CPU cycles while parsing YAML"
+              }
+            ]
+          }
+        },
+        {
+          "id": "environment_check",
+          "kind": "environment",
+          "parameters": {
+            "subject": "render_context",
+            "feature": "html.interpretation",
+            "operator": "eq",
+            "expected": {
+              "literal": "markup"
+            },
+            "at": "runtime"
+          },
+          "support": {
+            "basis": "hypothesis",
+            "rationale": "Synthetic representation test. Existing source identities are retained only to exercise reference validation, not as evidence for these artificial conditions.",
+            "evidence": [
+              {
+                "source": "go_db",
+                "locator": "Affected symbol and user-supplied input"
+              },
+              {
+                "source": "fix",
+                "locator": "scanner correction"
+              },
+              {
+                "source": "advisory",
+                "locator": "Description / opening paragraph: excessive CPU cycles while parsing YAML"
+              }
+            ]
+          }
+        },
+        {
+          "id": "compare_ports",
+          "kind": "data_property",
+          "parameters": {
+            "subject": "request_object",
+            "feature": "http.request.port",
+            "operator": "eq",
+            "expected": {
+              "binding": "other_request",
+              "feature": "http.request.port"
+            },
+            "at": "unmarshal",
+            "interpretation": "actual"
+          },
+          "support": {
+            "basis": "hypothesis",
+            "rationale": "Synthetic representation test. Existing source identities are retained only to exercise reference validation, not as evidence for these artificial conditions.",
+            "evidence": [
+              {
+                "source": "go_db",
+                "locator": "Affected symbol and user-supplied input"
+              },
+              {
+                "source": "fix",
+                "locator": "scanner correction"
+              },
+              {
+                "source": "advisory",
+                "locator": "Description / opening paragraph: excessive CPU cycles while parsing YAML"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "called"
+          },
+          {
+            "condition": "environment_check"
+          },
+          {
+            "condition": "compare_ports"
+          }
+        ]
+      },
+      "support": {
+        "basis": "hypothesis",
+        "rationale": "Synthetic representation test. Existing source identities are retained only to exercise reference validation, not as evidence for these artificial conditions.",
+        "evidence": [
+          {
+            "source": "go_db",
+            "locator": "Affected symbol and user-supplied input"
+          },
+          {
+            "source": "fix",
+            "locator": "scanner correction"
+          },
+          {
+            "source": "advisory",
+            "locator": "Description / opening paragraph: excessive CPU cycles while parsing YAML"
+          }
+        ]
+      },
+      "known_gaps": [
+        "Synthetic schema and reference controls. These external-context properties are not claims about CVE-2019-11254."
+      ]
+    }
+  ]
+}

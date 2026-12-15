@@ -1,0 +1,13 @@
+{
+  "store_version": 1,
+  "active": [
+    {
+      "cve": "CVE-2099-0502",
+      "component": "example.org/stage5-writer",
+      "ecosystem": "Go",
+      "profile_id": "synthetic:environment-writer",
+      "revision": 1,
+      "path": "context/1.json"
+    }
+  ]
+}

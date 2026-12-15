@@ -1,0 +1,51 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "ipv6_zone_proxy_bypass": {
+      "status": "passed",
+      "reason": "Assuming an affected version, the same affected routing decision evaluates a zone-bearing destination, acquires an erroneous bypass match, requires proxy routing and selects direct routing. The advisory explicitly links that matching error to the request not being proxied. This supports possibility of proxy bypass at the declared boundary for the documented packages; package presence alone would not.",
+      "evidence": [
+        {
+          "source": "go_2025_3503",
+          "locator": "fragment:go_2025_3503.4"
+        },
+        {
+          "source": "go_2025_3503",
+          "locator": "fragment:go_2025_3503.7"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.3"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "6a1c577c8cea6f8376314a5dc9da1ae27c131f73dda0c4c2f8e6de0d0fa88f1d",
+  "report_sha256": "3e6172e68c18c9a55c25a82e241b3cee5d78039f09cbffde9eb0abc1f9cb273c",
+  "manifest_sha256": "0325b963b57a1f22763cb270c99ceafd5642e3f575d816e9eba111162bcb7c00",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "ipv6_zone_proxy_bypass",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 32
+  },
+  "profile_id": "cve-2025-22870:go:golang.org/x/net",
+  "revision": 3,
+  "profile_path": "revisions/4b58b234fc155aee55d2433b29e201f3ab85cca19345de9113bc1d7e4aef5b35/3.json",
+  "decision_path": "revisions/4b58b234fc155aee55d2433b29e201f3ab85cca19345de9113bc1d7e4aef5b35/3.decision"
+}

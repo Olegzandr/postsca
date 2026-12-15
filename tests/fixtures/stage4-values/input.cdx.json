@@ -1,0 +1,32 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "properties": [
+      {
+        "name": "postsca:fixture:kind",
+        "value": "synthetic"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "application",
+      "bom-ref": "component:app",
+      "name": "example.org/stage4-values",
+      "purl": "pkg:golang/example.org/stage4-values"
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "id": "CVE-2099-0401",
+      "description": "Synthetic SCA entry for properties of local packet values.",
+      "affects": [
+        {
+          "ref": "component:app"
+        }
+      ]
+    }
+  ]
+}

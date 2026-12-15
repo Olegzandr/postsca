@@ -1,0 +1,329 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.16",
+  "schema_version": "0.4.16",
+  "catalog_version": "0.3.15",
+  "profile_id": "cve-2026-32287:go:github.com/antchfx/xpath",
+  "revision": 1,
+  "updated_on": "2026-11-26",
+  "vulnerability": {
+    "id": "CVE-2026-32287",
+    "aliases": [
+      "GHSA-65xw-vw82-r86x",
+      "GO-2026-4526"
+    ]
+  },
+  "components": [
+    {
+      "id": "xpath",
+      "ecosystem": "Go",
+      "name": "github.com/antchfx/xpath",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v1.3.6",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v1.3.6"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The exact-module Go Vulnerability Database record specifies introduced:0 and fixed:1.3.6, establishing no lower bound and an exclusive upper bound of v1.3.6. The external GHSA and CNA records agree. The commit declaration supplies no different version boundary.",
+          "evidence": [
+            {
+              "source": "go_2026_4526",
+              "locator": "fragment:go_2026_4526.5"
+            },
+            {
+              "source": "go_2026_4526",
+              "locator": "fragment:go_2026_4526.6"
+            },
+            {
+              "source": "ghsa_65xw_vw82_r86x",
+              "locator": "fragment:ghsa_65xw_vw82_r86x.6"
+            },
+            {
+              "source": "ghsa_65xw_vw82_r86x",
+              "locator": "fragment:ghsa_65xw_vw82_r86x.7"
+            },
+            {
+              "source": "cve_2026_32287",
+              "locator": "fragment:cve_2026_32287.7"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghsa_65xw_vw82_r86x",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-65xw-vw82-r86x",
+      "title": "GHSA-65xw-vw82-r86x",
+      "retrieved_on": "2026-11-25"
+    },
+    {
+      "id": "go_2026_4526",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-4526.json",
+      "title": "GO-2026-4526",
+      "retrieved_on": "2026-11-25"
+    },
+    {
+      "id": "cve_2026_32287",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-32287",
+      "title": "CVE-2026-32287",
+      "retrieved_on": "2026-11-25"
+    },
+    {
+      "id": "upstream_2",
+      "kind": "fix",
+      "url": "https://github.com/antchfx/xpath/commit/afd4762cc342af56345a3fb4002a59281fcab494",
+      "title": "Commit identified as fix #121",
+      "retrieved_on": "2026-11-25",
+      "revision": "afd4762cc342af56345a3fb4002a59281fcab494"
+    },
+    {
+      "id": "go_release",
+      "kind": "documentation",
+      "url": "https://github.com/antchfx/xpath/tree/v1.2.4",
+      "title": "XPath v1.2.4 production declarations and identifier index",
+      "retrieved_on": "2026-11-25",
+      "revision": "v1.2.4"
+    },
+    {
+      "id": "fix_upstream_2",
+      "kind": "fix",
+      "url": "https://github.com/antchfx/xpath/commit/afd4762cc342af56345a3fb4002a59281fcab494",
+      "title": "Fix commit declaration observations",
+      "retrieved_on": "2026-11-25",
+      "revision": "afd4762cc342af56345a3fb4002a59281fcab494"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "The published Boolean XPath selection scenario, including top-level selector usage, and its CPU exhaustion consequence. The formula retains package and internal-operation prerequisites and binds the Boolean result to that same selection.",
+    "support": {
+      "basis": "derived",
+      "rationale": "The advisory identifies Boolean expressions evaluating to true in logicalQuery.Select. Top-level selectors are examples of this behavior, not a separately established mandatory placement. Symbol metadata supplies inspection leads without establishing an exhaustive public entry-point inventory.",
+      "evidence": [
+        {
+          "source": "go_2026_4526",
+          "locator": "fragment:go_2026_4526.4"
+        },
+        {
+          "source": "go_2026_4526",
+          "locator": "fragment:go_2026_4526.7"
+        },
+        {
+          "source": "go_release",
+          "locator": "fragment:go_release.5"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The v1.2.4 identifier index covers occurrences of Evaluate and MoveNext, not a complete behavioral inventory of public wrappers and forwarding paths. It does not support exclusion by enumerating public entry points.",
+      "The published CPU exhaustion and denial-of-service consequence does not establish a panic, process termination, or the extent of unavailability of a hosting service."
+    ],
+    "component_refs": [
+      "xpath"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "boolean_selection_cpu_exhaustion",
+      "title": "Boolean XPath selection can loop indefinitely and exhaust CPU",
+      "effect": "resource_exhaustion",
+      "component_refs": [
+        "xpath"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "Selected Go build graph, including dependency packages."
+        },
+        {
+          "id": "select",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "xpath",
+            "package": "github.com/antchfx/xpath",
+            "names": [
+              "(*logicalQuery).Select"
+            ]
+          },
+          "description": "The internal selection operation explicitly identified by the advisory, including invocation through wrappers or dependencies."
+        },
+        {
+          "id": "selection",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "xpath.selection",
+            "context": "select",
+            "component": "xpath"
+          },
+          "description": "One selection at the bound Select invocation, with its particular evaluated expression and selection state. Both result properties concern this same observation."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "package_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "github.com/antchfx/xpath"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The documented operation belongs to the exact root package. That package must be in the selected build, including through dependencies. Package inclusion supplies no evidence of a particular invocation or expression result.",
+            "evidence": [
+              {
+                "source": "go_2026_4526",
+                "locator": "fragment:go_2026_4526.4"
+              },
+              {
+                "source": "go_2026_4526",
+                "locator": "fragment:go_2026_4526.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "selection_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "select",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The published branch places the infinite loop in logicalQuery.Select, making a path to this internal operation necessary. The fix observation establishes the pointer-receiver signature. Indirect calls qualify; a public wrapper is not made mandatory.",
+            "evidence": [
+              {
+                "source": "go_2026_4526",
+                "locator": "fragment:go_2026_4526.4"
+              },
+              {
+                "source": "fix_upstream_2",
+                "locator": "fragment:fix_upstream_2.2"
+              }
+            ]
+          },
+          "manual_question": "Can a selected entry point reach this (*logicalQuery).Select invocation, including through dependency code?"
+        },
+        {
+          "id": "expression_is_boolean",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "selection",
+            "property": "xpath.selection.result_kind",
+            "operator": "eq",
+            "expected": {
+              "literal": "boolean"
+            }
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The advisory describes Boolean XPath expressions in the affected selection. This compares the expression result consumed by this selection, not the return type of Select.",
+            "evidence": [
+              {
+                "source": "go_2026_4526",
+                "locator": "fragment:go_2026_4526.4"
+              }
+            ]
+          },
+          "manual_question": "Is the expression result consumed in this particular Select invocation Boolean?"
+        },
+        {
+          "id": "expression_evaluates_true",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "selection",
+            "property": "xpath.selection.boolean_result",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The published qualifier is that the Boolean expression evaluates to true. This condition concerns the same selection as the result-kind condition; unrelated expression evaluations cannot satisfy it.",
+            "evidence": [
+              {
+                "source": "go_2026_4526",
+                "locator": "fragment:go_2026_4526.4"
+              },
+              {
+                "source": "cve_2026_32287",
+                "locator": "fragment:cve_2026_32287.4"
+              }
+            ]
+          },
+          "manual_question": "Does the Boolean expression consumed by this same Select invocation evaluate to true in the selected scenario?"
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "package_in_build"
+          },
+          {
+            "condition": "selection_reachable"
+          },
+          {
+            "condition": "expression_is_boolean"
+          },
+          {
+            "condition": "expression_evaluates_true"
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "The advisory states that Boolean XPath expressions evaluating to true can cause infinite looping in logicalQuery.Select with 100% CPU usage; the GHSA summary identifies denial of service via CPU exhaustion. In an affected version, the formula jointly selects a reachable internal selection and its own Boolean expression result evaluating to true. The published statement establishes the possibility of CPU exhaustion for that qualified selection, without requiring every such execution to loop. resource_exhaustion preserves the published consequence. The catalog's excessive_cpu_consumption effect specifically concerns parsing controlled input, whereas the sources establish selection behavior without that narrower context. External control and top-level placement are not established as necessary prerequisites and are not imposed.",
+        "evidence": [
+          {
+            "source": "ghsa_65xw_vw82_r86x",
+            "locator": "fragment:ghsa_65xw_vw82_r86x.3"
+          },
+          {
+            "source": "go_2026_4526",
+            "locator": "fragment:go_2026_4526.4"
+          },
+          {
+            "source": "cve_2026_32287",
+            "locator": "fragment:cve_2026_32287.4"
+          }
+        ]
+      },
+      "manual_question": "Which application or dependency path reaches the qualified selection? The published Expr.Evaluate and NodeIterator.MoveNext symbols are inspection leads, not an exhaustive list of required public calls.",
+      "known_gaps": [
+        "The supplied declarations and identifier index do not establish the provenance or external controllability of the expression consumed by a particular selection. Missing provenance remains unknown and does not exclude the broader documented behavior.",
+        "The fix fragments contain a declaration and commit identity but no behavioral diff or regression assertions establishing a more detailed selection contract.",
+        "Static reachability alone does not establish execution or either expression-result property. A positive assessment requires compatible evidence for those properties at the same selection.",
+        "The documented effect is CPU exhaustion during selection. The sources do not establish whole-process termination or the availability outcome of any particular hosting service."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,339 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.7",
+  "schema_version": "0.4.7",
+  "catalog_version": "0.3.6",
+  "profile_id": "cve-2025-58181:go:golang.org/x/crypto",
+  "revision": 3,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "CVE-2025-58181",
+    "aliases": [
+      "GHSA-j5w8-q4qc-rx2x",
+      "GO-2025-4134"
+    ]
+  },
+  "components": [
+    {
+      "id": "crypto",
+      "ecosystem": "Go",
+      "name": "golang.org/x/crypto",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.45.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.45.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go advisory identifies this module and an affected interval with no lower bound ending exclusively at the fixed release v0.45.0. GitHub confirms the range and first patched release.",
+          "evidence": [
+            {
+              "source": "go_2025_4134",
+              "locator": "fragment:go_2025_4134.5"
+            },
+            {
+              "source": "go_2025_4134",
+              "locator": "fragment:go_2025_4134.6"
+            },
+            {
+              "source": "ghsa_j5w8_q4qc_rx2x",
+              "locator": "fragment:ghsa_j5w8_q4qc_rx2x.6"
+            },
+            {
+              "source": "ghsa_j5w8_q4qc_rx2x",
+              "locator": "fragment:ghsa_j5w8_q4qc_rx2x.7"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "cve_2025_58181",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2025-58181",
+      "title": "CVE-2025-58181",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_2025_4134",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2025-4134.json",
+      "title": "GO-2025-4134",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "ghsa_j5w8_q4qc_rx2x",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-j5w8-q4qc-rx2x",
+      "title": "GHSA-j5w8-q4qc-rx2x",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://go.dev/cl/721961",
+      "title": "ssh: curb GSSAPI DoS risk by limiting number of specified OIDs",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_2",
+      "kind": "advisory",
+      "url": "https://go.dev/issue/76363",
+      "title": "security: fix CVE-2025-58181",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/golang/crypto/commit/e79546e28b85ea53dd37afe1c4102746ef553b9c",
+      "title": "Fix observations in ssh/ssh_gss.go",
+      "retrieved_on": "2026-11-23",
+      "revision": "e79546e28b85ea53dd37afe1c4102746ef553b9c"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "Covers the documented unbounded memory consumption while an SSH server parses attacker-supplied GSSAPI authentication requests, throughout the component's recorded affected range.",
+    "component_refs": [
+      "crypto"
+    ],
+    "support": {
+      "basis": "stated",
+      "rationale": "The advisory describes missing mechanism-count validation during server-side GSSAPI request parsing and identifies the affected SSH package.",
+      "evidence": [
+        {
+          "source": "go_2025_4134",
+          "locator": "fragment:go_2025_4134.4"
+        },
+        {
+          "source": "go_2025_4134",
+          "locator": "fragment:go_2025_4134.7"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The supplied fragments do not establish a complete public-entry-point inventory. Exclusion uses package membership and the documented parsing prerequisite, not absence of any named API."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "gssapi_memory_consumption",
+      "title": "Unbounded memory consumption during SSH server GSSAPI request parsing",
+      "effect": "resource_exhaustion",
+      "component_refs": [
+        "crypto"
+      ],
+      "manual_question": "Which application paths allow attacker-supplied GSSAPI authentication requests to reach golang.org/x/crypto/ssh server parsing? Inspect uses of NewServerConn and paths associated with parseGSSAPIPayload as advisory-listed leads, without treating those names as an exhaustive entry-point inventory.",
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build and its complete package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected application runtime."
+        },
+        {
+          "id": "connection",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "ssh.connection",
+            "context": "runtime"
+          },
+          "description": "One golang.org/x/crypto/ssh connection in the selected process. Nested observations refer to this exact connection."
+        },
+        {
+          "id": "auth_request",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "ssh.auth_request",
+            "context": "connection"
+          },
+          "description": "One incoming authentication request being parsed by the parent SSH endpoint."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "ssh_package_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/crypto/ssh"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The advisory locates the defect in golang.org/x/crypto/ssh, and the fix identifies ssh/ssh_gss.go. The documented behavior therefore requires this package in the selected build; its presence alone does not establish execution.",
+            "evidence": [
+              {
+                "source": "go_2025_4134",
+                "locator": "fragment:go_2025_4134.3"
+              },
+              {
+                "source": "go_2025_4134",
+                "locator": "fragment:go_2025_4134.7"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "attacker_gssapi_server_parsing",
+          "support": {
+            "basis": "stated",
+            "rationale": "The SSH server can parse attacker-supplied GSSAPI authentication requests using golang.org/x/crypto/ssh. ",
+            "evidence": [
+              {
+                "source": "go_2025_4134",
+                "locator": "fragment:go_2025_4134.4"
+              },
+              {
+                "source": "cve_2025_58181",
+                "locator": "fragment:cve_2025_58181.4"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "connection",
+            "property": "ssh.connection.role",
+            "operator": "eq",
+            "expected": {
+              "literal": "server"
+            }
+          },
+          "manual_question": "For this exact connection observation, is ssh.connection.role eq \"server\"? Check the same object's state. Local SSH endpoint role on this connection."
+        },
+        {
+          "id": "attacker_gssapi_server_parsing_2",
+          "support": {
+            "basis": "stated",
+            "rationale": "The SSH server can parse attacker-supplied GSSAPI authentication requests using golang.org/x/crypto/ssh. ",
+            "evidence": [
+              {
+                "source": "go_2025_4134",
+                "locator": "fragment:go_2025_4134.4"
+              },
+              {
+                "source": "cve_2025_58181",
+                "locator": "fragment:cve_2025_58181.4"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "auth_request",
+            "property": "ssh.auth_request.method",
+            "operator": "eq",
+            "expected": {
+              "literal": "gssapi"
+            }
+          },
+          "manual_question": "For this exact auth_request observation, is ssh.auth_request.method eq \"gssapi\"? Check the same object's state. SSH authentication method carried by this request."
+        },
+        {
+          "id": "attacker_gssapi_server_parsing_3",
+          "support": {
+            "basis": "stated",
+            "rationale": "The SSH server can parse attacker-supplied GSSAPI authentication requests using golang.org/x/crypto/ssh. ",
+            "evidence": [
+              {
+                "source": "go_2025_4134",
+                "locator": "fragment:go_2025_4134.4"
+              },
+              {
+                "source": "cve_2025_58181",
+                "locator": "fragment:cve_2025_58181.4"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "auth_request",
+            "property": "ssh.auth_request.origin",
+            "operator": "eq",
+            "expected": {
+              "literal": "untrusted_peer"
+            }
+          },
+          "manual_question": "For this exact auth_request observation, is ssh.auth_request.origin eq \"untrusted_peer\"? Check the same object's state. Party that controls the request content presented for parsing."
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "ssh_package_in_build"
+          },
+          {
+            "all": [
+              {
+                "condition": "attacker_gssapi_server_parsing"
+              },
+              {
+                "condition": "attacker_gssapi_server_parsing_2"
+              },
+              {
+                "condition": "attacker_gssapi_server_parsing_3"
+              }
+            ]
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The published component-boundary effect is unbounded memory consumption during server-side GSSAPI authentication request parsing because the number of specified mechanisms is not validated. The fix subject independently describes limiting specified OIDs to curb the risk. No process termination or whole-service outage is asserted.",
+        "evidence": [
+          {
+            "source": "go_2025_4134",
+            "locator": "fragment:go_2025_4134.4"
+          },
+          {
+            "source": "ghsa_j5w8_q4qc_rx2x",
+            "locator": "fragment:ghsa_j5w8_q4qc_rx2x.4"
+          },
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.3"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The conditions are necessary for the documented scenario but do not establish their joint sufficiency for unbounded memory consumption in a particular build. The advisory description in fragment:go_2025_4134.4 supplies no precise request predicate or deployment-specific outcome.",
+        "The symbol metadata in fragment:go_2025_4134.7 lists NewServerConn and parseGSSAPIPayload but does not establish either as a mandatory checked operation across all affected routes. They are inspection leads, not exclusion predicates.",
+        "Fragments fix_upstream_1.2 and fix_upstream_1.3 record maxMechs=64 and an errors.New call inside parseGSSAPIPayload. They provide neither the guard expression nor regression assertions, so they do not establish a precise rejection contract or a necessary request-count threshold.",
+        "The documented memory-consumption effect does not establish a panic, process termination, or unavailability of the entire service."
+      ]
+    }
+  ]
+}

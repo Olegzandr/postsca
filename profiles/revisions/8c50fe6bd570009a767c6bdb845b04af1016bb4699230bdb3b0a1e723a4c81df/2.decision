@@ -1,0 +1,51 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "http2_initial_window_cpu": {
+      "status": "passed",
+      "reason": "For either endpoint role, the shared connection predicates establish the implementation characteristic declared as the effect: applying an initial-window change visits every active stream. The maintainer explicitly supplies this link. This supports possibility of the stated per-update cost, not actual update execution or excessive CPU in a deployment. The automated positive verdict for source_described remains UNKNOWN.",
+      "evidence": [
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.45"
+        },
+        {
+          "source": "go_2026_6611",
+          "locator": "fragment:go_2026_6611.4"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.3"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "26599365c1cd9853338806b998b74d90c0708072d2b7f1c06b75dc7e23d0d7d0",
+  "report_sha256": "4fede3815c522b1463e0419301b5da2cb78e58a943a0a4cace0d91fd756de3a5",
+  "manifest_sha256": "1037879a77b337e2a51860801ade1fea40a9434b47432a245031c52347ccbfc3",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "http2_initial_window_cpu",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 35
+  },
+  "profile_id": "cve-2026-78669:go:golang.org/x/net",
+  "revision": 2,
+  "profile_path": "revisions/8c50fe6bd570009a767c6bdb845b04af1016bb4699230bdb3b0a1e723a4c81df/2.json",
+  "decision_path": "revisions/8c50fe6bd570009a767c6bdb845b04af1016bb4699230bdb3b0a1e723a4c81df/2.decision"
+}

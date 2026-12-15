@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:postsca:analysis:receiver-inventory:1",
+  "type": "object",
+  "required": [
+    "model",
+    "module",
+    "version",
+    "symbol",
+    "receiver_binding",
+    "call_evidence",
+    "origin_evidence",
+    "mutation_evidence",
+    "elements"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "model": {
+      "const": "bluemonday.UGCPolicy/v1.0.15"
+    },
+    "module": {
+      "const": "github.com/microcosm-cc/bluemonday"
+    },
+    "version": {
+      "const": "v1.0.15"
+    },
+    "symbol": {
+      "const": "(*Policy).Sanitize"
+    },
+    "receiver_binding": {
+      "type": "string",
+      "minLength": 1
+    },
+    "call_evidence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "origin_evidence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "mutation_evidence": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "elements": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

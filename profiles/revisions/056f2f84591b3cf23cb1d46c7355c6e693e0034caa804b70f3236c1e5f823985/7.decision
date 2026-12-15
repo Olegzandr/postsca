@@ -1,0 +1,74 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "direct_tokenizer_classification": {
+      "status": "passed",
+      "reason": "Assuming an affected version, the package and reachable Next call, direct recipient, and same-read unquoted trailing-solidus observations jointly support possible incorrect classification. The attached classifier comparison corroborates the lexical link. No browser outcome is required; the draft's automated UNKNOWN note does not negate this implication.",
+      "evidence": [
+        {
+          "source": "go_2025_3595",
+          "locator": "fragment:go_2025_3595.4"
+        },
+        {
+          "source": "go_release",
+          "locator": "fragment:go_release.7"
+        },
+        {
+          "source": "go_release",
+          "locator": "fragment:go_release.11"
+        }
+      ]
+    },
+    "parse_foreign_content_scope": {
+      "status": "passed",
+      "reason": "For each of Parse, ParseFragment, ParseFragmentWithOptions and ParseWithOptions, its call leaf and actual-parse observation join the same tag's unquoted trailing solidus, lexical position, foreign context and following content. The advisory explicitly supports possible wrong DOM scope for that usage. No additional browser behavior or undocumented option setting is necessary for this boundary.",
+      "evidence": [
+        {
+          "source": "go_2025_3595",
+          "locator": "fragment:go_2025_3595.4"
+        },
+        {
+          "source": "go_2025_3595",
+          "locator": "fragment:go_2025_3595.7"
+        },
+        {
+          "source": "go_release",
+          "locator": "fragment:go_release.11"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "2da7db79a253f4419f26567901ebb94374db1a257bc746c307c3fac1a4945fca",
+  "report_sha256": "97cedee414de480e6ad9ec2bc48892c1b5cccb9b6e88247e78c1bffa604f832a",
+  "manifest_sha256": "08bd23dd7d25eb718d594a99a626119b356cadb1b6498abd7493a94a651cd965",
+  "recommendation": "eligible_complete",
+  "scenarios": [
+    {
+      "scenario_id": "direct_tokenizer_classification",
+      "status": "passed",
+      "blocking_check_ids": []
+    },
+    {
+      "scenario_id": "parse_foreign_content_scope",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "passed",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 131
+  },
+  "profile_id": "cve-2025-22872:go:golang.org/x/net",
+  "revision": 7,
+  "profile_path": "revisions/056f2f84591b3cf23cb1d46c7355c6e693e0034caa804b70f3236c1e5f823985/7.json",
+  "decision_path": "revisions/056f2f84591b3cf23cb1d46c7355c6e693e0034caa804b70f3236c1e5f823985/7.decision"
+}

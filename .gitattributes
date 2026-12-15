@@ -1,0 +1,8 @@
+# Exact bytes matter for registry decisions, inputs and replay fixtures.
+* -text
+*.sh text eol=lf
+*.zip binary
+*.png binary
+*.jpg binary
+*.exe binary
+*.whl binary

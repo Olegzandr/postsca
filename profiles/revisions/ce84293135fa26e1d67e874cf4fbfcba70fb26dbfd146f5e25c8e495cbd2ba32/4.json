@@ -1,0 +1,585 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.9",
+  "schema_version": "0.4.9",
+  "catalog_version": "0.3.8",
+  "profile_id": "cve-2022-41717:go:golang.org/x/net",
+  "revision": 4,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "CVE-2022-41717",
+    "aliases": [
+      "GHSA-xrjj-mj9h-534m",
+      "GO-2022-1144"
+    ]
+  },
+  "components": [
+    {
+      "id": "golang_x_net",
+      "ecosystem": "Go",
+      "name": "golang.org/x/net",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.4.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.4.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go advisory identifies this module and records introduced:0 with fixed:0.4.0. The sentinel introduces no lower bound; Go tags are normalized with v.",
+          "evidence": [
+            {
+              "source": "go_2022_1144",
+              "locator": "fragment:go_2022_1144.5"
+            },
+            {
+              "source": "go_2022_1144",
+              "locator": "fragment:go_2022_1144.6"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "cve_2022_41717",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2022-41717",
+      "title": "CVE-2022-41717",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_2022_1144",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2022-1144.json",
+      "title": "GO-2022-1144",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://go.dev/cl/455635",
+      "title": "http2: limit canonical header cache by bytes, not entries",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/golang/net/commit/1e63c2f08a10a150fa02c50ece89b340ae64efe4",
+      "title": "HTTP/2 server canonical header cache fix fragments",
+      "retrieved_on": "2026-11-23",
+      "revision": "1e63c2f08a10a150fa02c50ece89b340ae64efe4"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "The documented HTTP/2 server header-key cache memory growth in golang.org/x/net/http2, throughout the module's advisory range. The separate standard-library component is outside this profile. The same documented behavior is also assessed at its earlier component boundary.",
+    "component_refs": [
+      "golang_x_net"
+    ],
+    "support": {
+      "basis": "stated",
+      "rationale": "The advisory describes excessive memory growth in HTTP/2 server connections and identifies golang.org/x/net and its http2 package.",
+      "evidence": [
+        {
+          "source": "go_2022_1144",
+          "locator": "fragment:go_2022_1144.4"
+        },
+        {
+          "source": "go_2022_1144",
+          "locator": "fragment:go_2022_1144.5"
+        },
+        {
+          "source": "go_2022_1144",
+          "locator": "fragment:go_2022_1144.7"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The supplied fragments do not establish a complete public-entry-point inventory across the affected range. Exclusion uses package absence and documented server-level prerequisites, not absence of a named call."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "http2_header_cache_memory_growth",
+      "title": "Excessive memory allocation in HTTP/2 server connection header-key caches",
+      "effect": "resource_exhaustion",
+      "component_refs": [
+        "golang_x_net"
+      ],
+      "manual_question": "Which sizes of peer-supplied names can actually reach this connection cache under the application and intermediary limits?",
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build's complete package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected process or observation scope."
+        },
+        {
+          "id": "http_exchange",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.http.exchange",
+            "context": "runtime"
+          },
+          "description": "One transaction or stream on a specific HTTP connection, including its peer, handler and message. All observations on a binding refer to that transaction."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "http2_package_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/net/http2"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The advisory identifies the module's http2 package, and the fix targets http2/server.go. The documented server cache behavior requires this package's code in the selected build; presence alone does not establish execution.",
+            "evidence": [
+              {
+                "source": "go_2022_1144",
+                "locator": "fragment:go_2022_1144.7"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.1"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.3"
+              }
+            ]
+          }
+        },
+        {
+          "id": "server_accepts_http2_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_exchange",
+            "property": "web.http.version",
+            "operator": "eq",
+            "expected": {
+              "literal": "http2"
+            }
+          },
+          "manual_question": "For http_exchange within runtime, what evidence establishes whether http.version equals \"http2\"? Inspect this fact: Negotiated major version of this observed HTTP connection or transaction.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The Go server accepts HTTP/2 requests using golang.org/x/net/http2. Negotiated major version of this observed HTTP connection or transaction. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2022_1144",
+                "locator": "fragment:go_2022_1144.4"
+              },
+              {
+                "source": "go_2022_1144",
+                "locator": "fragment:go_2022_1144.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "server_accepts_http2_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_exchange",
+            "property": "web.http.endpoint_role",
+            "operator": "eq",
+            "expected": {
+              "literal": "server"
+            }
+          },
+          "manual_question": "For http_exchange within runtime, what evidence establishes whether http.endpoint_role equals \"server\"? Inspect this fact: Role actually exercised by the affected Go endpoint on this exchange or connection.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The Go server accepts HTTP/2 requests using golang.org/x/net/http2. Role actually exercised by the affected Go endpoint on this exchange or connection. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2022_1144",
+                "locator": "fragment:go_2022_1144.4"
+              },
+              {
+                "source": "go_2022_1144",
+                "locator": "fragment:go_2022_1144.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "peer_controls_input",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_exchange",
+            "property": "web.input.origin",
+            "operator": "eq",
+            "expected": {
+              "literal": "untrusted_peer"
+            }
+          },
+          "manual_question": "Can the untrusted peer choose the relevant input processed on this exchange after ingress restrictions?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The peer chooses retained HTTP header names on this exchange.",
+            "evidence": [
+              {
+                "source": "go_2022_1144",
+                "locator": "fragment:go_2022_1144.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "cache_key_byte_budget_missing",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_exchange",
+            "property": "web.http.header_cache_accounts_key_bytes",
+            "operator": "eq",
+            "expected": {
+              "literal": false
+            }
+          },
+          "manual_question": "Does insertion in the connection header-name cache account for the total bytes occupied by retained keys?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The affected server bounds the number of cached names. The upstream correction instead budgets the bytes occupied by their keys. This predicate concerns the cache on the connection carrying the selected exchange.",
+            "evidence": [
+              {
+                "source": "go_2022_1144",
+                "locator": "fragment:go_2022_1144.4"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.3"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.4"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "http2_package_in_build"
+          },
+          {
+            "all": [
+              {
+                "condition": "server_accepts_http2_1"
+              },
+              {
+                "condition": "server_accepts_http2_2"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "condition": "peer_controls_input"
+              },
+              {
+                "condition": "cache_key_byte_budget_missing"
+              }
+            ]
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The documented effect is excessive server memory growth: the entry-count-limited header-key cache can cause approximately 64 MiB of allocation per open connection when clients send very large keys. This supports resource_exhaustion at the server connection cache boundary, without claiming process termination or whole-service unavailability. The merged fix changes the cache limit from entries to bytes.",
+        "evidence": [
+          {
+            "source": "go_2022_1144",
+            "locator": "fragment:go_2022_1144.4"
+          },
+          {
+            "source": "cve_2022_41717",
+            "locator": "fragment:cve_2022_41717.4"
+          },
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.3"
+          },
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.4"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The advisory does not quantify 'very large' or specify the cache state needed for the reported approximately 64 MiB allocation.",
+        "The published memory-growth consequence does not establish a panic, process termination, or unavailability of the whole service.",
+        "The advisory's Server.ServeConn and serverConn.canonicalHeader names are inspection leads, not evidence that any particular application call is mandatory. The fix fragment identifies a *serverConn canonicalHeader receiver, but supplies no complete forwarding-path inventory; no operation-based exclusion is asserted.",
+        "The supplied fix observations include maxCachedCanonicalHeadersKeysSize=2048 and a change description, but no complete enforcement logic or regression assertions. They do not establish a precise post-fix total-memory bound.",
+        "Positive inference depends on whether the application and ingress restrictions allow the documented workload on this same connection. Which sizes of peer-supplied names can actually reach this connection cache under the application and intermediary limits?"
+      ]
+    },
+    {
+      "id": "cache_storage_accounting",
+      "title": "Retained header-key storage on one server connection",
+      "effect": "source_described",
+      "component_refs": [
+        "golang_x_net"
+      ],
+      "manual_question": "On the selected server connection, does its canonical-header cache constrain retained key bytes as well as the number of keys?",
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build's complete package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected process or observation scope."
+        },
+        {
+          "id": "http_exchange",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.http.exchange",
+            "context": "runtime"
+          },
+          "description": "One transaction or stream on a specific HTTP connection, including its peer, handler and message. All observations on a binding refer to that transaction."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "http2_package_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/net/http2"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The advisory identifies the module's http2 package, and the fix targets http2/server.go. The documented server cache behavior requires this package's code in the selected build; presence alone does not establish execution.",
+            "evidence": [
+              {
+                "source": "go_2022_1144",
+                "locator": "fragment:go_2022_1144.7"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.1"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.3"
+              }
+            ]
+          }
+        },
+        {
+          "id": "server_accepts_http2_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_exchange",
+            "property": "web.http.version",
+            "operator": "eq",
+            "expected": {
+              "literal": "http2"
+            }
+          },
+          "manual_question": "For http_exchange within runtime, what evidence establishes whether http.version equals \"http2\"? Inspect this fact: Negotiated major version of this observed HTTP connection or transaction.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The Go server accepts HTTP/2 requests using golang.org/x/net/http2. Negotiated major version of this observed HTTP connection or transaction. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2022_1144",
+                "locator": "fragment:go_2022_1144.4"
+              },
+              {
+                "source": "go_2022_1144",
+                "locator": "fragment:go_2022_1144.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "server_accepts_http2_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_exchange",
+            "property": "web.http.endpoint_role",
+            "operator": "eq",
+            "expected": {
+              "literal": "server"
+            }
+          },
+          "manual_question": "For http_exchange within runtime, what evidence establishes whether http.endpoint_role equals \"server\"? Inspect this fact: Role actually exercised by the affected Go endpoint on this exchange or connection.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The Go server accepts HTTP/2 requests using golang.org/x/net/http2. Role actually exercised by the affected Go endpoint on this exchange or connection. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2022_1144",
+                "locator": "fragment:go_2022_1144.4"
+              },
+              {
+                "source": "go_2022_1144",
+                "locator": "fragment:go_2022_1144.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "peer_controls_input",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_exchange",
+            "property": "web.input.origin",
+            "operator": "eq",
+            "expected": {
+              "literal": "untrusted_peer"
+            }
+          },
+          "manual_question": "Can the untrusted peer choose the relevant input processed on this exchange after ingress restrictions?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The peer chooses retained HTTP header names on this exchange.",
+            "evidence": [
+              {
+                "source": "go_2022_1144",
+                "locator": "fragment:go_2022_1144.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "cache_key_byte_budget_missing",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_exchange",
+            "property": "web.http.header_cache_accounts_key_bytes",
+            "operator": "eq",
+            "expected": {
+              "literal": false
+            }
+          },
+          "manual_question": "Does insertion in the connection header-name cache account for the total bytes occupied by retained keys?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The affected server bounds the number of cached names. The upstream correction instead budgets the bytes occupied by their keys. This predicate concerns the cache on the connection carrying the selected exchange.",
+            "evidence": [
+              {
+                "source": "go_2022_1144",
+                "locator": "fragment:go_2022_1144.4"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.3"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.4"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "http2_package_in_build"
+          },
+          {
+            "all": [
+              {
+                "condition": "server_accepts_http2_1"
+              },
+              {
+                "condition": "server_accepts_http2_2"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "condition": "peer_controls_input"
+              },
+              {
+                "condition": "cache_key_byte_budget_missing"
+              }
+            ]
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "The connection's entry-count cap permits caches with the same number of client header keys to retain different amounts of key storage. The HTTP/2 cache itself can therefore retain additional bytes without consuming an additional entry. No claim about a material increase in process memory follows solely from this local accounting.",
+        "evidence": [
+          {
+            "source": "go_2022_1144",
+            "locator": "fragment:go_2022_1144.4"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The magnitude of the downstream resource impact in a particular application depends on its workload and independent controls."
+      ],
+      "effect_detail": {
+        "statement": "The connection's entry-count cap permits caches with the same number of client header keys to retain different amounts of key storage. The HTTP/2 cache itself can therefore retain additional bytes without consuming an additional entry. No claim about a material increase in process memory follows solely from this local accounting.",
+        "support": {
+          "basis": "derived",
+          "rationale": "The connection's entry-count cap permits caches with the same number of client header keys to retain different amounts of key storage. The HTTP/2 cache itself can therefore retain additional bytes without consuming an additional entry. No claim about a material increase in process memory follows solely from this local accounting.",
+          "evidence": [
+            {
+              "source": "go_2022_1144",
+              "locator": "fragment:go_2022_1144.4"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "index_v4_parsing_panic": {
+      "status": "passed",
+      "reason": "Assuming an affected version and joint confirmation for one applicable project candidate, v4_input_admissible_at_decoder establishes a reachable operation in the affected implementation whose admitted input retains the published format-v4 prefix-length case. The CNA explicitly states that this usage can produce a runtime panic during parsing. processing_package adds build membership, not an execution witness. The qualitative input condition supports possibility without asserting that every malformed file panics; no process-termination premise is needed for the declared parsing effect.",
+      "evidence": [
+        {
+          "source": "cve_2026_33762",
+          "locator": "fragment:cve_2026_33762.4"
+        },
+        {
+          "source": "go_2026_4909",
+          "locator": "fragment:go_2026_4909.5"
+        },
+        {
+          "source": "go_2026_4909",
+          "locator": "fragment:go_2026_4909.6"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "9fd5a1a00b57ef4014a99e745be41a6fe3de18deba35b705d0ccc371f0d0a727",
+  "report_sha256": "47648947737d695e039819268743e5c63c901a7f8769446695740747af21f92c",
+  "manifest_sha256": "e341bc7f5af487ff736a609e2429acce120b606ebfc69d22376233582a4ad03f",
+  "recommendation": "eligible_complete",
+  "scenarios": [
+    {
+      "scenario_id": "index_v4_parsing_panic",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "passed",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 20
+  },
+  "profile_id": "cve-2026-33762:go:github.com/go-git/go-git/v5",
+  "revision": 2,
+  "profile_path": "revisions/7057137c560e6e85391b5cf19f95c586a42428cdbecb1907fade200250f34b8c/2.json",
+  "decision_path": "revisions/7057137c560e6e85391b5cf19f95c586a42428cdbecb1907fade200250f34b8c/2.decision"
+}

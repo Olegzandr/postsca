@@ -1,0 +1,55 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "cbc_hmac_decryption_panic": {
+      "status": "passed",
+      "reason": "Assuming an affected version and joint confirmation for one applicable candidate, untrusted_cbc_hmac_decryption establishes a reachable affected-module decryption using one of the three named algorithms whose admitted domain includes the published case after effective restrictions. The advisory explicitly states that this usage can panic; the CVE supplies the unpadding consequence. cbc_decryption_reachable additionally establishes the concrete implementation path where applicable. These premises support possibility at the decryption boundary, without requiring observed execution, a guaranteed panic or downstream service failure.",
+      "evidence": [
+        {
+          "source": "upstream_5",
+          "locator": "fragment:upstream_5.2"
+        },
+        {
+          "source": "cve_2026_116585",
+          "locator": "fragment:cve_2026_116585.4"
+        },
+        {
+          "source": "release_excerpt_1",
+          "locator": "fragment:release_excerpt_1.2"
+        },
+        {
+          "source": "release_excerpt_1",
+          "locator": "fragment:release_excerpt_1.3"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "b7c2f963eecd179dd84bb1c0d161880b9d19af4c8296d852fbf4142f50e93971",
+  "report_sha256": "4659b391e5fff1884552aa83adfcd7ea67c3954eb4a308973125edeac675b22e",
+  "manifest_sha256": "38bd4f2df714860f084df36b8edcfa69f7cbb6f259ba6552ee2ecac981c5dd5b",
+  "recommendation": "eligible_complete",
+  "scenarios": [
+    {
+      "scenario_id": "cbc_hmac_decryption_panic",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "passed",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 20
+  },
+  "profile_id": "cve-2026-116585:go:github.com/go-jose/go-jose/v4",
+  "revision": 2,
+  "profile_path": "revisions/5670095d2c4137d2790b24044b08a412403784e11499593858894ecaa90bf600/2.json",
+  "decision_path": "revisions/5670095d2c4137d2790b24044b08a412403784e11499593858894ecaa90bf600/2.decision"
+}

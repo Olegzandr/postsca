@@ -1,0 +1,81 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "untrusted_jwk_parsing": {
+      "status": "passed",
+      "reason": "Assuming an affected version and joint truth for one process and parser, package_present identifies scope, go_runtime_scope supplies Go 1.24 or later, and accepted_jwk_input supplies reachable parsing of the published untrusted RSA parameter class. The CNA explicitly links that usage to cubic validation time and possible remote denial of service. Neither guaranteed failure nor a separate reproduction is required.",
+      "evidence": [
+        {
+          "source": "cve_2026_116587",
+          "locator": "fragment:cve_2026_116587.4"
+        }
+      ]
+    },
+    "jws_embedded_jwk": {
+      "status": "passed",
+      "reason": "For one affected process and JWS parsing invocation, package_present establishes implementation scope, go_runtime_scope supplies the stated runtime, and accepted_header_input admits the qualified untrusted RSA private material reaching key parsing. The fix identifies JWS headers as an expensive-validation route before rejection, and the CNA supplies the resulting denial-of-service possibility. No successful signature verification is needed.",
+      "evidence": [
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.2"
+        },
+        {
+          "source": "cve_2026_116587",
+          "locator": "fragment:cve_2026_116587.4"
+        }
+      ]
+    },
+    "jwe_embedded_key": {
+      "status": "passed",
+      "reason": "For one affected process and JWE parsing invocation, package_present supplies component scope, go_runtime_scope supplies Go 1.24 or later, and accepted_header_input supplies the qualified untrusted RSA private material reaching key parsing. The fix explicitly connects JWE header parsing to expensive RSA validation before rejection; the CNA establishes possible denial of service from that validation. Successful decryption is not an additional premise.",
+      "evidence": [
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.2"
+        },
+        {
+          "source": "cve_2026_116587",
+          "locator": "fragment:cve_2026_116587.4"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "22d6711738b6b5106a06e242bd9ddc0e6c733b9652610c60bd4df978f216fde8",
+  "report_sha256": "a9b40788cf038cd99df66244dc70533cec8266b041d4292a73fb7c4f50b89bb3",
+  "manifest_sha256": "3cd2024a7daa9337c8fa5d51bba408c52be9d7eaa92bd54a5d2b737fa3a18a75",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "untrusted_jwk_parsing",
+      "status": "passed",
+      "blocking_check_ids": []
+    },
+    {
+      "scenario_id": "jws_embedded_jwk",
+      "status": "passed",
+      "blocking_check_ids": []
+    },
+    {
+      "scenario_id": "jwe_embedded_key",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 56
+  },
+  "profile_id": "cve-2026-116587:go:github.com/go-jose/go-jose/v4",
+  "revision": 1,
+  "profile_path": "revisions/a497f0eac3fff78625e0ac97de68d76c7c759d63d5e9b347661442fa67e6ee38/1.json",
+  "decision_path": "revisions/a497f0eac3fff78625e0ac97de68d76c7c759d63d5e9b347661442fa67e6ee38/1.decision"
+}

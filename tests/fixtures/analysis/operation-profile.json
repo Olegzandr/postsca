@@ -1,0 +1,55 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.1.2",
+  "schema_version": "0.1.2",
+  "catalog_version": "0.1.1",
+  "profile_id": "synthetic:operation-contract",
+  "revision": 1,
+  "updated_on": "2026-11-17",
+  "vulnerability": {"id": "CVE-2099-0001", "aliases": []},
+  "components": [{
+    "id": "control", "ecosystem": "Go", "name": "example.org/postsca-operation-control",
+    "affected": {
+      "scheme": "go", "mode": "ranges",
+      "intervals": [{"upper": {"value": "v1.0.0", "inclusive": false}}],
+      "fixed_releases": [],
+      "support": {
+        "basis": "hypothesis", "rationale": "Synthetic fixture only; there is no real CVE or affected version claim.",
+        "evidence": [{"source": "fixture", "locator": "tests/fixtures/operation/go.mod"}]
+      }
+    }
+  }],
+  "sources": [{
+    "id": "fixture", "kind": "test", "url": "urn:postsca:test:operation",
+    "title": "Local synthetic operation fixture, not vulnerability evidence", "retrieved_on": "2026-11-17"
+  }],
+  "coverage": {
+    "mode": "selected_scenarios", "component_refs": ["control"],
+    "description": "Transport test for one condition; no exploitation or CVE coverage claim.",
+    "support": {
+      "basis": "stated", "rationale": "The fixture defines only one operation-presence observation.",
+      "evidence": [{"source": "fixture", "locator": "tests/fixtures/operation/main.go"}]
+    },
+    "known_gaps": ["Reachability, execution and all other conditions are outside this fixture."]
+  },
+  "scenarios": [{
+    "id": "operation_presence", "title": "Synthetic operation observation", "effect": "excessive_cpu_consumption",
+    "component_refs": ["control"],
+    "bindings": [{
+      "id": "target", "kind": "operation", "description": "A typed call to the selected top-level function.",
+      "selector": {"kind": "symbol", "component": "control", "names": ["First"]}
+    }],
+    "conditions": [{
+      "id": "called", "kind": "operation", "parameters": {"subject": "target", "state": "present"},
+      "support": {
+        "basis": "stated", "rationale": "The test selects the function name from this binding.",
+        "evidence": [{"source": "fixture", "locator": "tests/fixtures/operation/main.go"}]
+      }
+    }],
+    "logic": {"condition": "called"},
+    "support": {
+      "basis": "stated", "rationale": "Only the operation is requested by this transport test.",
+      "evidence": [{"source": "fixture", "locator": "tests/fixtures/operation/main.go"}]
+    },
+    "known_gaps": ["No scenario verdict is computed by this fixture."]
+  }]
+}

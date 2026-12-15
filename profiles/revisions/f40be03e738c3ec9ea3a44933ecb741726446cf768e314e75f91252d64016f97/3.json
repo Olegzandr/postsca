@@ -1,0 +1,1130 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.7",
+  "schema_version": "0.4.7",
+  "catalog_version": "0.3.6",
+  "profile_id": "cve-2026-39821:go:golang.org/x/net",
+  "revision": 3,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "CVE-2026-39821",
+    "aliases": [
+      "GO-2026-5026"
+    ]
+  },
+  "components": [
+    {
+      "id": "net",
+      "ecosystem": "Go",
+      "name": "golang.org/x/net",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.55.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.55.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go advisory identifies golang.org/x/net and an affected interval from the unbounded introduced sentinel through, but excluding, the fixed release 0.55.0.",
+          "evidence": [
+            {
+              "source": "go_2026_5026",
+              "locator": "fragment:go_2026_5026.5"
+            },
+            {
+              "source": "go_2026_5026",
+              "locator": "fragment:go_2026_5026.6"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "cve_2026_39821",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-39821",
+      "title": "CVE-2026-39821",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_2026_5026",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-5026.json",
+      "title": "GO-2026-5026",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://go.dev/cl/767220",
+      "title": "idna: update from x/text, fix ToUnicode and all-ASCII xn-- labels",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/golang/net/commit/8c4c965e028475082408749b50ed7a686df0d265",
+      "title": "IDNA fix commit",
+      "retrieved_on": "2026-11-23",
+      "revision": "8c4c965e028475082408749b50ed7a686df0d265"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "Covers incorrect acceptance of ASCII-only decoded Punycode labels at the IDNA conversion boundary and the separately documented application authorization consequence. Both scenarios inherit the full component range. Package absence in a complete selected build graph supports exclusion without assuming an exhaustive list of public conversion entry points.",
+    "component_refs": [
+      "net"
+    ],
+    "support": {
+      "basis": "derived",
+      "rationale": "The advisory describes the conversion defect and a conditional authorization consequence in idna. Its affected-symbol metadata includes package functions, Profile methods and internal processing; these names are inspection leads rather than a complete entry-point inventory.",
+      "evidence": [
+        {
+          "source": "go_2026_5026",
+          "locator": "fragment:go_2026_5026.4"
+        },
+        {
+          "source": "go_2026_5026",
+          "locator": "fragment:go_2026_5026.7"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.1"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The supplied fix fragments contain file paths and hunk metadata, not implementation changes or regression assertions establishing the precise rejection contract for each profile configuration.",
+      "No complete production-source inventory, selected-release checksum or build-selected forwarding-path inventory is supplied. No exclusion depends on treating the listed symbols as exhaustive.",
+      "The published range establishes the fixed release but does not establish that every application authorization misuse is remedied by upgrading."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "incorrect_label_acceptance",
+      "title": "IDNA conversion accepts labels that should be rejected",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "IDNA ToASCII and ToUnicode conversion incorrectly accepts Punycode-encoded labels that decode to an ASCII-only label. At the caller-visible conversion boundary, the documented ToUnicode behavior returns the decoded name rather than an error.",
+        "support": {
+          "basis": "stated",
+          "rationale": "Both advisory descriptions explicitly identify incorrect acceptance by ToASCII and ToUnicode and describe the incorrect return rather than error from ToUnicode. This conversion contract violation has no precise named effect in the supplied catalog.",
+          "evidence": [
+            {
+              "source": "cve_2026_39821",
+              "locator": "fragment:cve_2026_39821.4"
+            },
+            {
+              "source": "go_2026_5026",
+              "locator": "fragment:go_2026_5026.4"
+            }
+          ]
+        }
+      },
+      "component_refs": [
+        "net"
+      ],
+      "manual_question": "Which application paths perform IDNA conversion, and do existing observations show acceptance without the expected error? Inspect ToASCII, ToUnicode and the published Profile.ToASCII and Profile.ToUnicode leads, including calls reached through wrappers.",
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build and its complete package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected process or observation scope."
+        },
+        {
+          "id": "host_conversion",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.host.conversion",
+            "context": "runtime"
+          },
+          "description": "One conversion by golang.org/x/net/idna of a particular hostname and its corresponding label."
+        },
+        {
+          "id": "op_toascii",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "net",
+            "package": "golang.org/x/net/idna",
+            "names": [
+              "ToASCII"
+            ]
+          },
+          "description": "Go operation golang.org/x/net/idna.ToASCII."
+        },
+        {
+          "id": "host_conversion_at_op_toascii",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.host.conversion",
+            "context": "op_toascii"
+          },
+          "description": "One conversion by golang.org/x/net/idna of a particular hostname and its corresponding label."
+        },
+        {
+          "id": "op_tounicode",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "net",
+            "package": "golang.org/x/net/idna",
+            "names": [
+              "ToUnicode"
+            ]
+          },
+          "description": "Go operation golang.org/x/net/idna.ToUnicode."
+        },
+        {
+          "id": "host_conversion_at_op_tounicode",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.host.conversion",
+            "context": "op_tounicode"
+          },
+          "description": "One conversion by golang.org/x/net/idna of a particular hostname and its corresponding label."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "idna_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/net/idna"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The documented conversion behavior belongs to golang.org/x/net/idna, which the affected-package metadata identifies explicitly. Its code must be included for this module's behavior to occur.",
+            "evidence": [
+              {
+                "source": "go_2026_5026",
+                "locator": "fragment:go_2026_5026.4"
+              },
+              {
+                "source": "go_2026_5026",
+                "locator": "fragment:go_2026_5026.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "conversion_of_ascii_only_label_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "host_conversion",
+            "property": "web.idna.label_encoding",
+            "operator": "eq",
+            "expected": {
+              "literal": "punycode"
+            }
+          },
+          "manual_question": "For host_conversion within runtime, what evidence establishes whether idna.label_encoding equals \"punycode\"? Inspect this fact: Encoding of the specific input label to this conversion.",
+          "support": {
+            "basis": "stated",
+            "rationale": "IDNA conversion processes a Punycode-encoded label that decodes to an ASCII-only label. Encoding of the specific input label to this conversion. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_5026",
+                "locator": "fragment:go_2026_5026.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "conversion_of_ascii_only_label_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "host_conversion",
+            "property": "web.idna.decoded_character_set",
+            "operator": "eq",
+            "expected": {
+              "literal": "ascii_only"
+            }
+          },
+          "manual_question": "For host_conversion within runtime, what evidence establishes whether idna.decoded_character_set equals \"ascii_only\"? Inspect this fact: Repertoire of the corresponding decoded label.",
+          "support": {
+            "basis": "stated",
+            "rationale": "IDNA conversion processes a Punycode-encoded label that decodes to an ASCII-only label. Repertoire of the corresponding decoded label. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_5026",
+                "locator": "fragment:go_2026_5026.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "conversion_of_ascii_only_label_alternative_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "host_conversion",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "convert_ascii"
+            }
+          },
+          "manual_question": "For host_conversion within runtime, what evidence establishes whether processing.action equals \"convert_ascii\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "IDNA conversion processes a Punycode-encoded label that decodes to an ASCII-only label. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_5026",
+                "locator": "fragment:go_2026_5026.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "conversion_of_ascii_only_label_alternative_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "host_conversion",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "convert_unicode"
+            }
+          },
+          "manual_question": "For host_conversion within runtime, what evidence establishes whether processing.action equals \"convert_unicode\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "IDNA conversion processes a Punycode-encoded label that decodes to an ASCII-only label. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_5026",
+                "locator": "fragment:go_2026_5026.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "op_toascii_called",
+          "kind": "operation",
+          "parameters": {
+            "subject": "op_toascii",
+            "state": "present"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "A source-identified typed call in this particular named route. Its absence alone does not exclude another applicable route.",
+            "evidence": [
+              {
+                "source": "go_2026_5026",
+                "locator": "fragment:go_2026_5026.4"
+              },
+              {
+                "source": "go_2026_5026",
+                "locator": "fragment:go_2026_5026.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "conversion_of_ascii_only_label_at_1_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "host_conversion_at_op_toascii",
+            "property": "web.idna.label_encoding",
+            "operator": "eq",
+            "expected": {
+              "literal": "punycode"
+            }
+          },
+          "manual_question": "For host_conversion_at_op_toascii within op_toascii, what evidence establishes whether idna.label_encoding equals \"punycode\"? Inspect this fact: Encoding of the specific input label to this conversion.",
+          "support": {
+            "basis": "stated",
+            "rationale": "IDNA conversion processes a Punycode-encoded label that decodes to an ASCII-only label. Encoding of the specific input label to this conversion. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_5026",
+                "locator": "fragment:go_2026_5026.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "conversion_of_ascii_only_label_at_1_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "host_conversion_at_op_toascii",
+            "property": "web.idna.decoded_character_set",
+            "operator": "eq",
+            "expected": {
+              "literal": "ascii_only"
+            }
+          },
+          "manual_question": "For host_conversion_at_op_toascii within op_toascii, what evidence establishes whether idna.decoded_character_set equals \"ascii_only\"? Inspect this fact: Repertoire of the corresponding decoded label.",
+          "support": {
+            "basis": "stated",
+            "rationale": "IDNA conversion processes a Punycode-encoded label that decodes to an ASCII-only label. Repertoire of the corresponding decoded label. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_5026",
+                "locator": "fragment:go_2026_5026.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "op_tounicode_called",
+          "kind": "operation",
+          "parameters": {
+            "subject": "op_tounicode",
+            "state": "present"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "A source-identified typed call in this particular named route. Its absence alone does not exclude another applicable route.",
+            "evidence": [
+              {
+                "source": "go_2026_5026",
+                "locator": "fragment:go_2026_5026.4"
+              },
+              {
+                "source": "go_2026_5026",
+                "locator": "fragment:go_2026_5026.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "conversion_of_ascii_only_label_at_2_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "host_conversion_at_op_tounicode",
+            "property": "web.idna.label_encoding",
+            "operator": "eq",
+            "expected": {
+              "literal": "punycode"
+            }
+          },
+          "manual_question": "For host_conversion_at_op_tounicode within op_tounicode, what evidence establishes whether idna.label_encoding equals \"punycode\"? Inspect this fact: Encoding of the specific input label to this conversion.",
+          "support": {
+            "basis": "stated",
+            "rationale": "IDNA conversion processes a Punycode-encoded label that decodes to an ASCII-only label. Encoding of the specific input label to this conversion. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_5026",
+                "locator": "fragment:go_2026_5026.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "conversion_of_ascii_only_label_at_2_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "host_conversion_at_op_tounicode",
+            "property": "web.idna.decoded_character_set",
+            "operator": "eq",
+            "expected": {
+              "literal": "ascii_only"
+            }
+          },
+          "manual_question": "For host_conversion_at_op_tounicode within op_tounicode, what evidence establishes whether idna.decoded_character_set equals \"ascii_only\"? Inspect this fact: Repertoire of the corresponding decoded label.",
+          "support": {
+            "basis": "stated",
+            "rationale": "IDNA conversion processes a Punycode-encoded label that decodes to an ASCII-only label. Repertoire of the corresponding decoded label. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_5026",
+                "locator": "fragment:go_2026_5026.4"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "idna_in_build"
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "condition": "op_toascii_called"
+                  },
+                  {
+                    "all": [
+                      {
+                        "condition": "conversion_of_ascii_only_label_at_1_1"
+                      },
+                      {
+                        "condition": "conversion_of_ascii_only_label_at_1_2"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "op_tounicode_called"
+                  },
+                  {
+                    "all": [
+                      {
+                        "condition": "conversion_of_ascii_only_label_at_2_1"
+                      },
+                      {
+                        "condition": "conversion_of_ascii_only_label_at_2_2"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "any": [
+                      {
+                        "condition": "conversion_of_ascii_only_label_alternative_1"
+                      },
+                      {
+                        "condition": "conversion_of_ascii_only_label_alternative_2"
+                      }
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "condition": "conversion_of_ascii_only_label_1"
+                      },
+                      {
+                        "condition": "conversion_of_ascii_only_label_2"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The advisory documents incorrect acceptance through both conversion directions. The affected-symbol metadata also identifies Profile conversion methods; the scenario does not restrict conversion to package-level functions.",
+        "evidence": [
+          {
+            "source": "go_2026_5026",
+            "locator": "fragment:go_2026_5026.4"
+          },
+          {
+            "source": "go_2026_5026",
+            "locator": "fragment:go_2026_5026.7"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The fragments do not provide authoritative declarations of the public Profile conversion methods or a complete inventory of wrappers. No specific public function or method is required by this formula.",
+        "Incorrect acceptance alone does not establish application authorization bypass, panic, exhaustion or credential disclosure.",
+        "For source_described, the automated positive verdict remains UNKNOWN."
+      ]
+    },
+    {
+      "id": "authorization_before_unicode_conversion",
+      "title": "Privilege checks precede a hostname conversion that changes the authorized name",
+      "effect": "authorization_bypass",
+      "component_refs": [
+        "net"
+      ],
+      "manual_question": "Does an application path authorize an ASCII hostname before IDNA Unicode conversion and then use the converted name for access? Inspect package and Profile ToUnicode paths and their callers for this same-hostname relationship.",
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build and its complete package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected process or observation scope."
+        },
+        {
+          "id": "host_conversion",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.host.conversion",
+            "context": "runtime"
+          },
+          "description": "One conversion by golang.org/x/net/idna of a particular hostname and its corresponding label."
+        },
+        {
+          "id": "op_tounicode",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "net",
+            "package": "golang.org/x/net/idna",
+            "names": [
+              "ToUnicode"
+            ]
+          },
+          "description": "Go operation golang.org/x/net/idna.ToUnicode."
+        },
+        {
+          "id": "host_conversion_at_op_tounicode",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.host.conversion",
+            "context": "op_tounicode"
+          },
+          "description": "One conversion by golang.org/x/net/idna of a particular hostname and its corresponding label."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "idna_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/net/idna"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The described application consequence depends on conversion by the affected idna package.",
+            "evidence": [
+              {
+                "source": "go_2026_5026",
+                "locator": "fragment:go_2026_5026.4"
+              },
+              {
+                "source": "go_2026_5026",
+                "locator": "fragment:go_2026_5026.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "unicode_conversion_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "host_conversion",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "convert_unicode"
+            }
+          },
+          "manual_question": "For host_conversion within runtime, what evidence establishes whether processing.action equals \"convert_unicode\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The application converts an ASCII hostname containing a Punycode-encoded label that decodes to an ASCII-only label to Unicode using the affected idna conversion behavior. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_5026",
+                "locator": "fragment:go_2026_5026.4"
+              },
+              {
+                "source": "go_2026_5026",
+                "locator": "fragment:go_2026_5026.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "unicode_conversion_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "host_conversion",
+            "property": "web.idna.input_host_character_set",
+            "operator": "eq",
+            "expected": {
+              "literal": "ascii_only"
+            }
+          },
+          "manual_question": "For host_conversion within runtime, what evidence establishes whether idna.input_host_character_set equals \"ascii_only\"? Inspect this fact: Character repertoire of the entire input hostname.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The application converts an ASCII hostname containing a Punycode-encoded label that decodes to an ASCII-only label to Unicode using the affected idna conversion behavior. Character repertoire of the entire input hostname. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_5026",
+                "locator": "fragment:go_2026_5026.4"
+              },
+              {
+                "source": "go_2026_5026",
+                "locator": "fragment:go_2026_5026.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "unicode_conversion_3",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "host_conversion",
+            "property": "web.idna.label_encoding",
+            "operator": "eq",
+            "expected": {
+              "literal": "punycode"
+            }
+          },
+          "manual_question": "For host_conversion within runtime, what evidence establishes whether idna.label_encoding equals \"punycode\"? Inspect this fact: Encoding of the specific input label to this conversion.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The application converts an ASCII hostname containing a Punycode-encoded label that decodes to an ASCII-only label to Unicode using the affected idna conversion behavior. Encoding of the specific input label to this conversion. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_5026",
+                "locator": "fragment:go_2026_5026.4"
+              },
+              {
+                "source": "go_2026_5026",
+                "locator": "fragment:go_2026_5026.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "unicode_conversion_4",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "host_conversion",
+            "property": "web.idna.decoded_character_set",
+            "operator": "eq",
+            "expected": {
+              "literal": "ascii_only"
+            }
+          },
+          "manual_question": "For host_conversion within runtime, what evidence establishes whether idna.decoded_character_set equals \"ascii_only\"? Inspect this fact: Repertoire of the corresponding decoded label.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The application converts an ASCII hostname containing a Punycode-encoded label that decodes to an ASCII-only label to Unicode using the affected idna conversion behavior. Repertoire of the corresponding decoded label. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_5026",
+                "locator": "fragment:go_2026_5026.4"
+              },
+              {
+                "source": "go_2026_5026",
+                "locator": "fragment:go_2026_5026.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "op_tounicode_called",
+          "kind": "operation",
+          "parameters": {
+            "subject": "op_tounicode",
+            "state": "present"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "A source-identified typed call in this particular named route. Its absence alone does not exclude another applicable route.",
+            "evidence": [
+              {
+                "source": "go_2026_5026",
+                "locator": "fragment:go_2026_5026.4"
+              },
+              {
+                "source": "go_2026_5026",
+                "locator": "fragment:go_2026_5026.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "unicode_conversion_at_1_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "host_conversion_at_op_tounicode",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "convert_unicode"
+            }
+          },
+          "manual_question": "For host_conversion_at_op_tounicode within op_tounicode, what evidence establishes whether processing.action equals \"convert_unicode\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The application converts an ASCII hostname containing a Punycode-encoded label that decodes to an ASCII-only label to Unicode using the affected idna conversion behavior. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_5026",
+                "locator": "fragment:go_2026_5026.4"
+              },
+              {
+                "source": "go_2026_5026",
+                "locator": "fragment:go_2026_5026.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "unicode_conversion_at_1_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "host_conversion_at_op_tounicode",
+            "property": "web.idna.input_host_character_set",
+            "operator": "eq",
+            "expected": {
+              "literal": "ascii_only"
+            }
+          },
+          "manual_question": "For host_conversion_at_op_tounicode within op_tounicode, what evidence establishes whether idna.input_host_character_set equals \"ascii_only\"? Inspect this fact: Character repertoire of the entire input hostname.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The application converts an ASCII hostname containing a Punycode-encoded label that decodes to an ASCII-only label to Unicode using the affected idna conversion behavior. Character repertoire of the entire input hostname. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_5026",
+                "locator": "fragment:go_2026_5026.4"
+              },
+              {
+                "source": "go_2026_5026",
+                "locator": "fragment:go_2026_5026.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "unicode_conversion_at_1_3",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "host_conversion_at_op_tounicode",
+            "property": "web.idna.label_encoding",
+            "operator": "eq",
+            "expected": {
+              "literal": "punycode"
+            }
+          },
+          "manual_question": "For host_conversion_at_op_tounicode within op_tounicode, what evidence establishes whether idna.label_encoding equals \"punycode\"? Inspect this fact: Encoding of the specific input label to this conversion.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The application converts an ASCII hostname containing a Punycode-encoded label that decodes to an ASCII-only label to Unicode using the affected idna conversion behavior. Encoding of the specific input label to this conversion. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_5026",
+                "locator": "fragment:go_2026_5026.4"
+              },
+              {
+                "source": "go_2026_5026",
+                "locator": "fragment:go_2026_5026.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "unicode_conversion_at_1_4",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "host_conversion_at_op_tounicode",
+            "property": "web.idna.decoded_character_set",
+            "operator": "eq",
+            "expected": {
+              "literal": "ascii_only"
+            }
+          },
+          "manual_question": "For host_conversion_at_op_tounicode within op_tounicode, what evidence establishes whether idna.decoded_character_set equals \"ascii_only\"? Inspect this fact: Repertoire of the corresponding decoded label.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The application converts an ASCII hostname containing a Punycode-encoded label that decodes to an ASCII-only label to Unicode using the affected idna conversion behavior. Repertoire of the corresponding decoded label. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_5026",
+                "locator": "fragment:go_2026_5026.4"
+              },
+              {
+                "source": "go_2026_5026",
+                "locator": "fragment:go_2026_5026.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "differential_check_before_conversion_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "host_conversion",
+            "property": "web.idna.authorized_representation",
+            "operator": "eq",
+            "expected": {
+              "literal": "encoded"
+            }
+          },
+          "manual_question": "For host_conversion within runtime, what evidence establishes whether idna.authorized_representation equals \"encoded\"? Inspect this fact: Representation of that same host that the actual preceding privilege decision permitted.",
+          "support": {
+            "basis": "stated",
+            "rationale": "Before that Unicode conversion, the application performs a privilege check that permits the encoded ASCII hostname but would reject its decoded name. Representation of that same host that the actual preceding privilege decision permitted. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_5026",
+                "locator": "fragment:go_2026_5026.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "differential_check_before_conversion_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "host_conversion",
+            "property": "web.idna.decoded_name_permitted",
+            "operator": "eq",
+            "expected": {
+              "literal": false
+            }
+          },
+          "manual_question": "For host_conversion within runtime, what evidence establishes whether idna.decoded_name_permitted equals false? Inspect this fact: Whether the same privilege policy would permit the corresponding decoded hostname.",
+          "support": {
+            "basis": "stated",
+            "rationale": "Before that Unicode conversion, the application performs a privilege check that permits the encoded ASCII hostname but would reject its decoded name. Whether the same privilege policy would permit the corresponding decoded hostname. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_5026",
+                "locator": "fragment:go_2026_5026.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "converted_name_used_for_access",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "host_conversion",
+            "property": "web.idna.access_uses_prior_decision",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "manual_question": "For host_conversion within runtime, what evidence establishes whether idna.access_uses_prior_decision equals true? Inspect this fact: Whether access to the converted host uses the preceding authorization result for the encoded name.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The application uses that subsequent Unicode conversion to permit access to the decoded name under the preceding privilege decision. Whether access to the converted host uses the preceding authorization result for the encoded name. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "cve_2026_39821",
+                "locator": "fragment:cve_2026_39821.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "differential_check_before_conversion_at_tounicode_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "host_conversion_at_op_tounicode",
+            "property": "web.idna.authorized_representation",
+            "operator": "eq",
+            "expected": {
+              "literal": "encoded"
+            }
+          },
+          "manual_question": "For host_conversion_at_op_tounicode within op_tounicode, what evidence establishes whether idna.authorized_representation equals \"encoded\"? Inspect this fact: Representation of that same host that the actual preceding privilege decision permitted.",
+          "support": {
+            "basis": "stated",
+            "rationale": "Before that Unicode conversion, the application performs a privilege check that permits the encoded ASCII hostname but would reject its decoded name. Representation of that same host that the actual preceding privilege decision permitted. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_5026",
+                "locator": "fragment:go_2026_5026.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "differential_check_before_conversion_at_tounicode_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "host_conversion_at_op_tounicode",
+            "property": "web.idna.decoded_name_permitted",
+            "operator": "eq",
+            "expected": {
+              "literal": false
+            }
+          },
+          "manual_question": "For host_conversion_at_op_tounicode within op_tounicode, what evidence establishes whether idna.decoded_name_permitted equals false? Inspect this fact: Whether the same privilege policy would permit the corresponding decoded hostname.",
+          "support": {
+            "basis": "stated",
+            "rationale": "Before that Unicode conversion, the application performs a privilege check that permits the encoded ASCII hostname but would reject its decoded name. Whether the same privilege policy would permit the corresponding decoded hostname. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_5026",
+                "locator": "fragment:go_2026_5026.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "converted_name_used_for_access_at_tounicode",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "host_conversion_at_op_tounicode",
+            "property": "web.idna.access_uses_prior_decision",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "manual_question": "For host_conversion_at_op_tounicode within op_tounicode, what evidence establishes whether idna.access_uses_prior_decision equals true? Inspect this fact: Whether access to the converted host uses the preceding authorization result for the encoded name.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The application uses that subsequent Unicode conversion to permit access to the decoded name under the preceding privilege decision. Whether access to the converted host uses the preceding authorization result for the encoded name. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "cve_2026_39821",
+                "locator": "fragment:cve_2026_39821.4"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "idna_in_build"
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "condition": "op_tounicode_called"
+                  },
+                  {
+                    "all": [
+                      {
+                        "condition": "unicode_conversion_at_1_1"
+                      },
+                      {
+                        "condition": "unicode_conversion_at_1_2"
+                      },
+                      {
+                        "condition": "unicode_conversion_at_1_3"
+                      },
+                      {
+                        "condition": "unicode_conversion_at_1_4"
+                      }
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "condition": "differential_check_before_conversion_at_tounicode_1"
+                      },
+                      {
+                        "condition": "differential_check_before_conversion_at_tounicode_2"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "converted_name_used_for_access_at_tounicode"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "all": [
+                      {
+                        "condition": "unicode_conversion_1"
+                      },
+                      {
+                        "condition": "unicode_conversion_2"
+                      },
+                      {
+                        "condition": "unicode_conversion_3"
+                      },
+                      {
+                        "condition": "unicode_conversion_4"
+                      }
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "condition": "differential_check_before_conversion_1"
+                      },
+                      {
+                        "condition": "differential_check_before_conversion_2"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "converted_name_used_for_access"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The advisory describes an application permitting access to a name its privilege policy would reject because authorization precedes Unicode conversion. This matches authorization_bypass and is separate from the earlier library return-contract violation.",
+        "evidence": [
+          {
+            "source": "cve_2026_39821",
+            "locator": "fragment:cve_2026_39821.4"
+          },
+          {
+            "source": "go_2026_5026",
+            "locator": "fragment:go_2026_5026.4"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The sources describe a conditional application consequence, not authorization bypass in every application using idna. Positive applicability requires checking the actual decisions, conversion and access on the same path.",
+        "The supplied evidence does not establish a complete public-entry-point inventory. The formula preserves the broader Unicode-conversion behavior, including the published Profile.ToUnicode lead, without requiring a particular wrapper.",
+        "No separate ToASCII-specific authorization mechanism is documented; ToASCII incorrect acceptance is represented in the library-boundary scenario."
+      ]
+    }
+  ]
+}

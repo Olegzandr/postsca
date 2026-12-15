@@ -1,0 +1,59 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "http2_trailer_memory_exhaustion": {
+      "status": "passed",
+      "reason": "Assuming an affected version, the sole all branch jointly establishes package scope and exact implementation, an actual HTTP/2 receiving-server exchange, untrusted request control, actual declaration processing, absent declaration accounting and effective admission of the published large-number prerequisite. The advisory explicitly connects this usage to per-entry Request.Trailer overhead and possible disproportionate memory allocation. Invocation is supplied by message-part processing, not package presence. No additional handler consumption, guaranteed crash, numeric threshold or downstream harm is required for the stated component-level resource-exhaustion possibility.",
+      "evidence": [
+        {
+          "source": "go_2026_6603",
+          "locator": "fragment:go_2026_6603.3"
+        },
+        {
+          "source": "go_2026_6603",
+          "locator": "fragment:go_2026_6603.4"
+        },
+        {
+          "source": "go_2026_6603",
+          "locator": "fragment:go_2026_6603.5"
+        },
+        {
+          "source": "go_2026_6603",
+          "locator": "fragment:go_2026_6603.7"
+        },
+        {
+          "source": "upstream_3",
+          "locator": "fragment:upstream_3.2"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "2ea2f132113a1a778fd1ff6f4dc86fdbacd817f98ba8a5c9d090de41208976b2",
+  "report_sha256": "4518eff8d7406250c29face1d2356bf53f8312a78492da36a682cff9988c3475",
+  "manifest_sha256": "da1188e1c97c1dc4df0d26cdab6852ae1faa09ef70523923c039c222ef578b9f",
+  "recommendation": "eligible_complete",
+  "scenarios": [
+    {
+      "scenario_id": "http2_trailer_memory_exhaustion",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "passed",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 38
+  },
+  "profile_id": "cve-2026-78659:go:golang.org/x/net",
+  "revision": 1,
+  "profile_path": "revisions/f71263bbb2c4404d426e71ab3304e53bef91655ed4acb5bf8fcca3ad4e9d41db/1.json",
+  "decision_path": "revisions/f71263bbb2c4404d426e71ab3304e53bef91655ed4acb5bf8fcca3ad4e9d41db/1.decision"
+}

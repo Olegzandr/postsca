@@ -1,0 +1,13 @@
+{
+  "store_version": 1,
+  "active": [
+    {
+      "cve": "CVE-2099-0017",
+      "ecosystem": "Go",
+      "component": "golang.org/x/sync",
+      "profile_id": "synthetic:planner-any",
+      "revision": 1,
+      "path": "alternatives/1.json"
+    }
+  ]
+}

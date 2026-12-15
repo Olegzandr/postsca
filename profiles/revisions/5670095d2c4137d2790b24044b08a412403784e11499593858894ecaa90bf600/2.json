@@ -1,0 +1,349 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.25",
+  "schema_version": "0.4.25",
+  "catalog_version": "0.3.21",
+  "profile_id": "cve-2026-116585:go:github.com/go-jose/go-jose/v4",
+  "revision": 2,
+  "updated_on": "2026-12-10",
+  "vulnerability": {
+    "id": "CVE-2026-116585",
+    "aliases": [
+      "GHSA-4w3g-jfj2-cw2q"
+    ]
+  },
+  "components": [
+    {
+      "id": "go_jose_v4",
+      "ecosystem": "Go",
+      "name": "github.com/go-jose/go-jose/v4",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v4.1.5",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v4.1.5"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The go-jose repository advisory, published by inahga, identifies this exact v4 module as affected below 4.1.5 and identifies 4.1.5 as patched. The external GHSA agrees. Preserve the unbounded lower endpoint and exclusive upper endpoint, normalizing versions to Go tags. The separately listed v3 module has a different scope and supplies no version bounds here.",
+          "evidence": [
+            {
+              "source": "upstream_5",
+              "locator": "fragment:upstream_5.5"
+            },
+            {
+              "source": "upstream_5",
+              "locator": "fragment:upstream_5.6"
+            },
+            {
+              "source": "upstream_5",
+              "locator": "fragment:upstream_5.7"
+            },
+            {
+              "source": "upstream_5",
+              "locator": "fragment:upstream_5.8"
+            },
+            {
+              "source": "ghsa_4w3g_jfj2_cw2q",
+              "locator": "fragment:ghsa_4w3g_jfj2_cw2q.6"
+            },
+            {
+              "source": "ghsa_4w3g_jfj2_cw2q",
+              "locator": "fragment:ghsa_4w3g_jfj2_cw2q.7"
+            },
+            {
+              "source": "upstream_4",
+              "locator": "fragment:upstream_4.1"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghsa_4w3g_jfj2_cw2q",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-4w3g-jfj2-cw2q",
+      "title": "GHSA-4w3g-jfj2-cw2q",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "cve_2026_116585",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-116585",
+      "title": "CVE-2026-116585",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/go-jose/go-jose/commit/35883f7999e87cbd1b1f4cda07fdad8cd71c3dd6",
+      "title": "upstream_1",
+      "retrieved_on": "2026-12-09",
+      "revision": "35883f7999e87cbd1b1f4cda07fdad8cd71c3dd6"
+    },
+    {
+      "id": "upstream_2",
+      "kind": "fix",
+      "url": "https://github.com/go-jose/go-jose/commit/74114c2fa22669a2b2a296746eaa82e15566fd54",
+      "title": "upstream_2",
+      "retrieved_on": "2026-12-09",
+      "revision": "74114c2fa22669a2b2a296746eaa82e15566fd54"
+    },
+    {
+      "id": "upstream_3",
+      "kind": "advisory",
+      "url": "https://github.com/go-jose/go-jose/pull/292",
+      "title": "upstream_3",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "upstream_4",
+      "kind": "documentation",
+      "url": "https://github.com/go-jose/go-jose/releases/tag/v4.1.5",
+      "title": "upstream_4",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "upstream_5",
+      "kind": "advisory",
+      "url": "https://github.com/go-jose/go-jose/security/advisories/GHSA-4w3g-jfj2-cw2q",
+      "title": "upstream_5",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "go_release",
+      "kind": "documentation",
+      "url": "https://github.com/go-jose/go-jose/tree/v4.1.2",
+      "title": "go_release",
+      "retrieved_on": "2026-12-10",
+      "revision": "v4.1.2"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/go-jose/go-jose/commit/35883f7999e87cbd1b1f4cda07fdad8cd71c3dd6",
+      "title": "fix_upstream_1",
+      "retrieved_on": "2026-12-09",
+      "revision": "35883f7999e87cbd1b1f4cda07fdad8cd71c3dd6"
+    },
+    {
+      "id": "fix_upstream_2",
+      "kind": "fix",
+      "url": "https://github.com/go-jose/go-jose/commit/74114c2fa22669a2b2a296746eaa82e15566fd54",
+      "title": "fix_upstream_2",
+      "retrieved_on": "2026-12-09",
+      "revision": "74114c2fa22669a2b2a296746eaa82e15566fd54"
+    },
+    {
+      "id": "release_excerpt_1",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-jose/go-jose/v4/@v/v4.1.2.zip",
+      "title": "release_excerpt_1",
+      "retrieved_on": "2026-12-10",
+      "revision": "v4.1.2"
+    },
+    {
+      "id": "release_excerpt_2",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-jose/go-jose/v4/@v/v4.1.2.zip",
+      "title": "release_excerpt_2",
+      "retrieved_on": "2026-12-10",
+      "revision": "v4.1.2"
+    }
+  ],
+  "coverage": {
+    "mode": "complete_for_component_scope",
+    "description": "The supplied primary advisory describes one effect boundary: panic while decrypting untrusted ciphertext with any of three CBC-HMAC content-encryption algorithms. The parser algorithm allowlists describe a workaround for that same decryption route, not additional parser-panic scenarios. Coverage preserves the broad decryption claim without requiring an unsupported enumeration of public decryption entry points.",
+    "support": {
+      "basis": "derived",
+      "rationale": "The repository advisory and CVE description agree on the operation, input provenance, algorithm alternatives, panic consequence and fixed release. The necessary application-use observation includes effective restrictions on the input delivered to decryption, so the documented parser allowlist workaround is accounted for at the affected boundary.",
+      "evidence": [
+        {
+          "source": "upstream_5",
+          "locator": "fragment:upstream_5.2"
+        },
+        {
+          "source": "upstream_5",
+          "locator": "fragment:upstream_5.6"
+        },
+        {
+          "source": "upstream_5",
+          "locator": "fragment:upstream_5.7"
+        },
+        {
+          "source": "cve_2026_116585",
+          "locator": "fragment:cve_2026_116585.4"
+        }
+      ]
+    },
+    "known_gaps": [],
+    "component_refs": [
+      "go_jose_v4"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "cbc_hmac_decryption_panic",
+      "title": "Panic while decrypting untrusted CBC-HMAC ciphertext",
+      "effect": "panic_or_crash",
+      "component_refs": [
+        "go_jose_v4"
+      ],
+      "bindings": [
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "The selected application runtime, including dependency-mediated decryption paths. The manual observation must identify one decryption path and its associated accepted ciphertext domain and effective algorithm configuration."
+        },
+        {
+          "id": "open_cbc",
+          "kind": "operation",
+          "description": "The inspected release's CBC-HMAC implementation opening ciphertext.",
+          "selector": {
+            "kind": "symbol",
+            "component": "go_jose_v4",
+            "package": "github.com/go-jose/go-jose/v4/cipher",
+            "names": [
+              "(*cbcAEAD).Open"
+            ]
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "id": "untrusted_cbc_hmac_decryption",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "This runtime has a reachable path that uses github.com/go-jose/go-jose/v4 to decrypt untrusted ciphertext with A128CBC-HS256, A192CBC-HS384 or A256CBC-HS512, and the ciphertext domain admitted to that same decryption after effective input and algorithm restrictions includes the advisory-described empty-ciphertext-buffer case."
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The advisory establishes the conditional claim for decryption of untrusted ciphertext using any of the three named algorithms. The CVE identifies the relevant accepted-input case as an empty ciphertext buffer reaching CBC-HMAC unpadding. This observation asks about one reachable decryption path and its accepted input domain, not whether a panic occurred. Unrestricted external choice of the relevant ciphertext delivered to decryption covers the published input case; restricted input may also cover it. Merely accepting some external input, controlling an unrelated argument, or enabling an algorithm elsewhere is insufficient. The catalog has no equivalent Go JOSE operation role, domain object or input/configuration relation, and the fragments do not identify a concrete decryption method signature.",
+            "evidence": [
+              {
+                "source": "upstream_5",
+                "locator": "fragment:upstream_5.2"
+              },
+              {
+                "source": "cve_2026_116585",
+                "locator": "fragment:cve_2026_116585.4"
+              }
+            ]
+          },
+          "manual_question": "Identify a reachable decryption path implemented by github.com/go-jose/go-jose/v4, including calls through dependencies. Can untrusted ciphertext reach that same decryption using A128CBC-HS256, A192CBC-HS384 or A256CBC-HS512, with its accepted input domain including the documented empty-buffer case after all effective restrictions? Inspect the associated ContentEncryption allowlist when ParseEncrypted, ParseEncryptedJSON or ParseEncryptedCompact is used."
+        },
+        {
+          "id": "cbc_decryption_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "open_cbc",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "In the inspected v4.1.2 production sources the library's CBC-HMAC decryption opens ciphertext via this concrete ordinary Go method. The method is the sole caller of the affected unpadding routine. The maintainer fix identifies this code; the exact private method is not extrapolated to other releases.",
+            "evidence": [
+              {
+                "source": "cve_2026_116585",
+                "locator": "fragment:cve_2026_116585.4"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.1"
+              },
+              {
+                "source": "fix_upstream_2",
+                "locator": "fragment:fix_upstream_2.1"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.2"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.3"
+              },
+              {
+                "source": "release_excerpt_2",
+                "locator": "fragment:release_excerpt_2.1"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "untrusted_cbc_hmac_decryption"
+          },
+          {
+            "any": [
+              {
+                "condition": "cbc_decryption_reachable"
+              }
+            ],
+            "exclusion_coverage": {
+              "component": "go_jose_v4",
+              "version": "v4.1.2",
+              "go_sum": "h1:TK/7NqRQZfgAh+Td8AlsrvtPoUyiHh0LqVvokh+1vHI=",
+              "entry_points": [
+                "open_cbc"
+              ],
+              "support": {
+                "basis": "derived",
+                "rationale": "Only on this exact unmodified release: the production-source identifier index inventories all references to the internal implementation and the excerpts locate its calling operation. Other releases retain the published semantic scenario without a closed entry list.",
+                "evidence": [
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.3"
+                  },
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.5"
+                  },
+                  {
+                    "source": "release_excerpt_1",
+                    "locator": "fragment:release_excerpt_1.1"
+                  },
+                  {
+                    "source": "release_excerpt_1",
+                    "locator": "fragment:release_excerpt_1.2"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "For an affected version, the recorded use condition makes the published panic possible at the Go JOSE decryption boundary. The primary advisory states that decrypting untrusted ciphertext with any of the named algorithms can panic, and the CVE attributes this to insufficient validation before indexing an empty ciphertext buffer during unpadding. The condition preserves operation ownership, input provenance, algorithm alternatives and the accepted input domain together on one path. It is necessary for the represented route and sufficient for the source-backed possibility claim when confirmed for a single compatible candidate. The decryption invocation can stop by panicking, with the failure propagating to its caller rather than returning normally. This preserves the published denial-of-service consequence at the failing operation; it does not assert termination of an entire process or service. Excluding all three algorithms from the applicable parser allowlist prevents the documented route through that parser, provided the restriction governs the same ciphertext subsequently presented for decryption. The added operation is a release-guarded implementation check; on any other release its absence is inconclusive. The manual premises still refer to the same actual processing and retain the original deployment and input constraints.",
+        "evidence": [
+          {
+            "source": "upstream_5",
+            "locator": "fragment:upstream_5.2"
+          },
+          {
+            "source": "cve_2026_116585",
+            "locator": "fragment:cve_2026_116585.4"
+          }
+        ]
+      },
+      "known_gaps": []
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "base_archive_sha256": "1bf43e94708ae1dc5466003961d0dbddf7f440f8ebea22a1bef41298c49d5625",
+  "files": [
+    {
+      "path": "postsca/schemas/analysis/1.0.0/capabilities-request.schema.json",
+      "size": 394,
+      "sha256": "dd9f62735b6deb341b55d4fbb66bf7a0698047f07c54d779de0dfc3e8e4451c3"
+    },
+    {
+      "path": "postsca/schemas/analysis/1.0.0/capabilities.schema.json",
+      "size": 1963,
+      "sha256": "fc174e0e909443b97e269b6db191e4f6a969eaa8d5dd00214abc79bf2d16ebe9"
+    },
+    {
+      "path": "postsca/schemas/analysis/1.0.0/request.schema.json",
+      "size": 1540,
+      "sha256": "e70f019fa25d59e849f3b4d73d60994c89c41629a5d27f22a35f46bd295acb35"
+    },
+    {
+      "path": "postsca/schemas/analysis/1.0.0/response.schema.json",
+      "size": 1366,
+      "sha256": "cccd45569824b1ae973908075c337bf5e244d049cebca9ee1d9794898ce6b924"
+    },
+    {
+      "path": "postsca/schemas/analysis/2.0.0/class-property.schema.json",
+      "size": 2285,
+      "sha256": "8ca7843c67e42042b2bf177cfa3c0d524aaf6116fb33cef98f7bf13033d95782"
+    },
+    {
+      "path": "postsca/schemas/analysis/2.0.0/context.schema.json",
+      "size": 2954,
+      "sha256": "a47511fc350596693298051e39bdcfe37fc4b3c5b596ce596ebbbd7f4c645813"
+    },
+    {
+      "path": "tests/fixtures/legacy-schemas/http-path.schema.json",
+      "size": 1032,
+      "sha256": "d84f3de2d0b302a21eac525f4835b8bde0f7bc96c3659875425cf0f81f6346e6"
+    },
+    {
+      "path": "postsca/schemas/analysis/2.0.0/inventory-capabilities.schema.json",
+      "size": 682,
+      "sha256": "fad4550bf93c462d59aee7e9bc683fccfb3c5620def234b9805acfd96823fa93"
+    },
+    {
+      "path": "postsca/schemas/analysis/2.0.0/receiver-inventory.schema.json",
+      "size": 1139,
+      "sha256": "8dd48804a9ee476e485ac1caf7821e9ccdba9d49f1427fa7321a5bfc49aaf160"
+    },
+    {
+      "path": "postsca/schemas/analysis/2.0.0/recorded-capabilities.schema.json",
+      "size": 1588,
+      "sha256": "5f59020668f71b46f3c5b92ad4665274301ab4e78578e189f9081699a2c81a55"
+    },
+    {
+      "path": "postsca/schemas/analysis/2.0.0/recorded-evidence.schema.json",
+      "size": 2860,
+      "sha256": "4b04e609bee1c240af28d88cccf45b77fd79c546e26d6aa35716a8999935a305"
+    },
+    {
+      "path": "postsca/schemas/analysis/2.0.0/request.schema.json",
+      "size": 6548,
+      "sha256": "0d0505234c07ba7ce4b867d61abb52df94ee4b38b06907b3d02a084555d077f2"
+    },
+    {
+      "path": "postsca/schemas/analysis/2.0.0/response.schema.json",
+      "size": 2326,
+      "sha256": "bb3ddac3d7e082c7858e9a25e6afe2d8e6900a7c7df73754f48648ec4ed6c4b7"
+    },
+    {
+      "path": "tests/fixtures/legacy-schemas/session-capabilities.schema.json",
+      "size": 7769,
+      "sha256": "2d167ac39850f710bec4c4ac691843982bce9da78abcf885be92b8c8611d975e"
+    },
+    {
+      "path": "postsca/schemas/analysis/2.0.0/shape-capabilities.schema.json",
+      "size": 1079,
+      "sha256": "c82ab02eb941c45502b9e494f38e65ae3142bcc54af41748ff83d561bbadf28f"
+    },
+    {
+      "path": "postsca/schemas/analysis/2.0.0/trace.schema.json",
+      "size": 4440,
+      "sha256": "f9a1a3e3aa496dc5ea268342c74a16f5a50bf083fb8b932426b1e5405bafe526"
+    },
+    {
+      "path": "postsca/schemas/catalog.json",
+      "size": 15643,
+      "sha256": "a2c976151247ffaf69e965828b768d9e23d5d2122d9de2b3e6d55a6d54a85963"
+    },
+    {
+      "path": "postsca/schemas/catalogs/0.2.0/catalog.json",
+      "size": 19088,
+      "sha256": "451655cc011cb6ae2693c19425d048781b565e1ce6a6877f645281e156279f17"
+    },
+    {
+      "path": "postsca/schemas/catalogs/0.3.0/catalog.json",
+      "size": 23717,
+      "sha256": "a74543aa033166a12945313168c83addbbafc5b394bceee99190f5cb8830c723"
+    },
+    {
+      "path": "postsca/schemas/generation-report.schema.json",
+      "size": 4250,
+      "sha256": "06bebcc5b0d7394336c759a9268a59e7d7cb4e91a8063270e2a47a5b9dfb2238"
+    },
+    {
+      "path": "postsca/schemas/profile-0.1.1.schema.json",
+      "size": 30146,
+      "sha256": "0ec7722b1ae6b37011423530753a94c887892d87fd0add2c5982fc9c47ed5d46"
+    },
+    {
+      "path": "postsca/schemas/profile.schema.json",
+      "size": 31423,
+      "sha256": "d6cf3f7183f9ca56ef464e7220341be487da85bc8853a398a71494cadeb70ad1"
+    },
+    {
+      "path": "postsca/schemas/profiles/0.2.0/profile.schema.json",
+      "size": 38228,
+      "sha256": "f9b7df16e956ef75d91bd0b9ecdaab7fd7c03609fbf42953bcbd060df23f0b3f"
+    },
+    {
+      "path": "postsca/schemas/profiles/0.3.0/profile.schema.json",
+      "size": 46504,
+      "sha256": "f75bd50f071cb072fac7e26901c5a3a5f777cb583fca5d55e4fa31d39c960e60"
+    },
+    {
+      "path": "postsca/schemas/profiles/0.4.0/profile.schema.json",
+      "size": 47539,
+      "sha256": "8a88c5449e6bbaa85f81ac7469efa15713a9cfbf84fbd467ed405243c30f7de4"
+    },
+    {
+      "path": "postsca/schemas/verification-report.schema.json",
+      "size": 13115,
+      "sha256": "877cdb58c831ac0e881a2ac94e290247b002db01d2694372126635678e1e5799"
+    },
+    {
+      "path": "tests/fixtures/registry/CVE-2019-11254/1.json",
+      "size": 9601,
+      "sha256": "b8e4ab497b50ad392d846c2ac1a8b2c39778778107ef5db67e6dd0d197bec5b1"
+    },
+    {
+      "path": "tests/fixtures/registry/CVE-2019-11254/2.json",
+      "size": 9851,
+      "sha256": "3a14cb2766fb91e13d8a26140953fd29568a9455947505952164b3dcf1d71fd0"
+    },
+    {
+      "path": "tests/fixtures/registry/CVE-2021-42576/1.json",
+      "size": 15399,
+      "sha256": "87558bc4f51943d5fdaf0ad8e78fe82e92f8d4b6830552f01c01764f79703ccc"
+    },
+    {
+      "path": "tests/fixtures/registry/index.json",
+      "size": 516,
+      "sha256": "279ce41a393ee4659da30cd78b2c5c6fa7a38cf92f73dba207fc51b5695e2947"
+    }
+  ]
+}

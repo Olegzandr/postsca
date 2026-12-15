@@ -1,0 +1,155 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:2fc9cfba-9cf2-4631-bc70-2244c68499f6",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-04T21:46:31+03:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "author": "anchore",
+          "name": "grype",
+          "version": "0.112.0"
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "af63bd4c8601b7f1",
+      "type": "file",
+      "name": "."
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "pkg:golang/gopkg.in/yaml.v2@v2.2.7?package-id=ef050c7762a4a999",
+      "type": "library",
+      "name": "gopkg.in/yaml.v2",
+      "version": "v2.2.7",
+      "purl": "pkg:golang/gopkg.in/yaml.v2@v2.2.7",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "go-module-file-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "go"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "go-module"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "go-module-entry"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\go.mod"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/sigs.k8s.io/yaml@v1.1.0?package-id=779327b43a62652b",
+      "type": "library",
+      "name": "sigs.k8s.io/yaml",
+      "version": "v1.1.0",
+      "purl": "pkg:golang/sigs.k8s.io/yaml@v1.1.0",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "go-module-file-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "go"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "go-module"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "go-module-entry"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\go.mod"
+        }
+      ]
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "urn:uuid:958e08f8-6659-4443-a995-8f705549eb01",
+      "id": "CVE-2019-11254",
+      "source": {
+        "name": "github-language-go",
+        "url": "https://github.com/advisories/GHSA-wxc4-f4m6-wwqv"
+      },
+      "references": [
+        {
+          "id": "CVE-2019-11254",
+          "source": {
+            "name": "github-language-go",
+            "url": "https://github.com/advisories/GHSA-wxc4-f4m6-wwqv"
+          }
+        }
+      ],
+      "ratings": [
+        {
+          "score": 6.5,
+          "severity": "medium",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "source": {
+            "name": "FIRST",
+            "url": "https://www.first.org/epss/"
+          },
+          "score": 0.03157,
+          "method": "other"
+        }
+      ],
+      "description": "Excessive Platform Resource Consumption within a Loop in Kubernetes",
+      "advisories": [
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-11254"
+        },
+        {
+          "url": "https://github.com/kubernetes/kubernetes/issues/89535"
+        },
+        {
+          "url": "https://github.com/kubernetes/kubernetes/pull/87467/commits/b86df2bec4f377afc0ca03482ffad2f0a49a83b8"
+        },
+        {
+          "url": "https://github.com/go-yaml/yaml/commit/53403b58ad1b561927d19068c655246f2db79d48"
+        },
+        {
+          "url": "https://groups.google.com/d/msg/kubernetes-announce/ALL9s73E5ck/4yHe8J-PBAAJ"
+        },
+        {
+          "url": "https://security.netapp.com/advisory/ntap-20200413-0003/"
+        },
+        {
+          "url": "https://github.com/go-yaml/yaml/pull/555"
+        },
+        {
+          "url": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=18496"
+        },
+        {
+          "url": "https://pkg.go.dev/vuln/GO-2020-0036"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/gopkg.in/yaml.v2@v2.2.7?package-id=ef050c7762a4a999"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,392 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.25",
+  "schema_version": "0.4.25",
+  "catalog_version": "0.3.21",
+  "profile_id": "cve-2026-39829:go:golang.org/x/crypto",
+  "revision": 2,
+  "updated_on": "2026-12-10",
+  "vulnerability": {
+    "id": "CVE-2026-39829",
+    "aliases": [
+      "GHSA-w879-237q-wc7r",
+      "GO-2026-5018"
+    ]
+  },
+  "components": [
+    {
+      "id": "crypto",
+      "ecosystem": "Go",
+      "name": "golang.org/x/crypto",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.52.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.52.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go advisory identifies this module and an affected interval with no lower bound, ending at the fixed release v0.52.0. GitHub confirms that boundary.",
+          "evidence": [
+            {
+              "source": "go_2026_5018",
+              "locator": "fragment:go_2026_5018.5"
+            },
+            {
+              "source": "go_2026_5018",
+              "locator": "fragment:go_2026_5018.6"
+            },
+            {
+              "source": "ghsa_w879_237q_wc7r",
+              "locator": "fragment:ghsa_w879_237q_wc7r.7"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghsa_w879_237q_wc7r",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-w879-237q-wc7r",
+      "title": "GHSA-w879-237q-wc7r",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_2026_5018",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-5018.json",
+      "title": "GO-2026-5018",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "cve_2026_39829",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-39829",
+      "title": "CVE-2026-39829",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://go.dev/cl/781641",
+      "title": "upstream_1",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_2",
+      "kind": "fix",
+      "url": "https://go.dev/cl/781661",
+      "title": "upstream_2",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_3",
+      "kind": "advisory",
+      "url": "https://go.dev/issue/79565",
+      "title": "upstream_3",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "release_excerpt_1",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/golang.org/x/crypto/@v/v0.45.0.zip",
+      "title": "release_excerpt_1",
+      "retrieved_on": "2026-12-10",
+      "revision": "v0.45.0"
+    },
+    {
+      "id": "release_excerpt_2",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/golang.org/x/crypto/@v/v0.45.0.zip",
+      "title": "release_excerpt_2",
+      "retrieved_on": "2026-12-10",
+      "revision": "v0.45.0"
+    }
+  ],
+  "coverage": {
+    "mode": "complete_for_component_scope",
+    "description": "External SSH public-key parsing followed by verification, for the RSA or DSA parameter case, regardless of entry point.",
+    "component_refs": [
+      "crypto"
+    ],
+    "support": {
+      "basis": "derived",
+      "rationale": "The Go database and upstream statement describe one public-key-parser and verification scenario with two key families. Authentication is a possible entry point. The affected-symbol list is not treated as an exhaustive list of callers.",
+      "evidence": [
+        {
+          "source": "go_2026_5018",
+          "locator": "fragment:go_2026_5018.4"
+        },
+        {
+          "source": "go_2026_5018",
+          "locator": "fragment:go_2026_5018.7"
+        },
+        {
+          "source": "upstream_3",
+          "locator": "fragment:upstream_3.2"
+        }
+      ]
+    },
+    "known_gaps": []
+  },
+  "scenarios": [
+    {
+      "id": "oversized_public_key_verification",
+      "title": "Excessive CPU consumption verifying signatures with oversized RSA or DSA parameters",
+      "effect": "excessive_cpu_consumption",
+      "component_refs": [
+        "crypto"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build's complete package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected application runtime."
+        },
+        {
+          "id": "key",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "ssh.public_key_verification",
+            "context": "runtime"
+          },
+          "description": "One signature verification using an SSH public key, including its parser provenance, algorithm and parameter lengths."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "ssh_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/crypto/ssh"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The Go advisory identifies golang.org/x/crypto/ssh as the affected package.",
+            "evidence": [
+              {
+                "source": "go_2026_5018",
+                "locator": "fragment:go_2026_5018.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "untrusted_key_verification",
+          "support": {
+            "basis": "stated",
+            "rationale": "An externally supplied public key processed by the affected golang.org/x/crypto/ssh public key parsers is used during signature verification. ",
+            "evidence": [
+              {
+                "source": "upstream_3",
+                "locator": "fragment:upstream_3.2"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "key",
+            "property": "ssh.key.parsed_from",
+            "operator": "eq",
+            "expected": {
+              "literal": "external_by_ssh_parser"
+            }
+          },
+          "manual_question": "For this exact key observation, is ssh.key.parsed_from eq \"external_by_ssh_parser\"? Check the same object's state. Origin of this public key used for verification."
+        },
+        {
+          "id": "oversized_rsa_modulus",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "key",
+            "fact": "The admissible RSA modulus of this externally parsed key used for this verification belongs to the oversized class described in the advisory."
+          },
+          "manual_question": "Can this particular parsed key reach this verification with the documented class of RSA modulus after applicable restrictions?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The publications identify the relevant parameter class. A fix-side limit is not assumed to be a universal effect threshold.",
+            "evidence": [
+              {
+                "source": "go_2026_5018",
+                "locator": "fragment:go_2026_5018.4"
+              },
+              {
+                "source": "upstream_3",
+                "locator": "fragment:upstream_3.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "oversized_dsa_parameter",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "key",
+            "fact": "The admissible DSA parameter of this externally parsed key used for this verification belongs to the oversized class described in the advisory."
+          },
+          "manual_question": "Can this particular parsed key reach this verification with the documented class of DSA parameter after applicable restrictions?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The publications identify the relevant parameter class. A fix-side limit is not assumed to be a universal effect threshold.",
+            "evidence": [
+              {
+                "source": "go_2026_5018",
+                "locator": "fragment:go_2026_5018.4"
+              },
+              {
+                "source": "upstream_3",
+                "locator": "fragment:upstream_3.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "rsa_key",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "key",
+            "property": "ssh.key.algorithm_family",
+            "operator": "eq",
+            "expected": {
+              "literal": "rsa"
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The advisory names this algorithm family independently of the unquantified parameter-size condition. Bind it to the key from this particular signature verification.",
+            "evidence": [
+              {
+                "source": "go_2026_5018",
+                "locator": "fragment:go_2026_5018.4"
+              },
+              {
+                "source": "cve_2026_39829",
+                "locator": "fragment:cve_2026_39829.4"
+              }
+            ]
+          },
+          "manual_question": "Does this exact parsed public key used in signature verification belong to the RSA family?"
+        },
+        {
+          "id": "dsa_key",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "key",
+            "property": "ssh.key.algorithm_family",
+            "operator": "eq",
+            "expected": {
+              "literal": "dsa"
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The advisory names this algorithm family independently of the unquantified parameter-size condition. Bind it to the key from this particular signature verification.",
+            "evidence": [
+              {
+                "source": "go_2026_5018",
+                "locator": "fragment:go_2026_5018.4"
+              },
+              {
+                "source": "cve_2026_39829",
+                "locator": "fragment:cve_2026_39829.4"
+              }
+            ]
+          },
+          "manual_question": "Does this exact parsed public key used in signature verification belong to the DSA family?"
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "ssh_in_build"
+          },
+          {
+            "condition": "untrusted_key_verification"
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "condition": "rsa_key"
+                  },
+                  {
+                    "condition": "oversized_rsa_modulus"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "dsa_key"
+                  },
+                  {
+                    "condition": "oversized_dsa_parameter"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "The affected SSH public-key parser and subsequent verification refer to the same external key. RSA and DSA are alternatives for that key. Public-key authentication is one route; the formula includes direct library use and certificates. The release excerpts corroborate parser dispatch only on the inspected release and impose no private symbol requirement on other versions.",
+        "evidence": [
+          {
+            "source": "go_2026_5018",
+            "locator": "fragment:go_2026_5018.4"
+          },
+          {
+            "source": "go_2026_5018",
+            "locator": "fragment:go_2026_5018.7"
+          },
+          {
+            "source": "upstream_3",
+            "locator": "fragment:upstream_3.2"
+          },
+          {
+            "source": "release_excerpt_1",
+            "locator": "fragment:release_excerpt_1.1"
+          },
+          {
+            "source": "release_excerpt_2",
+            "locator": "fragment:release_excerpt_2.1"
+          }
+        ]
+      },
+      "known_gaps": []
+    }
+  ]
+}

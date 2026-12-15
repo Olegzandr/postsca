@@ -1,0 +1,51 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "revoked_ca_signature_key": {
+      "status": "passed",
+      "reason": "Assuming an affected version, the formula includes an actual knownhosts revocation-check object whose certificate has a revoked CA SignatureKey, not merely package membership. The advisory directly establishes the possibility of the stated incorrect revocation check in that context. A caller-visible acceptance or later authorization bypass is not the declared effect and need not be proved. This evidentiary conclusion does not change the required UNKNOWN automated positive verdict for source_described.",
+      "evidence": [
+        {
+          "source": "cve_2026_42508",
+          "locator": "fragment:cve_2026_42508.4"
+        },
+        {
+          "source": "go_2026_5021",
+          "locator": "fragment:go_2026_5021.4"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.3"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "51b5e6e4177ddc1b3b3db7e58b1026ce532e83272978c8435f718bcb9bdd9b60",
+  "report_sha256": "726cc54bd79afdfc8aa385ed927db59dd240b1aed02201ef6381fdeadebd736c",
+  "manifest_sha256": "0d35e7fe387232e0c0f1656fce5466d1a859ba7f9466af5989c7e62c890d2bb2",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "revoked_ca_signature_key",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 25
+  },
+  "profile_id": "cve-2026-42508:go:golang.org/x/crypto",
+  "revision": 2,
+  "profile_path": "revisions/b4df3c859689641a7ffa2cac928d98c79236c99cad2f1df9b6c052798799355a/2.json",
+  "decision_path": "revisions/b4df3c859689641a7ffa2cac928d98c79236c99cad2f1df9b6c052798799355a/2.decision"
+}

@@ -1,0 +1,406 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.7",
+  "schema_version": "0.4.7",
+  "catalog_version": "0.3.6",
+  "profile_id": "cve-2022-32149:go:golang.org/x/text",
+  "revision": 3,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "CVE-2022-32149",
+    "aliases": [
+      "GHSA-69ch-w2m2-3vjp",
+      "GO-2022-1059"
+    ]
+  },
+  "components": [
+    {
+      "id": "text",
+      "ecosystem": "Go",
+      "name": "golang.org/x/text",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.3.8",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.3.8"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go database identifies golang.org/x/text and records introduction at the unbounded sentinel 0 and a fix in 0.3.8. Go tags are normalized with the v prefix.",
+          "evidence": [
+            {
+              "source": "go_2022_1059",
+              "locator": "fragment:go_2022_1059.5"
+            },
+            {
+              "source": "go_2022_1059",
+              "locator": "fragment:go_2022_1059.6"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "cve_2022_32149",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2022-32149",
+      "title": "CVE-2022-32149",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_2022_1059",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2022-1059.json",
+      "title": "GO-2022-1059",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://go.dev/cl/442235",
+      "title": "language: reject excessively large Accept-Language strings",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/golang/text/commit/434eadcdbc3b0256971992e8c70027278364c72c",
+      "title": "Fix commit 434eadcdbc3b0256971992e8c70027278364c72c",
+      "retrieved_on": "2026-11-23",
+      "revision": "434eadcdbc3b0256971992e8c70027278364c72c"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "Covers the published excessive Accept-Language parsing-time behavior using package membership and the documented input prerequisite. Exclusion does not depend on enumerating public entry points.",
+    "component_refs": [
+      "text"
+    ],
+    "support": {
+      "basis": "derived",
+      "rationale": "The advisory describes excessive parsing time in the language package. The database places both named inspection leads, MatchStrings and ParseAcceptLanguage, in that exact package, and the fix concerns language/parse.go. Package absence therefore excludes this documented component behavior without requiring a complete list of callable wrappers.",
+      "evidence": [
+        {
+          "source": "go_2022_1059",
+          "locator": "fragment:go_2022_1059.4"
+        },
+        {
+          "source": "go_2022_1059",
+          "locator": "fragment:go_2022_1059.7"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.1"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The fragments do not provide a complete production-source inventory or establish the forwarding relationship of MatchStrings to ParseAcceptLanguage. Neither named API is used as a mandatory application entry point.",
+      "Package presence establishes scope only; package absence requires a complete package graph for the selected build."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "accept_language_parsing",
+      "title": "Excessive processing time while parsing attacker-controlled Accept-Language content",
+      "effect": "excessive_cpu_consumption",
+      "component_refs": [
+        "text"
+      ],
+      "manual_question": "Does an application path pass externally supplied Accept-Language content into golang.org/x/text/language parsing, and is there an existing observation of excessive parsing time on that path? Inspect ParseAcceptLanguage and MatchStrings as published leads, including indirect calls.",
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build and its complete package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected process or observation scope."
+        },
+        {
+          "id": "text_input",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.text.input",
+            "context": "runtime"
+          },
+          "description": "One input of the specified Go text transformation, with its selected transform, syntax and origin."
+        },
+        {
+          "id": "op_parseacceptlanguage",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "text",
+            "package": "golang.org/x/text/language",
+            "names": [
+              "ParseAcceptLanguage"
+            ]
+          },
+          "description": "Go operation golang.org/x/text/language.ParseAcceptLanguage."
+        },
+        {
+          "id": "text_input_at_op_parseacceptlanguage",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.text.input",
+            "context": "op_parseacceptlanguage"
+          },
+          "description": "One input of the specified Go text transformation, with its selected transform, syntax and origin."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "language_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/text/language"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The documented parsing behavior and both database-listed symbols belong to golang.org/x/text/language; the fix changes language/parse.go. This package must be included for the selected build to execute the documented behavior.",
+            "evidence": [
+              {
+                "source": "cve_2022_32149",
+                "locator": "fragment:cve_2022_32149.3"
+              },
+              {
+                "source": "go_2022_1059",
+                "locator": "fragment:go_2022_1059.7"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "attacker_header_parsing_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "text_input",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "parse_accept_language"
+            }
+          },
+          "manual_question": "For text_input within runtime, what evidence establishes whether processing.action equals \"parse_accept_language\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "Attacker-controlled Accept-Language content is supplied for parsing by golang.org/x/text/language. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "cve_2022_32149",
+                "locator": "fragment:cve_2022_32149.4"
+              },
+              {
+                "source": "go_2022_1059",
+                "locator": "fragment:go_2022_1059.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "attacker_header_parsing_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "text_input",
+            "property": "web.input.origin",
+            "operator": "eq",
+            "expected": {
+              "literal": "untrusted_peer"
+            }
+          },
+          "manual_question": "For text_input within runtime, what evidence establishes whether input.origin equals \"untrusted_peer\"? Inspect this fact: Who controls the data delivered to this observation, after preceding restrictions.",
+          "support": {
+            "basis": "stated",
+            "rationale": "Attacker-controlled Accept-Language content is supplied for parsing by golang.org/x/text/language. Who controls the data delivered to this observation, after preceding restrictions. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "cve_2022_32149",
+                "locator": "fragment:cve_2022_32149.4"
+              },
+              {
+                "source": "go_2022_1059",
+                "locator": "fragment:go_2022_1059.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "op_parseacceptlanguage_called",
+          "kind": "operation",
+          "parameters": {
+            "subject": "op_parseacceptlanguage",
+            "state": "present"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "A source-identified typed call in this particular named route. Its absence alone does not exclude another applicable route.",
+            "evidence": [
+              {
+                "source": "cve_2022_32149",
+                "locator": "fragment:cve_2022_32149.4"
+              },
+              {
+                "source": "go_2022_1059",
+                "locator": "fragment:go_2022_1059.4"
+              },
+              {
+                "source": "go_2022_1059",
+                "locator": "fragment:go_2022_1059.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "attacker_header_parsing_at_1_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "text_input_at_op_parseacceptlanguage",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "parse_accept_language"
+            }
+          },
+          "manual_question": "For text_input_at_op_parseacceptlanguage within op_parseacceptlanguage, what evidence establishes whether processing.action equals \"parse_accept_language\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "Attacker-controlled Accept-Language content is supplied for parsing by golang.org/x/text/language. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "cve_2022_32149",
+                "locator": "fragment:cve_2022_32149.4"
+              },
+              {
+                "source": "go_2022_1059",
+                "locator": "fragment:go_2022_1059.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "attacker_header_parsing_at_1_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "text_input_at_op_parseacceptlanguage",
+            "property": "web.input.origin",
+            "operator": "eq",
+            "expected": {
+              "literal": "untrusted_peer"
+            }
+          },
+          "manual_question": "For text_input_at_op_parseacceptlanguage within op_parseacceptlanguage, what evidence establishes whether input.origin equals \"untrusted_peer\"? Inspect this fact: Who controls the data delivered to this observation, after preceding restrictions.",
+          "support": {
+            "basis": "stated",
+            "rationale": "Attacker-controlled Accept-Language content is supplied for parsing by golang.org/x/text/language. Who controls the data delivered to this observation, after preceding restrictions. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "cve_2022_32149",
+                "locator": "fragment:cve_2022_32149.4"
+              },
+              {
+                "source": "go_2022_1059",
+                "locator": "fragment:go_2022_1059.4"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "language_in_build"
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "condition": "op_parseacceptlanguage_called"
+                  },
+                  {
+                    "all": [
+                      {
+                        "condition": "attacker_header_parsing_at_1_1"
+                      },
+                      {
+                        "condition": "attacker_header_parsing_at_1_2"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "attacker_header_parsing_1"
+                  },
+                  {
+                    "condition": "attacker_header_parsing_2"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "Both advisory records state that crafted Accept-Language content can take significant time for ParseAcceptLanguage to parse and may cause denial of service. The fix subject describes rejecting excessively large Accept-Language strings. Excessive CPU consumption during parsing captures the earliest documented component effect: the caller waits for parsing to complete. This does not assert a panic, process termination, or established unavailability of the whole service.",
+        "evidence": [
+          {
+            "source": "cve_2022_32149",
+            "locator": "fragment:cve_2022_32149.4"
+          },
+          {
+            "source": "go_2022_1059",
+            "locator": "fragment:go_2022_1059.4"
+          },
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.3"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The necessary conditions are not jointly sufficient: the sources do not characterize the triggering input class or establish that the application's accepted inputs include it.",
+        "The fix subject identifies rejection of excessively large strings, but the supplied fragments do not establish a quantitative threshold or a complete input-to-error regression contract.",
+        "The listed MatchStrings symbol is an inspection lead. Its forwarding implementation and prerequisites are not supplied; the formula does not depend on choosing that wrapper or proving a finite entry-point inventory.",
+        "The published possible denial of service does not establish service-wide unavailability in a selected deployment."
+      ]
+    }
+  ]
+}

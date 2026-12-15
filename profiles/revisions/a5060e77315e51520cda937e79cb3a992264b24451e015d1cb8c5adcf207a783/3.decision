@@ -1,0 +1,78 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "malformed_token_memory_consumption": {
+      "status": "unverified",
+      "reason": "The formula identifies a reachable Verify and an untrusted malformed token in that context, but does not establish that the application's admitted malformed inputs include the subset causing unexpected memory consumption. The advisory establishes such inputs exist; the fix observations do not characterize that subset or show that the selected input reaches the relevant allocation behavior. This is a missing link to the component effect, not a demand for service failure.",
+      "evidence": [
+        {
+          "source": "go_2025_3488",
+          "locator": "fragment:go_2025_3488.4"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.3"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.2"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.3"
+        }
+      ]
+    },
+    "jws_package_parsing": {
+      "status": "unverified",
+      "reason": "An affected package and an untrusted malformed token at a jws parsing observation do not establish that this path admits the relevant memory-consuming input subset or uses the affected parsing behavior. The advisory proves the effect is possible in the component, while the supplied implementation observations identify Verify only. They do not establish the effect for every parsing path that can satisfy this broader formula.",
+      "evidence": [
+        {
+          "source": "go_2025_3488",
+          "locator": "fragment:go_2025_3488.4"
+        },
+        {
+          "source": "go_2025_3488",
+          "locator": "fragment:go_2025_3488.7"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.3"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "98f7d5da58fa5da468f123b32733d7f72bb894fe633cefd8debb786c34002286",
+  "report_sha256": "4348c836a79bbd0754705630ae8f363e8dae2d131dfeec7a51d58c5549736d42",
+  "manifest_sha256": "86ab926671828696d65cf68c3132689fc68336f5e3aab9703a1d0d27380e11f3",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "malformed_token_memory_consumption",
+      "status": "passed",
+      "blocking_check_ids": []
+    },
+    {
+      "scenario_id": "jws_package_parsing",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 41
+  },
+  "profile_id": "cve-2025-22868:go:golang.org/x/oauth2",
+  "revision": 3,
+  "profile_path": "revisions/a5060e77315e51520cda937e79cb3a992264b24451e015d1cb8c5adcf207a783/3.json",
+  "decision_path": "revisions/a5060e77315e51520cda937e79cb3a992264b24451e015d1cb8c5adcf207a783/3.decision"
+}

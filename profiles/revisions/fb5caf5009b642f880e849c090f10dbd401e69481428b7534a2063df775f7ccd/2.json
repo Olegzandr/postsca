@@ -1,0 +1,236 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.6",
+  "schema_version": "0.4.6",
+  "catalog_version": "0.3.5",
+  "profile_id": "cve-2025-47911:go:golang.org/x/net",
+  "revision": 2,
+  "updated_on": "2026-11-24",
+  "vulnerability": {
+    "id": "CVE-2025-47911",
+    "aliases": [
+      "GO-2026-4440"
+    ]
+  },
+  "components": [
+    {
+      "id": "x_net",
+      "ecosystem": "Go",
+      "name": "golang.org/x/net",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.45.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.45.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go advisory identifies this module and an affected interval from the beginning of version history until the exclusive fixed release 0.45.0. The introduced value 0 is a sentinel, not a lower version bound.",
+          "evidence": [
+            {
+              "source": "go_2026_4440",
+              "locator": "fragment:go_2026_4440.5"
+            },
+            {
+              "source": "go_2026_4440",
+              "locator": "fragment:go_2026_4440.6"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "cve_2025_47911",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2025-47911",
+      "title": "CVE-2025-47911",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_2026_4440",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-4440.json",
+      "title": "GO-2026-4440",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://go.dev/cl/709876",
+      "title": "html: impose open element stack size limit",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/golang/net/commit/59706cdaa8f95502fdec64b67b4c61d6ca58727d",
+      "title": "Fix commit 59706cdaa8f95502fdec64b67b4c61d6ca58727d",
+      "retrieved_on": "2026-11-23",
+      "revision": "59706cdaa8f95502fdec64b67b4c61d6ca58727d"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "Covers the published quadratic HTML parsing behavior using package membership and qualitative input prerequisites. Exclusion does not depend on an exhaustive list of public parser entry points.",
+    "component_refs": [
+      "x_net"
+    ],
+    "support": {
+      "basis": "derived",
+      "rationale": "The advisory describes quadratic parsing in golang.org/x/net/html and lists affected symbols within that package. Package absence from a complete selected-build graph excludes this documented behavior without assuming that the symbol list exhausts all calling routes.",
+      "evidence": [
+        {
+          "source": "go_2026_4440",
+          "locator": "fragment:go_2026_4440.4"
+        },
+        {
+          "source": "go_2026_4440",
+          "locator": "fragment:go_2026_4440.7"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The supplied symbol metadata and fix hunk contexts do not establish a complete inventory of public wrappers, forwarding paths or build-selected implementations. No exclusion based on absence of a finite list of calls is claimed.",
+      "The fix subject states that an open element stack size limit was imposed, but the supplied fragments contain neither its implementation contract nor regression assertions establishing an exact limit or returned error behavior."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "quadratic_html_parsing",
+      "title": "Excessive CPU consumption during parsing of attacker-provided HTML",
+      "effect": "excessive_cpu_consumption",
+      "component_refs": [
+        "x_net"
+      ],
+      "manual_question": "Which application paths pass untrusted HTML to golang.org/x/net/html parsing, and do existing observations show excessive parsing CPU on those paths? Inspect Parse, ParseWithOptions, ParseFragment and ParseFragmentWithOptions as published leads, including indirect callers; these names are not an exhaustive entry-point inventory.",
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build and its complete package graph."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "html_package_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/net/html"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The documented parsing behavior belongs to this exact package. Its inclusion is necessary for execution of that behavior in the selected build, but does not establish execution.",
+            "evidence": [
+              {
+                "source": "go_2026_4440",
+                "locator": "fragment:go_2026_4440.4"
+              },
+              {
+                "source": "go_2026_4440",
+                "locator": "fragment:go_2026_4440.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "attacker_html_processed",
+          "kind": "source_stated",
+          "parameters": {
+            "statement": "The affected HTML parser processes HTML content supplied by an attacker."
+          },
+          "manual_question": "Does an application path process attacker-supplied HTML using golang.org/x/net/html, directly or through a wrapper? Inspect the origin of the HTML and its path into parsing.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The published scenario requires attacker-provided HTML to be processed. The supplied fragments do not establish argument selectors or a universally mandatory public call, so a textual condition preserves this relationship without inventing bindings.",
+            "evidence": [
+              {
+                "source": "cve_2025_47911",
+                "locator": "fragment:cve_2025_47911.4"
+              },
+              {
+                "source": "go_2026_4440",
+                "locator": "fragment:go_2026_4440.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "qualifying_html",
+          "kind": "source_stated",
+          "parameters": {
+            "statement": "The attacker-provided HTML being processed is among the certain inputs for which the advisory reports quadratic parsing complexity."
+          },
+          "manual_question": "For the attacker-supplied HTML on that parsing path, is there existing profiling or diagnostic evidence of quadratic parsing behavior? If the available observations cannot identify this input property, leave it unknown.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The advisory restricts the behavior to certain inputs. It supplies no structural input definition or quantitative threshold, and the catalog has no registered class expressing this qualitative property.",
+            "evidence": [
+              {
+                "source": "go_2026_4440",
+                "locator": "fragment:go_2026_4440.4"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "html_package_in_build"
+          },
+          {
+            "condition": "attacker_html_processed"
+          },
+          {
+            "condition": "qualifying_html"
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "Both advisory records publish quadratic parsing complexity for certain attacker-provided HTML inputs and say it can lead to denial of service. Excessive CPU consumption captures the algorithmic cost at the parser boundary. It does not claim a panic, process termination or demonstrated unavailability of an entire service. The scenario inherits the full component affected range.",
+        "evidence": [
+          {
+            "source": "cve_2025_47911",
+            "locator": "fragment:cve_2025_47911.4"
+          },
+          {
+            "source": "go_2026_4440",
+            "locator": "fragment:go_2026_4440.4"
+          },
+          {
+            "source": "go_2026_4440",
+            "locator": "fragment:go_2026_4440.6"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The publications do not characterize the qualifying input class or quantify CPU cost. The formula preserves necessary conditions but does not establish their joint sufficiency for excessive CPU consumption in a particular workload.",
+        "Package presence alone establishes scope, not parser execution or attacker control. Missing observations of the textual conditions must remain unknown.",
+        "The published possibility of denial of service does not establish that a whole process or service becomes unavailable.",
+        "The affected-symbol list provides inspection leads, including parser.parse, but does not prove that any listed public call is mandatory across the affected range."
+      ]
+    }
+  ]
+}

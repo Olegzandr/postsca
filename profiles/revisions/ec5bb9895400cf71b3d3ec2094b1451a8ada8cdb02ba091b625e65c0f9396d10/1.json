@@ -1,0 +1,673 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.25",
+  "schema_version": "0.4.25",
+  "catalog_version": "0.3.21",
+  "profile_id": "cve-2025-64702:go:github.com/quic-go/quic-go",
+  "revision": 1,
+  "updated_on": "2026-12-09",
+  "vulnerability": {
+    "id": "CVE-2025-64702",
+    "aliases": [
+      "GHSA-g754-hx8w-x2g6",
+      "GO-2025-4233"
+    ]
+  },
+  "components": [
+    {
+      "id": "quic_go",
+      "ecosystem": "Go",
+      "name": "github.com/quic-go/quic-go",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.56.0",
+              "inclusive": true
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.57.0"
+        ],
+        "support": {
+          "basis": "derived",
+          "rationale": "The quic-go repository advisory, published by marten-seemann, specifies versions through 0.56.0 inclusively and a patched release v0.57.0. Its package field names github.com/quic-go/quic-go/http3; the exact-module Go record identifies this import path within github.com/quic-go/quic-go. The CNA description independently states 0.56.0 and below. The Go database and external GitHub record instead use an exclusive 0.57.0 upper bound. For this same component and behavior, the maintainer's explicit inclusive v0.56.0 endpoint takes precedence. No lower bound is published; the Go introduced:0 event is an unbounded sentinel. The published fixed release remains separate metadata. This range applies only to the exact target module, without transferring versions from another module path.",
+          "evidence": [
+            {
+              "source": "upstream_2",
+              "locator": "fragment:upstream_2.5"
+            },
+            {
+              "source": "upstream_2",
+              "locator": "fragment:upstream_2.6"
+            },
+            {
+              "source": "upstream_2",
+              "locator": "fragment:upstream_2.7"
+            },
+            {
+              "source": "upstream_2",
+              "locator": "fragment:upstream_2.8"
+            },
+            {
+              "source": "go_2025_4233",
+              "locator": "fragment:go_2025_4233.5"
+            },
+            {
+              "source": "go_2025_4233",
+              "locator": "fragment:go_2025_4233.6"
+            },
+            {
+              "source": "go_2025_4233",
+              "locator": "fragment:go_2025_4233.7"
+            },
+            {
+              "source": "ghsa_g754_hx8w_x2g6",
+              "locator": "fragment:ghsa_g754_hx8w_x2g6.6"
+            },
+            {
+              "source": "ghsa_g754_hx8w_x2g6",
+              "locator": "fragment:ghsa_g754_hx8w_x2g6.7"
+            },
+            {
+              "source": "cve_2025_64702",
+              "locator": "fragment:cve_2025_64702.4"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghsa_g754_hx8w_x2g6",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-g754-hx8w-x2g6",
+      "title": "quic-go HTTP/3 QPACK Header Expansion DoS",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "go_2025_4233",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2025-4233.json",
+      "title": "GO-2025-4233",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "cve_2025_64702",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2025-64702",
+      "title": "CVE-2025-64702",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/quic-go/quic-go/commit/5b2d2129f8315da41e01eff0a847ab38a34e83a8",
+      "title": "http3: limit size of decompressed headers (#5452)",
+      "retrieved_on": "2026-12-09",
+      "revision": "5b2d2129f8315da41e01eff0a847ab38a34e83a8"
+    },
+    {
+      "id": "upstream_2",
+      "kind": "advisory",
+      "url": "https://github.com/quic-go/quic-go/security/advisories/GHSA-g754-hx8w-x2g6",
+      "title": "HTTP/3 QPACK Header Expansion Memory Exhaustion",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/quic-go/quic-go/commit/5b2d2129f8315da41e01eff0a847ab38a34e83a8",
+      "title": "HTTP/3 decompressed-header limit fix metadata",
+      "retrieved_on": "2026-12-09",
+      "revision": "5b2d2129f8315da41e01eff0a847ab38a34e83a8"
+    }
+  ],
+  "coverage": {
+    "mode": "complete_for_component_scope",
+    "description": "Covers the publication's two receiving routes: HTTP/3 server request-header construction and HTTP/3 client response-header construction, throughout the selected affected module range. Each route retains the peer-input qualifier and the memory-exhaustion consequence. The profile does not make exclusion depend on an enumeration of API wrappers.",
+    "support": {
+      "basis": "derived",
+      "rationale": "The repository advisory explicitly describes symmetric client and server header construction, its memory-exhaustion impact, and the encoded-only limits on both routes. The exact-module Go record identifies the http3 package. These establish the represented scenario inventory. Fix hunk names and database symbol names alone do not establish additional usage routes or mandatory public entry points.",
+      "evidence": [
+        {
+          "source": "upstream_2",
+          "locator": "fragment:upstream_2.2"
+        },
+        {
+          "source": "upstream_2",
+          "locator": "fragment:upstream_2.6"
+        },
+        {
+          "source": "go_2025_4233",
+          "locator": "fragment:go_2025_4233.5"
+        },
+        {
+          "source": "go_2025_4233",
+          "locator": "fragment:go_2025_4233.7"
+        },
+        {
+          "source": "cve_2025_64702",
+          "locator": "fragment:cve_2025_64702.4"
+        }
+      ]
+    },
+    "known_gaps": [],
+    "component_refs": [
+      "quic_go"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "server_request_headers",
+      "title": "Memory exhaustion while constructing HTTP/3 request headers",
+      "effect": "resource_exhaustion",
+      "component_refs": [
+        "quic_go"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "Selected Go build, including transitive dependencies."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Runtime context associated with the selected build."
+        },
+        {
+          "id": "exchange",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.http.exchange",
+            "context": "runtime"
+          },
+          "description": "One inbound request exchange and its header-processing observation. All exchange conditions concern this same transaction."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "http3_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "github.com/quic-go/quic-go/http3"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The repository advisory locates the affected HTTP/3 implementation in this package, and the Go record maps that exact import path to the target module. This receiving route requires its code in the selected build, whether used directly or through a dependency.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.6"
+              },
+              {
+                "source": "go_2025_4233",
+                "locator": "fragment:go_2025_4233.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "implementation",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "exchange",
+            "property": "web.http.implementation_module",
+            "operator": "eq",
+            "expected": {
+              "literal": "github.com/quic-go/quic-go"
+            }
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The affected processing is quic-go's HTTP/3 implementation. Attribution must hold for this exchange's receiving layer.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              },
+              {
+                "source": "go_2025_4233",
+                "locator": "fragment:go_2025_4233.5"
+              }
+            ]
+          },
+          "manual_question": "Does github.com/quic-go/quic-go implement the HTTP header processing for this exact exchange?"
+        },
+        {
+          "id": "http3",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "exchange",
+            "property": "web.http.version",
+            "operator": "eq",
+            "expected": {
+              "literal": "http3"
+            }
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The publication concerns HTTP/3 QPACK header processing.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          },
+          "manual_question": "Does this exchange use HTTP/3?"
+        },
+        {
+          "id": "server",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "exchange",
+            "property": "web.http.endpoint_role",
+            "operator": "eq",
+            "expected": {
+              "literal": "server"
+            }
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "This route is the receiving HTTP/3 server constructing request headers.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          },
+          "manual_question": "Is the affected endpoint acting as the HTTP/3 server on this exchange, including a server-facing proxy leg?"
+        },
+        {
+          "id": "request_headers",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "exchange",
+            "property": "web.http.message_part_processed",
+            "operator": "eq",
+            "expected": {
+              "literal": "request_headers"
+            }
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The server decodes the received HEADERS frame and constructs an http.Request.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          },
+          "manual_question": "Does the selected receiving operation process request headers on this exchange?"
+        },
+        {
+          "id": "peer_input",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "exchange",
+            "property": "web.input.origin",
+            "operator": "eq",
+            "expected": {
+              "literal": "untrusted_peer"
+            }
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The publication attributes this route to input delivered by a misbehaving or malicious peer.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          },
+          "manual_question": "Can an untrusted peer control the request-header input delivered to this exchange's decoder after preceding restrictions?"
+        },
+        {
+          "id": "accepted_header_domain",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "exchange",
+            "fact": "After applicable input restrictions, the request-header decoder for this exchange can receive a peer-supplied QPACK HEADERS frame whose decoded field section is large because it contains many unique header names and/or large values."
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "This is the publication's input qualifier at the receiving operation. It concerns the allowed input domain, independently of whether exhaustion occurred. Server.MaxHeaderBytes limits encoded frame size, so a finite encoded-size limit alone does not disprove this qualifier. No particular default value or expansion ratio is required.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          },
+          "manual_question": "Do the effective restrictions before this request-header decoder still admit QPACK frames with the published large decoded field section? Assess the input actually reaching this decoder; unrestricted peer choice covers the qualifier, while a restricted source requires review of its allowed values."
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "http3_package"
+          },
+          {
+            "condition": "implementation"
+          },
+          {
+            "condition": "http3"
+          },
+          {
+            "condition": "server"
+          },
+          {
+            "condition": "request_headers"
+          },
+          {
+            "condition": "peer_input"
+          },
+          {
+            "condition": "accepted_header_domain"
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "Given an affected version, the joint conditions select quic-go's HTTP/3 server processing peer-controlled request headers whose accepted domain includes the publication's large decoded field section. The advisory states that this implementation constructs http.Header while limiting the encoded frame rather than the decoded header, permitting excessive memory allocation and memory exhaustion. Thus the formula supports possibility of resource exhaustion at the server's request-header construction boundary, with possible denial of service or crashes as published consequences. Each condition is necessary for this documented receiving route; package membership alone establishes neither invocation nor peer provenance. The manual qualifier preserves restricted sources that still admit the published case. No specific public wrapper is made mandatory.",
+        "evidence": [
+          {
+            "source": "upstream_2",
+            "locator": "fragment:upstream_2.2"
+          },
+          {
+            "source": "cve_2025_64702",
+            "locator": "fragment:cve_2025_64702.4"
+          },
+          {
+            "source": "go_2025_4233",
+            "locator": "fragment:go_2025_4233.7"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The publication establishes possible memory exhaustion, not inevitable process termination on every matching execution. It provides no universal quantitative exhaustion threshold.",
+        "The input-domain observation requires evidence about this exchange's effective restrictions. Missing provenance or analyzer support leaves the condition UNKNOWN."
+      ]
+    },
+    {
+      "id": "client_response_headers",
+      "title": "Memory exhaustion while constructing HTTP/3 response headers",
+      "effect": "resource_exhaustion",
+      "component_refs": [
+        "quic_go"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "Selected Go build, including transitive dependencies."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Runtime context associated with the selected build."
+        },
+        {
+          "id": "exchange",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.http.exchange",
+            "context": "runtime"
+          },
+          "description": "One client exchange and its response-header processing observation. All exchange conditions concern this same transaction."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "http3_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "github.com/quic-go/quic-go/http3"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The repository advisory identifies this HTTP/3 package, and the Go record maps the exact import path to the target module. The client receiving route requires its code in the selected build, including use through dependencies.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.6"
+              },
+              {
+                "source": "go_2025_4233",
+                "locator": "fragment:go_2025_4233.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "implementation",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "exchange",
+            "property": "web.http.implementation_module",
+            "operator": "eq",
+            "expected": {
+              "literal": "github.com/quic-go/quic-go"
+            }
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The advisory attributes the affected client processing to quic-go. This observation identifies the implementation handling this exchange, independently of build membership.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              },
+              {
+                "source": "go_2025_4233",
+                "locator": "fragment:go_2025_4233.5"
+              }
+            ]
+          },
+          "manual_question": "Does github.com/quic-go/quic-go implement response-header processing for this exact exchange?"
+        },
+        {
+          "id": "http3",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "exchange",
+            "property": "web.http.version",
+            "operator": "eq",
+            "expected": {
+              "literal": "http3"
+            }
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The documented client behavior uses HTTP/3 and QPACK.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          },
+          "manual_question": "Does this client exchange use HTTP/3?"
+        },
+        {
+          "id": "client",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "exchange",
+            "property": "web.http.endpoint_role",
+            "operator": "eq",
+            "expected": {
+              "literal": "client"
+            }
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "This route is the receiving HTTP/3 client constructing response headers.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          },
+          "manual_question": "Is the affected endpoint acting as the HTTP/3 client on this exchange, including a client-facing upstream proxy leg?"
+        },
+        {
+          "id": "response_headers",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "exchange",
+            "property": "web.http.message_part_processed",
+            "operator": "eq",
+            "expected": {
+              "literal": "response_headers"
+            }
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The client decodes received HEADERS into fields used to construct the response.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          },
+          "manual_question": "Does the selected client receiving operation process response headers on this exchange?"
+        },
+        {
+          "id": "peer_input",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "exchange",
+            "property": "web.input.origin",
+            "operator": "eq",
+            "expected": {
+              "literal": "untrusted_peer"
+            }
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The publication explicitly includes malicious or misbehaving peers of HTTP/3 clients.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          },
+          "manual_question": "Can an untrusted remote peer control the response-header input delivered to this client decoder after preceding restrictions?"
+        },
+        {
+          "id": "accepted_header_domain",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "exchange",
+            "fact": "After applicable input restrictions, the response-header decoder for this exchange can receive a peer-supplied QPACK HEADERS frame whose decoded field section is large because it contains many unique header names and/or large values."
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The advisory applies this input qualifier to the client as well as the server. Transport.MaxResponseHeaderBytes limits encoded size rather than decoded size. This observation tests which input can reach this response decoder, without requiring an exhaustion outcome, a default setting, or a particular expansion ratio.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          },
+          "manual_question": "Do the effective restrictions before this response-header decoder still admit QPACK frames with the published large decoded field section? Unrestricted choice of the relevant peer input covers the qualifier; restricted inputs require checking the allowed domain, and a finite encoded-size limit alone does not establish exclusion."
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "http3_package"
+          },
+          {
+            "condition": "implementation"
+          },
+          {
+            "condition": "http3"
+          },
+          {
+            "condition": "client"
+          },
+          {
+            "condition": "response_headers"
+          },
+          {
+            "condition": "peer_input"
+          },
+          {
+            "condition": "accepted_header_domain"
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "Given an affected version, the joint formula identifies quic-go's HTTP/3 client processing peer-controlled response headers with an accepted input domain containing the documented large decoded field section. The publication expressly states that symmetric header construction also affects clients: encoded-only limits permit excessive allocation while constructing http.Header for the response, leading to possible memory exhaustion and denial of service, potentially including crashes. This establishes possibility at the client's response-header construction boundary without claiming that every matching exchange terminates the client process. The conditions concern one exchange; unrelated package presence, a different response, or control of a request argument cannot establish them. The formula covers the documented receiving route without relying on an exhaustive list of public client wrappers.",
+        "evidence": [
+          {
+            "source": "upstream_2",
+            "locator": "fragment:upstream_2.2"
+          },
+          {
+            "source": "cve_2025_64702",
+            "locator": "fragment:cve_2025_64702.4"
+          },
+          {
+            "source": "go_2025_4233",
+            "locator": "fragment:go_2025_4233.7"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The publication establishes possible client memory exhaustion, not guaranteed termination or unavailability of every consuming application. It supplies no universal quantitative exhaustion threshold.",
+        "The input-domain observation requires evidence about the response actually admitted to this decoder. Missing provenance or analyzer support leaves the condition UNKNOWN."
+      ]
+    }
+  ]
+}

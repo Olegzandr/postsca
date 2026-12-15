@@ -1,0 +1,89 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "components": [
+    {
+      "bom-ref": "pkg:golang/gopkg.in/yaml.v2@2.2.7",
+      "type": "library",
+      "name": "gopkg.in/yaml.v2",
+      "version": "2.2.7",
+      "licenses": [],
+      "purl": "pkg:golang/gopkg.in/yaml.v2@2.2.7"
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-wxc4-f4m6-wwqv",
+      "references": [
+        {
+          "id": "CVE-2019-11254",
+          "source": {}
+        },
+        {
+          "id": "GO-2020-0036",
+          "source": {}
+        }
+      ],
+      "ratings": [
+        {
+          "score": 6.5,
+          "severity": "medium",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "description": "Excessive Platform Resource Consumption within a Loop in Kubernetes",
+      "detail": "The Kubernetes API Server component in versions 1.1-1.14, and versions prior to 1.15.10, 1.16.7 and 1.17.3 allows an authorized user who sends malicious YAML payloads to cause the kube-apiserver to consume excessive CPU cycles while parsing YAML.",
+      "advisories": [
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-11254"
+        }
+      ],
+      "published": "2021-12-20T16:55:06Z",
+      "updated": "2026-09-10T03:49:10Z",
+      "credits": {
+        "organizations": []
+      },
+      "affects": [
+        {
+          "ref": "pkg:golang/gopkg.in/yaml.v2"
+        },
+        {
+          "ref": "pkg:golang/github.com/go-yaml/yaml"
+        }
+      ]
+    },
+    {
+      "id": "GO-2020-0036",
+      "references": [
+        {
+          "id": "CVE-2019-11254",
+          "source": {}
+        },
+        {
+          "id": "GHSA-wxc4-f4m6-wwqv",
+          "source": {}
+        }
+      ],
+      "ratings": [],
+      "description": "Excessive resource consumption in YAML parsing in gopkg.in/yaml.v2",
+      "detail": "Due to unbounded aliasing, a crafted YAML file can cause consumption of significant system resources. If parsing user supplied input, this may be used as a denial of service vector.",
+      "advisories": [],
+      "published": "2021-04-14T20:04:52Z",
+      "updated": "2026-02-04T04:18:29Z",
+      "credits": {
+        "organizations": []
+      },
+      "affects": [
+        {
+          "ref": "pkg:golang/gopkg.in/yaml.v2"
+        },
+        {
+          "ref": "pkg:golang/github.com/go-yaml/yaml"
+        }
+      ]
+    }
+  ]
+}

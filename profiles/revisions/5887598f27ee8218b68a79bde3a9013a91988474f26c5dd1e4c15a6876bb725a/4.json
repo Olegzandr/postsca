@@ -1,0 +1,349 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.12",
+  "schema_version": "0.4.12",
+  "catalog_version": "0.3.11",
+  "profile_id": "cve-2026-56852:go:golang.org/x/text",
+  "revision": 4,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "CVE-2026-56852",
+    "aliases": [
+      "GO-2026-5970"
+    ]
+  },
+  "components": [
+    {
+      "id": "text",
+      "ecosystem": "Go",
+      "name": "golang.org/x/text",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.39.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.39.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go advisory identifies this module and records an affected range from the unbounded introduced sentinel through, but excluding, the fixed release 0.39.0.",
+          "evidence": [
+            {
+              "source": "go_2026_5970",
+              "locator": "fragment:go_2026_5970.5"
+            },
+            {
+              "source": "go_2026_5970",
+              "locator": "fragment:go_2026_5970.6"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "cve_2026_56852",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-56852",
+      "title": "CVE-2026-56852",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_2026_5970",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-5970.json",
+      "title": "GO-2026-5970",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://go.dev/cl/794100",
+      "title": "unicode/norm: avoid infinite loop on invalid input",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/golang/text/commit/5ae8e578e495731553eddba11b2d0e86c91a00ce",
+      "title": "Supplied fix metadata for golang/text",
+      "retrieved_on": "2026-11-23",
+      "revision": "5ae8e578e495731553eddba11b2d0e86c91a00ce"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "Covers the published norm.Iter infinite-loop behavior on input containing invalid UTF-8 bytes. Package absence in a complete selected build graph supports exclusion of this scenario.",
+    "component_refs": [
+      "text"
+    ],
+    "support": {
+      "basis": "derived",
+      "rationale": "Both advisory descriptions identify norm.Iter; the Go database identifies its exact import path, and the upstream fix identifies unicode/norm. These support a package-level prerequisite without treating the affected-symbol list as an exhaustive inventory of necessary calls.",
+      "evidence": [
+        {
+          "source": "cve_2026_56852",
+          "locator": "fragment:cve_2026_56852.4"
+        },
+        {
+          "source": "go_2026_5970",
+          "locator": "fragment:go_2026_5970.7"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.3"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.4"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The supplied fragments do not establish an exhaustive public entry-point inventory or call relationships across affected releases. This profile does not use absence of individual symbols or calls for exclusion.",
+      "The fix fragments contain paths and hunk-context metadata, not changed statements or regression assertions; they do not establish a more detailed behavioral contract."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "iterator_invalid_utf8_loop",
+      "title": "norm.Iter can loop indefinitely while handling invalid UTF-8 input",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "A norm.Iter can enter an infinite loop while handling input containing invalid UTF-8 bytes, preventing the affected iterator processing from completing. The publication does not identify a particular public call whose return fails to occur or establish termination or unavailability of the whole process or service.",
+        "support": {
+          "basis": "derived",
+          "rationale": "The advisories explicitly publish an infinite loop in norm.Iter, corroborated by the upstream fix subject. Noncompletion of the affected processing follows from that statement. The fragments do not establish a panic, crash, resource-exhaustion boundary, or the controlled-input algorithmic-complexity conditions of the catalog's excessive_cpu_consumption effect; source_described preserves the documented consequence.",
+          "evidence": [
+            {
+              "source": "cve_2026_56852",
+              "locator": "fragment:cve_2026_56852.4"
+            },
+            {
+              "source": "go_2026_5970",
+              "locator": "fragment:go_2026_5970.4"
+            },
+            {
+              "source": "upstream_1",
+              "locator": "fragment:upstream_1.3"
+            }
+          ]
+        }
+      },
+      "component_refs": [
+        "text"
+      ],
+      "manual_question": "Which application paths use golang.org/x/text/unicode/norm iterator processing, directly or through wrappers, and what existing observations show whether those paths complete? The advisory's Iter.Init, Iter.InitString, Iter.Next and Iter.Seek names are inspection leads, not an exhaustive list of required calls.",
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build's complete package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected process or observation scope."
+        },
+        {
+          "id": "text_input",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.text.input",
+            "context": "runtime"
+          },
+          "description": "One input of the specified Go text transformation, with its selected transform, syntax and origin."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "norm_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/text/unicode/norm"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The published behavior belongs to norm.Iter in the exact package named by the Go advisory and identified by the upstream fix. Executing this behavior requires that package in the selected build, including through dependencies.",
+            "evidence": [
+              {
+                "source": "go_2026_5970",
+                "locator": "fragment:go_2026_5970.4"
+              },
+              {
+                "source": "go_2026_5970",
+                "locator": "fragment:go_2026_5970.7"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.3"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "iterator_handles_invalid_utf8_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "text_input",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "normalize_utf8"
+            }
+          },
+          "manual_question": "For text_input within runtime, what evidence establishes whether processing.action equals \"normalize_utf8\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "A norm.Iter handles input containing invalid UTF-8 bytes. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "cve_2026_56852",
+                "locator": "fragment:cve_2026_56852.4"
+              },
+              {
+                "source": "go_2026_5970",
+                "locator": "fragment:go_2026_5970.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "iterator_handles_invalid_utf8_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "text_input",
+            "property": "web.text.valid_utf8",
+            "operator": "eq",
+            "expected": {
+              "literal": false
+            }
+          },
+          "manual_question": "For text_input within runtime, what evidence establishes whether text.valid_utf8 equals false? Inspect this fact: Whether the actual byte sequence is valid UTF-8.",
+          "support": {
+            "basis": "stated",
+            "rationale": "A norm.Iter handles input containing invalid UTF-8 bytes. Whether the actual byte sequence is valid UTF-8. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "cve_2026_56852",
+                "locator": "fragment:cve_2026_56852.4"
+              },
+              {
+                "source": "go_2026_5970",
+                "locator": "fragment:go_2026_5970.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "audit_iterator_handles_invalid_utf8_2_normalization_engine",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "text_input",
+            "property": "web.text.normalization_engine",
+            "operator": "eq",
+            "expected": {
+              "literal": "xtext_norm_iter"
+            }
+          },
+          "manual_question": "Is the normalizer consuming this input a norm.Iter, including through wrappers?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The Go record attributes the loop specifically to norm.Iter processing the same input. Generic UTF-8 normalization is broader. No particular public entry method is assumed.",
+            "evidence": [
+              {
+                "source": "go_2026_5970",
+                "locator": "fragment:go_2026_5970.4"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "norm_in_build"
+          },
+          {
+            "all": [
+              {
+                "condition": "iterator_handles_invalid_utf8_1"
+              },
+              {
+                "all": [
+                  {
+                    "condition": "iterator_handles_invalid_utf8_2"
+                  },
+                  {
+                    "condition": "audit_iterator_handles_invalid_utf8_2_normalization_engine"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The CVE and Go advisory publish the same iterator behavior. The merged upstream change addresses an infinite loop on invalid input. The database symbol list supplies API inspection leads without establishing mandatory individual calls.",
+        "evidence": [
+          {
+            "source": "cve_2026_56852",
+            "locator": "fragment:cve_2026_56852.4"
+          },
+          {
+            "source": "go_2026_5970",
+            "locator": "fragment:go_2026_5970.4"
+          },
+          {
+            "source": "go_2026_5970",
+            "locator": "fragment:go_2026_5970.7"
+          },
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.3"
+          },
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.4"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The Go record identifies the possible iterator effect for this exact receiver and input class. The runtime state of a particular iterator is not supplied by the publication.",
+        "No attacker-access requirement, service-wide availability impact, or resource-exhaustion threshold is established by the supplied fragments.",
+        "No particular public wrapper is asserted to be mandatory. Selecting a wrapper for application review does not change the package-level exclusion formula.",
+        "The scenario inherits the full component affected range; the supplied fix metadata establishes no narrower behavioral or availability boundary.",
+        "For source_described, the automated positive verdict remains UNKNOWN."
+      ]
+    }
+  ]
+}

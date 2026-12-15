@@ -1,0 +1,251 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.0",
+  "schema_version": "0.4.0",
+  "catalog_version": "0.3.0",
+  "profile_id": "synthetic:label-rejection-methods",
+  "revision": 1,
+  "updated_on": "2026-11-19",
+  "vulnerability": {
+    "id": "CVE-2099-0612",
+    "aliases": []
+  },
+  "components": [
+    {
+      "id": "mod",
+      "ecosystem": "Go",
+      "name": "example.org/postsca-demo-methods",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "lower": {
+              "value": "v1.0.0",
+              "inclusive": true
+            },
+            "upper": {
+              "value": "v1.0.0",
+              "inclusive": true
+            }
+          }
+        ],
+        "fixed_releases": [],
+        "support": {
+          "basis": "hypothesis",
+          "rationale": "The local demo main module has no release version.",
+          "evidence": [
+            {
+              "source": "fixture",
+              "locator": "tests/fixtures/stage6-protection/methods/api.go"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "fixture",
+      "kind": "test",
+      "url": "urn:postsca:stage6:methods",
+      "title": "Native local label-validation control",
+      "retrieved_on": "2026-11-19"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "component_refs": [
+      "mod"
+    ],
+    "description": "Finite, explicitly recorded function tests on demonstration labels.",
+    "support": {
+      "basis": "stated",
+      "rationale": "Only the selected observation and direct call are measured.",
+      "evidence": [
+        {
+          "source": "fixture",
+          "locator": "tests/fixtures/stage6-protection/methods/api.go"
+        }
+      ]
+    },
+    "known_gaps": [
+      "Other inputs, frames, and runs are outside this observation."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "labels",
+      "title": "Audit reserved label handling in one native batch",
+      "effect": "excessive_cpu_consumption",
+      "component_refs": [
+        "mod"
+      ],
+      "bindings": [
+        {
+          "id": "check",
+          "kind": "operation",
+          "description": "check",
+          "selector": {
+            "kind": "symbol",
+            "component": "mod",
+            "package": "example.org/postsca-demo-methods",
+            "names": [
+              "(*Board).Reserved"
+            ]
+          }
+        },
+        {
+          "id": "sink",
+          "kind": "operation",
+          "description": "sink",
+          "selector": {
+            "kind": "symbol",
+            "component": "mod",
+            "package": "example.org/postsca-demo-methods",
+            "names": [
+              "(*Board).Keep"
+            ]
+          }
+        },
+        {
+          "id": "checked",
+          "kind": "value",
+          "description": "checked",
+          "selector": {
+            "kind": "argument",
+            "of": "check",
+            "index": 0
+          }
+        },
+        {
+          "id": "used",
+          "kind": "value",
+          "description": "used",
+          "selector": {
+            "kind": "argument",
+            "of": "sink",
+            "index": 1
+          }
+        },
+        {
+          "id": "out",
+          "kind": "value",
+          "description": "out",
+          "selector": {
+            "kind": "result",
+            "of": "check",
+            "index": 0
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "id": "present",
+          "kind": "operation",
+          "parameters": {
+            "subject": "sink",
+            "state": "present"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "Local functional-test contract for the recorded label suite.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage6-protection/methods/api.go"
+              }
+            ]
+          }
+        },
+        {
+          "id": "reserved",
+          "kind": "data_property",
+          "parameters": {
+            "subject": "used",
+            "at": "sink",
+            "feature": "value.string",
+            "operator": "in",
+            "interpretation": "actual",
+            "expected": {
+              "literal": [
+                "amber",
+                "violet"
+              ]
+            }
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "Local functional-test contract for the recorded label suite.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage6-protection/methods/api.go"
+              }
+            ]
+          }
+        },
+        {
+          "id": "barrier",
+          "kind": "protection",
+          "parameters": {
+            "subject": "checked",
+            "at": "sink",
+            "mechanism": "input.rejection",
+            "protects": [
+              "used"
+            ],
+            "effect": "excessive_cpu_consumption",
+            "check": "check",
+            "predicate": {
+              "binding": "out",
+              "feature": "value.boolean",
+              "operator": "eq",
+              "expected": {
+                "literal": true
+              }
+            },
+            "reject_when": true,
+            "protected_operation": "sink",
+            "input_property": "reserved"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "Local functional-test contract for the recorded label suite.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage6-protection/methods/api.go"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "present"
+          },
+          {
+            "condition": "reserved"
+          },
+          {
+            "condition": "barrier"
+          }
+        ]
+      },
+      "known_gaps": [
+        "Other inputs, frames, and runs are outside this observation."
+      ],
+      "support": {
+        "basis": "stated",
+        "rationale": "Local functional-test contract for the recorded label suite.",
+        "evidence": [
+          {
+            "source": "fixture",
+            "locator": "tests/fixtures/stage6-protection/methods/api.go"
+          }
+        ]
+      }
+    }
+  ]
+}

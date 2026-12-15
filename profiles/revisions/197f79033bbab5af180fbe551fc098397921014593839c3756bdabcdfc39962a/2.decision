@@ -1,0 +1,66 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "corrupted_pack_processing": {
+      "status": "passed",
+      "reason": "Assuming an affected version and joint truth for one project candidate, pack_input_admits_corruption establishes reachable processing by the exact module and admissible corrupted files at that same step. The CNA explicitly connects this usage to possible consumption and likely unexpected library errors. processing_package adds build membership, not execution. No guarantee for every file or observed execution is needed for this possibility claim.",
+      "evidence": [
+        {
+          "source": "cve_2026_25934",
+          "locator": "fragment:cve_2026_25934.4"
+        },
+        {
+          "source": "go_2026_4473",
+          "locator": "fragment:go_2026_4473.5"
+        }
+      ]
+    },
+    "corrupted_index_processing": {
+      "status": "passed",
+      "reason": "For one applicable project candidate, index_input_admits_corruption supplies reachable processing by the exact module and admissibility of corrupted indexes at the same step. On an affected version the CNA explicitly supports possible consumption and likely unexpected library errors for .idx files. processing_package supplies only the accompanying build fact. A guaranteed error, a specific corruption pattern or a particular index producer is not an additional published prerequisite.",
+      "evidence": [
+        {
+          "source": "cve_2026_25934",
+          "locator": "fragment:cve_2026_25934.4"
+        },
+        {
+          "source": "go_2026_4473",
+          "locator": "fragment:go_2026_4473.5"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "73c43ce9c429e6e1217556adbb3d0c266e635efbd7a28608680fab5393e62b8e",
+  "report_sha256": "5a1f963a89948413ee51223dc92f0dac46c838ee20efe98148996a676906ca05",
+  "manifest_sha256": "c9446cbec5472736fdb612ac733bee449942c46b850f07937e3dfcbca03347d5",
+  "recommendation": "eligible_complete",
+  "scenarios": [
+    {
+      "scenario_id": "corrupted_pack_processing",
+      "status": "passed",
+      "blocking_check_ids": []
+    },
+    {
+      "scenario_id": "corrupted_index_processing",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "passed",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 34
+  },
+  "profile_id": "cve-2026-25934:go:github.com/go-git/go-git/v5",
+  "revision": 2,
+  "profile_path": "revisions/197f79033bbab5af180fbe551fc098397921014593839c3756bdabcdfc39962a/2.json",
+  "decision_path": "revisions/197f79033bbab5af180fbe551fc098397921014593839c3756bdabcdfc39962a/2.decision"
+}

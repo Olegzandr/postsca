@@ -1,0 +1,3517 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.24",
+  "schema_version": "0.4.24",
+  "catalog_version": "0.3.21",
+  "profile_id": "cve-2026-27136:go:golang.org/x/net",
+  "revision": 7,
+  "updated_on": "2026-12-08",
+  "vulnerability": {
+    "id": "CVE-2026-27136",
+    "aliases": [
+      "GO-2026-5030"
+    ]
+  },
+  "components": [
+    {
+      "id": "net",
+      "ecosystem": "Go",
+      "name": "golang.org/x/net",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.55.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.55.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go advisory identifies this module and records introduced:0, meaning no lower bound, and fixed:0.55.0. Go tags are normalized with the v prefix.",
+          "evidence": [
+            {
+              "source": "go_2026_5030",
+              "locator": "fragment:go_2026_5030.5"
+            },
+            {
+              "source": "go_2026_5030",
+              "locator": "fragment:go_2026_5030.6"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "cve_2026_27136",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-27136",
+      "title": "CVE-2026-27136",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_2026_5030",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-5030.json",
+      "title": "GO-2026-5030",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://go.dev/cl/781685",
+      "title": "html: ignore duplicate attributes during tokenization",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_2",
+      "kind": "advisory",
+      "url": "https://go.dev/issue/79575",
+      "title": "x/net/html: duplicate attributes can cause XSS",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/golang/net/commit/a452f3cc17168a60bc3f439a3ae0fcffc32eca0e",
+      "title": "Fix commit a452f3cc17168a60bc3f439a3ae0fcffc32eca0e",
+      "retrieved_on": "2026-11-23",
+      "revision": "a452f3cc17168a60bc3f439a3ae0fcffc32eca0e"
+    },
+    {
+      "id": "go_release",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/golang.org/x/net/@v/v0.0.0-20210726213435-c6fcb2dbf985.zip",
+      "revision": "v0.0.0-20210726213435-c6fcb2dbf985",
+      "retrieved_on": "2026-11-24",
+      "title": "Pinned x/net/html API declarations and references to the tag-reading methods"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "Covers duplicate-attribute handling in the affected tokenizer and parser, the published parse-to-Render tree effect, and XSS when rendering the affected parsed HTML, including sanitizing applications.",
+    "component_refs": [
+      "net"
+    ],
+    "support": {
+      "basis": "derived",
+      "rationale": "The official correction identifies tokenizer handling; the maintainer issue documents misparsing and subsequent rendering more broadly. GoDB identifies a specific Render path and its possible downstream use in sanitizing applications.",
+      "evidence": [
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.3"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.4"
+        },
+        {
+          "source": "upstream_2",
+          "locator": "fragment:upstream_2.2"
+        },
+        {
+          "source": "go_2026_5030",
+          "locator": "fragment:go_2026_5030.4"
+        },
+        {
+          "source": "go_2026_5030",
+          "locator": "fragment:go_2026_5030.7"
+        }
+      ]
+    },
+    "known_gaps": [
+      "Use these necessary screens for exclusion and prioritization. Static API reachability does not establish that a particular input follows the same path or that a given application observes a security effect."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "parser_misparse",
+      "title": "Duplicate attributes cause the HTML parser to misparse trees",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "The golang.org/x/net/html parser improperly handles multiple duplicate attributes and misparses certain HTML trees. This incorrect parse is the earliest documented component effect; it does not itself establish browser script execution or a sanitizer-policy violation.",
+        "support": {
+          "basis": "stated",
+          "rationale": "The upstream issue states the parser-level change in behavior. The issue does not require output rendering for this effect.",
+          "evidence": [
+            {
+              "source": "upstream_2",
+              "locator": "fragment:upstream_2.2"
+            }
+          ]
+        }
+      },
+      "component_refs": [
+        "net"
+      ],
+      "manual_question": "Does affected HTML parsing actually receive duplicate attributes on this input path, and does that change the resulting tree?",
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "Selected Go build, including transitive dependencies."
+        },
+        {
+          "id": "parse",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "net",
+            "package": "golang.org/x/net/html",
+            "names": [
+              "Parse"
+            ]
+          },
+          "description": "Published parsing API Parse."
+        },
+        {
+          "id": "fragment",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "net",
+            "package": "golang.org/x/net/html",
+            "names": [
+              "ParseFragment"
+            ]
+          },
+          "description": "Published parsing API ParseFragment."
+        },
+        {
+          "id": "opts",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "net",
+            "package": "golang.org/x/net/html",
+            "names": [
+              "ParseWithOptions"
+            ]
+          },
+          "description": "Published parsing API ParseWithOptions."
+        },
+        {
+          "id": "fragopts",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "net",
+            "package": "golang.org/x/net/html",
+            "names": [
+              "ParseFragmentWithOptions"
+            ]
+          },
+          "description": "Published parsing API ParseFragmentWithOptions."
+        },
+        {
+          "id": "html_parse",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.parse",
+            "context": "parse"
+          },
+          "description": "One HTML parsing operation in golang.org/x/net/html, including its specific input and resulting tree. Binding this object does not assert that parsing occurred."
+        },
+        {
+          "id": "html_node",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.node",
+            "context": "html_parse"
+          },
+          "description": "One node or tag in the input or result of the enclosing HTML parse or render observation."
+        },
+        {
+          "id": "html_parse_at_fragment",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.parse",
+            "context": "fragment"
+          },
+          "description": "One HTML parsing operation in golang.org/x/net/html, including its specific input and resulting tree. Binding this object does not assert that parsing occurred."
+        },
+        {
+          "id": "html_node_at_html_parse_at_fragment",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.node",
+            "context": "html_parse_at_fragment"
+          },
+          "description": "One node or tag in the input or result of the enclosing HTML parse or render observation."
+        },
+        {
+          "id": "html_parse_at_opts",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.parse",
+            "context": "opts"
+          },
+          "description": "One HTML parsing operation in golang.org/x/net/html, including its specific input and resulting tree. Binding this object does not assert that parsing occurred."
+        },
+        {
+          "id": "html_node_at_html_parse_at_opts",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.node",
+            "context": "html_parse_at_opts"
+          },
+          "description": "One node or tag in the input or result of the enclosing HTML parse or render observation."
+        },
+        {
+          "id": "html_parse_at_fragopts",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.parse",
+            "context": "fragopts"
+          },
+          "description": "One HTML parsing operation in golang.org/x/net/html, including its specific input and resulting tree. Binding this object does not assert that parsing occurred."
+        },
+        {
+          "id": "html_node_at_html_parse_at_fragopts",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.node",
+            "context": "html_parse_at_fragopts"
+          },
+          "description": "One node or tag in the input or result of the enclosing HTML parse or render observation."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected process or observation scope."
+        },
+        {
+          "id": "html_parse_at_runtime",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.parse",
+            "context": "runtime"
+          },
+          "description": "One HTML parsing operation in golang.org/x/net/html, including its specific input and resulting tree. Binding this object does not assert that parsing occurred."
+        },
+        {
+          "id": "html_node_at_html_parse_at_runtime",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.node",
+            "context": "html_parse_at_runtime"
+          },
+          "description": "One node or tag in the input or result of the enclosing HTML parse or render observation."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "html_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/net/html"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The advisory identifies golang.org/x/net/html as the affected package. Its absence from a complete selected build graph excludes this component's parser behavior.",
+            "evidence": [
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.7"
+              },
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "parse_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "parse",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The affected-symbol record identifies this member of the parsing family. Static reachability is a test for this named alternative only.",
+            "evidence": [
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.4"
+              },
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.7"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "fragment_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "fragment",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The affected-symbol record identifies this member of the parsing family. Static reachability is a test for this named alternative only.",
+            "evidence": [
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.4"
+              },
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.7"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "opts_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "opts",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The affected-symbol record identifies this member of the parsing family. Static reachability is a test for this named alternative only.",
+            "evidence": [
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.4"
+              },
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.7"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "fragopts_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "fragopts",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The affected-symbol record identifies this member of the parsing family. Static reachability is a test for this named alternative only.",
+            "evidence": [
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.4"
+              },
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.7"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.5"
+              }
+            ]
+          }
+        },
+        {
+          "id": "actual_parse_parse",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "parse_html"
+            }
+          },
+          "manual_question": "For html_parse within parse, what evidence establishes whether processing.action equals \"parse_html\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "This parsing observation processes the indicated input. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "duplicate_on_parse",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node",
+            "property": "web.html.duplicate_name_count",
+            "operator": "gt",
+            "expected": {
+              "literal": 0
+            }
+          },
+          "manual_question": "For html_node within html_parse, what evidence establishes whether html.duplicate_name_count exceeds 0? Inspect this fact: Number of attribute occurrences on this same tag beyond the first occurrence of each name.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The input to that same selected parsing path contains multiple duplicate attributes. Number of attribute occurrences on this same tag beyond the first occurrence of each name. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "actual_parse_fragment",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse_at_fragment",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "parse_html"
+            }
+          },
+          "manual_question": "For html_parse_at_fragment within fragment, what evidence establishes whether processing.action equals \"parse_html\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "This parsing observation processes the indicated input. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "duplicate_on_fragment",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node_at_html_parse_at_fragment",
+            "property": "web.html.duplicate_name_count",
+            "operator": "gt",
+            "expected": {
+              "literal": 0
+            }
+          },
+          "manual_question": "For html_node_at_html_parse_at_fragment within html_parse_at_fragment, what evidence establishes whether html.duplicate_name_count exceeds 0? Inspect this fact: Number of attribute occurrences on this same tag beyond the first occurrence of each name.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The input to that same selected parsing path contains multiple duplicate attributes. Number of attribute occurrences on this same tag beyond the first occurrence of each name. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "actual_parse_opts",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse_at_opts",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "parse_html"
+            }
+          },
+          "manual_question": "For html_parse_at_opts within opts, what evidence establishes whether processing.action equals \"parse_html\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "This parsing observation processes the indicated input. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "duplicate_on_opts",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node_at_html_parse_at_opts",
+            "property": "web.html.duplicate_name_count",
+            "operator": "gt",
+            "expected": {
+              "literal": 0
+            }
+          },
+          "manual_question": "For html_node_at_html_parse_at_opts within html_parse_at_opts, what evidence establishes whether html.duplicate_name_count exceeds 0? Inspect this fact: Number of attribute occurrences on this same tag beyond the first occurrence of each name.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The input to that same selected parsing path contains multiple duplicate attributes. Number of attribute occurrences on this same tag beyond the first occurrence of each name. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "actual_parse_fragopts",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse_at_fragopts",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "parse_html"
+            }
+          },
+          "manual_question": "For html_parse_at_fragopts within fragopts, what evidence establishes whether processing.action equals \"parse_html\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "This parsing observation processes the indicated input. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "duplicate_on_fragopts",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node_at_html_parse_at_fragopts",
+            "property": "web.html.duplicate_name_count",
+            "operator": "gt",
+            "expected": {
+              "literal": 0
+            }
+          },
+          "manual_question": "For html_node_at_html_parse_at_fragopts within html_parse_at_fragopts, what evidence establishes whether html.duplicate_name_count exceeds 0? Inspect this fact: Number of attribute occurrences on this same tag beyond the first occurrence of each name.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The input to that same selected parsing path contains multiple duplicate attributes. Number of attribute occurrences on this same tag beyond the first occurrence of each name. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "actual_parse_broader",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse_at_runtime",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "parse_html"
+            }
+          },
+          "manual_question": "For html_parse_at_runtime within runtime, what evidence establishes whether processing.action equals \"parse_html\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "This parsing observation processes the indicated input. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "duplicate_on_broader",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node_at_html_parse_at_runtime",
+            "property": "web.html.duplicate_name_count",
+            "operator": "gt",
+            "expected": {
+              "literal": 0
+            }
+          },
+          "manual_question": "For html_node_at_html_parse_at_runtime within html_parse_at_runtime, what evidence establishes whether html.duplicate_name_count exceeds 0? Inspect this fact: Number of attribute occurrences on this same tag beyond the first occurrence of each name.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The input to that same selected parsing path contains multiple duplicate attributes. Number of attribute occurrences on this same tag beyond the first occurrence of each name. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "html_package"
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "condition": "parse_reachable"
+                  },
+                  {
+                    "condition": "actual_parse_parse"
+                  },
+                  {
+                    "condition": "duplicate_on_parse"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "fragment_reachable"
+                  },
+                  {
+                    "condition": "actual_parse_fragment"
+                  },
+                  {
+                    "condition": "duplicate_on_fragment"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "opts_reachable"
+                  },
+                  {
+                    "condition": "actual_parse_opts"
+                  },
+                  {
+                    "condition": "duplicate_on_opts"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "fragopts_reachable"
+                  },
+                  {
+                    "condition": "actual_parse_fragopts"
+                  },
+                  {
+                    "condition": "duplicate_on_fragopts"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "actual_parse_broader"
+                  },
+                  {
+                    "condition": "duplicate_on_broader"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The upstream issue directly establishes the broader parser defect without requiring Render, application sanitization or browser consumption. Affected-symbol metadata provides inspection leads without proving any listed call necessary across the affected range.",
+        "evidence": [
+          {
+            "source": "upstream_2",
+            "locator": "fragment:upstream_2.2"
+          },
+          {
+            "source": "go_2026_5030",
+            "locator": "fragment:go_2026_5030.7"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The source establishes possible misparsing of certain trees. The exact outcome in the application depends on the actual input and parser behavior.",
+        "A generic parsing operation is necessary here. An affected-symbol list alone cannot exclude other routes, and a reachable parser does not prove the outcome.",
+        "Whether the affected interpretation survives intervening transformations requires evidence for a positive conclusion. A source operation, matched package or data provenance alone does not establish that fact."
+      ]
+    },
+    {
+      "id": "affected_tag_reader",
+      "title": "Duplicate-attribute handling in the tokenizer tag reader",
+      "component_refs": [
+        "net"
+      ],
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "On this implementation path the tokenizer fails to ignore duplicate tag attributes during tokenization. This is an intermediate library behavior.",
+        "support": {
+          "basis": "derived",
+          "rationale": "The merged correction explicitly changes tokenization to ignore duplicate attributes. The change is inside the (*Tokenizer).readTag implementation in html/token.go. No finer per-input assertion is required here.",
+          "evidence": [
+            {
+              "source": "upstream_1",
+              "locator": "fragment:upstream_1.3"
+            },
+            {
+              "source": "fix_upstream_1",
+              "locator": "fragment:fix_upstream_1.1"
+            },
+            {
+              "source": "fix_upstream_1",
+              "locator": "fragment:fix_upstream_1.4"
+            },
+            {
+              "source": "fix_upstream_1",
+              "locator": "fragment:fix_upstream_1.2"
+            }
+          ]
+        }
+      },
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "Selected Go build, including transitive dependencies."
+        },
+        {
+          "id": "read_tag",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "net",
+            "package": "golang.org/x/net/html",
+            "names": [
+              "(*Tokenizer).readTag"
+            ]
+          },
+          "description": "Tag reader touched by the official change; a library-internal or transitive invocation is eligible."
+        },
+        {
+          "id": "html_token",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.token",
+            "context": "read_tag"
+          },
+          "description": "One token read, including the source bytes and classification returned to the consumer of that same read."
+        },
+        {
+          "id": "html_node",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.node",
+            "context": "html_token"
+          },
+          "description": "One node or tag in the input or result of the enclosing HTML parse or render observation."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "html_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/net/html"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The advisory identifies golang.org/x/net/html as the affected package. Its absence from a complete selected build graph excludes this component's parser behavior.",
+            "evidence": [
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.7"
+              },
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "tag_reader_call_present",
+          "kind": "operation",
+          "parameters": {
+            "subject": "read_tag",
+            "state": "present"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "A reachable invocation of the corrected method on this named implementation path requires a call site. A positive presence check establishes only a typed call to (*Tokenizer).readTag in the inspected code, including the library's own implementation. It does not establish reachability from an entry point, execution of any particular consumer, actual duplicate attributes or a security effect.",
+            "evidence": [
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.3"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.12"
+              }
+            ]
+          }
+        },
+        {
+          "id": "tag_reader_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "read_tag",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "A static path to the exact tag reader is a necessary screen for this implementation-specific subcase. Its reachability establishes access to the corrected procedure, without identifying the input, a DOM consumer or an application effect.",
+            "evidence": [
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.3"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.12"
+              }
+            ]
+          }
+        },
+        {
+          "id": "duplicate_attributes_at_reader",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node",
+            "property": "web.html.duplicate_name_count",
+            "operator": "gt",
+            "expected": {
+              "literal": 0
+            }
+          },
+          "manual_question": "For html_node within html_token, what evidence establishes whether html.duplicate_name_count exceeds 0? Inspect this fact: Number of attribute occurrences on this same tag beyond the first occurrence of each name.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The same tag reader processes repeated attribute names on the tag being tokenized. Number of attribute occurrences on this same tag beyond the first occurrence of each name. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.3"
+              },
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "attributes_collected_at_reader",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_token",
+            "property": "web.html.token_attributes_collected",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "manual_question": "Does this invocation of readTag collect attributes for this token (saveAttr is true)?",
+          "support": {
+            "basis": "derived",
+            "evidence": [
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.12"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.4"
+              }
+            ],
+            "rationale": "The html_token parent is this read_tag invocation. In html/token.go lines 812–836 the reader retains attributes only with saveAttr enabled. The distinct callers in this archive pass true for the start tag and false on the other path. The correction concerns collection of repeated names on that same token."
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "html_package"
+          },
+          {
+            "condition": "tag_reader_call_present"
+          },
+          {
+            "condition": "tag_reader_reachable"
+          },
+          {
+            "condition": "attributes_collected_at_reader"
+          },
+          {
+            "condition": "duplicate_attributes_at_reader"
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "The official change corrects duplicate-attribute handling during tokenization in the tag reader. The source archive documents the inspected implementation of that same reader under (*Tokenizer).Next. This subcase describes the handling of attributes on the corrected method's path; broader parser and rendering scenarios have independent checks.",
+        "evidence": [
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.3"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.4"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.2"
+          },
+          {
+            "source": "go_release",
+            "locator": "fragment:go_release.8"
+          },
+          {
+            "source": "go_release",
+            "locator": "fragment:go_release.12"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The identified function and reference sites are established in the inspected release and the official fix. This named implementation path is not an inventory of every implementation in the advisory range.",
+        "A reachable tag reader alone establishes neither affected input at runtime, an incorrect tree, nor any downstream consequence.",
+        "The typed call-site fact may come from x/net itself. The independent reachable condition and same-input question remain necessary for this implementation path."
+      ]
+    },
+    {
+      "id": "parse_then_render",
+      "title": "Unexpected HTML tree on the parse-then-Render path",
+      "component_refs": [
+        "net"
+      ],
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "Rendering affected parsed HTML with golang.org/x/net/html.Render can result in an unexpected HTML tree.",
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go advisory distinguishes the unexpected tree from its possible downstream security impact.",
+          "evidence": [
+            {
+              "source": "go_2026_5030",
+              "locator": "fragment:go_2026_5030.4"
+            }
+          ]
+        }
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The Go advisory identifies an unexpected tree when parsed HTML is rendered using Render. The parsing family and the actual Render declaration identify concrete application observations. Sanitization is a downstream application context.",
+        "evidence": [
+          {
+            "source": "go_2026_5030",
+            "locator": "fragment:go_2026_5030.4"
+          },
+          {
+            "source": "go_2026_5030",
+            "locator": "fragment:go_2026_5030.7"
+          },
+          {
+            "source": "go_release",
+            "locator": "fragment:go_release.6"
+          }
+        ]
+      },
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "Selected Go build, including transitive dependencies."
+        },
+        {
+          "id": "render",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "net",
+            "package": "golang.org/x/net/html",
+            "names": [
+              "Render"
+            ]
+          },
+          "description": "The Render call explicitly identified in the advisory's parse-then-render path."
+        },
+        {
+          "id": "render_node",
+          "kind": "value",
+          "selector": {
+            "kind": "argument",
+            "of": "render",
+            "index": 1
+          },
+          "description": "Node supplied to Render."
+        },
+        {
+          "id": "parse",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "net",
+            "package": "golang.org/x/net/html",
+            "names": [
+              "Parse"
+            ]
+          },
+          "description": "Published parsing API Parse."
+        },
+        {
+          "id": "parse_out",
+          "kind": "value",
+          "selector": {
+            "kind": "result",
+            "of": "parse",
+            "index": 0
+          },
+          "description": "First result of Parse."
+        },
+        {
+          "id": "fragment",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "net",
+            "package": "golang.org/x/net/html",
+            "names": [
+              "ParseFragment"
+            ]
+          },
+          "description": "Published parsing API ParseFragment."
+        },
+        {
+          "id": "fragment_out",
+          "kind": "value",
+          "selector": {
+            "kind": "result",
+            "of": "fragment",
+            "index": 0
+          },
+          "description": "First result of ParseFragment."
+        },
+        {
+          "id": "opts",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "net",
+            "package": "golang.org/x/net/html",
+            "names": [
+              "ParseWithOptions"
+            ]
+          },
+          "description": "Published parsing API ParseWithOptions."
+        },
+        {
+          "id": "opts_out",
+          "kind": "value",
+          "selector": {
+            "kind": "result",
+            "of": "opts",
+            "index": 0
+          },
+          "description": "First result of ParseWithOptions."
+        },
+        {
+          "id": "fragopts",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "net",
+            "package": "golang.org/x/net/html",
+            "names": [
+              "ParseFragmentWithOptions"
+            ]
+          },
+          "description": "Published parsing API ParseFragmentWithOptions."
+        },
+        {
+          "id": "fragopts_out",
+          "kind": "value",
+          "selector": {
+            "kind": "result",
+            "of": "fragopts",
+            "index": 0
+          },
+          "description": "First result of ParseFragmentWithOptions."
+        },
+        {
+          "id": "html_render",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.render",
+            "context": "render"
+          },
+          "description": "One HTML serialization in application or dependency code, its input node tree, emitted document and the associated consumer."
+        },
+        {
+          "id": "html_parse",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.parse",
+            "context": "parse"
+          },
+          "description": "One HTML parsing operation in golang.org/x/net/html, including its specific input and resulting tree. Binding this object does not assert that parsing occurred."
+        },
+        {
+          "id": "html_node",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.node",
+            "context": "html_parse"
+          },
+          "description": "One node or tag in the input or result of the enclosing HTML parse or render observation."
+        },
+        {
+          "id": "html_parse_at_fragment",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.parse",
+            "context": "fragment"
+          },
+          "description": "One HTML parsing operation in golang.org/x/net/html, including its specific input and resulting tree. Binding this object does not assert that parsing occurred."
+        },
+        {
+          "id": "html_node_at_html_parse_at_fragment",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.node",
+            "context": "html_parse_at_fragment"
+          },
+          "description": "One node or tag in the input or result of the enclosing HTML parse or render observation."
+        },
+        {
+          "id": "html_parse_at_opts",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.parse",
+            "context": "opts"
+          },
+          "description": "One HTML parsing operation in golang.org/x/net/html, including its specific input and resulting tree. Binding this object does not assert that parsing occurred."
+        },
+        {
+          "id": "html_node_at_html_parse_at_opts",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.node",
+            "context": "html_parse_at_opts"
+          },
+          "description": "One node or tag in the input or result of the enclosing HTML parse or render observation."
+        },
+        {
+          "id": "html_parse_at_fragopts",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.parse",
+            "context": "fragopts"
+          },
+          "description": "One HTML parsing operation in golang.org/x/net/html, including its specific input and resulting tree. Binding this object does not assert that parsing occurred."
+        },
+        {
+          "id": "html_node_at_html_parse_at_fragopts",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.node",
+            "context": "html_parse_at_fragopts"
+          },
+          "description": "One node or tag in the input or result of the enclosing HTML parse or render observation."
+        },
+        {
+          "id": "html_parse_at_html_render",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.parse",
+            "context": "html_render"
+          },
+          "description": "One HTML parsing operation in golang.org/x/net/html, including its specific input and resulting tree. Binding this object does not assert that parsing occurred."
+        },
+        {
+          "id": "html_node_at_html_parse_at_html_render",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.node",
+            "context": "html_parse_at_html_render"
+          },
+          "description": "One node or tag in the input or result of the enclosing HTML parse or render observation."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "html_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/net/html"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The advisory identifies golang.org/x/net/html as the affected package. Its absence from a complete selected build graph excludes this component's parser behavior.",
+            "evidence": [
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.7"
+              },
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "render_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "render",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The Go advisory explicitly names Render in this usage. Static reachability is a necessary screen for that named call, including through dependencies.",
+            "evidence": [
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.6"
+              }
+            ]
+          }
+        },
+        {
+          "id": "parse_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "parse",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The affected-symbol record identifies this member of the parsing family. Static reachability is a test for this named alternative only.",
+            "evidence": [
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.4"
+              },
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.7"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "parse_feeds_render",
+          "kind": "data_flow",
+          "parameters": {
+            "from": "parse_out",
+            "to": "render_node",
+            "relation": "derived_from",
+            "at": "render"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "Render must use HTML from the same parsing path. The pinned signatures place the tree or fragment nodes in the parser's first result and the node to render in Render's second argument. Content may undergo intervening transformations.",
+            "evidence": [
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.1"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.6"
+              }
+            ]
+          }
+        },
+        {
+          "id": "fragment_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "fragment",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The affected-symbol record identifies this member of the parsing family. Static reachability is a test for this named alternative only.",
+            "evidence": [
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.4"
+              },
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.7"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "fragment_feeds_render",
+          "kind": "data_flow",
+          "parameters": {
+            "from": "fragment_out",
+            "to": "render_node",
+            "relation": "derived_from",
+            "at": "render"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "Render must use HTML from the same parsing path. The pinned signatures place the tree or fragment nodes in the parser's first result and the node to render in Render's second argument. Content may undergo intervening transformations.",
+            "evidence": [
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.2"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.6"
+              }
+            ]
+          }
+        },
+        {
+          "id": "opts_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "opts",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The affected-symbol record identifies this member of the parsing family. Static reachability is a test for this named alternative only.",
+            "evidence": [
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.4"
+              },
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.7"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "opts_feeds_render",
+          "kind": "data_flow",
+          "parameters": {
+            "from": "opts_out",
+            "to": "render_node",
+            "relation": "derived_from",
+            "at": "render"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "Render must use HTML from the same parsing path. The pinned signatures place the tree or fragment nodes in the parser's first result and the node to render in Render's second argument. Content may undergo intervening transformations.",
+            "evidence": [
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.6"
+              }
+            ]
+          }
+        },
+        {
+          "id": "fragopts_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "fragopts",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The affected-symbol record identifies this member of the parsing family. Static reachability is a test for this named alternative only.",
+            "evidence": [
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.4"
+              },
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.7"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.5"
+              }
+            ]
+          }
+        },
+        {
+          "id": "fragopts_feeds_render",
+          "kind": "data_flow",
+          "parameters": {
+            "from": "fragopts_out",
+            "to": "render_node",
+            "relation": "derived_from",
+            "at": "render"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "Render must use HTML from the same parsing path. The pinned signatures place the tree or fragment nodes in the parser's first result and the node to render in Render's second argument. Content may undergo intervening transformations.",
+            "evidence": [
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.5"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.6"
+              }
+            ]
+          }
+        },
+        {
+          "id": "actual_parse_parse",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "parse_html"
+            }
+          },
+          "manual_question": "For html_parse within parse, what evidence establishes whether processing.action equals \"parse_html\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "This parsing observation processes the indicated input. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              },
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "duplicate_on_parse",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node",
+            "property": "web.html.duplicate_name_count",
+            "operator": "gt",
+            "expected": {
+              "literal": 0
+            }
+          },
+          "manual_question": "For html_node within html_parse, what evidence establishes whether html.duplicate_name_count exceeds 0? Inspect this fact: Number of attribute occurrences on this same tag beyond the first occurrence of each name.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The HTML parsed on this parse-to-Render path contains multiple duplicate attributes. Number of attribute occurrences on this same tag beyond the first occurrence of each name. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              },
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "actual_parse_fragment",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse_at_fragment",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "parse_html"
+            }
+          },
+          "manual_question": "For html_parse_at_fragment within fragment, what evidence establishes whether processing.action equals \"parse_html\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "This parsing observation processes the indicated input. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              },
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "duplicate_on_fragment",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node_at_html_parse_at_fragment",
+            "property": "web.html.duplicate_name_count",
+            "operator": "gt",
+            "expected": {
+              "literal": 0
+            }
+          },
+          "manual_question": "For html_node_at_html_parse_at_fragment within html_parse_at_fragment, what evidence establishes whether html.duplicate_name_count exceeds 0? Inspect this fact: Number of attribute occurrences on this same tag beyond the first occurrence of each name.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The HTML parsed on this parse-to-Render path contains multiple duplicate attributes. Number of attribute occurrences on this same tag beyond the first occurrence of each name. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              },
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "actual_parse_opts",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse_at_opts",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "parse_html"
+            }
+          },
+          "manual_question": "For html_parse_at_opts within opts, what evidence establishes whether processing.action equals \"parse_html\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "This parsing observation processes the indicated input. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              },
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "duplicate_on_opts",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node_at_html_parse_at_opts",
+            "property": "web.html.duplicate_name_count",
+            "operator": "gt",
+            "expected": {
+              "literal": 0
+            }
+          },
+          "manual_question": "For html_node_at_html_parse_at_opts within html_parse_at_opts, what evidence establishes whether html.duplicate_name_count exceeds 0? Inspect this fact: Number of attribute occurrences on this same tag beyond the first occurrence of each name.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The HTML parsed on this parse-to-Render path contains multiple duplicate attributes. Number of attribute occurrences on this same tag beyond the first occurrence of each name. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              },
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "actual_parse_fragopts",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse_at_fragopts",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "parse_html"
+            }
+          },
+          "manual_question": "For html_parse_at_fragopts within fragopts, what evidence establishes whether processing.action equals \"parse_html\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "This parsing observation processes the indicated input. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              },
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "duplicate_on_fragopts",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node_at_html_parse_at_fragopts",
+            "property": "web.html.duplicate_name_count",
+            "operator": "gt",
+            "expected": {
+              "literal": 0
+            }
+          },
+          "manual_question": "For html_node_at_html_parse_at_fragopts within html_parse_at_fragopts, what evidence establishes whether html.duplicate_name_count exceeds 0? Inspect this fact: Number of attribute occurrences on this same tag beyond the first occurrence of each name.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The HTML parsed on this parse-to-Render path contains multiple duplicate attributes. Number of attribute occurrences on this same tag beyond the first occurrence of each name. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              },
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "source_parser_of_render",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_render",
+            "property": "web.html.input_tree_producer",
+            "operator": "eq",
+            "expected": {
+              "literal": "xnet_html_parse"
+            }
+          },
+          "manual_question": "For html_render within render, what evidence establishes whether html.input_tree_producer equals \"xnet_html_parse\"? Inspect this fact: Origin of the specific node tree passed to this render observation.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The node supplied to the selected Render call originates from HTML processed by the affected parser on this path. Origin of the specific node tree passed to this render observation. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.4"
+              },
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              },
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "actual_parse_source_of_render",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse_at_html_render",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "parse_html"
+            }
+          },
+          "manual_question": "For html_parse_at_html_render within html_render, what evidence establishes whether processing.action equals \"parse_html\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "This parsing observation processes the indicated input. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              },
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "duplicate_on_source_of_render",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node_at_html_parse_at_html_render",
+            "property": "web.html.duplicate_name_count",
+            "operator": "gt",
+            "expected": {
+              "literal": 0
+            }
+          },
+          "manual_question": "For html_node_at_html_parse_at_html_render within html_parse_at_html_render, what evidence establishes whether html.duplicate_name_count exceeds 0? Inspect this fact: Number of attribute occurrences on this same tag beyond the first occurrence of each name.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The HTML parsed on this parse-to-Render path contains multiple duplicate attributes. Number of attribute occurrences on this same tag beyond the first occurrence of each name. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              },
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.4"
+              }
+            ]
+          }
+        }
+      ],
+      "known_gaps": [
+        "The signatures describe a pinned implementation. The public Parse names are positive leads, without an exhaustive negative claim for all releases.",
+        "The catalog does not establish what tree was actually produced from the application input or how it will be interpreted.",
+        "Whether the affected interpretation survives intervening transformations requires evidence for a positive conclusion. A source operation, matched package or data provenance alone does not establish that fact."
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "html_package"
+          },
+          {
+            "condition": "render_reachable"
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "condition": "parse_reachable"
+                  },
+                  {
+                    "condition": "parse_feeds_render"
+                  },
+                  {
+                    "condition": "actual_parse_parse"
+                  },
+                  {
+                    "condition": "duplicate_on_parse"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "fragment_reachable"
+                  },
+                  {
+                    "condition": "fragment_feeds_render"
+                  },
+                  {
+                    "condition": "actual_parse_fragment"
+                  },
+                  {
+                    "condition": "duplicate_on_fragment"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "opts_reachable"
+                  },
+                  {
+                    "condition": "opts_feeds_render"
+                  },
+                  {
+                    "condition": "actual_parse_opts"
+                  },
+                  {
+                    "condition": "duplicate_on_opts"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "fragopts_reachable"
+                  },
+                  {
+                    "condition": "fragopts_feeds_render"
+                  },
+                  {
+                    "condition": "actual_parse_fragopts"
+                  },
+                  {
+                    "condition": "duplicate_on_fragopts"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "source_parser_of_render"
+                  },
+                  {
+                    "condition": "actual_parse_source_of_render"
+                  },
+                  {
+                    "condition": "duplicate_on_source_of_render"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "xss_on_rendered_parse",
+      "title": "Rendering affected parsed HTML in a browser can lead to XSS",
+      "effect": "cross_site_scripting",
+      "component_refs": [
+        "net"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "Selected Go build, including transitive dependencies."
+        },
+        {
+          "id": "browser_render",
+          "kind": "operation",
+          "selector": {
+            "kind": "role",
+            "role": "html.render"
+          },
+          "description": "Downstream browser consumption of the affected parsed HTML."
+        },
+        {
+          "id": "browser_context",
+          "kind": "context",
+          "selector": {
+            "kind": "context",
+            "of": "browser_render"
+          },
+          "description": "Interpretation context of the downstream browser operation."
+        },
+        {
+          "id": "parse",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "net",
+            "package": "golang.org/x/net/html",
+            "names": [
+              "Parse"
+            ]
+          },
+          "description": "Published parsing API Parse."
+        },
+        {
+          "id": "fragment",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "net",
+            "package": "golang.org/x/net/html",
+            "names": [
+              "ParseFragment"
+            ]
+          },
+          "description": "Published parsing API ParseFragment."
+        },
+        {
+          "id": "opts",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "net",
+            "package": "golang.org/x/net/html",
+            "names": [
+              "ParseWithOptions"
+            ]
+          },
+          "description": "Published parsing API ParseWithOptions."
+        },
+        {
+          "id": "fragopts",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "net",
+            "package": "golang.org/x/net/html",
+            "names": [
+              "ParseFragmentWithOptions"
+            ]
+          },
+          "description": "Published parsing API ParseFragmentWithOptions."
+        },
+        {
+          "id": "render",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "net",
+            "package": "golang.org/x/net/html",
+            "names": [
+              "Render"
+            ]
+          },
+          "description": "The Render call explicitly identified in the advisory's parse-then-render path."
+        },
+        {
+          "id": "render_node",
+          "kind": "value",
+          "selector": {
+            "kind": "argument",
+            "of": "render",
+            "index": 1
+          },
+          "description": "Node supplied to Render."
+        },
+        {
+          "id": "browser_document",
+          "kind": "value",
+          "selector": {
+            "kind": "argument",
+            "of": "browser_render",
+            "index": 0
+          },
+          "description": "Abstract document consumed by the browser, argument 0 of the catalog's html.render role."
+        },
+        {
+          "id": "parse_out",
+          "kind": "value",
+          "selector": {
+            "kind": "result",
+            "of": "parse",
+            "index": 0
+          },
+          "description": "First result of Parse."
+        },
+        {
+          "id": "fragment_out",
+          "kind": "value",
+          "selector": {
+            "kind": "result",
+            "of": "fragment",
+            "index": 0
+          },
+          "description": "First result of ParseFragment."
+        },
+        {
+          "id": "opts_out",
+          "kind": "value",
+          "selector": {
+            "kind": "result",
+            "of": "opts",
+            "index": 0
+          },
+          "description": "First result of ParseWithOptions."
+        },
+        {
+          "id": "fragopts_out",
+          "kind": "value",
+          "selector": {
+            "kind": "result",
+            "of": "fragopts",
+            "index": 0
+          },
+          "description": "First result of ParseFragmentWithOptions."
+        },
+        {
+          "id": "html_render",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.render",
+            "context": "render"
+          },
+          "description": "One HTML serialization in application or dependency code, its input node tree, emitted document and the associated consumer."
+        },
+        {
+          "id": "html_parse",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.parse",
+            "context": "parse"
+          },
+          "description": "One HTML parsing operation in golang.org/x/net/html, including its specific input and resulting tree. Binding this object does not assert that parsing occurred."
+        },
+        {
+          "id": "html_node",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.node",
+            "context": "html_parse"
+          },
+          "description": "One node or tag in the input or result of the enclosing HTML parse or render observation."
+        },
+        {
+          "id": "html_parse_at_fragment",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.parse",
+            "context": "fragment"
+          },
+          "description": "One HTML parsing operation in golang.org/x/net/html, including its specific input and resulting tree. Binding this object does not assert that parsing occurred."
+        },
+        {
+          "id": "html_node_at_html_parse_at_fragment",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.node",
+            "context": "html_parse_at_fragment"
+          },
+          "description": "One node or tag in the input or result of the enclosing HTML parse or render observation."
+        },
+        {
+          "id": "html_parse_at_opts",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.parse",
+            "context": "opts"
+          },
+          "description": "One HTML parsing operation in golang.org/x/net/html, including its specific input and resulting tree. Binding this object does not assert that parsing occurred."
+        },
+        {
+          "id": "html_node_at_html_parse_at_opts",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.node",
+            "context": "html_parse_at_opts"
+          },
+          "description": "One node or tag in the input or result of the enclosing HTML parse or render observation."
+        },
+        {
+          "id": "html_parse_at_fragopts",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.parse",
+            "context": "fragopts"
+          },
+          "description": "One HTML parsing operation in golang.org/x/net/html, including its specific input and resulting tree. Binding this object does not assert that parsing occurred."
+        },
+        {
+          "id": "html_node_at_html_parse_at_fragopts",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.node",
+            "context": "html_parse_at_fragopts"
+          },
+          "description": "One node or tag in the input or result of the enclosing HTML parse or render observation."
+        },
+        {
+          "id": "html_parse_at_html_render",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.parse",
+            "context": "html_render"
+          },
+          "description": "One HTML parsing operation in golang.org/x/net/html, including its specific input and resulting tree. Binding this object does not assert that parsing occurred."
+        },
+        {
+          "id": "html_node_at_html_parse_at_html_render",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.node",
+            "context": "html_parse_at_html_render"
+          },
+          "description": "One node or tag in the input or result of the enclosing HTML parse or render observation."
+        },
+        {
+          "id": "html_render_at_browser_render",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.render",
+            "context": "browser_render"
+          },
+          "description": "One HTML serialization in application or dependency code, its input node tree, emitted document and the associated consumer."
+        },
+        {
+          "id": "html_parse_at_html_render_at_browser_render",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.parse",
+            "context": "html_render_at_browser_render"
+          },
+          "description": "One HTML parsing operation in golang.org/x/net/html, including its specific input and resulting tree. Binding this object does not assert that parsing occurred."
+        },
+        {
+          "id": "html_node_at_html_parse_at_html_render_at_browser_render",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.node",
+            "context": "html_parse_at_html_render_at_browser_render"
+          },
+          "description": "One node or tag in the input or result of the enclosing HTML parse or render observation."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "html_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/net/html"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The advisory identifies golang.org/x/net/html as the affected package. Its absence from a complete selected build graph excludes this component's parser behavior.",
+            "evidence": [
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.7"
+              },
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "browser_consumption_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "browser_render",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The published XSS consequence involves reachability of a browser consumer of HTML. A backend renderer alone does not establish this condition.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              },
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "browser_interprets_markup",
+          "kind": "environment",
+          "parameters": {
+            "subject": "browser_context",
+            "feature": "html.interpretation",
+            "operator": "eq",
+            "expected": {
+              "literal": "markup"
+            },
+            "at": "browser_render"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "XSS from rendering parsed HTML requires the downstream consumer to interpret that HTML as markup. This is not inferred merely from the presence of Render.",
+            "evidence": [
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.4"
+              },
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "parse_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "parse",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The affected-symbol record identifies this member of the parsing family. Static reachability is a test for this named alternative only.",
+            "evidence": [
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.4"
+              },
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.7"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "fragment_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "fragment",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The affected-symbol record identifies this member of the parsing family. Static reachability is a test for this named alternative only.",
+            "evidence": [
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.4"
+              },
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.7"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "opts_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "opts",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The affected-symbol record identifies this member of the parsing family. Static reachability is a test for this named alternative only.",
+            "evidence": [
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.4"
+              },
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.7"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "fragopts_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "fragopts",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The affected-symbol record identifies this member of the parsing family. Static reachability is a test for this named alternative only.",
+            "evidence": [
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.4"
+              },
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.7"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.5"
+              }
+            ]
+          }
+        },
+        {
+          "id": "render_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "render",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The Go advisory explicitly names Render in this usage. Static reachability is a necessary screen for that named call, including through dependencies.",
+            "evidence": [
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.6"
+              }
+            ]
+          }
+        },
+        {
+          "id": "parse_feeds_render",
+          "kind": "data_flow",
+          "parameters": {
+            "from": "parse_out",
+            "to": "render_node",
+            "relation": "derived_from",
+            "at": "render"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "Render must use HTML from the same parsing path. The pinned signatures place the tree or fragment nodes in the parser's first result and the node to render in Render's second argument. Content may undergo intervening transformations.",
+            "evidence": [
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.1"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.6"
+              }
+            ]
+          }
+        },
+        {
+          "id": "parse_feeds_browser",
+          "kind": "data_flow",
+          "parameters": {
+            "from": "parse_out",
+            "to": "browser_document",
+            "relation": "derived_from",
+            "at": "browser_render"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The documented XSS route consumes content originating from the affected parse. Use the first result of this named parser and the document at abstract argument 0 of html.render. The provenance relation allows intervening transformations. It does not assert the outcome of sanitization or browser execution.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              },
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "fragment_feeds_render",
+          "kind": "data_flow",
+          "parameters": {
+            "from": "fragment_out",
+            "to": "render_node",
+            "relation": "derived_from",
+            "at": "render"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "Render must use HTML from the same parsing path. The pinned signatures place the tree or fragment nodes in the parser's first result and the node to render in Render's second argument. Content may undergo intervening transformations.",
+            "evidence": [
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.2"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.6"
+              }
+            ]
+          }
+        },
+        {
+          "id": "fragment_feeds_browser",
+          "kind": "data_flow",
+          "parameters": {
+            "from": "fragment_out",
+            "to": "browser_document",
+            "relation": "derived_from",
+            "at": "browser_render"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The documented XSS route consumes content originating from the affected parse. Use the first result of this named parser and the document at abstract argument 0 of html.render. The provenance relation allows intervening transformations. It does not assert the outcome of sanitization or browser execution.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              },
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "opts_feeds_render",
+          "kind": "data_flow",
+          "parameters": {
+            "from": "opts_out",
+            "to": "render_node",
+            "relation": "derived_from",
+            "at": "render"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "Render must use HTML from the same parsing path. The pinned signatures place the tree or fragment nodes in the parser's first result and the node to render in Render's second argument. Content may undergo intervening transformations.",
+            "evidence": [
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.6"
+              }
+            ]
+          }
+        },
+        {
+          "id": "opts_feeds_browser",
+          "kind": "data_flow",
+          "parameters": {
+            "from": "opts_out",
+            "to": "browser_document",
+            "relation": "derived_from",
+            "at": "browser_render"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The documented XSS route consumes content originating from the affected parse. Use the first result of this named parser and the document at abstract argument 0 of html.render. The provenance relation allows intervening transformations. It does not assert the outcome of sanitization or browser execution.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              },
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "fragopts_feeds_render",
+          "kind": "data_flow",
+          "parameters": {
+            "from": "fragopts_out",
+            "to": "render_node",
+            "relation": "derived_from",
+            "at": "render"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "Render must use HTML from the same parsing path. The pinned signatures place the tree or fragment nodes in the parser's first result and the node to render in Render's second argument. Content may undergo intervening transformations.",
+            "evidence": [
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.5"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.6"
+              }
+            ]
+          }
+        },
+        {
+          "id": "fragopts_feeds_browser",
+          "kind": "data_flow",
+          "parameters": {
+            "from": "fragopts_out",
+            "to": "browser_document",
+            "relation": "derived_from",
+            "at": "browser_render"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The documented XSS route consumes content originating from the affected parse. Use the first result of this named parser and the document at abstract argument 0 of html.render. The provenance relation allows intervening transformations. It does not assert the outcome of sanitization or browser execution.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              },
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.5"
+              }
+            ]
+          }
+        },
+        {
+          "id": "actual_parse_parse",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "parse_html"
+            }
+          },
+          "manual_question": "For html_parse within parse, what evidence establishes whether processing.action equals \"parse_html\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "This parsing observation processes the indicated input. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "duplicate_on_parse",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node",
+            "property": "web.html.duplicate_name_count",
+            "operator": "gt",
+            "expected": {
+              "literal": 0
+            }
+          },
+          "manual_question": "For html_node within html_parse, what evidence establishes whether html.duplicate_name_count exceeds 0? Inspect this fact: Number of attribute occurrences on this same tag beyond the first occurrence of each name.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The input to that same selected parsing path contains multiple duplicate attributes. Number of attribute occurrences on this same tag beyond the first occurrence of each name. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "actual_parse_fragment",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse_at_fragment",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "parse_html"
+            }
+          },
+          "manual_question": "For html_parse_at_fragment within fragment, what evidence establishes whether processing.action equals \"parse_html\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "This parsing observation processes the indicated input. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "duplicate_on_fragment",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node_at_html_parse_at_fragment",
+            "property": "web.html.duplicate_name_count",
+            "operator": "gt",
+            "expected": {
+              "literal": 0
+            }
+          },
+          "manual_question": "For html_node_at_html_parse_at_fragment within html_parse_at_fragment, what evidence establishes whether html.duplicate_name_count exceeds 0? Inspect this fact: Number of attribute occurrences on this same tag beyond the first occurrence of each name.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The input to that same selected parsing path contains multiple duplicate attributes. Number of attribute occurrences on this same tag beyond the first occurrence of each name. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "actual_parse_opts",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse_at_opts",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "parse_html"
+            }
+          },
+          "manual_question": "For html_parse_at_opts within opts, what evidence establishes whether processing.action equals \"parse_html\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "This parsing observation processes the indicated input. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "duplicate_on_opts",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node_at_html_parse_at_opts",
+            "property": "web.html.duplicate_name_count",
+            "operator": "gt",
+            "expected": {
+              "literal": 0
+            }
+          },
+          "manual_question": "For html_node_at_html_parse_at_opts within html_parse_at_opts, what evidence establishes whether html.duplicate_name_count exceeds 0? Inspect this fact: Number of attribute occurrences on this same tag beyond the first occurrence of each name.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The input to that same selected parsing path contains multiple duplicate attributes. Number of attribute occurrences on this same tag beyond the first occurrence of each name. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "actual_parse_fragopts",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse_at_fragopts",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "parse_html"
+            }
+          },
+          "manual_question": "For html_parse_at_fragopts within fragopts, what evidence establishes whether processing.action equals \"parse_html\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "This parsing observation processes the indicated input. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "duplicate_on_fragopts",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node_at_html_parse_at_fragopts",
+            "property": "web.html.duplicate_name_count",
+            "operator": "gt",
+            "expected": {
+              "literal": 0
+            }
+          },
+          "manual_question": "For html_node_at_html_parse_at_fragopts within html_parse_at_fragopts, what evidence establishes whether html.duplicate_name_count exceeds 0? Inspect this fact: Number of attribute occurrences on this same tag beyond the first occurrence of each name.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The input to that same selected parsing path contains multiple duplicate attributes. Number of attribute occurrences on this same tag beyond the first occurrence of each name. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "source_parser_of_render",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_render",
+            "property": "web.html.input_tree_producer",
+            "operator": "eq",
+            "expected": {
+              "literal": "xnet_html_parse"
+            }
+          },
+          "manual_question": "For html_render within render, what evidence establishes whether html.input_tree_producer equals \"xnet_html_parse\"? Inspect this fact: Origin of the specific node tree passed to this render observation.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The node supplied to the selected Render call originates from HTML processed by the affected parser on this path. Origin of the specific node tree passed to this render observation. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.4"
+              },
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              },
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "actual_parse_source_of_render",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse_at_html_render",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "parse_html"
+            }
+          },
+          "manual_question": "For html_parse_at_html_render within html_render, what evidence establishes whether processing.action equals \"parse_html\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "This parsing observation processes the indicated input. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "duplicate_on_source_of_render",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node_at_html_parse_at_html_render",
+            "property": "web.html.duplicate_name_count",
+            "operator": "gt",
+            "expected": {
+              "literal": 0
+            }
+          },
+          "manual_question": "For html_node_at_html_parse_at_html_render within html_parse_at_html_render, what evidence establishes whether html.duplicate_name_count exceeds 0? Inspect this fact: Number of attribute occurrences on this same tag beyond the first occurrence of each name.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The input to that same selected parsing path contains multiple duplicate attributes. Number of attribute occurrences on this same tag beyond the first occurrence of each name. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "browser_receives_render_output",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_render_at_browser_render",
+            "property": "web.html.document_producer",
+            "operator": "eq",
+            "expected": {
+              "literal": "selected_render_output"
+            }
+          },
+          "manual_question": "For html_render_at_browser_render within browser_render, what evidence establishes whether html.document_producer equals \"selected_render_output\"? Inspect this fact: Producer of the exact document passed on this presentation path.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The document consumed by the selected browser derives from the actual output of that same intermediate rendering path. Producer of the exact document passed on this presentation path. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              },
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.6"
+              }
+            ]
+          }
+        },
+        {
+          "id": "browser_receives_parser_output",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_render_at_browser_render",
+            "property": "web.html.document_producer",
+            "operator": "eq",
+            "expected": {
+              "literal": "affected_parse_output"
+            }
+          },
+          "manual_question": "For html_render_at_browser_render within browser_render, what evidence establishes whether html.document_producer equals \"affected_parse_output\"? Inspect this fact: Producer of the exact document passed on this presentation path.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The browser document is derived from the output of the broader affected parsing path in this application. Producer of the exact document passed on this presentation path. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              },
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "browser_path_serializes",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_render_at_browser_render",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "render_html"
+            }
+          },
+          "manual_question": "For html_render_at_browser_render within browser_render, what evidence establishes whether processing.action equals \"render_html\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "A consumer renders the parsed HTML in the application or its downstream presentation path. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              },
+              {
+                "source": "go_2026_5030",
+                "locator": "fragment:go_2026_5030.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "actual_parse_browser_parse",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "parse_html"
+            }
+          },
+          "manual_question": "For html_parse within parse, what evidence establishes whether processing.action equals \"parse_html\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "This parsing observation processes the indicated input. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "duplicate_on_browser_parse",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node",
+            "property": "web.html.duplicate_name_count",
+            "operator": "gt",
+            "expected": {
+              "literal": 0
+            }
+          },
+          "manual_question": "For html_node within html_parse, what evidence establishes whether html.duplicate_name_count exceeds 0? Inspect this fact: Number of attribute occurrences on this same tag beyond the first occurrence of each name.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The input to that same selected parsing path contains multiple duplicate attributes. Number of attribute occurrences on this same tag beyond the first occurrence of each name. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "actual_parse_browser_fragment",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse_at_fragment",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "parse_html"
+            }
+          },
+          "manual_question": "For html_parse_at_fragment within fragment, what evidence establishes whether processing.action equals \"parse_html\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "This parsing observation processes the indicated input. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "duplicate_on_browser_fragment",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node_at_html_parse_at_fragment",
+            "property": "web.html.duplicate_name_count",
+            "operator": "gt",
+            "expected": {
+              "literal": 0
+            }
+          },
+          "manual_question": "For html_node_at_html_parse_at_fragment within html_parse_at_fragment, what evidence establishes whether html.duplicate_name_count exceeds 0? Inspect this fact: Number of attribute occurrences on this same tag beyond the first occurrence of each name.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The input to that same selected parsing path contains multiple duplicate attributes. Number of attribute occurrences on this same tag beyond the first occurrence of each name. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "actual_parse_browser_opts",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse_at_opts",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "parse_html"
+            }
+          },
+          "manual_question": "For html_parse_at_opts within opts, what evidence establishes whether processing.action equals \"parse_html\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "This parsing observation processes the indicated input. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "duplicate_on_browser_opts",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node_at_html_parse_at_opts",
+            "property": "web.html.duplicate_name_count",
+            "operator": "gt",
+            "expected": {
+              "literal": 0
+            }
+          },
+          "manual_question": "For html_node_at_html_parse_at_opts within html_parse_at_opts, what evidence establishes whether html.duplicate_name_count exceeds 0? Inspect this fact: Number of attribute occurrences on this same tag beyond the first occurrence of each name.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The input to that same selected parsing path contains multiple duplicate attributes. Number of attribute occurrences on this same tag beyond the first occurrence of each name. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "actual_parse_browser_fragopts",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse_at_fragopts",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "parse_html"
+            }
+          },
+          "manual_question": "For html_parse_at_fragopts within fragopts, what evidence establishes whether processing.action equals \"parse_html\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "This parsing observation processes the indicated input. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "duplicate_on_browser_fragopts",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node_at_html_parse_at_fragopts",
+            "property": "web.html.duplicate_name_count",
+            "operator": "gt",
+            "expected": {
+              "literal": 0
+            }
+          },
+          "manual_question": "For html_node_at_html_parse_at_fragopts within html_parse_at_fragopts, what evidence establishes whether html.duplicate_name_count exceeds 0? Inspect this fact: Number of attribute occurrences on this same tag beyond the first occurrence of each name.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The input to that same selected parsing path contains multiple duplicate attributes. Number of attribute occurrences on this same tag beyond the first occurrence of each name. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "actual_parse_source_of_browser_document",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse_at_html_render_at_browser_render",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "parse_html"
+            }
+          },
+          "manual_question": "For html_parse_at_html_render_at_browser_render within html_render_at_browser_render, what evidence establishes whether processing.action equals \"parse_html\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "This parsing observation processes the indicated input. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "duplicate_on_source_of_browser_document",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_node_at_html_parse_at_html_render_at_browser_render",
+            "property": "web.html.duplicate_name_count",
+            "operator": "gt",
+            "expected": {
+              "literal": 0
+            }
+          },
+          "manual_question": "For html_node_at_html_parse_at_html_render_at_browser_render within html_parse_at_html_render_at_browser_render, what evidence establishes whether html.duplicate_name_count exceeds 0? Inspect this fact: Number of attribute occurrences on this same tag beyond the first occurrence of each name.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The input to that same selected parsing path contains multiple duplicate attributes. Number of attribute occurrences on this same tag beyond the first occurrence of each name. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "html_package"
+          },
+          {
+            "condition": "browser_consumption_reachable"
+          },
+          {
+            "condition": "browser_interprets_markup"
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "condition": "render_reachable"
+                  },
+                  {
+                    "condition": "browser_receives_render_output"
+                  },
+                  {
+                    "any": [
+                      {
+                        "all": [
+                          {
+                            "condition": "parse_reachable"
+                          },
+                          {
+                            "condition": "parse_feeds_render"
+                          },
+                          {
+                            "condition": "actual_parse_parse"
+                          },
+                          {
+                            "condition": "duplicate_on_parse"
+                          }
+                        ]
+                      },
+                      {
+                        "all": [
+                          {
+                            "condition": "fragment_reachable"
+                          },
+                          {
+                            "condition": "fragment_feeds_render"
+                          },
+                          {
+                            "condition": "actual_parse_fragment"
+                          },
+                          {
+                            "condition": "duplicate_on_fragment"
+                          }
+                        ]
+                      },
+                      {
+                        "all": [
+                          {
+                            "condition": "opts_reachable"
+                          },
+                          {
+                            "condition": "opts_feeds_render"
+                          },
+                          {
+                            "condition": "actual_parse_opts"
+                          },
+                          {
+                            "condition": "duplicate_on_opts"
+                          }
+                        ]
+                      },
+                      {
+                        "all": [
+                          {
+                            "condition": "fragopts_reachable"
+                          },
+                          {
+                            "condition": "fragopts_feeds_render"
+                          },
+                          {
+                            "condition": "actual_parse_fragopts"
+                          },
+                          {
+                            "condition": "duplicate_on_fragopts"
+                          }
+                        ]
+                      },
+                      {
+                        "all": [
+                          {
+                            "condition": "source_parser_of_render"
+                          },
+                          {
+                            "condition": "actual_parse_source_of_render"
+                          },
+                          {
+                            "condition": "duplicate_on_source_of_render"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "parse_reachable"
+                  },
+                  {
+                    "condition": "parse_feeds_browser"
+                  },
+                  {
+                    "condition": "browser_path_serializes"
+                  },
+                  {
+                    "condition": "actual_parse_browser_parse"
+                  },
+                  {
+                    "condition": "duplicate_on_browser_parse"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "fragment_reachable"
+                  },
+                  {
+                    "condition": "fragment_feeds_browser"
+                  },
+                  {
+                    "condition": "browser_path_serializes"
+                  },
+                  {
+                    "condition": "actual_parse_browser_fragment"
+                  },
+                  {
+                    "condition": "duplicate_on_browser_fragment"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "opts_reachable"
+                  },
+                  {
+                    "condition": "opts_feeds_browser"
+                  },
+                  {
+                    "condition": "browser_path_serializes"
+                  },
+                  {
+                    "condition": "actual_parse_browser_opts"
+                  },
+                  {
+                    "condition": "duplicate_on_browser_opts"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "fragopts_reachable"
+                  },
+                  {
+                    "condition": "fragopts_feeds_browser"
+                  },
+                  {
+                    "condition": "browser_path_serializes"
+                  },
+                  {
+                    "condition": "actual_parse_browser_fragopts"
+                  },
+                  {
+                    "condition": "duplicate_on_browser_fragopts"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "browser_receives_parser_output"
+                  },
+                  {
+                    "condition": "browser_path_serializes"
+                  },
+                  {
+                    "condition": "actual_parse_source_of_browser_document"
+                  },
+                  {
+                    "condition": "duplicate_on_source_of_browser_document"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The reporter describes XSS when rendering affected parsed HTML without making sanitization or a particular Go rendering function universal. GO-2026-5030 explicitly includes the case of applications that attempt sanitization before Render. That subset is included here; the separately modeled named Render path captures the API-specific evidence.",
+        "evidence": [
+          {
+            "source": "upstream_2",
+            "locator": "fragment:upstream_2.2"
+          },
+          {
+            "source": "go_2026_5030",
+            "locator": "fragment:go_2026_5030.4"
+          }
+        ]
+      },
+      "known_gaps": [
+        "XSS is a possible downstream consequence. Browser reachability and markup interpretation do not establish effective attacker influence, the origin of a particular browser document, or that application controls permit this outcome.",
+        "Whether the affected interpretation survives intervening transformations requires evidence for a positive conclusion. A source operation, matched package or data provenance alone does not establish that fact."
+      ],
+      "manual_question": "Which browser consumes the output of this affected parse, and if the application sanitizes it, what handling is applied before rendering?"
+    }
+  ]
+}

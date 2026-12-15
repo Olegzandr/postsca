@@ -1,0 +1,13 @@
+{
+  "store_version": 1,
+  "active": [
+    {
+      "cve": "CVE-2099-0042",
+      "ecosystem": "Go",
+      "component": "example.org/joint-device",
+      "profile_id": "synthetic:joint-receiver",
+      "revision": 1,
+      "path": "receiver/1.json"
+    }
+  ]
+}

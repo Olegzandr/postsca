@@ -1,0 +1,47 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "worktree_boundary_escape": {
+      "status": "passed",
+      "reason": "Assuming an affected version and joint confirmation for one repository/path candidate, affected_package supplies component scope, worktree_use supplies reachable processing by this module, and repository_input_scope supplies admitted external symlinks reaching outside that worktree. The CNA explicitly links this usage to possible out-of-directory reads or writes through unconfined resolution. This supports the exact stated possibility without guaranteeing every invocation or asserting later harm; unrelated observations cannot satisfy the conjunction.",
+      "evidence": [
+        {
+          "source": "cve_2026_71556",
+          "locator": "fragment:cve_2026_71556.4"
+        },
+        {
+          "source": "go_2026_6213",
+          "locator": "fragment:go_2026_6213.7"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "2301b0868ec4ac9a058dd389b69e7be90baa0a9c70ad8ad21bf91b25f9b02841",
+  "report_sha256": "599421dd955d491df43e836f1bbc00f443d20f0af9ac92d6b5f703fbce4a9858",
+  "manifest_sha256": "7a7ad2d1fbdc062311f2627149f164430752cfe9639e7b41ddc6e4e0be19bff2",
+  "recommendation": "eligible_complete",
+  "scenarios": [
+    {
+      "scenario_id": "worktree_boundary_escape",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "passed",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 23
+  },
+  "profile_id": "cve-2026-71556:go:github.com/go-git/go-git/v5",
+  "revision": 1,
+  "profile_path": "revisions/1a52ff7dd6ed247cae8e52852788619777e0c2462f338170b025486433acc210/1.json",
+  "decision_path": "revisions/1a52ff7dd6ed247cae8e52852788619777e0c2462f338170b025486433acc210/1.decision"
+}

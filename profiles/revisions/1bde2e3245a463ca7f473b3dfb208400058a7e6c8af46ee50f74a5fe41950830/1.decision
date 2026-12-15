@@ -1,0 +1,93 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "user_chosen_byte_input": {
+      "status": "passed",
+      "reason": "Assuming the affected version and recorded premises jointly hold, either affected parsing call receives completely externally selectable document bytes. This admits the input domain for which the advisory explicitly states possible significant resource consumption. The affected-symbol record links both alternatives to that consequence. No guaranteed outage or effect on every input is required.",
+      "evidence": [
+        {
+          "source": "go_2021_0061",
+          "locator": "fragment:go_2021_0061.4"
+        },
+        {
+          "source": "go_2021_0061",
+          "locator": "fragment:go_2021_0061.7"
+        }
+      ]
+    },
+    "decoder_stream": {
+      "status": "passed",
+      "reason": "Jointly assuming these premises, an affected Decode invocation consumes a document whose complete bytes are externally selectable. The advisory states possible significant resource consumption for that input domain and lists Decode as affected. This establishes possibility at decoding, without requiring proof of whole-service outage.",
+      "evidence": [
+        {
+          "source": "go_2021_0061",
+          "locator": "fragment:go_2021_0061.4"
+        },
+        {
+          "source": "go_2021_0061",
+          "locator": "fragment:go_2021_0061.7"
+        }
+      ]
+    },
+    "general_yaml_resource_consumption": {
+      "status": "unverified",
+      "reason": "Package membership, document consumption and alias resolution do not establish that the same accepted document domain permits enough alias-expansion work for significant resource consumption. Ordinary alias resolution can satisfy the formula without the published consequence. The fix message and hunk-context metadata supply neither implementation details nor regression assertions that close this link. The missing premise concerns accepted expansion work, not a missing observation of guaranteed downstream outage.",
+      "evidence": [
+        {
+          "source": "go_2021_0061",
+          "locator": "fragment:go_2021_0061.4"
+        },
+        {
+          "source": "upstream_2",
+          "locator": "fragment:upstream_2.2"
+        },
+        {
+          "source": "fix_upstream_2",
+          "locator": "fragment:fix_upstream_2.2"
+        },
+        {
+          "source": "fix_upstream_2",
+          "locator": "fragment:fix_upstream_2.3"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "f75baa9921696d2f327f550bf6b360451d141d894746bef29df16232de268d04",
+  "report_sha256": "715552ce18a3940fa40d46cda4aca13bd150ded061b52fd0813a31e582328185",
+  "manifest_sha256": "94b05e09a6dd15b428fe678947cc91cf03c654896cc0283298bd155b99b47bda",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "user_chosen_byte_input",
+      "status": "passed",
+      "blocking_check_ids": []
+    },
+    {
+      "scenario_id": "decoder_stream",
+      "status": "passed",
+      "blocking_check_ids": []
+    },
+    {
+      "scenario_id": "general_yaml_resource_consumption",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 59
+  },
+  "profile_id": "cve-2021-4235:go:gopkg.in/yaml.v2",
+  "revision": 1,
+  "profile_path": "revisions/1bde2e3245a463ca7f473b3dfb208400058a7e6c8af46ee50f74a5fe41950830/1.json",
+  "decision_path": "revisions/1bde2e3245a463ca7f473b3dfb208400058a7e6c8af46ee50f74a5fe41950830/1.decision"
+}

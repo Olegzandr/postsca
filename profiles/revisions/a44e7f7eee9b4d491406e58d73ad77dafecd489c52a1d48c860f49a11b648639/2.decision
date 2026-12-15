@@ -1,0 +1,51 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "literal_text_namespace_mismatch": {
+      "status": "passed",
+      "reason": "For the affected renderer, the advisory directly links literal emission after accepting an integration point with a fostered foreign ancestor to possible namespace reinterpretation. Both alternatives retain those properties on the same node and serialization; the named alternative additionally identifies the implicated function. This establishes possibility at the emitted-output boundary, not guaranteed mismatch for every tree or downstream harm. The draft's general reservation does not defeat that published link. The automated source_described verdict nevertheless remains UNKNOWN. The supplied err == nil regression observation alone establishes neither output equality nor namespace behavior.",
+      "evidence": [
+        {
+          "source": "go_2026_6866",
+          "locator": "fragment:go_2026_6866.4"
+        },
+        {
+          "source": "go_2026_6866",
+          "locator": "fragment:go_2026_6866.7"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.4"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "3fc0a0226a3c01677cab65fd6bf068a71bd42f138cc15a8317a659548df23e95",
+  "report_sha256": "5f321aec2ef21bfea55856fa72cbce779577a7d89f864d5691ff35dc8816e36f",
+  "manifest_sha256": "6fa4f46100425a00dfca79d5e5ca900547b48bb26f90f9c38e200cd921b2fb2b",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "literal_text_namespace_mismatch",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 36
+  },
+  "profile_id": "cve-2026-97045:go:golang.org/x/net",
+  "revision": 2,
+  "profile_path": "revisions/a44e7f7eee9b4d491406e58d73ad77dafecd489c52a1d48c860f49a11b648639/2.json",
+  "decision_path": "revisions/a44e7f7eee9b4d491406e58d73ad77dafecd489c52a1d48c860f49a11b648639/2.decision"
+}

@@ -1,0 +1,66 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "parsed_jwe_decryption": {
+      "status": "passed",
+      "reason": "Assuming an affected version, each alternative jointly establishes a reachable named parser, admission of the published qualified input class under that call's effective filtering, and a continuation decrypting its same result without excluding that class. The CNA explicitly states a panic for this usage. The release excerpt supports the component failure mechanism and does not contradict this parsed-object claim. No additional key, attacker-control or whole-service outcome premise is established as necessary at this boundary. A positive conclusion requires these leaves to hold for one candidate.",
+      "evidence": [
+        {
+          "source": "cve_2026_34986",
+          "locator": "fragment:cve_2026_34986.4"
+        },
+        {
+          "source": "release_excerpt_1",
+          "locator": "fragment:release_excerpt_1.1"
+        }
+      ]
+    },
+    "direct_key_unwrap": {
+      "status": "unverified",
+      "reason": "The formula establishes reachability and caller-domain overlap before callee validation, but not that any permitted member can reach the panic-producing behavior. The v4.1.2 source returns an ordinary error for a subset of the CNA's claimed envelope. A caller domain confined to that rejected subset satisfies both leaves while precluding this effect. This implementation evidence defeats reliance on the CNA's universal wording without invalidating the broader necessary envelope.",
+      "evidence": [
+        {
+          "source": "cve_2026_34986",
+          "locator": "fragment:cve_2026_34986.4"
+        },
+        {
+          "source": "release_excerpt_1",
+          "locator": "fragment:release_excerpt_1.1"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "2f11050946e3849144aff3c6ec75ce0d92c1702d9ea5a9ca7d12ac28d66aef2c",
+  "report_sha256": "181518ccd16e934f9d80a41a537dd8ea35dc91398c2a907027235a1a11c3f989",
+  "manifest_sha256": "5e54c40d7c60b9b613e3ee72a8984cc6a45898d78675bb25641c90eb3b88a899",
+  "recommendation": "eligible_complete",
+  "scenarios": [
+    {
+      "scenario_id": "parsed_jwe_decryption",
+      "status": "passed",
+      "blocking_check_ids": []
+    },
+    {
+      "scenario_id": "direct_key_unwrap",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "passed",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 49
+  },
+  "profile_id": "cve-2026-34986:go:github.com/go-jose/go-jose/v4",
+  "revision": 2,
+  "profile_path": "revisions/b8e0c74441c12c2113e88108cbbfc224272ebd110a6f913ad6169483eb238bf0/2.json",
+  "decision_path": "revisions/b8e0c74441c12c2113e88108cbbfc224272ebd110a6f913ad6169483eb238bf0/2.decision"
+}

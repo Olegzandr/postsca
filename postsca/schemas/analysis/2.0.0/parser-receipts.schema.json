@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:postsca:analysis:parser-receipts:1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "yaml.scanner.simple_key_flow/1"
+  ],
+  "properties": {
+    "yaml.scanner.simple_key_flow/1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "module": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "replacement": {
+          "type": "string"
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "path",
+              "sha256"
+            ]
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "module",
+        "version",
+        "replacement",
+        "files"
+      ]
+    }
+  }
+}

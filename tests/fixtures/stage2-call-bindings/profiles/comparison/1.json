@@ -1,0 +1,193 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.3.0",
+  "schema_version": "0.3.0",
+  "catalog_version": "0.3.0",
+  "profile_id": "synthetic:same-comparison-call",
+  "revision": 1,
+  "updated_on": "2026-11-19",
+  "vulnerability": {
+    "id": "CVE-2099-0008",
+    "aliases": []
+  },
+  "components": [
+    {
+      "id": "mod",
+      "ecosystem": "Go",
+      "name": "github.com/asaskevich/govalidator",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "lower": {
+              "value": "v0.0.0-20210307081110-f21760c49a8d",
+              "inclusive": true
+            },
+            "upper": {
+              "value": "v0.0.0-20210307081110-f21760c49a8d",
+              "inclusive": true
+            }
+          }
+        ],
+        "fixed_releases": [],
+        "support": {
+          "basis": "stated",
+          "rationale": "Synthetic comparison contract for this analyzer control.",
+          "evidence": [
+            {
+              "source": "fixture",
+              "locator": "tests/fixtures/stage2-call-bindings/app"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "fixture",
+      "kind": "test",
+      "url": "urn:postsca:fixture:stage2-call-bindings",
+      "title": "Synthetic static call identity control",
+      "retrieved_on": "2026-11-19"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "component_refs": [
+      "mod"
+    ],
+    "description": "Control for a single call with two matching arguments.",
+    "support": {
+      "basis": "stated",
+      "rationale": "Synthetic comparison contract for this analyzer control.",
+      "evidence": [
+        {
+          "source": "fixture",
+          "locator": "tests/fixtures/stage2-call-bindings/app"
+        }
+      ]
+    },
+    "known_gaps": [
+      "No real vulnerability is claimed."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "same_call",
+      "title": "Two argument values on the same Contains call",
+      "effect": "excessive_cpu_consumption",
+      "component_refs": [
+        "mod"
+      ],
+      "bindings": [
+        {
+          "id": "compare",
+          "kind": "operation",
+          "description": "Selected govalidator.Contains operation.",
+          "selector": {
+            "kind": "symbol",
+            "component": "mod",
+            "package": "github.com/asaskevich/govalidator",
+            "names": [
+              "Contains"
+            ]
+          }
+        },
+        {
+          "id": "left",
+          "kind": "value",
+          "description": "Argument 0 of this very comparison.",
+          "selector": {
+            "kind": "argument",
+            "of": "compare",
+            "index": 0
+          }
+        },
+        {
+          "id": "right",
+          "kind": "value",
+          "description": "Argument 1 of this very comparison.",
+          "selector": {
+            "kind": "argument",
+            "of": "compare",
+            "index": 1
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "id": "first_argument",
+          "kind": "data_property",
+          "parameters": {
+            "subject": "left",
+            "at": "compare",
+            "feature": "value.string",
+            "interpretation": "actual",
+            "operator": "eq",
+            "expected": {
+              "literal": "match this string"
+            }
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "Synthetic comparison contract for this analyzer control.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage2-call-bindings/app"
+              }
+            ]
+          }
+        },
+        {
+          "id": "second_argument",
+          "kind": "data_property",
+          "parameters": {
+            "subject": "right",
+            "at": "compare",
+            "feature": "value.string",
+            "interpretation": "actual",
+            "operator": "eq",
+            "expected": {
+              "literal": "this"
+            }
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "Synthetic comparison contract for this analyzer control.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage2-call-bindings/app"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "first_argument"
+          },
+          {
+            "condition": "second_argument"
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "Synthetic comparison contract for this analyzer control.",
+        "evidence": [
+          {
+            "source": "fixture",
+            "locator": "tests/fixtures/stage2-call-bindings/app"
+          }
+        ]
+      },
+      "known_gaps": [
+        "Static comparison arguments do not establish runtime reachability or an effect."
+      ]
+    }
+  ]
+}

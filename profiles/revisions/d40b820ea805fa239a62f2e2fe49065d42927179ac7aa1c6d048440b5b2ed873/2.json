@@ -1,0 +1,642 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.25",
+  "schema_version": "0.4.25",
+  "catalog_version": "0.3.21",
+  "profile_id": "cve-2026-34986:go:github.com/go-jose/go-jose/v3",
+  "revision": 2,
+  "updated_on": "2026-12-10",
+  "vulnerability": {
+    "id": "CVE-2026-34986",
+    "aliases": [
+      "GHSA-78h2-9frx-2jm8",
+      "GO-2026-4945"
+    ]
+  },
+  "components": [
+    {
+      "id": "go_jose_v3",
+      "ecosystem": "Go",
+      "name": "github.com/go-jose/go-jose/v3",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v3.0.5",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v3.0.5"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go Vulnerability Database identifies this exact module and an unbounded introduction sentinel followed by fixed 3.0.5. The CNA description independently identifies 3.0.5 as fixed. The separately mentioned v4 release is outside this component.",
+          "evidence": [
+            {
+              "source": "go_2026_4945",
+              "locator": "fragment:go_2026_4945.5"
+            },
+            {
+              "source": "go_2026_4945",
+              "locator": "fragment:go_2026_4945.6"
+            },
+            {
+              "source": "cve_2026_34986",
+              "locator": "fragment:cve_2026_34986.4"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "go_2026_4945",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-4945.json",
+      "title": "GO-2026-4945",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "cve_2026_34986",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-34986",
+      "title": "CVE-2026-34986",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "go_release",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-jose/go-jose/v3/@v/v3.0.4.zip",
+      "title": "go_release",
+      "retrieved_on": "2026-12-10",
+      "revision": "v3.0.4"
+    },
+    {
+      "id": "release_excerpt_1",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-jose/go-jose/v3/@v/v3.0.4.zip",
+      "title": "release_excerpt_1",
+      "retrieved_on": "2026-12-10",
+      "revision": "v3.0.4"
+    },
+    {
+      "id": "release_excerpt_2",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-jose/go-jose/v3/@v/v3.0.4.zip",
+      "title": "release_excerpt_2",
+      "retrieved_on": "2026-12-10",
+      "revision": "v3.0.4"
+    },
+    {
+      "id": "release_excerpt_3",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-jose/go-jose/v3/@v/v3.0.4.zip",
+      "title": "release_excerpt_3",
+      "retrieved_on": "2026-12-10",
+      "revision": "v3.0.4"
+    }
+  ],
+  "coverage": {
+    "mode": "complete_for_component_scope",
+    "description": "Both the parser-mediated JWE decryption (including the algorithm restriction) and the explicitly reported direct call are represented. The direct-call formula records necessary conditions.",
+    "support": {
+      "basis": "derived",
+      "rationale": "The Go record establishes the exact module and affected JWE package. The CNA describes the qualified JWE decryption behavior, parser filtering exception, three named parsing entry points and separate direct-call route. The broader JWE alternative prevents exclusion based on an unsupported exhaustive parser enumeration. No supplied fragment establishes an additional route or version-specific exception.",
+      "evidence": [
+        {
+          "source": "go_2026_4945",
+          "locator": "fragment:go_2026_4945.4"
+        },
+        {
+          "source": "go_2026_4945",
+          "locator": "fragment:go_2026_4945.7"
+        },
+        {
+          "source": "cve_2026_34986",
+          "locator": "fragment:cve_2026_34986.4"
+        }
+      ]
+    },
+    "known_gaps": [],
+    "component_refs": [
+      "go_jose_v3"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "jwe_decryption",
+      "title": "Panic during JWE decryption",
+      "effect": "panic_or_crash",
+      "component_refs": [
+        "go_jose_v3"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The complete selected Go build graph, including dependencies."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "The selected runtime context in which one reachable JWE decryption and its own effective input domain are reviewed."
+        },
+        {
+          "id": "parse_encrypted",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "go_jose_v3",
+            "package": "github.com/go-jose/go-jose/v3",
+            "names": [
+              "ParseEncrypted"
+            ]
+          },
+          "description": "One ParseEncrypted call, including through dependencies; its input restrictions and subsequent decryption must concern its own resulting object."
+        },
+        {
+          "id": "parse_encrypted_json",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "go_jose_v3",
+            "package": "github.com/go-jose/go-jose/v3",
+            "names": [
+              "ParseEncryptedJSON"
+            ]
+          },
+          "description": "One ParseEncryptedJSON call, including through dependencies; its input restrictions and subsequent decryption must concern its own resulting object."
+        },
+        {
+          "id": "parse_encrypted_compact",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "go_jose_v3",
+            "package": "github.com/go-jose/go-jose/v3",
+            "names": [
+              "ParseEncryptedCompact"
+            ]
+          },
+          "description": "One ParseEncryptedCompact call, including through dependencies; its input restrictions and subsequent decryption must concern its own resulting object."
+        },
+        {
+          "id": "key_processing",
+          "kind": "operation",
+          "description": "The internal key-unwrapping operation identified by the CNA.",
+          "selector": {
+            "kind": "symbol",
+            "component": "go_jose_v3",
+            "package": "github.com/go-jose/go-jose/v3/cipher",
+            "names": [
+              "KeyUnwrap"
+            ]
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "id": "jwe_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "github.com/go-jose/go-jose/v3"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The exact-module Go record identifies this import path for the JWE decryption vulnerability. Package presence establishes scope, not an invocation or input provenance.",
+            "evidence": [
+              {
+                "source": "go_2026_4945",
+                "locator": "fragment:go_2026_4945.7"
+              },
+              {
+                "source": "go_2026_4945",
+                "locator": "fragment:go_2026_4945.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "decryption_input_domain",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "Within this runtime, a reachable JWE decryption implemented by github.com/go-jose/go-jose/v3 has an effective input domain that admits an object whose alg identifies a key-wrapping algorithm ending in KW other than A128GCMKW, A192GCMKW or A256GCMKW and whose encrypted_key is empty, after all applicable parsing, algorithm acceptance and upstream restrictions on that same object."
+          },
+          "manual_question": "For one reachable JWE decryption implemented by this module, can its own input domain admit the documented combination after all effective restrictions? Where parsing precedes decryption, verify the accepted algorithms and that the resulting object reaches that decryption. Do not combine observations from unrelated calls.",
+          "support": {
+            "basis": "derived",
+            "rationale": "The CNA states the joint input qualification at the decryption boundary and explains that parser algorithm rejection can prevent reaching it. This observation asks about admissible inputs to one reachable decryption, independently of whether a panic has occurred. It covers both unrestricted input and restricted domains that retain the documented case. Merely accepting some JWE input is insufficient. No catalogued JWE domain object or established receiver-qualified decryption selector is supplied, so the broader relation is recorded explicitly as a runtime observation.",
+            "evidence": [
+              {
+                "source": "cve_2026_34986",
+                "locator": "fragment:cve_2026_34986.4"
+              },
+              {
+                "source": "go_2026_4945",
+                "locator": "fragment:go_2026_4945.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "parse_encrypted_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "parse_encrypted",
+            "state": "reachable"
+          },
+          "manual_question": "Is this ParseEncrypted call reachable from a selected entry point, including through dependencies?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The CNA explicitly names ParseEncrypted followed by Decrypt on the resulting object as a path. The Go record identifies the exact v3 module and root package. This call is required only within its named alternative, not across the whole advisory.",
+            "evidence": [
+              {
+                "source": "cve_2026_34986",
+                "locator": "fragment:cve_2026_34986.4"
+              },
+              {
+                "source": "go_2026_4945",
+                "locator": "fragment:go_2026_4945.5"
+              },
+              {
+                "source": "go_2026_4945",
+                "locator": "fragment:go_2026_4945.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "parse_encrypted_decryption_domain",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "parse_encrypted",
+            "fact": "This ParseEncrypted call has a reachable continuation invoking this module's Decrypt on its resulting object, whose effective input domain at that decryption admits alg identifying a key-wrapping algorithm ending in KW other than A128GCMKW, A192GCMKW or A256GCMKW together with an empty encrypted_key, after this call's accepted-algorithm filtering and all other restrictions on that same object."
+          },
+          "manual_question": "Does this exact ParseEncrypted call feed its resulting object to this module's Decrypt on a reachable continuation, with the documented joint field qualification still admitted after its effective algorithm filtering and all intervening restrictions?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The CNA connects this parser to Decrypt on its own resulting object, states the joint field qualification and describes algorithm filtering as a protection. The observation preserves that relation at this particular parser call without inventing a Decrypt receiver or argument position. It asks about the allowed domain reaching decryption, not whether failure occurred.",
+            "evidence": [
+              {
+                "source": "cve_2026_34986",
+                "locator": "fragment:cve_2026_34986.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "parse_encrypted_json_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "parse_encrypted_json",
+            "state": "reachable"
+          },
+          "manual_question": "Is this ParseEncryptedJSON call reachable from a selected entry point, including through dependencies?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The CNA explicitly names ParseEncryptedJSON followed by Decrypt on the resulting object as a path. The Go record identifies the exact v3 module and root package. This call is required only within its named alternative, not across the whole advisory.",
+            "evidence": [
+              {
+                "source": "cve_2026_34986",
+                "locator": "fragment:cve_2026_34986.4"
+              },
+              {
+                "source": "go_2026_4945",
+                "locator": "fragment:go_2026_4945.5"
+              },
+              {
+                "source": "go_2026_4945",
+                "locator": "fragment:go_2026_4945.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "parse_encrypted_json_decryption_domain",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "parse_encrypted_json",
+            "fact": "This ParseEncryptedJSON call has a reachable continuation invoking this module's Decrypt on its resulting object, whose effective input domain at that decryption admits alg identifying a key-wrapping algorithm ending in KW other than A128GCMKW, A192GCMKW or A256GCMKW together with an empty encrypted_key, after this call's accepted-algorithm filtering and all other restrictions on that same object."
+          },
+          "manual_question": "Does this exact ParseEncryptedJSON call feed its resulting object to this module's Decrypt on a reachable continuation, with the documented joint field qualification still admitted after its effective algorithm filtering and all intervening restrictions?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The CNA connects this parser to Decrypt on its own resulting object, states the joint field qualification and describes algorithm filtering as a protection. The observation preserves that relation at this particular parser call without inventing a Decrypt receiver or argument position. It asks about the allowed domain reaching decryption, not whether failure occurred.",
+            "evidence": [
+              {
+                "source": "cve_2026_34986",
+                "locator": "fragment:cve_2026_34986.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "parse_encrypted_compact_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "parse_encrypted_compact",
+            "state": "reachable"
+          },
+          "manual_question": "Is this ParseEncryptedCompact call reachable from a selected entry point, including through dependencies?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The CNA explicitly names ParseEncryptedCompact followed by Decrypt on the resulting object as a path. The Go record identifies the exact v3 module and root package. This call is required only within its named alternative, not across the whole advisory.",
+            "evidence": [
+              {
+                "source": "cve_2026_34986",
+                "locator": "fragment:cve_2026_34986.4"
+              },
+              {
+                "source": "go_2026_4945",
+                "locator": "fragment:go_2026_4945.5"
+              },
+              {
+                "source": "go_2026_4945",
+                "locator": "fragment:go_2026_4945.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "parse_encrypted_compact_decryption_domain",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "parse_encrypted_compact",
+            "fact": "This ParseEncryptedCompact call has a reachable continuation invoking this module's Decrypt on its resulting object, whose effective input domain at that decryption admits alg identifying a key-wrapping algorithm ending in KW other than A128GCMKW, A192GCMKW or A256GCMKW together with an empty encrypted_key, after this call's accepted-algorithm filtering and all other restrictions on that same object."
+          },
+          "manual_question": "Does this exact ParseEncryptedCompact call feed its resulting object to this module's Decrypt on a reachable continuation, with the documented joint field qualification still admitted after its effective algorithm filtering and all intervening restrictions?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The CNA connects this parser to Decrypt on its own resulting object, states the joint field qualification and describes algorithm filtering as a protection. The observation preserves that relation at this particular parser call without inventing a Decrypt receiver or argument position. It asks about the allowed domain reaching decryption, not whether failure occurred.",
+            "evidence": [
+              {
+                "source": "cve_2026_34986",
+                "locator": "fragment:cve_2026_34986.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "key_processing_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "key_processing",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The CNA explicitly identifies cipher.KeyUnwrap as the operation at the failure site during the published JWE decryption route. This necessary implementation operation is shared across entry wrappers. Its presence does not establish decryption of a qualifying input.",
+            "evidence": [
+              {
+                "source": "cve_2026_34986",
+                "locator": "fragment:cve_2026_34986.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.3"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.5"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.1"
+              },
+              {
+                "source": "release_excerpt_2",
+                "locator": "fragment:release_excerpt_2.1"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.1"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "all": [
+              {
+                "condition": "jwe_package"
+              },
+              {
+                "any": [
+                  {
+                    "all": [
+                      {
+                        "condition": "parse_encrypted_reachable"
+                      },
+                      {
+                        "condition": "parse_encrypted_decryption_domain"
+                      }
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "condition": "parse_encrypted_json_reachable"
+                      },
+                      {
+                        "condition": "parse_encrypted_json_decryption_domain"
+                      }
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "condition": "parse_encrypted_compact_reachable"
+                      },
+                      {
+                        "condition": "parse_encrypted_compact_decryption_domain"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "decryption_input_domain"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "condition": "key_processing_reachable"
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "For an affected version, every alternative establishes a reachable decryption whose admissible input domain includes the CNA's jointly qualified case. Each named-parser branch requires both typed reachability of that parser and confirmation that its own resulting object can reach this module's Decrypt with the qualification preserved after effective filtering. The broader alternative establishes the same decryption-boundary facts without requiring any enumerated parser. These alternatives may overlap and represent one JWE scenario. The CNA states that decrypting such an object panics, so joint confirmation supports a panic interrupting this component's decryption and propagating to its caller. The source describes possible denial of service; the component panic does not alone establish termination of the whole service. Absence of the three named parser calls cannot exclude the broader alternative.",
+        "evidence": [
+          {
+            "source": "cve_2026_34986",
+            "locator": "fragment:cve_2026_34986.4"
+          },
+          {
+            "source": "go_2026_4945",
+            "locator": "fragment:go_2026_4945.4"
+          }
+        ]
+      },
+      "manual_question": "Inspect JWE decryption in application and dependency code, including each named parser followed by Decrypt on its own result. What other reachable decryption paths exist, and what input restrictions apply at each decryption boundary?",
+      "known_gaps": [
+        "The supplied excerpts do not establish an exhaustive parser inventory or the receiver-qualified Decrypt signature. Neither is used as an exclusion prerequisite. A negative broader manual observation requires coverage of all applicable JWE decryption paths in the selected runtime.",
+        "Missing evidence about the effective input domain, implementation identity or same-object provenance leaves the relevant manual observation UNKNOWN. Package membership and parser reachability alone supply none of these facts.",
+        "The effect is a component decryption panic; recovery behavior and service-wide availability consequences are outside the established conclusion."
+      ]
+    },
+    {
+      "id": "direct_key_unwrap",
+      "title": "Panic during direct cipher.KeyUnwrap use",
+      "effect": "panic_or_crash",
+      "component_refs": [
+        "go_jose_v3"
+      ],
+      "bindings": [
+        {
+          "id": "unwrap",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "go_jose_v3",
+            "package": "github.com/go-jose/go-jose/v3/cipher",
+            "names": [
+              "KeyUnwrap"
+            ]
+          },
+          "description": "One direct KeyUnwrap call in application or dependency code, with observations concerning that call's own ciphertext."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "unwrap_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "unwrap",
+            "state": "reachable"
+          },
+          "manual_question": "Is a direct call to this module's cipher.KeyUnwrap reachable from a selected entry point, including through dependencies?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The CNA explicitly identifies direct cipher.KeyUnwrap calls as a separate route. The symbol selector resolves the named cipher package within the exact v3 module identified by the Go record; it does not transfer the v4 implementation or range.",
+            "evidence": [
+              {
+                "source": "cve_2026_34986",
+                "locator": "fragment:cve_2026_34986.4"
+              },
+              {
+                "source": "go_2026_4945",
+                "locator": "fragment:go_2026_4945.5"
+              }
+            ]
+          }
+        },
+        {
+          "id": "unwrap_ciphertext_domain",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "unwrap",
+            "fact": "At argument index 1 of this direct invocation, the caller permits at least one ciphertext in the short-length range published by the CNA, before library validation."
+          },
+          "manual_question": "At argument index 1 of this invocation, does the caller permit any ciphertext in the length envelope reported by the CNA?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The direct path requires a caller domain overlapping the published envelope. The versioned declaration identifies argument 1. Library validation can reject permitted inputs in that envelope.",
+            "evidence": [
+              {
+                "source": "cve_2026_34986",
+                "locator": "fragment:cve_2026_34986.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.3"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.5"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.1"
+              },
+              {
+                "source": "release_excerpt_2",
+                "locator": "fragment:release_excerpt_2.1"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.1"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "unwrap_reachable"
+          },
+          {
+            "condition": "unwrap_ciphertext_domain"
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "The published direct call and its input envelope are necessary. The inspected library rejects some inputs in that envelope by ordinary validation; additional evidence is required for sufficiency.",
+        "evidence": [
+          {
+            "source": "cve_2026_34986",
+            "locator": "fragment:cve_2026_34986.4"
+          },
+          {
+            "source": "go_release",
+            "locator": "fragment:go_release.3"
+          },
+          {
+            "source": "go_release",
+            "locator": "fragment:go_release.5"
+          },
+          {
+            "source": "release_excerpt_1",
+            "locator": "fragment:release_excerpt_1.1"
+          },
+          {
+            "source": "release_excerpt_2",
+            "locator": "fragment:release_excerpt_2.1"
+          },
+          {
+            "source": "release_excerpt_3",
+            "locator": "fragment:release_excerpt_3.1"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The caller input envelope does not establish that any permitted input passes the callee's validation. The direct-call formula alone cannot establish the positive verdict."
+      ]
+    }
+  ]
+}

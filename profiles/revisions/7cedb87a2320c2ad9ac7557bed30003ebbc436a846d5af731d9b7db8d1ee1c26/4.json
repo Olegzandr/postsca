@@ -1,0 +1,1023 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.11",
+  "schema_version": "0.4.11",
+  "catalog_version": "0.3.10",
+  "profile_id": "cve-2026-42506:go:golang.org/x/net",
+  "revision": 4,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "CVE-2026-42506",
+    "aliases": [
+      "GO-2026-5025"
+    ]
+  },
+  "components": [
+    {
+      "id": "net",
+      "ecosystem": "Go",
+      "name": "golang.org/x/net",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.55.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.55.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go advisory identifies golang.org/x/net and records an unbounded introduced sentinel of 0 with fixed release 0.55.0.",
+          "evidence": [
+            {
+              "source": "go_2026_5025",
+              "locator": "fragment:go_2026_5025.5"
+            },
+            {
+              "source": "go_2026_5025",
+              "locator": "fragment:go_2026_5025.6"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "cve_2026_42506",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-42506",
+      "title": "CVE-2026-42506",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_2026_5025",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-5025.json",
+      "title": "GO-2026-5025",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://go.dev/cl/781700",
+      "title": "html: properly check namespace in \"in body\" any other end tag",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/golang/net/commit/0dc5b7a5f81d7155ade6d5e9db35992998679932",
+      "title": "Fix commit for html/parse.go",
+      "retrieved_on": "2026-11-23",
+      "revision": "0dc5b7a5f81d7155ade6d5e9db35992998679932"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "Covers the published unexpected HTML tree consequence of parsing HTML followed by Render in golang.org/x/net/html, using package membership without assuming an exhaustive list of parsing entry points. Also covers the advisory's downstream usage in sanitizing applications whose rendered output reaches a browser.",
+    "component_refs": [
+      "net"
+    ],
+    "support": {
+      "basis": "stated",
+      "rationale": "The advisory describes the parse-then-Render behavior and identifies the affected html package.",
+      "evidence": [
+        {
+          "source": "go_2026_5025",
+          "locator": "fragment:go_2026_5025.4"
+        },
+        {
+          "source": "go_2026_5025",
+          "locator": "fragment:go_2026_5025.7"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The supplied fragments do not establish a complete production entry-point inventory for any release. Advisory-listed parsing symbols are inspection leads, not an exhaustive mandatory alternative.",
+      "The published downstream XSS possibility in applications attempting sanitization is not modeled as an established browser-execution outcome."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "unexpected_html_tree",
+      "title": "Unexpected HTML tree after parsing and Render",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "Parsing arbitrary HTML which is then rendered using golang.org/x/net/html.Render can result in an unexpected HTML tree. This is the documented component processing consequence; it does not itself establish browser script execution or violation of a particular sanitizer policy.",
+        "support": {
+          "basis": "stated",
+          "rationale": "Both advisory descriptions explicitly state the unexpected-tree consequence and describe XSS as a further possibility in applications attempting sanitization.",
+          "evidence": [
+            {
+              "source": "cve_2026_42506",
+              "locator": "fragment:cve_2026_42506.4"
+            },
+            {
+              "source": "go_2026_5025",
+              "locator": "fragment:go_2026_5025.4"
+            }
+          ]
+        }
+      },
+      "component_refs": [
+        "net"
+      ],
+      "manual_question": "Which application path parses HTML with golang.org/x/net/html and subsequently passes that parsed content to Render? Inspect Parse, ParseFragment, ParseFragmentWithOptions and ParseWithOptions as published leads, including application wrappers, without treating those names as an exhaustive inventory.",
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build and its complete package graph."
+        },
+        {
+          "id": "render",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "net",
+            "package": "golang.org/x/net/html",
+            "names": [
+              "Render"
+            ]
+          },
+          "description": "The package Render operation explicitly named in the published processing sequence."
+        },
+        {
+          "id": "html_render",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.render",
+            "context": "render"
+          },
+          "description": "One HTML serialization in application or dependency code, its input node tree, emitted document and the associated consumer."
+        },
+        {
+          "id": "html_parse",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.parse",
+            "context": "html_render"
+          },
+          "description": "One HTML parsing operation in golang.org/x/net/html, including its specific input and resulting tree. Binding this object does not assert that parsing occurred."
+        },
+        {
+          "id": "op_parse",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "net",
+            "package": "golang.org/x/net/html",
+            "names": [
+              "Parse"
+            ]
+          },
+          "description": "Go operation golang.org/x/net/html.Parse."
+        },
+        {
+          "id": "op_parsefragment",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "net",
+            "package": "golang.org/x/net/html",
+            "names": [
+              "ParseFragment"
+            ]
+          },
+          "description": "Go operation golang.org/x/net/html.ParseFragment."
+        },
+        {
+          "id": "op_parsewithoptions",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "net",
+            "package": "golang.org/x/net/html",
+            "names": [
+              "ParseWithOptions"
+            ]
+          },
+          "description": "Go operation golang.org/x/net/html.ParseWithOptions."
+        },
+        {
+          "id": "op_parsefragmentwithoptions",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "net",
+            "package": "golang.org/x/net/html",
+            "names": [
+              "ParseFragmentWithOptions"
+            ]
+          },
+          "description": "Go operation golang.org/x/net/html.ParseFragmentWithOptions."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "html_package_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/net/html"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The advisory identifies golang.org/x/net/html, and the fix concerns html/parse.go. The documented package processing requires this package in the selected build.",
+            "evidence": [
+              {
+                "source": "go_2026_5025",
+                "locator": "fragment:go_2026_5025.7"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "render_executed",
+          "kind": "operation",
+          "parameters": {
+            "subject": "render",
+            "state": "executed"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The documented branch explicitly requires that the parsed HTML is subsequently rendered using Render.",
+            "evidence": [
+              {
+                "source": "go_2026_5025",
+                "locator": "fragment:go_2026_5025.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "parsed_html_then_rendered_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_render",
+            "property": "web.html.input_tree_producer",
+            "operator": "eq",
+            "expected": {
+              "literal": "xnet_html_parse"
+            }
+          },
+          "manual_question": "For html_render within render, what evidence establishes whether html.input_tree_producer equals \"xnet_html_parse\"? Inspect this fact: Origin of the specific node tree passed to this render observation.",
+          "support": {
+            "basis": "stated",
+            "rationale": "Arbitrary HTML is parsed by golang.org/x/net/html and that parsed content is subsequently rendered by the selected Render operation. Origin of the specific node tree passed to this render observation. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_5025",
+                "locator": "fragment:go_2026_5025.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "parsed_html_then_rendered_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse",
+            "property": "web.html.input_scope",
+            "operator": "eq",
+            "expected": {
+              "literal": "arbitrary"
+            }
+          },
+          "manual_question": "For html_parse within html_render, what evidence establishes whether html.input_scope equals \"arbitrary\"? Inspect this fact: Policy governing markup accepted by the observed parser.",
+          "support": {
+            "basis": "stated",
+            "rationale": "Arbitrary HTML is parsed by golang.org/x/net/html and that parsed content is subsequently rendered by the selected Render operation. Policy governing markup accepted by the observed parser. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_5025",
+                "locator": "fragment:go_2026_5025.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "op_parse_called",
+          "kind": "operation",
+          "parameters": {
+            "subject": "op_parse",
+            "state": "present"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "A source-identified typed call in this particular named route. Its absence alone does not exclude another applicable route.",
+            "evidence": [
+              {
+                "source": "go_2026_5025",
+                "locator": "fragment:go_2026_5025.4"
+              },
+              {
+                "source": "go_2026_5025",
+                "locator": "fragment:go_2026_5025.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "op_parsefragment_called",
+          "kind": "operation",
+          "parameters": {
+            "subject": "op_parsefragment",
+            "state": "present"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "A source-identified typed call in this particular named route. Its absence alone does not exclude another applicable route.",
+            "evidence": [
+              {
+                "source": "go_2026_5025",
+                "locator": "fragment:go_2026_5025.4"
+              },
+              {
+                "source": "go_2026_5025",
+                "locator": "fragment:go_2026_5025.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "op_parsewithoptions_called",
+          "kind": "operation",
+          "parameters": {
+            "subject": "op_parsewithoptions",
+            "state": "present"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "A source-identified typed call in this particular named route. Its absence alone does not exclude another applicable route.",
+            "evidence": [
+              {
+                "source": "go_2026_5025",
+                "locator": "fragment:go_2026_5025.4"
+              },
+              {
+                "source": "go_2026_5025",
+                "locator": "fragment:go_2026_5025.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "op_parsefragmentwithoptions_called",
+          "kind": "operation",
+          "parameters": {
+            "subject": "op_parsefragmentwithoptions",
+            "state": "present"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "A source-identified typed call in this particular named route. Its absence alone does not exclude another applicable route.",
+            "evidence": [
+              {
+                "source": "go_2026_5025",
+                "locator": "fragment:go_2026_5025.4"
+              },
+              {
+                "source": "go_2026_5025",
+                "locator": "fragment:go_2026_5025.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "parsed_html_then_rendered_other_parse",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "parse_html"
+            }
+          },
+          "manual_question": "For html_parse within html_render, what evidence establishes whether processing.action equals \"parse_html\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "Arbitrary HTML is parsed by golang.org/x/net/html and that parsed content is subsequently rendered by the selected Render operation. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_5025",
+                "locator": "fragment:go_2026_5025.4"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "html_package_in_build"
+          },
+          {
+            "condition": "render_executed"
+          },
+          {
+            "all": [
+              {
+                "all": [
+                  {
+                    "condition": "parsed_html_then_rendered_1"
+                  },
+                  {
+                    "condition": "parsed_html_then_rendered_2"
+                  }
+                ]
+              },
+              {
+                "any": [
+                  {
+                    "condition": "op_parse_called"
+                  },
+                  {
+                    "condition": "op_parsefragment_called"
+                  },
+                  {
+                    "condition": "op_parsewithoptions_called"
+                  },
+                  {
+                    "condition": "op_parsefragmentwithoptions_called"
+                  },
+                  {
+                    "condition": "parsed_html_then_rendered_other_parse"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The advisory documents the parse-then-Render consequence. Its affected-symbol metadata supplies parsing inspection leads. The merged fix subject identifies namespace checking in the in-body end-tag handling, without supplying a full behavioral contract.",
+        "evidence": [
+          {
+            "source": "go_2026_5025",
+            "locator": "fragment:go_2026_5025.4"
+          },
+          {
+            "source": "go_2026_5025",
+            "locator": "fragment:go_2026_5025.7"
+          },
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.3"
+          },
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.4"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The primary source establishes possibility for this usage. Whether this particular application performs the related parsing and rendering remains a build-specific observation.",
+        "The fix fragments provide a subject, file path and function contexts, but no changed code or regression assertions establishing the precise tree invariant. No finer namespace or end-tag predicate is inferred.",
+        "Attempted sanitization is the published context for downstream XSS, not a stated prerequisite for the unexpected-tree consequence itself. The fragments do not establish a particular sanitizer policy violation, browser consumption, attacker access or effective browser execution controls.",
+        "Package absence supports exclusion only with a complete selected-build package graph. Package presence alone establishes neither execution nor the documented outcome.",
+        "For source_described, the automated positive verdict remains UNKNOWN."
+      ]
+    },
+    {
+      "id": "sanitizing_application_browser_effect",
+      "title": "Browser interpretation of output from a sanitizing application",
+      "effect": "cross_site_scripting",
+      "component_refs": [
+        "net"
+      ],
+      "manual_question": "Which application path parses HTML with golang.org/x/net/html and subsequently passes that parsed content to Render? Inspect Parse, ParseFragment, ParseFragmentWithOptions and ParseWithOptions as published leads, including application wrappers, without treating those names as an exhaustive inventory.",
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build and its complete package graph."
+        },
+        {
+          "id": "render",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "net",
+            "package": "golang.org/x/net/html",
+            "names": [
+              "Render"
+            ]
+          },
+          "description": "The package Render operation explicitly named in the published processing sequence."
+        },
+        {
+          "id": "html_render",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.render",
+            "context": "render"
+          },
+          "description": "One HTML serialization in application or dependency code, its input node tree, emitted document and the associated consumer."
+        },
+        {
+          "id": "html_parse",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.parse",
+            "context": "html_render"
+          },
+          "description": "One HTML parsing operation in golang.org/x/net/html, including its specific input and resulting tree. Binding this object does not assert that parsing occurred."
+        },
+        {
+          "id": "op_parse",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "net",
+            "package": "golang.org/x/net/html",
+            "names": [
+              "Parse"
+            ]
+          },
+          "description": "Go operation golang.org/x/net/html.Parse."
+        },
+        {
+          "id": "op_parsefragment",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "net",
+            "package": "golang.org/x/net/html",
+            "names": [
+              "ParseFragment"
+            ]
+          },
+          "description": "Go operation golang.org/x/net/html.ParseFragment."
+        },
+        {
+          "id": "op_parsewithoptions",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "net",
+            "package": "golang.org/x/net/html",
+            "names": [
+              "ParseWithOptions"
+            ]
+          },
+          "description": "Go operation golang.org/x/net/html.ParseWithOptions."
+        },
+        {
+          "id": "op_parsefragmentwithoptions",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "net",
+            "package": "golang.org/x/net/html",
+            "names": [
+              "ParseFragmentWithOptions"
+            ]
+          },
+          "description": "Go operation golang.org/x/net/html.ParseFragmentWithOptions."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "html_package_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/net/html"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The advisory identifies golang.org/x/net/html, and the fix concerns html/parse.go. The documented package processing requires this package in the selected build.",
+            "evidence": [
+              {
+                "source": "go_2026_5025",
+                "locator": "fragment:go_2026_5025.7"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "render_executed",
+          "kind": "operation",
+          "parameters": {
+            "subject": "render",
+            "state": "executed"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The documented branch explicitly requires that the parsed HTML is subsequently rendered using Render.",
+            "evidence": [
+              {
+                "source": "go_2026_5025",
+                "locator": "fragment:go_2026_5025.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "parsed_html_then_rendered_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_render",
+            "property": "web.html.input_tree_producer",
+            "operator": "eq",
+            "expected": {
+              "literal": "xnet_html_parse"
+            }
+          },
+          "manual_question": "For html_render within render, what evidence establishes whether html.input_tree_producer equals \"xnet_html_parse\"? Inspect this fact: Origin of the specific node tree passed to this render observation.",
+          "support": {
+            "basis": "stated",
+            "rationale": "Arbitrary HTML is parsed by golang.org/x/net/html and that parsed content is subsequently rendered by the selected Render operation. Origin of the specific node tree passed to this render observation. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_5025",
+                "locator": "fragment:go_2026_5025.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "parsed_html_then_rendered_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse",
+            "property": "web.html.input_scope",
+            "operator": "eq",
+            "expected": {
+              "literal": "arbitrary"
+            }
+          },
+          "manual_question": "For html_parse within html_render, what evidence establishes whether html.input_scope equals \"arbitrary\"? Inspect this fact: Policy governing markup accepted by the observed parser.",
+          "support": {
+            "basis": "stated",
+            "rationale": "Arbitrary HTML is parsed by golang.org/x/net/html and that parsed content is subsequently rendered by the selected Render operation. Policy governing markup accepted by the observed parser. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_5025",
+                "locator": "fragment:go_2026_5025.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "op_parse_called",
+          "kind": "operation",
+          "parameters": {
+            "subject": "op_parse",
+            "state": "present"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "A source-identified typed call in this particular named route. Its absence alone does not exclude another applicable route.",
+            "evidence": [
+              {
+                "source": "go_2026_5025",
+                "locator": "fragment:go_2026_5025.4"
+              },
+              {
+                "source": "go_2026_5025",
+                "locator": "fragment:go_2026_5025.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "op_parsefragment_called",
+          "kind": "operation",
+          "parameters": {
+            "subject": "op_parsefragment",
+            "state": "present"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "A source-identified typed call in this particular named route. Its absence alone does not exclude another applicable route.",
+            "evidence": [
+              {
+                "source": "go_2026_5025",
+                "locator": "fragment:go_2026_5025.4"
+              },
+              {
+                "source": "go_2026_5025",
+                "locator": "fragment:go_2026_5025.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "op_parsewithoptions_called",
+          "kind": "operation",
+          "parameters": {
+            "subject": "op_parsewithoptions",
+            "state": "present"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "A source-identified typed call in this particular named route. Its absence alone does not exclude another applicable route.",
+            "evidence": [
+              {
+                "source": "go_2026_5025",
+                "locator": "fragment:go_2026_5025.4"
+              },
+              {
+                "source": "go_2026_5025",
+                "locator": "fragment:go_2026_5025.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "op_parsefragmentwithoptions_called",
+          "kind": "operation",
+          "parameters": {
+            "subject": "op_parsefragmentwithoptions",
+            "state": "present"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "A source-identified typed call in this particular named route. Its absence alone does not exclude another applicable route.",
+            "evidence": [
+              {
+                "source": "go_2026_5025",
+                "locator": "fragment:go_2026_5025.4"
+              },
+              {
+                "source": "go_2026_5025",
+                "locator": "fragment:go_2026_5025.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "parsed_html_then_rendered_other_parse",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "parse_html"
+            }
+          },
+          "manual_question": "For html_parse within html_render, what evidence establishes whether processing.action equals \"parse_html\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "Arbitrary HTML is parsed by golang.org/x/net/html and that parsed content is subsequently rendered by the selected Render operation. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_5025",
+                "locator": "fragment:go_2026_5025.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sanitized_document_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_render",
+            "property": "web.html.sanitized_before_render",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "manual_question": "For html_render within render, what evidence establishes whether html.sanitized_before_render equals true? Inspect this fact: Whether the application attempts to sanitize this parsed input before rendering it.",
+          "support": {
+            "basis": "derived",
+            "rationale": "The application attempts to sanitize the parsed input before rendering; the resulting document reaches a browser. Whether the application attempts to sanitize this parsed input before rendering it. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_5025",
+                "locator": "fragment:go_2026_5025.7"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.1"
+              },
+              {
+                "source": "go_2026_5025",
+                "locator": "fragment:go_2026_5025.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sanitized_document_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_render",
+            "property": "web.html.consumer",
+            "operator": "eq",
+            "expected": {
+              "literal": "browser"
+            }
+          },
+          "manual_question": "For html_render within render, what evidence establishes whether html.consumer equals \"browser\"? Inspect this fact: Consumer that actually receives the rendered document on this path.",
+          "support": {
+            "basis": "derived",
+            "rationale": "The application attempts to sanitize the parsed input before rendering; the resulting document reaches a browser. Consumer that actually receives the rendered document on this path. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_5025",
+                "locator": "fragment:go_2026_5025.7"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.1"
+              },
+              {
+                "source": "go_2026_5025",
+                "locator": "fragment:go_2026_5025.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sanitized_document_3",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_render",
+            "property": "web.html.browser_interpretation",
+            "operator": "eq",
+            "expected": {
+              "literal": "html_markup"
+            }
+          },
+          "manual_question": "For html_render within render, what evidence establishes whether html.browser_interpretation equals \"html_markup\"? Inspect this fact: Whether the particular output is interpreted as markup in the receiving browser.",
+          "support": {
+            "basis": "derived",
+            "rationale": "The application attempts to sanitize the parsed input before rendering; the resulting document reaches a browser. Whether the particular output is interpreted as markup in the receiving browser. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2026_5025",
+                "locator": "fragment:go_2026_5025.7"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.1"
+              },
+              {
+                "source": "go_2026_5025",
+                "locator": "fragment:go_2026_5025.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "external_markup_reaches_consumer",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_render",
+            "property": "web.html.external_markup_retained",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "manual_question": "Which externally influenced part of this same parsed document is still markup when received by its consumer?",
+          "support": {
+            "basis": "derived",
+            "rationale": "For the published downstream consumer effect, external influence on the relevant part of the parsed document must reach the consumer through the selected serialization. Independent transformations may otherwise remove that influence.",
+            "evidence": [
+              {
+                "source": "go_2026_5025",
+                "locator": "fragment:go_2026_5025.4"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "all": [
+              {
+                "all": [
+                  {
+                    "condition": "html_package_in_build"
+                  },
+                  {
+                    "condition": "render_executed"
+                  },
+                  {
+                    "all": [
+                      {
+                        "all": [
+                          {
+                            "condition": "parsed_html_then_rendered_1"
+                          },
+                          {
+                            "condition": "parsed_html_then_rendered_2"
+                          }
+                        ]
+                      },
+                      {
+                        "any": [
+                          {
+                            "condition": "op_parse_called"
+                          },
+                          {
+                            "condition": "op_parsefragment_called"
+                          },
+                          {
+                            "condition": "op_parsewithoptions_called"
+                          },
+                          {
+                            "condition": "op_parsefragmentwithoptions_called"
+                          },
+                          {
+                            "condition": "parsed_html_then_rendered_other_parse"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "sanitized_document_1"
+                  },
+                  {
+                    "condition": "sanitized_document_2"
+                  },
+                  {
+                    "condition": "sanitized_document_3"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "condition": "external_markup_reaches_consumer"
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "The advisory separately describes the downstream consumer in applications attempting sanitization before rendering. The browser-bound effect requires evidence of the same document and consumer.",
+        "evidence": [
+          {
+            "source": "go_2026_5025",
+            "locator": "fragment:go_2026_5025.7"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.1"
+          },
+          {
+            "source": "go_2026_5025",
+            "locator": "fragment:go_2026_5025.4"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The source describes possible downstream XSS. Whether external influence and the relevant output behavior survive this application's transformations and browser controls requires separate evidence."
+      ]
+    }
+  ]
+}

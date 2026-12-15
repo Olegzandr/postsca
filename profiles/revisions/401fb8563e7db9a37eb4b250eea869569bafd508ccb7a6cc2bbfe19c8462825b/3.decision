@@ -1,0 +1,55 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "unescaped_non_html_text": {
+      "status": "passed",
+      "reason": "Assuming an affected version, the advisory directly links rendering text nodes outside the HTML namespace to missing required escaping. The formula binds actual rendering in the affected implementation and all relevant node properties in one context, supporting the possibility of the stated component effect. It need not guarantee failure on every execution or downstream XSS. The available test assertion compares err with nil, not output escaping, so it supplies no additional output proof. The automated positive verdict for source_described nevertheless remains UNKNOWN.",
+      "evidence": [
+        {
+          "source": "go_2023_1988",
+          "locator": "fragment:go_2023_1988.4"
+        },
+        {
+          "source": "cve_2023_3978",
+          "locator": "fragment:cve_2023_3978.4"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.3"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.6"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "8dbc4d9ed88077e067987086b0ab5dacf7944f06f036db3f185dc49adfc4a15c",
+  "report_sha256": "bb64a8288eb9f5a81871bb80253d9847585447c57213d50d680e679637da9374",
+  "manifest_sha256": "cd35c8fb8098e7143f4ad65774ea11647757d88ae7c386a8a658080e74387a64",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "unescaped_non_html_text",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 32
+  },
+  "profile_id": "cve-2023-3978:go:golang.org/x/net",
+  "revision": 3,
+  "profile_path": "revisions/401fb8563e7db9a37eb4b250eea869569bafd508ccb7a6cc2bbfe19c8462825b/3.json",
+  "decision_path": "revisions/401fb8563e7db9a37eb4b250eea869569bafd508ccb7a6cc2bbfe19c8462825b/3.decision"
+}

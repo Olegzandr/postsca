@@ -1,0 +1,359 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.25",
+  "schema_version": "0.4.25",
+  "catalog_version": "0.3.21",
+  "profile_id": "cve-2026-116585:go:github.com/go-jose/go-jose/v3",
+  "revision": 2,
+  "updated_on": "2026-12-10",
+  "vulnerability": {
+    "id": "CVE-2026-116585",
+    "aliases": [
+      "GHSA-4w3g-jfj2-cw2q"
+    ]
+  },
+  "components": [
+    {
+      "id": "go_jose_v3",
+      "ecosystem": "Go",
+      "name": "github.com/go-jose/go-jose/v3",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v3.0.5",
+              "inclusive": true
+            }
+          }
+        ],
+        "fixed_releases": [],
+        "support": {
+          "basis": "stated",
+          "rationale": "The go-jose repository advisory, published by inahga, explicitly lists github.com/go-jose/go-jose/v3 as affected through 3.0.5 inclusive, without a lower bound. The external GHSA record agrees. No supplied fragment identifies a patched v3 release. The CNA's general reference to a 4.1.5 fix is scoped by the repository advisory's separate github.com/go-jose/go-jose/v4 entry; it does not establish a fix or version boundary for this v3 module.",
+          "evidence": [
+            {
+              "source": "upstream_5",
+              "locator": "fragment:upstream_5.5"
+            },
+            {
+              "source": "upstream_5",
+              "locator": "fragment:upstream_5.9"
+            },
+            {
+              "source": "upstream_5",
+              "locator": "fragment:upstream_5.10"
+            },
+            {
+              "source": "ghsa_4w3g_jfj2_cw2q",
+              "locator": "fragment:ghsa_4w3g_jfj2_cw2q.5"
+            },
+            {
+              "source": "ghsa_4w3g_jfj2_cw2q",
+              "locator": "fragment:ghsa_4w3g_jfj2_cw2q.6"
+            },
+            {
+              "source": "cve_2026_116585",
+              "locator": "fragment:cve_2026_116585.4"
+            },
+            {
+              "source": "upstream_5",
+              "locator": "fragment:upstream_5.6"
+            },
+            {
+              "source": "upstream_5",
+              "locator": "fragment:upstream_5.8"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghsa_4w3g_jfj2_cw2q",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-4w3g-jfj2-cw2q",
+      "title": "GHSA-4w3g-jfj2-cw2q",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "cve_2026_116585",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-116585",
+      "title": "CVE-2026-116585",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/go-jose/go-jose/commit/35883f7999e87cbd1b1f4cda07fdad8cd71c3dd6",
+      "title": "upstream_1",
+      "retrieved_on": "2026-12-09",
+      "revision": "35883f7999e87cbd1b1f4cda07fdad8cd71c3dd6"
+    },
+    {
+      "id": "upstream_2",
+      "kind": "fix",
+      "url": "https://github.com/go-jose/go-jose/commit/74114c2fa22669a2b2a296746eaa82e15566fd54",
+      "title": "upstream_2",
+      "retrieved_on": "2026-12-09",
+      "revision": "74114c2fa22669a2b2a296746eaa82e15566fd54"
+    },
+    {
+      "id": "upstream_3",
+      "kind": "advisory",
+      "url": "https://github.com/go-jose/go-jose/pull/292",
+      "title": "upstream_3",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "upstream_4",
+      "kind": "documentation",
+      "url": "https://github.com/go-jose/go-jose/releases/tag/v4.1.5",
+      "title": "upstream_4",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "upstream_5",
+      "kind": "advisory",
+      "url": "https://github.com/go-jose/go-jose/security/advisories/GHSA-4w3g-jfj2-cw2q",
+      "title": "upstream_5",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "go_release",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-jose/go-jose/v3/@v/v3.0.4.zip",
+      "title": "go_release",
+      "retrieved_on": "2026-12-10",
+      "revision": "v3.0.4"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/go-jose/go-jose/commit/35883f7999e87cbd1b1f4cda07fdad8cd71c3dd6",
+      "title": "fix_upstream_1",
+      "retrieved_on": "2026-12-09",
+      "revision": "35883f7999e87cbd1b1f4cda07fdad8cd71c3dd6"
+    },
+    {
+      "id": "fix_upstream_2",
+      "kind": "fix",
+      "url": "https://github.com/go-jose/go-jose/commit/74114c2fa22669a2b2a296746eaa82e15566fd54",
+      "title": "fix_upstream_2",
+      "retrieved_on": "2026-12-09",
+      "revision": "74114c2fa22669a2b2a296746eaa82e15566fd54"
+    },
+    {
+      "id": "release_excerpt_1",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-jose/go-jose/v3/@v/v3.0.4.zip",
+      "title": "release_excerpt_1",
+      "retrieved_on": "2026-12-10",
+      "revision": "v3.0.4"
+    }
+  ],
+  "coverage": {
+    "mode": "complete_for_component_scope",
+    "description": "One documented route covers decryption of untrusted ciphertext using any of the three named CBC-HMAC content-encryption algorithms throughout the published v3 affected range. The algorithms are alternatives within the same operation and effect boundary. The parser allowlist workaround is explicitly for v4 and is not imposed on v3.",
+    "support": {
+      "basis": "derived",
+      "rationale": "The repository advisory describes a single decryption scenario and explicitly associates the v3 module with it. Its summary, details and impact describe the same panic route. The checked excerpts establish no additional v3 usage route or exception. Missing concrete v3 entry-point names limits automatic inspection, not the scope of this operation-level claim.",
+      "evidence": [
+        {
+          "source": "upstream_5",
+          "locator": "fragment:upstream_5.2"
+        },
+        {
+          "source": "upstream_5",
+          "locator": "fragment:upstream_5.9"
+        },
+        {
+          "source": "upstream_5",
+          "locator": "fragment:upstream_5.10"
+        }
+      ]
+    },
+    "known_gaps": [],
+    "component_refs": [
+      "go_jose_v3"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "untrusted_cbc_hmac_decryption",
+      "title": "Panic while decrypting untrusted CBC-HMAC ciphertext",
+      "effect": "panic_or_crash",
+      "component_refs": [
+        "go_jose_v3"
+      ],
+      "bindings": [
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected application runtime in which a reviewer identifies one reachable decryption path implemented by github.com/go-jose/go-jose/v3, including paths through dependencies."
+        },
+        {
+          "id": "reviewed_entry_0",
+          "kind": "operation",
+          "description": "The versioned Go operation (*cbcAEAD).Open.",
+          "selector": {
+            "kind": "symbol",
+            "component": "go_jose_v3",
+            "package": "github.com/go-jose/go-jose/v3/cipher",
+            "names": [
+              "(*cbcAEAD).Open"
+            ]
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "id": "untrusted_cbc_hmac_path",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "This runtime has a reachable path that supplies untrusted ciphertext to decryption implemented by github.com/go-jose/go-jose/v3 using A128CBC-HS256, A192CBC-HS384 or A256CBC-HS512 on that same ciphertext, with an accepted input domain that includes the advisory's insufficiently validated parameter case after applicable input restrictions."
+          },
+          "manual_question": "Does one reachable path, including dependency calls, decrypt untrusted ciphertext with github.com/go-jose/go-jose/v3 using one of the three named CBC-HMAC algorithms, with upstream restrictions still admitting the documented parameter case? Establish implementation, input provenance, effective algorithm and accepted input domain for that same decryption; unrestricted choice of the relevant ciphertext is sufficient input-domain evidence.",
+          "support": {
+            "basis": "derived",
+            "rationale": "The advisory states that applications decrypting untrusted ciphertext with any indicated algorithm are affected and attributes the panic to insufficient parameter validation. This observation preserves the joint relationship between the input, selected algorithm and affected implementation on one reachable path. Unrestricted choice of the relevant ciphertext delivered to that processing step includes the documented case. Restricted input can also qualify when its permitted domain includes that case; lack of unrestricted choice alone does not exclude it. The versioned source identifies the concrete CBC decryption method and its ciphertext argument. A method reference alone cannot establish input origin, the selected algorithm or which inputs reach that invocation after upstream restrictions. The manual observation concerns those joint facts.",
+            "evidence": [
+              {
+                "source": "upstream_5",
+                "locator": "fragment:upstream_5.2"
+              },
+              {
+                "source": "upstream_5",
+                "locator": "fragment:upstream_5.9"
+              }
+            ]
+          }
+        },
+        {
+          "id": "entry_reachable_0",
+          "kind": "operation",
+          "parameters": {
+            "subject": "reviewed_entry_0",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The versioned implementation and its source references identify the necessary processing family for this branch. The alternatives are a conservative superset of library code needed to perform this operation; included code alone is insufficient. Only a matching unmodified release with complete build evidence can refute this branch through the new inventory.",
+            "evidence": [
+              {
+                "source": "upstream_5",
+                "locator": "fragment:upstream_5.2"
+              },
+              {
+                "source": "upstream_5",
+                "locator": "fragment:upstream_5.9"
+              },
+              {
+                "source": "upstream_5",
+                "locator": "fragment:upstream_5.10"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.3"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.5"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.1"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "all": [
+              {
+                "condition": "untrusted_cbc_hmac_path"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "condition": "entry_reachable_0"
+              }
+            ],
+            "exclusion_coverage": {
+              "component": "go_jose_v3",
+              "version": "v3.0.4",
+              "go_sum": "h1:Wp5HA7bLQcKnf6YYao/4kpRpVMp/yf6+pJKV8WFSaNY=",
+              "entry_points": [
+                "reviewed_entry_0"
+              ],
+              "support": {
+                "basis": "derived",
+                "rationale": "The versioned implementation and its source references identify the necessary processing family for this branch. The alternatives are a conservative superset of library code needed to perform this operation; included code alone is insufficient. Only a matching unmodified release with complete build evidence can refute this branch through the new inventory.",
+                "evidence": [
+                  {
+                    "source": "upstream_5",
+                    "locator": "fragment:upstream_5.2"
+                  },
+                  {
+                    "source": "upstream_5",
+                    "locator": "fragment:upstream_5.9"
+                  },
+                  {
+                    "source": "upstream_5",
+                    "locator": "fragment:upstream_5.10"
+                  },
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.3"
+                  },
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.5"
+                  },
+                  {
+                    "source": "release_excerpt_1",
+                    "locator": "fragment:release_excerpt_1.1"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "Given an affected v3 version and the confirmed use observation, the repository advisory establishes the possibility of a panic during the same CBC-HMAC decryption: insufficient parameter validation can cause an empty buffer to be indexed. The panic interrupts normal completion of the decryption and propagates toward its caller unless recovered. This preserves the published denial-of-service consequence at the component's failing operation boundary without asserting that the entire process or service terminates. Necessity for exclusion follows from retaining the documented untrusted-input decryption route, its algorithm alternatives and its accepted input domain. Positive sufficiency follows from the advisory's explicit conditional claim when these facts are jointly established for one path; evidence from unrelated calls or merely installed packages is insufficient.",
+        "evidence": [
+          {
+            "source": "upstream_5",
+            "locator": "fragment:upstream_5.2"
+          },
+          {
+            "source": "upstream_5",
+            "locator": "fragment:upstream_5.9"
+          },
+          {
+            "source": "upstream_5",
+            "locator": "fragment:upstream_5.10"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The supplied excerpts do not establish concrete v3 public decryption entry points or their signatures. The manual observation requires inspection of the selected application's actual path and cannot be inferred from imports, declarations or v4 parser names.",
+        "The profile establishes possible interruption of the decryption by panic. Application recovery behavior and whole-service availability are outside that conclusion.",
+        "Unknown input provenance or unknown effects of upstream restrictions leave the manual condition UNKNOWN. A finite input-size limit alone does not establish exclusion."
+      ]
+    }
+  ]
+}

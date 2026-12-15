@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:postsca:analysis:http-instances:1",
+  "description": "Finite traversal receipt negotiated by http-instances/1; completeness applies only to its declared traversal/model scope.",
+  "type": "object", "additionalProperties": false,
+  "required": ["model", "binding_id", "scope", "search_complete", "states_complete", "reasons", "inspected_scope", "instances"],
+  "properties": {
+    "model": {"const": "http-instances/1"},
+    "binding_id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+    "scope": {"const": "bounded_main_and_admitted_http/1"},
+    "search_complete": {"type": "boolean"},
+    "states_complete": {"type": "boolean"},
+    "reasons": {"type": "array", "items": {
+      "type": "object", "additionalProperties": false, "required": ["code", "reason", "evidence"],
+      "properties": {
+        "code": {"$ref": "#/$defs/text"}, "reason": {"$ref": "#/$defs/text"},
+        "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}}
+      }
+    }},
+    "inspected_scope": {
+      "type": "object", "additionalProperties": false,
+      "required": ["entry_point", "package", "model", "limits"],
+      "properties": {
+        "entry_point": {"const": "main"}, "package": {"$ref": "#/$defs/text"},
+        "model": {"enum": ["http-admitted-body/1", "http-request-input/1"]}, "limits": {"$ref": "#/$defs/limits"}
+      }
+    },
+    "instances": {"type": "array", "maxItems": 128, "items": {
+      "type": "object", "additionalProperties": false,
+      "required": ["instance_ref", "ordinal", "scope", "call", "chain", "seed"],
+      "properties": {
+        "instance_ref": {"$ref": "#/$defs/text"}, "ordinal": {"type": "integer", "minimum": 0, "maximum": 127},
+        "scope": {"enum": ["admitted_request", "local_main", "test_request"]},
+        "call": {"$ref": "#/$defs/evidence"},
+        "chain": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/evidence"}},
+        "seed": {"oneOf": [{"type": "null"}, {"$ref": "urn:postsca:analysis:http-case:1#/$defs/seed"}]}
+      }
+    }}
+  },
+  "$defs": {
+    "text": {"type": "string", "minLength": 1},
+    "evidence": {"$ref": "urn:postsca:analysis:response:1.0.0#/$defs/evidence"},
+    "limits": {
+      "type": "object", "additionalProperties": false, "required": ["max_steps", "max_instances"],
+      "properties": {
+        "max_steps": {"type": "integer", "minimum": 1, "maximum": 4096},
+        "max_instances": {"type": "integer", "minimum": 1, "maximum": 128}
+      }
+    }
+  }
+}

@@ -1,0 +1,319 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.0",
+  "schema_version": "0.4.0",
+  "catalog_version": "0.3.0",
+  "profile_id": "synthetic:stage3-values",
+  "revision": 1,
+  "updated_on": "2026-11-19",
+  "vulnerability": {
+    "id": "CVE-2099-0110",
+    "aliases": []
+  },
+  "components": [
+    {
+      "id": "mod",
+      "ecosystem": "Go",
+      "name": "example.org/stage3-values",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "lower": {
+              "value": "v1.0.0",
+              "inclusive": true
+            },
+            "upper": {
+              "value": "v1.0.0",
+              "inclusive": true
+            }
+          }
+        ],
+        "fixed_releases": [],
+        "support": {
+          "basis": "hypothesis",
+          "rationale": "The local main module has no selected release version.",
+          "evidence": [
+            {
+              "source": "fixture",
+              "locator": "tests/fixtures/stage3-values/app/main_direct.go"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "fixture",
+      "kind": "test",
+      "url": "urn:postsca:fixture:stage3-values",
+      "title": "Local string provenance controls",
+      "retrieved_on": "2026-11-19"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "component_refs": [
+      "mod"
+    ],
+    "description": "Two selected positional arguments in local string API calls.",
+    "support": {
+      "basis": "stated",
+      "rationale": "The synthetic control names a local string result and one specific positional call argument.",
+      "evidence": [
+        {
+          "source": "fixture",
+          "locator": "tests/fixtures/stage3-values/app/main_direct.go"
+        }
+      ]
+    },
+    "known_gaps": [
+      "Only the selected build and call arguments are observed."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "alpha",
+      "title": "String flow to alpha.Accept",
+      "effect": "excessive_cpu_consumption",
+      "component_refs": [
+        "mod"
+      ],
+      "bindings": [
+        {
+          "id": "source_call",
+          "kind": "operation",
+          "description": "Local function selected as a source.",
+          "selector": {
+            "kind": "symbol",
+            "component": "mod",
+            "package": "example.org/stage3-values/input",
+            "names": [
+              "Read"
+            ]
+          }
+        },
+        {
+          "id": "source_text",
+          "kind": "value",
+          "description": "Source result number zero.",
+          "selector": {
+            "kind": "result",
+            "of": "source_call",
+            "index": 0
+          }
+        },
+        {
+          "id": "target",
+          "kind": "operation",
+          "description": "Specific typed API function.",
+          "selector": {
+            "kind": "symbol",
+            "component": "mod",
+            "package": "example.org/stage3-values/alpha",
+            "names": [
+              "Accept"
+            ]
+          }
+        },
+        {
+          "id": "payload",
+          "kind": "value",
+          "description": "Selected argument of this call.",
+          "selector": {
+            "kind": "argument",
+            "of": "target",
+            "index": 0
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "id": "derived_from",
+          "kind": "data_flow",
+          "parameters": {
+            "from": "source_text",
+            "to": "payload",
+            "relation": "derived_from",
+            "at": "target"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control names a local string result and one specific positional call argument.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage3-values/app/main_direct.go"
+              }
+            ]
+          }
+        },
+        {
+          "id": "content_preserved",
+          "kind": "data_flow",
+          "parameters": {
+            "from": "source_text",
+            "to": "payload",
+            "relation": "content_preserved",
+            "at": "target"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control names a local string result and one specific positional call argument.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage3-values/app/main_direct.go"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "derived_from"
+          },
+          {
+            "condition": "content_preserved"
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The synthetic control names a local string result and one specific positional call argument.",
+        "evidence": [
+          {
+            "source": "fixture",
+            "locator": "tests/fixtures/stage3-values/app/main_direct.go"
+          }
+        ]
+      },
+      "known_gaps": [
+        "Only the declared source result and the specific argument are in scope."
+      ]
+    },
+    {
+      "id": "beta",
+      "title": "String flow to beta.Store",
+      "effect": "excessive_cpu_consumption",
+      "component_refs": [
+        "mod"
+      ],
+      "bindings": [
+        {
+          "id": "source_call",
+          "kind": "operation",
+          "description": "Local function selected as a source.",
+          "selector": {
+            "kind": "symbol",
+            "component": "mod",
+            "package": "example.org/stage3-values/input",
+            "names": [
+              "Read"
+            ]
+          }
+        },
+        {
+          "id": "source_text",
+          "kind": "value",
+          "description": "Source result number zero.",
+          "selector": {
+            "kind": "result",
+            "of": "source_call",
+            "index": 0
+          }
+        },
+        {
+          "id": "target",
+          "kind": "operation",
+          "description": "Specific typed API function.",
+          "selector": {
+            "kind": "symbol",
+            "component": "mod",
+            "package": "example.org/stage3-values/beta",
+            "names": [
+              "Store"
+            ]
+          }
+        },
+        {
+          "id": "payload",
+          "kind": "value",
+          "description": "Selected argument of this call.",
+          "selector": {
+            "kind": "argument",
+            "of": "target",
+            "index": 0
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "id": "derived_from",
+          "kind": "data_flow",
+          "parameters": {
+            "from": "source_text",
+            "to": "payload",
+            "relation": "derived_from",
+            "at": "target"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control names a local string result and one specific positional call argument.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage3-values/app/main_direct.go"
+              }
+            ]
+          }
+        },
+        {
+          "id": "content_preserved",
+          "kind": "data_flow",
+          "parameters": {
+            "from": "source_text",
+            "to": "payload",
+            "relation": "content_preserved",
+            "at": "target"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control names a local string result and one specific positional call argument.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage3-values/app/main_direct.go"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "derived_from"
+          },
+          {
+            "condition": "content_preserved"
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The synthetic control names a local string result and one specific positional call argument.",
+        "evidence": [
+          {
+            "source": "fixture",
+            "locator": "tests/fixtures/stage3-values/app/main_direct.go"
+          }
+        ]
+      },
+      "known_gaps": [
+        "Only the declared source result and the specific argument are in scope."
+      ]
+    }
+  ]
+}

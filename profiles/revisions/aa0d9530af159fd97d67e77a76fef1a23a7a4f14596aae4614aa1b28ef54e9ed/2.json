@@ -1,0 +1,559 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.25",
+  "schema_version": "0.4.25",
+  "catalog_version": "0.3.21",
+  "profile_id": "cve-2026-45570:go:github.com/go-git/go-git/v5",
+  "revision": 2,
+  "updated_on": "2026-12-10",
+  "vulnerability": {
+    "id": "CVE-2026-45570",
+    "aliases": [
+      "GHSA-m7cr-m3pv-hgrp",
+      "GO-2026-5496"
+    ]
+  },
+  "components": [
+    {
+      "id": "go_git_v5",
+      "ecosystem": "Go",
+      "name": "github.com/go-git/go-git/v5",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v5.19.1",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v5.19.1"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go Vulnerability Database identifies this exact module and records an unbounded introduction sentinel with an exclusive fixed endpoint of v5.19.1. The CNA description independently states that the vulnerability affects releases prior to 5.19.1 and is fixed in 5.19.1. Its separate 6.0.0-alpha.4 release statement is not transferred to the /v5 module.",
+          "evidence": [
+            {
+              "source": "go_2026_5496",
+              "locator": "fragment:go_2026_5496.5"
+            },
+            {
+              "source": "go_2026_5496",
+              "locator": "fragment:go_2026_5496.6"
+            },
+            {
+              "source": "cve_2026_45570",
+              "locator": "fragment:cve_2026_45570.4"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "go_2026_5496",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-5496.json",
+      "title": "GO-2026-5496",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "cve_2026_45570",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-45570",
+      "title": "CVE-2026-45570",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "go_release",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-git/go-git/v5/@v/v5.16.2.zip",
+      "title": "go_release",
+      "retrieved_on": "2026-12-10",
+      "revision": "v5.16.2"
+    },
+    {
+      "id": "release_excerpt_1",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-git/go-git/v5/@v/v5.16.2.zip",
+      "title": "release_excerpt_1",
+      "retrieved_on": "2026-12-10",
+      "revision": "v5.16.2"
+    },
+    {
+      "id": "release_excerpt_2",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-git/go-git/v5/@v/v5.16.2.zip",
+      "title": "release_excerpt_2",
+      "retrieved_on": "2026-12-10",
+      "revision": "v5.16.2"
+    },
+    {
+      "id": "release_excerpt_3",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-git/go-git/v5/@v/v5.16.2.zip",
+      "title": "release_excerpt_3",
+      "retrieved_on": "2026-12-10",
+      "revision": "v5.16.2"
+    },
+    {
+      "id": "release_excerpt_4",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-git/go-git/v5/@v/v5.16.2.zip",
+      "title": "release_excerpt_4",
+      "retrieved_on": "2026-12-10",
+      "revision": "v5.16.2"
+    },
+    {
+      "id": "release_excerpt_5",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-git/go-git/v5/@v/v5.16.2.zip",
+      "title": "release_excerpt_5",
+      "retrieved_on": "2026-12-10",
+      "revision": "v5.16.2"
+    },
+    {
+      "id": "release_excerpt_6",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-git/go-git/v5/@v/v5.16.2.zip",
+      "title": "release_excerpt_6",
+      "retrieved_on": "2026-12-10",
+      "revision": "v5.16.2"
+    },
+    {
+      "id": "release_excerpt_7",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-git/go-git/v5/@v/v5.16.2.zip",
+      "title": "release_excerpt_7",
+      "retrieved_on": "2026-12-10",
+      "revision": "v5.16.2"
+    },
+    {
+      "id": "release_excerpt_8",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-git/go-git/v5/@v/v5.16.2.zip",
+      "title": "release_excerpt_8",
+      "retrieved_on": "2026-12-10",
+      "revision": "v5.16.2"
+    },
+    {
+      "id": "release_excerpt_9",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-git/go-git/v5/@v/v5.16.2.zip",
+      "title": "release_excerpt_9",
+      "retrieved_on": "2026-12-10",
+      "revision": "v5.16.2"
+    },
+    {
+      "id": "release_excerpt_10",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-git/go-git/v5/@v/v5.16.2.zip",
+      "title": "release_excerpt_10",
+      "retrieved_on": "2026-12-10",
+      "revision": "v5.16.2"
+    },
+    {
+      "id": "release_excerpt_11",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-git/go-git/v5/@v/v5.16.2.zip",
+      "title": "release_excerpt_11",
+      "retrieved_on": "2026-12-10",
+      "revision": "v5.16.2"
+    }
+  ],
+  "coverage": {
+    "mode": "complete_for_component_scope",
+    "description": "The supplied publications describe one route for this module: repository-path handling during SSH remote exec command construction. The scenario preserves that operation, its input qualifier and the resulting additional shell tokens across the published affected range.",
+    "support": {
+      "basis": "derived",
+      "rationale": "The exact-module Go record establishes the affected component and range. The CNA description supplies one conditional behavior without additional routes, configuration exceptions or platform restrictions. The supplied record is PUBLISHED, not REJECTED.",
+      "evidence": [
+        {
+          "source": "go_2026_5496",
+          "locator": "fragment:go_2026_5496.5"
+        },
+        {
+          "source": "go_2026_5496",
+          "locator": "fragment:go_2026_5496.6"
+        },
+        {
+          "source": "cve_2026_45570",
+          "locator": "fragment:cve_2026_45570.2"
+        },
+        {
+          "source": "cve_2026_45570",
+          "locator": "fragment:cve_2026_45570.4"
+        }
+      ]
+    },
+    "known_gaps": [],
+    "component_refs": [
+      "go_git_v5"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "ssh_repository_path_tokens",
+      "title": "Repository-path quoting permits additional tokens in an SSH remote exec command",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "During remote exec command construction by go-git's SSH transport, a repository path containing an embedded single quote can escape the quoted repository-path region and contribute additional shell tokens to the command.",
+        "support": {
+          "basis": "stated",
+          "rationale": "The CNA explicitly describes the repository path breaking out of its quoted region and being appended as additional shell tokens. This is the documented consequence at the command-construction boundary; the supplied text does not establish a separate arbitrary-code-execution consequence.",
+          "evidence": [
+            {
+              "source": "cve_2026_45570",
+              "locator": "fragment:cve_2026_45570.4"
+            }
+          ]
+        }
+      },
+      "component_refs": [
+        "go_git_v5"
+      ],
+      "bindings": [
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "The selected application's runtime usage, including dependency calls. The manual observation identifies a single applicable SSH command-construction path implemented by github.com/go-git/go-git/v5 and the repository-path input accepted on that same path."
+        },
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "Selected transitive Go build."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "quoted_path_accepted",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "The application has a usable path through remote exec command construction implemented by github.com/go-git/go-git/v5's SSH transport on which the repository-path values accepted by that same construction, after preceding input restrictions and transformations, include paths containing an embedded single quote."
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The CNA places the defect in SSH remote exec command construction and identifies an embedded single quote in the repository path as the input qualifier. This observation relates that qualifier to the same construction in the selected runtime. It covers both unrestricted repository-path choice and restricted input domains that still admit the published case. No supplied symbol, package inventory, registered string class or domain property expresses this relation precisely.",
+            "evidence": [
+              {
+                "source": "cve_2026_45570",
+                "locator": "fragment:cve_2026_45570.4"
+              },
+              {
+                "source": "go_2026_5496",
+                "locator": "fragment:go_2026_5496.5"
+              }
+            ]
+          },
+          "manual_question": "Does an application or dependency path use github.com/go-git/go-git/v5's SSH remote exec command construction with an accepted repository-path domain that includes embedded single quotes after all preceding validation and transformations? Identify the construction path and its associated input restrictions; module presence or a different SSH invocation is insufficient."
+        },
+        {
+          "id": "processing_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "github.com/go-git/go-git/v5",
+                "github.com/go-git/go-git/v5/_examples",
+                "github.com/go-git/go-git/v5/_examples/azure_devops",
+                "github.com/go-git/go-git/v5/_examples/blame",
+                "github.com/go-git/go-git/v5/_examples/branch",
+                "github.com/go-git/go-git/v5/_examples/checkout",
+                "github.com/go-git/go-git/v5/_examples/checkout-branch",
+                "github.com/go-git/go-git/v5/_examples/clone",
+                "github.com/go-git/go-git/v5/_examples/clone/auth/basic/access_token",
+                "github.com/go-git/go-git/v5/_examples/clone/auth/basic/username_password",
+                "github.com/go-git/go-git/v5/_examples/clone/auth/ssh/private_key",
+                "github.com/go-git/go-git/v5/_examples/clone/auth/ssh/ssh_agent",
+                "github.com/go-git/go-git/v5/_examples/commit",
+                "github.com/go-git/go-git/v5/_examples/context",
+                "github.com/go-git/go-git/v5/_examples/custom_http",
+                "github.com/go-git/go-git/v5/_examples/find-if-any-tag-point-head",
+                "github.com/go-git/go-git/v5/_examples/log",
+                "github.com/go-git/go-git/v5/_examples/ls",
+                "github.com/go-git/go-git/v5/_examples/ls-remote",
+                "github.com/go-git/go-git/v5/_examples/merge_base",
+                "github.com/go-git/go-git/v5/_examples/open",
+                "github.com/go-git/go-git/v5/_examples/progress",
+                "github.com/go-git/go-git/v5/_examples/pull",
+                "github.com/go-git/go-git/v5/_examples/push",
+                "github.com/go-git/go-git/v5/_examples/remotes",
+                "github.com/go-git/go-git/v5/_examples/restore",
+                "github.com/go-git/go-git/v5/_examples/revision",
+                "github.com/go-git/go-git/v5/_examples/sha256",
+                "github.com/go-git/go-git/v5/_examples/showcase",
+                "github.com/go-git/go-git/v5/_examples/sparse-checkout",
+                "github.com/go-git/go-git/v5/_examples/submodule",
+                "github.com/go-git/go-git/v5/_examples/tag",
+                "github.com/go-git/go-git/v5/_examples/tag-create-push",
+                "github.com/go-git/go-git/v5/config",
+                "github.com/go-git/go-git/v5/internal/path_util",
+                "github.com/go-git/go-git/v5/internal/reference",
+                "github.com/go-git/go-git/v5/internal/revision",
+                "github.com/go-git/go-git/v5/internal/test",
+                "github.com/go-git/go-git/v5/internal/url",
+                "github.com/go-git/go-git/v5/plumbing",
+                "github.com/go-git/go-git/v5/plumbing/cache",
+                "github.com/go-git/go-git/v5/plumbing/color",
+                "github.com/go-git/go-git/v5/plumbing/filemode",
+                "github.com/go-git/go-git/v5/plumbing/format/commitgraph",
+                "github.com/go-git/go-git/v5/plumbing/format/commitgraph/v2",
+                "github.com/go-git/go-git/v5/plumbing/format/diff",
+                "github.com/go-git/go-git/v5/plumbing/format/gitattributes",
+                "github.com/go-git/go-git/v5/plumbing/format/gitignore",
+                "github.com/go-git/go-git/v5/plumbing/format/idxfile",
+                "github.com/go-git/go-git/v5/plumbing/format/index",
+                "github.com/go-git/go-git/v5/plumbing/format/objfile",
+                "github.com/go-git/go-git/v5/plumbing/format/packfile",
+                "github.com/go-git/go-git/v5/plumbing/hash",
+                "github.com/go-git/go-git/v5/plumbing/object",
+                "github.com/go-git/go-git/v5/plumbing/object/commitgraph",
+                "github.com/go-git/go-git/v5/plumbing/protocol/packp",
+                "github.com/go-git/go-git/v5/plumbing/protocol/packp/capability",
+                "github.com/go-git/go-git/v5/plumbing/protocol/packp/sideband",
+                "github.com/go-git/go-git/v5/plumbing/revlist",
+                "github.com/go-git/go-git/v5/plumbing/serverinfo",
+                "github.com/go-git/go-git/v5/plumbing/storer",
+                "github.com/go-git/go-git/v5/plumbing/transport",
+                "github.com/go-git/go-git/v5/plumbing/transport/client",
+                "github.com/go-git/go-git/v5/plumbing/transport/file",
+                "github.com/go-git/go-git/v5/plumbing/transport/git",
+                "github.com/go-git/go-git/v5/plumbing/transport/http",
+                "github.com/go-git/go-git/v5/plumbing/transport/http/internal/test",
+                "github.com/go-git/go-git/v5/plumbing/transport/internal/common",
+                "github.com/go-git/go-git/v5/plumbing/transport/server",
+                "github.com/go-git/go-git/v5/plumbing/transport/ssh",
+                "github.com/go-git/go-git/v5/plumbing/transport/ssh/internal/test",
+                "github.com/go-git/go-git/v5/plumbing/transport/test",
+                "github.com/go-git/go-git/v5/storage",
+                "github.com/go-git/go-git/v5/storage/filesystem",
+                "github.com/go-git/go-git/v5/storage/filesystem/dotgit",
+                "github.com/go-git/go-git/v5/storage/memory",
+                "github.com/go-git/go-git/v5/storage/test",
+                "github.com/go-git/go-git/v5/storage/transactional",
+                "github.com/go-git/go-git/v5/utils/binary",
+                "github.com/go-git/go-git/v5/utils/diff",
+                "github.com/go-git/go-git/v5/utils/ioutil",
+                "github.com/go-git/go-git/v5/utils/merkletrie",
+                "github.com/go-git/go-git/v5/utils/merkletrie/filesystem",
+                "github.com/go-git/go-git/v5/utils/merkletrie/index",
+                "github.com/go-git/go-git/v5/utils/merkletrie/internal/frame",
+                "github.com/go-git/go-git/v5/utils/merkletrie/internal/fsnoder",
+                "github.com/go-git/go-git/v5/utils/merkletrie/noder",
+                "github.com/go-git/go-git/v5/utils/sync"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "At this exact release, at least one package outside the three inventoried configuration-file, pkt-line framing and trace packages must participate in the documented operation. The inventory includes every other production Go package in the module, even unrelated ones. The supplied complete sources of the three omitted packages perform only config I/O, packet-line framing and tracing; they implement neither Git object/index/pack interpretation, signing nor the SSH transport. A caller or external git executable implementing similar behavior is outside this module finding. Only a matching unmodified release with complete build evidence can refute this branch through the new inventory.",
+            "evidence": [
+              {
+                "source": "cve_2026_45570",
+                "locator": "fragment:cve_2026_45570.4"
+              },
+              {
+                "source": "go_2026_5496",
+                "locator": "fragment:go_2026_5496.5"
+              },
+              {
+                "source": "go_2026_5496",
+                "locator": "fragment:go_2026_5496.6"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.3"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.5"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.7"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.1"
+              },
+              {
+                "source": "release_excerpt_2",
+                "locator": "fragment:release_excerpt_2.1"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.1"
+              },
+              {
+                "source": "release_excerpt_4",
+                "locator": "fragment:release_excerpt_4.1"
+              },
+              {
+                "source": "release_excerpt_5",
+                "locator": "fragment:release_excerpt_5.1"
+              },
+              {
+                "source": "release_excerpt_6",
+                "locator": "fragment:release_excerpt_6.1"
+              },
+              {
+                "source": "release_excerpt_7",
+                "locator": "fragment:release_excerpt_7.1"
+              },
+              {
+                "source": "release_excerpt_8",
+                "locator": "fragment:release_excerpt_8.1"
+              },
+              {
+                "source": "release_excerpt_9",
+                "locator": "fragment:release_excerpt_9.1"
+              },
+              {
+                "source": "release_excerpt_10",
+                "locator": "fragment:release_excerpt_10.1"
+              },
+              {
+                "source": "release_excerpt_11",
+                "locator": "fragment:release_excerpt_11.1"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "quoted_path_accepted"
+          },
+          {
+            "any": [
+              {
+                "condition": "processing_package"
+              }
+            ],
+            "exclusion_coverage": {
+              "component": "go_git_v5",
+              "version": "v5.16.2",
+              "go_sum": "h1:fT6ZIOjE5iEnkzKyxTHK1W4HGAsPhqEqiSAssSO77hM=",
+              "entry_points": [
+                "processing_package"
+              ],
+              "support": {
+                "basis": "derived",
+                "rationale": "At this exact release, at least one package outside the three inventoried configuration-file, pkt-line framing and trace packages must participate in the documented operation. The inventory includes every other production Go package in the module, even unrelated ones. The supplied complete sources of the three omitted packages perform only config I/O, packet-line framing and tracing; they implement neither Git object/index/pack interpretation, signing nor the SSH transport. A caller or external git executable implementing similar behavior is outside this module finding. Only a matching unmodified release with complete build evidence can refute this branch through the new inventory.",
+                "evidence": [
+                  {
+                    "source": "cve_2026_45570",
+                    "locator": "fragment:cve_2026_45570.4"
+                  },
+                  {
+                    "source": "go_2026_5496",
+                    "locator": "fragment:go_2026_5496.5"
+                  },
+                  {
+                    "source": "go_2026_5496",
+                    "locator": "fragment:go_2026_5496.6"
+                  },
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.3"
+                  },
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.5"
+                  },
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.7"
+                  },
+                  {
+                    "source": "release_excerpt_1",
+                    "locator": "fragment:release_excerpt_1.1"
+                  },
+                  {
+                    "source": "release_excerpt_2",
+                    "locator": "fragment:release_excerpt_2.1"
+                  },
+                  {
+                    "source": "release_excerpt_3",
+                    "locator": "fragment:release_excerpt_3.1"
+                  },
+                  {
+                    "source": "release_excerpt_4",
+                    "locator": "fragment:release_excerpt_4.1"
+                  },
+                  {
+                    "source": "release_excerpt_5",
+                    "locator": "fragment:release_excerpt_5.1"
+                  },
+                  {
+                    "source": "release_excerpt_6",
+                    "locator": "fragment:release_excerpt_6.1"
+                  },
+                  {
+                    "source": "release_excerpt_7",
+                    "locator": "fragment:release_excerpt_7.1"
+                  },
+                  {
+                    "source": "release_excerpt_8",
+                    "locator": "fragment:release_excerpt_8.1"
+                  },
+                  {
+                    "source": "release_excerpt_9",
+                    "locator": "fragment:release_excerpt_9.1"
+                  },
+                  {
+                    "source": "release_excerpt_10",
+                    "locator": "fragment:release_excerpt_10.1"
+                  },
+                  {
+                    "source": "release_excerpt_11",
+                    "locator": "fragment:release_excerpt_11.1"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "For an affected version, the CNA states that this SSH transport wraps the repository path in single quotes without escaping embedded single quotes. Jointly establishing the runtime use and accepted input domain in quoted_path_accepted therefore makes the documented quote-boundary escape and additional shell tokens possible at that same command-construction boundary. Unrestricted choice of the relevant repository path satisfies the input-domain premise because it includes paths with embedded single quotes; restricted choice must be assessed on its actual permitted values. Every instance of the documented route requires the corresponding construction and qualifying repository-path input, so confirmed absence of this runtime relation excludes this described route. Missing project evidence remains UNKNOWN.",
+        "evidence": [
+          {
+            "source": "cve_2026_45570",
+            "locator": "fragment:cve_2026_45570.4"
+          },
+          {
+            "source": "go_2026_5496",
+            "locator": "fragment:go_2026_5496.5"
+          },
+          {
+            "source": "go_2026_5496",
+            "locator": "fragment:go_2026_5496.6"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The supplied fragments identify the SSH transport behavior without exact Go import paths or API symbols. The runtime relation requires manual evidence; an import or module dependency alone cannot establish it.",
+        "The documented conclusion is additional shell tokens in the remote exec command. The supplied fragments do not independently establish execution of arbitrary code or any particular downstream impact."
+      ]
+    }
+  ]
+}

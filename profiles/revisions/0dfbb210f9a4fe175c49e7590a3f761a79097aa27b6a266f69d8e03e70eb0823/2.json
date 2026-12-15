@@ -1,0 +1,324 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.7",
+  "schema_version": "0.4.7",
+  "catalog_version": "0.3.6",
+  "profile_id": "cve-2025-47914:go:golang.org/x/crypto",
+  "revision": 2,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "CVE-2025-47914",
+    "aliases": [
+      "GHSA-f6x5-jh6r-wrfv",
+      "GO-2025-4135"
+    ]
+  },
+  "components": [
+    {
+      "id": "crypto",
+      "ecosystem": "Go",
+      "name": "golang.org/x/crypto",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.45.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.45.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go database identifies this module and an introduced:0 range ending at fixed:0.45.0. The sentinel supplies no lower bound. GHSA independently confirms the range and fixed release.",
+          "evidence": [
+            {
+              "source": "go_2025_4135",
+              "locator": "fragment:go_2025_4135.5"
+            },
+            {
+              "source": "go_2025_4135",
+              "locator": "fragment:go_2025_4135.6"
+            },
+            {
+              "source": "ghsa_f6x5_jh6r_wrfv",
+              "locator": "fragment:ghsa_f6x5_jh6r_wrfv.6"
+            },
+            {
+              "source": "ghsa_f6x5_jh6r_wrfv",
+              "locator": "fragment:ghsa_f6x5_jh6r_wrfv.7"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "cve_2025_47914",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2025-47914",
+      "title": "CVE-2025-47914",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_2025_4135",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2025-4135.json",
+      "title": "GO-2025-4135",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "ghsa_f6x5_jh6r_wrfv",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-f6x5-jh6r-wrfv",
+      "title": "GHSA-f6x5-jh6r-wrfv",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://go.dev/cl/721960",
+      "title": "ssh/agent: prevent panic on malformed constraint",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_2",
+      "kind": "advisory",
+      "url": "https://go.dev/issue/76364",
+      "title": "security: fix CVE-2025-47914",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/golang/crypto/commit/f91f7a7c31bf90b39c1de895ad116a2bacc88748",
+      "title": "ssh/agent constraint regression assertion",
+      "retrieved_on": "2026-11-23",
+      "revision": "f91f7a7c31bf90b39c1de895ad116a2bacc88748"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "Covers the published SSH Agent server panic while processing malformed new identity requests in golang.org/x/crypto/ssh/agent, throughout the component's recorded affected range.",
+    "support": {
+      "basis": "stated",
+      "rationale": "The advisory describes missing message-size validation and an out-of-bounds-read panic; the merged fix names malformed constraints.",
+      "evidence": [
+        {
+          "source": "go_2025_4135",
+          "locator": "fragment:go_2025_4135.4"
+        },
+        {
+          "source": "go_2025_4135",
+          "locator": "fragment:go_2025_4135.7"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.3"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.4"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The supplied fragments do not provide a complete production-source inventory of public entry points or forwarding paths. Named symbols are inspection leads, not an exhaustive operation gate.",
+      "No scenario-specific version change is established; the scenario inherits the full database range."
+    ],
+    "component_refs": [
+      "crypto"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "malformed_identity_panic",
+      "title": "Malformed new identity request can panic SSH Agent server processing",
+      "effect": "panic_or_crash",
+      "manual_question": "Does this application's SSH Agent server path process new identity requests through golang.org/x/crypto/ssh/agent, and do existing observations show a constraint-parsing panic? Inspect uses of ServeAgent and ForwardToAgent as published leads, and the application's panic recovery boundary.",
+      "component_refs": [
+        "crypto"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build's complete package graph, including dependencies."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected application runtime."
+        },
+        {
+          "id": "identity_request",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "ssh.agent_identity_request",
+            "context": "runtime"
+          },
+          "description": "One identity-add request processed by the Go SSH agent server."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "agent_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/crypto/ssh/agent"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The advisory locates the defect in this exact package, and the upstream fix identifies ssh/agent. Its code must be included for this component's documented server-processing defect to occur. Package membership does not establish execution.",
+            "evidence": [
+              {
+                "source": "go_2025_4135",
+                "locator": "fragment:go_2025_4135.3"
+              },
+              {
+                "source": "go_2025_4135",
+                "locator": "fragment:go_2025_4135.7"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.3"
+              }
+            ]
+          }
+        },
+        {
+          "id": "malformed_identity_processing",
+          "support": {
+            "basis": "stated",
+            "rationale": "The SSH Agent server processes a new identity request whose message is malformed in size during constraint processing. ",
+            "evidence": [
+              {
+                "source": "go_2025_4135",
+                "locator": "fragment:go_2025_4135.4"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.3"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.2"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "identity_request",
+            "property": "ssh.agent_request.parse_phase",
+            "operator": "eq",
+            "expected": {
+              "literal": "constraint_decoding"
+            }
+          },
+          "manual_question": "For this exact identity_request observation, is ssh.agent_request.parse_phase eq \"constraint_decoding\"? Check the same object's state. Current processing stage of this identity request."
+        },
+        {
+          "id": "malformed_identity_processing_2",
+          "support": {
+            "basis": "stated",
+            "rationale": "The SSH Agent server processes a new identity request whose message is malformed in size during constraint processing. ",
+            "evidence": [
+              {
+                "source": "go_2025_4135",
+                "locator": "fragment:go_2025_4135.4"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.3"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.2"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "identity_request",
+            "property": "ssh.agent_request.read_extent",
+            "operator": "eq",
+            "expected": {
+              "literal": "extends_past_end"
+            }
+          },
+          "manual_question": "For this exact identity_request observation, is ssh.agent_request.read_extent eq \"extends_past_end\"? Check the same object's state. Relation of the byte span requested by the decoder to the bytes actually available in this same request at this parse stage."
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "agent_package"
+          },
+          {
+            "all": [
+              {
+                "condition": "malformed_identity_processing"
+              },
+              {
+                "condition": "malformed_identity_processing_2"
+              }
+            ]
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The documented boundary effect is an out-of-bounds-read panic during SSH Agent server processing of a malformed new identity request. Normal processing of that request is interrupted, and the calling server-processing stack encounters the panic rather than normal completion. This does not establish termination of the whole process or service. The supplied regression observation in TestParseConstraints asserts err == io.ErrUnexpectedEOF, establishing the expected error for the tested case only.",
+        "evidence": [
+          {
+            "source": "cve_2025_47914",
+            "locator": "fragment:cve_2025_47914.4"
+          },
+          {
+            "source": "go_2025_4135",
+            "locator": "fragment:go_2025_4135.4"
+          },
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.3"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.1"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.2"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The conditions are necessary scope and processing prerequisites, not a proof of their joint sufficiency. The fragments do not identify the precise malformed-size predicate.",
+        "ServeAgent, ForwardToAgent and parseConstraints are listed in database metadata, but the fragments do not establish that any particular call or finite list of calls is mandatory across the affected range.",
+        "The supplied regression observation omits its test inputs and surrounding implementation. Its io.ErrUnexpectedEOF assertion cannot be generalized to every malformed request or to the return contract of a public wrapper.",
+        "The sources do not establish the application's panic recovery behavior, the exact public caller that observes propagation, or termination of an entire process or service."
+      ]
+    }
+  ]
+}

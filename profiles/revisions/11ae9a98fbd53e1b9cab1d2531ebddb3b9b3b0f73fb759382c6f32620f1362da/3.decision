@@ -1,0 +1,55 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "server_double_flow_control_refund": {
+      "status": "passed",
+      "reason": "Assuming an affected version, package inclusion establishes scope; the same-exchange protocol, server-role and module leaves establish affected HTTP/2 handling; the two buffer leaves establish the published reset and subsequent read relationship. The advisory explicitly links that behavior to possible duplicate refund and connection-limit bypass. No additional downstream harm is claimed or required. This evidentiary pass does not change the automated positive verdict for source_described, which remains UNKNOWN.",
+      "evidence": [
+        {
+          "source": "go_2026_6612",
+          "locator": "fragment:go_2026_6612.4"
+        },
+        {
+          "source": "go_2026_6612",
+          "locator": "fragment:go_2026_6612.5"
+        },
+        {
+          "source": "go_2026_6612",
+          "locator": "fragment:go_2026_6612.7"
+        },
+        {
+          "source": "cve_2026_78663",
+          "locator": "fragment:cve_2026_78663.4"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "5a815378e3153da23d9bcbfdf59b44181e38f9c30712a1610b1efe97411f9b9a",
+  "report_sha256": "3df8769cc269bbfba77c0d099ee182ac317becb20a5acf21ea487fed8c2c9c5a",
+  "manifest_sha256": "47f2b00d919a11daf37886d9fa464eec75bcf2d8dbffbddfc416cd2c8c7728b8",
+  "recommendation": "eligible_complete",
+  "scenarios": [
+    {
+      "scenario_id": "server_double_flow_control_refund",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "passed",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 33
+  },
+  "profile_id": "cve-2026-78663:go:golang.org/x/net",
+  "revision": 3,
+  "profile_path": "revisions/11ae9a98fbd53e1b9cab1d2531ebddb3b9b3b0f73fb759382c6f32620f1362da/3.json",
+  "decision_path": "revisions/11ae9a98fbd53e1b9cab1d2531ebddb3b9b3b0f73fb759382c6f32620f1362da/3.decision"
+}

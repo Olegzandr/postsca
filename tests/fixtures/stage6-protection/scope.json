@@ -1,0 +1,9 @@
+{
+  "inputs": [
+    "plain",
+    "amber",
+    "violet"
+  ],
+  "object_id": "demo-board",
+  "scope_id": "recorded-label-suite"
+}

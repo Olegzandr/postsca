@@ -1,0 +1,131 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:f163d259-58de-46e9-a323-e9bd112be91b",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-04T17:31:43+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "manufacturer": {
+            "name": "Aqua Security Software Ltd."
+          },
+          "group": "aquasecurity",
+          "name": "trivy",
+          "version": "0.70.0"
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "9e5d711a-f8f7-43a7-8378-7c61c78e395c",
+      "type": "application",
+      "name": ".",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:SchemaVersion",
+          "value": "2"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "6235971b-a40f-4b26-8a46-69a8ea360c75",
+      "type": "application",
+      "name": "go.mod",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:Class",
+          "value": "lang-pkgs"
+        },
+        {
+          "name": "aquasecurity:trivy:Type",
+          "value": "gomod"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/example.org/yaml-control",
+      "type": "library",
+      "name": "example.org/yaml-control",
+      "purl": "pkg:golang/example.org/yaml-control",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "example.org/yaml-control"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/gopkg.in/yaml.v2@v2.2.7",
+      "type": "library",
+      "name": "gopkg.in/yaml.v2",
+      "version": "v2.2.7",
+      "purl": "pkg:golang/gopkg.in/yaml.v2@v2.2.7",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "gopkg.in/yaml.v2@v2.2.7"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/sigs.k8s.io/yaml@v1.1.0",
+      "type": "library",
+      "name": "sigs.k8s.io/yaml",
+      "version": "v1.1.0",
+      "purl": "pkg:golang/sigs.k8s.io/yaml@v1.1.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "sigs.k8s.io/yaml@v1.1.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "6235971b-a40f-4b26-8a46-69a8ea360c75",
+      "dependsOn": [
+        "pkg:golang/example.org/yaml-control"
+      ]
+    },
+    {
+      "ref": "9e5d711a-f8f7-43a7-8378-7c61c78e395c",
+      "dependsOn": [
+        "6235971b-a40f-4b26-8a46-69a8ea360c75"
+      ]
+    },
+    {
+      "ref": "pkg:golang/example.org/yaml-control",
+      "dependsOn": [
+        "pkg:golang/gopkg.in/yaml.v2@v2.2.7",
+        "pkg:golang/sigs.k8s.io/yaml@v1.1.0"
+      ]
+    },
+    {
+      "ref": "pkg:golang/gopkg.in/yaml.v2@v2.2.7",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/sigs.k8s.io/yaml@v1.1.0",
+      "dependsOn": []
+    }
+  ],
+  "vulnerabilities": []
+}

@@ -1,0 +1,295 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.25",
+  "schema_version": "0.4.25",
+  "catalog_version": "0.3.21",
+  "profile_id": "cve-2026-128085:go:go.opentelemetry.io/otel/sdk",
+  "revision": 1,
+  "updated_on": "2026-12-09",
+  "vulnerability": {
+    "id": "CVE-2026-128085",
+    "aliases": [
+      "GHSA-q7gw-24fr-5p69",
+      "GO-2026-6974"
+    ]
+  },
+  "components": [
+    {
+      "id": "otel_sdk",
+      "ecosystem": "Go",
+      "name": "go.opentelemetry.io/otel/sdk",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "lower": {
+              "value": "v1.33.0",
+              "inclusive": true
+            },
+            "upper": {
+              "value": "v1.47.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v1.47.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The OpenTelemetry repository advisory, published by pellared, explicitly assigns this exact SDK module the affected interval >=1.33.0, <1.47.0 and patched release 1.47.0. The exact-module Go Vulnerability Database record and GitHub global advisory agree. Bounds are normalized to full Go tags. The separately listed sdk/log and trace modules do not supply versions for this component.",
+          "evidence": [
+            {
+              "source": "upstream_2",
+              "locator": "fragment:upstream_2.5"
+            },
+            {
+              "source": "upstream_2",
+              "locator": "fragment:upstream_2.6"
+            },
+            {
+              "source": "upstream_2",
+              "locator": "fragment:upstream_2.7"
+            },
+            {
+              "source": "upstream_2",
+              "locator": "fragment:upstream_2.8"
+            },
+            {
+              "source": "go_2026_6974",
+              "locator": "fragment:go_2026_6974.5"
+            },
+            {
+              "source": "go_2026_6974",
+              "locator": "fragment:go_2026_6974.6"
+            },
+            {
+              "source": "ghsa_q7gw_24fr_5p69",
+              "locator": "fragment:ghsa_q7gw_24fr_5p69.6"
+            },
+            {
+              "source": "ghsa_q7gw_24fr_5p69",
+              "locator": "fragment:ghsa_q7gw_24fr_5p69.7"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghsa_q7gw_24fr_5p69",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-q7gw-24fr-5p69",
+      "title": "GitHub advisory GHSA-q7gw-24fr-5p69",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "go_2026_6974",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-6974.json",
+      "title": "Go Vulnerability Database GO-2026-6974",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "cve_2026_128085",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-128085",
+      "title": "CVE Program record CVE-2026-128085",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/open-telemetry/opentelemetry-go/commit/017b08c7f1018b619991aaf6b2299d4beb9da1d3",
+      "title": "OpenTelemetry attribute length limit fix commit metadata",
+      "retrieved_on": "2026-12-09",
+      "revision": "017b08c7f1018b619991aaf6b2299d4beb9da1d3"
+    },
+    {
+      "id": "upstream_2",
+      "kind": "advisory",
+      "url": "https://github.com/open-telemetry/opentelemetry-go/security/advisories/GHSA-q7gw-24fr-5p69",
+      "title": "OpenTelemetry repository advisory: AttributeValueLengthLimit bypass",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/open-telemetry/opentelemetry-go/commit/017b08c7f1018b619991aaf6b2299d4beb9da1d3",
+      "title": "OpenTelemetry attribute length limit fix file metadata",
+      "retrieved_on": "2026-12-09",
+      "revision": "017b08c7f1018b619991aaf6b2299d4beb9da1d3"
+    }
+  ],
+  "coverage": {
+    "mode": "complete_for_component_scope",
+    "description": "Covers the documented SDK span-attribute length-limit bypass throughout the component's affected range. Log-record truncation in go.opentelemetry.io/otel/sdk/log and auto-instrumentation truncation in go.opentelemetry.io/otel/trace are separately published module scopes and are outside this exact target.",
+    "support": {
+      "basis": "derived",
+      "rationale": "The CNA describes the three truncation paths and their respective attribute boundaries. The repository advisory separates their module identities. For this SDK module, the represented route is span-attribute processing through sdk/internal/attrnorm. The supplied sources describe no additional route or exception for this exact component. A public entry-point inventory is not required because the formula does not exclude by enumerating public calls.",
+      "evidence": [
+        {
+          "source": "cve_2026_128085",
+          "locator": "fragment:cve_2026_128085.4"
+        },
+        {
+          "source": "upstream_2",
+          "locator": "fragment:upstream_2.6"
+        },
+        {
+          "source": "upstream_2",
+          "locator": "fragment:upstream_2.9"
+        },
+        {
+          "source": "upstream_2",
+          "locator": "fragment:upstream_2.12"
+        },
+        {
+          "source": "go_2026_6974",
+          "locator": "fragment:go_2026_6974.7"
+        }
+      ]
+    },
+    "known_gaps": [],
+    "component_refs": [
+      "otel_sdk"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "span_attribute_length_limit_bypass",
+      "title": "SDK span attributes can exceed their configured character and memory bound",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "SDK span-attribute string values composed of or dominated by valid U+FFFD replacement characters can exceed the configured AttributeValueLengthLimit character and memory bound, increasing retained memory and telemetry pipeline pressure. This does not establish process termination or service unavailability.",
+        "support": {
+          "basis": "stated",
+          "rationale": "The repository advisory establishes the length-limit bypass. The CNA describes the resulting bound violation and increased retained memory and pipeline pressure, without claiming confidentiality or integrity impact. These consequences are more precise than resource exhaustion.",
+          "evidence": [
+            {
+              "source": "upstream_2",
+              "locator": "fragment:upstream_2.1"
+            },
+            {
+              "source": "cve_2026_128085",
+              "locator": "fragment:cve_2026_128085.4"
+            }
+          ]
+        }
+      },
+      "component_refs": [
+        "otel_sdk"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build, including dependency packages."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "The selected runtime in which one SDK span-attribute processing path, its accepted input domain, and its effective limit must be established together."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "attrnorm_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "go.opentelemetry.io/otel/sdk/internal/attrnorm"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The CNA locates the SDK defect in sdk/internal/attrnorm; the Go record supplies its exact import path. The documented SDK route therefore needs this package in the selected build, whether reached directly or through dependencies. Presence alone establishes neither invocation nor input provenance.",
+            "evidence": [
+              {
+                "source": "cve_2026_128085",
+                "locator": "fragment:cve_2026_128085.4"
+              },
+              {
+                "source": "go_2026_6974",
+                "locator": "fragment:go_2026_6974.7"
+              }
+            ]
+          },
+          "manual_question": "Does the complete selected build graph include go.opentelemetry.io/otel/sdk/internal/attrnorm, including through dependencies?"
+        },
+        {
+          "id": "qualifying_span_attribute_path",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "The runtime admits a span-attribute processing path implemented by go.opentelemetry.io/otel/sdk through sdk/internal/attrnorm, with a finite effective AttributeValueLengthLimit, whose accepted string-value domain at that processing step includes values composed of or dominated by valid U+FFFD characters with character length exceeding that same limit."
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The published conditional claim concerns string values accepted by the SDK truncation path under its configured character limit. This observation preserves the relation between one path, its effective configuration and its actual accepted input domain after restrictions. Unrestricted choice of the whole attribute string covers the published class when values longer than that limit can reach this step; restricted sources can also qualify. The catalog has no equivalent telemetry input/configuration predicate or operation-scoped telemetry domain object, so the relation is recorded as one runtime observation rather than independent facts about unrelated calls.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.1"
+              },
+              {
+                "source": "cve_2026_128085",
+                "locator": "fragment:cve_2026_128085.4"
+              }
+            ]
+          },
+          "manual_question": "For one SDK span-attribute processing path, can its accepted string values after all upstream restrictions include the published replacement-character class longer than the AttributeValueLengthLimit effective on that same path? Establish the implementing module, path, input domain and limit together; missing provenance is unknown."
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "attrnorm_in_build"
+          },
+          {
+            "condition": "qualifying_span_attribute_path"
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "Necessity for exclusion: the documented SDK branch processes qualifying span-attribute values through sdk/internal/attrnorm under a configured length bound, so it implies both leaves. The runtime leaf tests admissible input at that same processing step, not whether the effect occurred. Positive sufficiency: given an affected SDK release and both leaves jointly confirmed, the accepted input domain includes the published case. The CNA states that this truncation path fails to count valid replacement characters, allowing the configured character and memory bound to be exceeded and increasing retained memory and pipeline pressure. Attacker control makes this route security-relevant but is not required for the component's bound violation; application-generated values can also belong to the documented class. A finite upstream input limit alone does not exclude the scenario unless it removes the qualifying values relative to this path's effective attribute limit.",
+        "evidence": [
+          {
+            "source": "cve_2026_128085",
+            "locator": "fragment:cve_2026_128085.4"
+          },
+          {
+            "source": "upstream_2",
+            "locator": "fragment:upstream_2.1"
+          },
+          {
+            "source": "go_2026_6974",
+            "locator": "fragment:go_2026_6974.7"
+          }
+        ]
+      },
+      "manual_question": "Which application or dependency path supplies these SDK span attributes, and can an untrusted source choose qualifying values delivered to that same processing step? Truncate, TruncateValue and truncate are published inspection leads, not an exhaustive public-entry-point requirement.",
+      "known_gaps": [
+        "The supplied symbol metadata does not establish an exhaustive public API inventory or argument positions. The formula therefore uses the documented package boundary and a single relational runtime observation rather than requiring any listed symbol as a public entry point.",
+        "The profile establishes possible bound violation and increased retained memory and pipeline pressure. It does not quantify the increase or establish exhaustion, a panic, whole-process termination or service unavailability.",
+        "The runtime relation requires project evidence about the same processing path, accepted input domain and effective limit. Package presence cannot supply those observations; absent evidence leaves the condition UNKNOWN."
+      ]
+    }
+  ]
+}

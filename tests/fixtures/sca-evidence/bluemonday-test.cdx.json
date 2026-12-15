@@ -1,0 +1,47 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "properties": [
+      {
+        "name": "postsca:fixture:kind",
+        "value": "synthetic"
+      },
+      {
+        "name": "postsca:fixture:description",
+        "value": "Hand-authored test input for the pinned bluemonday controls; not output from an SCA scanner and not evidence of a scanner finding."
+      },
+      {
+        "name": "postsca:fixture:dependency-source",
+        "value": "tests/fixtures/bluemonday/plus/go.mod; tests/fixtures/bluemonday/minus/go.mod"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:golang/github.com/microcosm-cc/bluemonday@v1.0.15",
+      "name": "github.com/microcosm-cc/bluemonday",
+      "version": "v1.0.15",
+      "purl": "pkg:golang/github.com/microcosm-cc/bluemonday@v1.0.15"
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "id": "CVE-2021-42576",
+      "description": "Synthetic vulnerability association for local integration tests using the archived CVE profile. No scanner execution is claimed.",
+      "affects": [
+        {
+          "ref": "pkg:golang/github.com/microcosm-cc/bluemonday@v1.0.15",
+          "versions": [
+            {
+              "version": "v1.0.15",
+              "status": "affected"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

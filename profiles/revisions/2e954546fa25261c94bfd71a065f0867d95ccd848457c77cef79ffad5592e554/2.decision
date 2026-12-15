@@ -1,0 +1,51 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "invalid_resource_record_panic": {
+      "status": "passed",
+      "reason": "Assuming an affected version, actual parsing in dns/dnsmessage of the same SVCB or HTTPS record with a parameter length exceeding the available message buffer directly matches the advisory's stated possibility of panic. Both alternatives have this link. The formula includes behavior and input state beyond package membership; guaranteed triggering or downstream service failure is not required for this component-boundary effect.",
+      "evidence": [
+        {
+          "source": "go_2026_5942",
+          "locator": "fragment:go_2026_5942.3"
+        },
+        {
+          "source": "go_2026_5942",
+          "locator": "fragment:go_2026_5942.4"
+        },
+        {
+          "source": "cve_2026_46600",
+          "locator": "fragment:cve_2026_46600.4"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "876bef245b60bda344088ba9bfaaa425d4d20b404f240b38f1b48a92303b0c40",
+  "report_sha256": "87ac17bfbfe3a6096daa7639729a4fad058e2d6bef4a3bd03a72a239f602b650",
+  "manifest_sha256": "1f84692ec6119d224563bfd4bdbbffe6fd9bb244e9bc5d9b0fbac23955b4cfce",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "invalid_resource_record_panic",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 30
+  },
+  "profile_id": "cve-2026-46600:go:golang.org/x/net",
+  "revision": 2,
+  "profile_path": "revisions/2e954546fa25261c94bfd71a065f0867d95ccd848457c77cef79ffad5592e554/2.json",
+  "decision_path": "revisions/2e954546fa25261c94bfd71a065f0867d95ccd848457c77cef79ffad5592e554/2.decision"
+}

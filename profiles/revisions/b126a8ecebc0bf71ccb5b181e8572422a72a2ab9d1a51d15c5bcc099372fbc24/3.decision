@@ -1,0 +1,66 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "malformed_response_header_acceptance": {
+      "status": "passed",
+      "reason": "Assuming the recorded premises jointly hold in the affected implementation, the title and description establish possible acceptance of malformed framing-related response headers. The formula includes response-processing observations, not just package membership. Exact malformed forms are unnecessary for this qualitative possibility claim. The automated source_described verdict remains UNKNOWN.",
+      "evidence": [
+        {
+          "source": "go_2026_6610",
+          "locator": "fragment:go_2026_6610.3"
+        },
+        {
+          "source": "go_2026_6610",
+          "locator": "fragment:go_2026_6610.4"
+        }
+      ]
+    },
+    "downstream_response_smuggling": {
+      "status": "passed",
+      "reason": "Assuming all recorded observations jointly hold, the formula describes the published usage in which response smuggling can result. It explicitly includes malformed framing as received downstream and that client's non-rejection on the same exchange. The advisory supplies the possibility link; exact parser inputs or guaranteed harm are not additional prerequisites for this qualitative claim. The automated source_described verdict remains UNKNOWN.",
+      "evidence": [
+        {
+          "source": "go_2026_6610",
+          "locator": "fragment:go_2026_6610.4"
+        },
+        {
+          "source": "cve_2026_78660",
+          "locator": "fragment:cve_2026_78660.4"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "0ec8b86f10d892017abd790b19490cf3036af8352260704d946aa972ecc2dfaa",
+  "report_sha256": "b55d35e468c87e0198cf8789b461e9d464effcbcde2e92058a9aafa865bec4a7",
+  "manifest_sha256": "6d697b14537bcab5ee6435cc70f57a68f60fbf75ecd2b266312e494e7503475a",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "malformed_response_header_acceptance",
+      "status": "passed",
+      "blocking_check_ids": []
+    },
+    {
+      "scenario_id": "downstream_response_smuggling",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 60
+  },
+  "profile_id": "cve-2026-78660:go:golang.org/x/net",
+  "revision": 3,
+  "profile_path": "revisions/b126a8ecebc0bf71ccb5b181e8572422a72a2ab9d1a51d15c5bcc099372fbc24/3.json",
+  "decision_path": "revisions/b126a8ecebc0bf71ccb5b181e8572422a72a2ab9d1a51d15c5bcc099372fbc24/3.decision"
+}

@@ -1,0 +1,51 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "gssapi_memory_consumption": {
+      "status": "passed",
+      "reason": "Assuming an affected version, the formula jointly selects an SSH server and an incoming GSSAPI request being parsed on that same connection under untrusted-peer control. The advisory explicitly links this behavior to possible unbounded memory consumption through missing mechanism-count validation. This supports possibility at the Go component boundary without a precise triggering count, guaranteed triggering for every request or downstream service outage. The draft's stated sufficiency gap is therefore overly cautious at this declared boundary.",
+      "evidence": [
+        {
+          "source": "go_2025_4134",
+          "locator": "fragment:go_2025_4134.4"
+        },
+        {
+          "source": "cve_2025_58181",
+          "locator": "fragment:cve_2025_58181.4"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.3"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "4940b86026312a636dab03d297e8539f87bb3110a94c1a931fad20c6aaaafbba",
+  "report_sha256": "e7fe4e06039487090841edf75678d31224aa608ae510ee60a82d93075efc2f7f",
+  "manifest_sha256": "632a18ce83f83e7aa6d540411e445ee20ad2bf897fdf1fe3aedb4922b37d4324",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "gssapi_memory_consumption",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 28
+  },
+  "profile_id": "cve-2025-58181:go:golang.org/x/crypto",
+  "revision": 3,
+  "profile_path": "revisions/bc137c368ddcd890f6e0c56370ceb5a2940ad4f2fdb09b456478af129c6ffbff/3.json",
+  "decision_path": "revisions/bc137c368ddcd890f6e0c56370ceb5a2940ad4f2fdb09b456478af129c6ffbff/3.decision"
+}

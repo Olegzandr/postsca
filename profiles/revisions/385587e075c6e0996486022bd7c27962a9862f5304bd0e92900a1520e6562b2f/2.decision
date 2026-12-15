@@ -1,0 +1,71 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "darwin_resource_detection_path": {
+      "status": "passed",
+      "reason": "Assuming an affected version and joint truth for one candidate, resource_package and reader_reachable establish scope and a path to the exact reader; either platform leaf selects the Darwin implementation. sdk_implements_detection, external_provider and ioreg_search_lookup establish that this same attempt actually uses the SDK's production external-command lookup, while local_path_control supplies the published access prerequisite. The CNA explicitly states possible arbitrary code execution in the application's context for that combination, and production wiring and helper bodies support the implication. The ios alternative does not rely on compilation alone: its runtime leaves must also hold. No guaranteed outcome, remote access or later consumer harm is required.",
+      "evidence": [
+        {
+          "source": "cve_2026_24051",
+          "locator": "fragment:cve_2026_24051.4"
+        },
+        {
+          "source": "release_excerpt_1",
+          "locator": "fragment:release_excerpt_1.1"
+        },
+        {
+          "source": "release_excerpt_2",
+          "locator": "fragment:release_excerpt_2.1"
+        },
+        {
+          "source": "release_excerpt_2",
+          "locator": "fragment:release_excerpt_2.2"
+        },
+        {
+          "source": "release_excerpt_3",
+          "locator": "fragment:release_excerpt_3.1"
+        },
+        {
+          "source": "release_excerpt_4",
+          "locator": "fragment:release_excerpt_4.1"
+        },
+        {
+          "source": "release_excerpt_5",
+          "locator": "fragment:release_excerpt_5.2"
+        },
+        {
+          "source": "release_excerpt_6",
+          "locator": "fragment:release_excerpt_6.1"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "29206bac3d9d319b16c7cbc294a39dd84605022a6e41bd920b962cee7da47572",
+  "report_sha256": "be5ac0b4762d407182773487f0a18cd837a79f26257a69a272c4535dc9e28a4b",
+  "manifest_sha256": "4871b9674c52c403be20cf5bc97a90455e67f1d7e53b97016dd1c73578040d00",
+  "recommendation": "eligible_complete",
+  "scenarios": [
+    {
+      "scenario_id": "darwin_resource_detection_path",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "passed",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 34
+  },
+  "profile_id": "cve-2026-24051:go:go.opentelemetry.io/otel/sdk",
+  "revision": 2,
+  "profile_path": "revisions/385587e075c6e0996486022bd7c27962a9862f5304bd0e92900a1520e6562b2f/2.json",
+  "decision_path": "revisions/385587e075c6e0996486022bd7c27962a9862f5304bd0e92900a1520e6562b2f/2.decision"
+}

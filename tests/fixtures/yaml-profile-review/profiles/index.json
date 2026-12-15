@@ -1,0 +1,13 @@
+{
+  "store_version": 1,
+  "active": [
+    {
+      "cve": "CVE-2019-11254",
+      "ecosystem": "Go",
+      "component": "gopkg.in/yaml.v2",
+      "profile_id": "cve-2019-11254:consistency",
+      "revision": 3,
+      "path": "CVE-2019-11254/3.json"
+    }
+  ]
+}

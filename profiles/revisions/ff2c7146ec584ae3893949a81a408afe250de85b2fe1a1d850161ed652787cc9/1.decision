@@ -1,0 +1,66 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "archive_endpoint": {
+      "status": "unverified",
+      "reason": "Assuming an affected version, daemon-package presence establishes neither invocation nor runtime effect. The formula does not establish an allowed relevant archive extraction, the documented execution environment, or external control and container-origin decompressor selection in that same extraction. These are missing profile premises, not merely unavailable application observations; package presence alone cannot establish possible host code execution in the selected usage.",
+      "evidence": [
+        {
+          "source": "go_2026_5746",
+          "locator": "fragment:go_2026_5746.4"
+        },
+        {
+          "source": "cve_2026_41567",
+          "locator": "fragment:cve_2026_41567.4"
+        }
+      ]
+    },
+    "compressed_archive_cli": {
+      "status": "unverified",
+      "reason": "Even assuming the affected version, the formula establishes only daemon-package presence. It omits the documented compressed-archive transfer reaching this receiving daemon and the linked extraction, execution environment, control and decompressor provenance. Consequently neither invocation nor possible host execution follows from the recorded premises.",
+      "evidence": [
+        {
+          "source": "cve_2026_41567",
+          "locator": "fragment:cve_2026_41567.4"
+        },
+        {
+          "source": "go_2026_5746",
+          "locator": "fragment:go_2026_5746.4"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "4aa0e95f1cb1f9576981c03829d6c17c48f45eb6434f19ce0f69f5dd94322001",
+  "report_sha256": "539529ea41baa0aa1ba18a1f90cf88eed7ddf7c97d58479e4752093111e53129",
+  "manifest_sha256": "c9369feebbd9ebf06653f0251c6b41a5f7919543ba49733e906262ebe148257b",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "archive_endpoint",
+      "status": "passed",
+      "blocking_check_ids": []
+    },
+    {
+      "scenario_id": "compressed_archive_cli",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 26
+  },
+  "profile_id": "cve-2026-41567:go:github.com/docker/docker",
+  "revision": 1,
+  "profile_path": "revisions/ff2c7146ec584ae3893949a81a408afe250de85b2fe1a1d850161ed652787cc9/1.json",
+  "decision_path": "revisions/ff2c7146ec584ae3893949a81a408afe250de85b2fe1a1d850161ed652787cc9/1.decision"
+}

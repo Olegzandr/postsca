@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:postsca:analysis:inventory-capabilities:2",
+  "type": "array",
+  "uniqueItems": true,
+  "items": {
+    "type": "object",
+    "required": ["handler_id", "kind", "feature", "operator", "operand", "binding"],
+    "additionalProperties": false,
+    "properties": {
+      "handler_id": {"const": "configuration.receiver_inventory"},
+      "kind": {"const": "configuration"},
+      "feature": {"const": "bluemonday.policy.allowed_elements"},
+      "operator": {"const": "contains_all"},
+      "operand": {"const": "literal"},
+      "binding": {
+        "type": "object",
+        "required": ["symbol", "subject", "at", "source"],
+        "additionalProperties": false,
+        "properties": {
+          "symbol": {
+            "type": "object",
+            "required": ["form", "names"],
+            "additionalProperties": false,
+            "properties": {
+              "form": {"const": "go_pointer_method"},
+              "names": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1,
+                "items": {"enum": ["(*Policy).Sanitize", "(*Policy).SanitizeBytes", "(*Policy).SanitizeReader", "(*Policy).SanitizeReaderToWriter"]}
+              }
+            }
+          },
+          "subject": {"const": "receiver"},
+          "at": {"const": "same_operation"},
+          "source": {"const": "bluemonday.UGCPolicy/v1.0.15"}
+        }
+      }
+    }
+  }
+}

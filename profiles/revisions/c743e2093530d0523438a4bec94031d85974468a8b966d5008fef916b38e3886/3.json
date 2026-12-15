@@ -1,0 +1,796 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.25",
+  "schema_version": "0.4.25",
+  "catalog_version": "0.3.21",
+  "profile_id": "cve-2026-33186:go:google.golang.org/grpc",
+  "revision": 3,
+  "updated_on": "2026-12-10",
+  "vulnerability": {
+    "id": "CVE-2026-33186",
+    "aliases": [
+      "GHSA-p77j-4mvh-x3m3",
+      "GO-2026-4762"
+    ]
+  },
+  "components": [
+    {
+      "id": "grpc",
+      "ecosystem": "Go",
+      "name": "google.golang.org/grpc",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v1.79.3",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v1.79.3"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The exact-module Go Vulnerability Database record gives an unbounded introduction sentinel and an exclusive fixed endpoint of v1.79.3. The CVE CNA description independently states that versions prior to 1.79.3 are affected and identifies 1.79.3 as the fix. These statements agree; no lower bound is asserted.",
+          "evidence": [
+            {
+              "source": "go_2026_4762",
+              "locator": "fragment:go_2026_4762.5"
+            },
+            {
+              "source": "go_2026_4762",
+              "locator": "fragment:go_2026_4762.6"
+            },
+            {
+              "source": "cve_2026_33186",
+              "locator": "fragment:cve_2026_33186.4"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "go_2026_4762",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-4762.json",
+      "title": "GO-2026-4762",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "cve_2026_33186",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-33186",
+      "title": "CVE-2026-33186",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "go_release",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/google.golang.org/grpc/@v/v1.77.0.zip",
+      "title": "go_release",
+      "retrieved_on": "2026-12-10",
+      "revision": "v1.77.0"
+    },
+    {
+      "id": "release_excerpt_1",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/google.golang.org/grpc/@v/v1.77.0.zip",
+      "title": "release_excerpt_1",
+      "retrieved_on": "2026-12-10",
+      "revision": "v1.77.0"
+    },
+    {
+      "id": "release_excerpt_2",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/google.golang.org/grpc/@v/v1.77.0.zip",
+      "title": "release_excerpt_2",
+      "retrieved_on": "2026-12-10",
+      "revision": "v1.77.0"
+    },
+    {
+      "id": "release_excerpt_3",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/google.golang.org/grpc/@v/v1.77.0.zip",
+      "title": "release_excerpt_3",
+      "retrieved_on": "2026-12-10",
+      "revision": "v1.77.0"
+    },
+    {
+      "id": "release_excerpt_4",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/google.golang.org/grpc/@v/v1.77.0.zip",
+      "title": "release_excerpt_4",
+      "retrieved_on": "2026-12-10",
+      "revision": "v1.77.0"
+    },
+    {
+      "id": "release_excerpt_5",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/google.golang.org/grpc/@v/v1.77.0.zip",
+      "title": "release_excerpt_5",
+      "retrieved_on": "2026-12-10",
+      "revision": "v1.77.0"
+    },
+    {
+      "id": "release_excerpt_6",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/google.golang.org/grpc/@v/v1.77.0.zip",
+      "title": "release_excerpt_6",
+      "retrieved_on": "2026-12-10",
+      "revision": "v1.77.0"
+    },
+    {
+      "id": "release_excerpt_7",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/google.golang.org/grpc/@v/v1.77.0.zip",
+      "title": "release_excerpt_7",
+      "retrieved_on": "2026-12-10",
+      "revision": "v1.77.0"
+    },
+    {
+      "id": "release_excerpt_8",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/google.golang.org/grpc/@v/v1.77.0.zip",
+      "title": "release_excerpt_8",
+      "retrieved_on": "2026-12-10",
+      "revision": "v1.77.0"
+    },
+    {
+      "id": "release_excerpt_9",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/google.golang.org/grpc/@v/v1.77.0.zip",
+      "title": "release_excerpt_9",
+      "retrieved_on": "2026-12-10",
+      "revision": "v1.77.0"
+    },
+    {
+      "id": "release_excerpt_10",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/google.golang.org/grpc/@v/v1.77.0.zip",
+      "title": "release_excerpt_10",
+      "retrieved_on": "2026-12-10",
+      "revision": "v1.77.0"
+    },
+    {
+      "id": "release_excerpt_11",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/google.golang.org/grpc/@v/v1.77.0.zip",
+      "title": "release_excerpt_11",
+      "retrieved_on": "2026-12-10",
+      "revision": "v1.77.0"
+    },
+    {
+      "id": "release_excerpt_12",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/google.golang.org/grpc/@v/v1.77.0.zip",
+      "title": "release_excerpt_12",
+      "retrieved_on": "2026-12-10",
+      "revision": "v1.77.0"
+    },
+    {
+      "id": "release_excerpt_13",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/google.golang.org/grpc/@v/v1.77.0.zip",
+      "title": "release_excerpt_13",
+      "retrieved_on": "2026-12-10",
+      "revision": "v1.77.0"
+    },
+    {
+      "id": "release_excerpt_14",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/google.golang.org/grpc/@v/v1.77.0.zip",
+      "title": "release_excerpt_14",
+      "retrieved_on": "2026-12-10",
+      "revision": "v1.77.0"
+    },
+    {
+      "id": "release_excerpt_15",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/google.golang.org/grpc/@v/v1.77.0.zip",
+      "title": "release_excerpt_15",
+      "retrieved_on": "2026-12-10",
+      "revision": "v1.77.0"
+    },
+    {
+      "id": "release_excerpt_16",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/google.golang.org/grpc/@v/v1.77.0.zip",
+      "title": "release_excerpt_16",
+      "retrieved_on": "2026-12-10",
+      "revision": "v1.77.0"
+    },
+    {
+      "id": "release_excerpt_17",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/google.golang.org/grpc/@v/v1.77.0.zip",
+      "title": "release_excerpt_17",
+      "retrieved_on": "2026-12-10",
+      "revision": "v1.77.0"
+    },
+    {
+      "id": "release_excerpt_18",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/google.golang.org/grpc/@v/v1.77.0.zip",
+      "title": "release_excerpt_18",
+      "retrieved_on": "2026-12-10",
+      "revision": "v1.77.0"
+    }
+  ],
+  "coverage": {
+    "mode": "complete_for_component_scope",
+    "description": "The supplied primary records describe one server authorization-bypass scenario throughout the affected module range: non-canonical HTTP/2 request paths evaluated by path-based interceptors under canonical-path deny rules and a fallback allow rule. Official RBAC and custom interceptors are examples of this same route. Input validation, infrastructure normalization and policy hardening are accounted for through observations of the effective input domain and policy on the same exchange.",
+    "support": {
+      "basis": "derived",
+      "rationale": "The CVE description supplies the conditional claim, relevant authorization configurations, input boundary and mitigations. The Go record confirms the component, range and server package. Its affected-symbol metadata supplies inspection leads rather than an exhaustive prerequisite list. No additional operation or effect boundary is described in the supplied records.",
+      "evidence": [
+        {
+          "source": "cve_2026_33186",
+          "locator": "fragment:cve_2026_33186.4"
+        },
+        {
+          "source": "go_2026_4762",
+          "locator": "fragment:go_2026_4762.5"
+        },
+        {
+          "source": "go_2026_4762",
+          "locator": "fragment:go_2026_4762.6"
+        },
+        {
+          "source": "go_2026_4762",
+          "locator": "fragment:go_2026_4762.7"
+        }
+      ]
+    },
+    "known_gaps": [],
+    "component_refs": [
+      "grpc"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "noncanonical_path_authorization",
+      "title": "Canonical-path deny rules bypassed during gRPC server request authorization",
+      "effect": "authorization_bypass",
+      "component_refs": [
+        "grpc"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build, including its transitive package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "The runtime containing the selected server exchange."
+        },
+        {
+          "id": "exchange",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.http.exchange",
+            "context": "runtime"
+          },
+          "description": "One HTTP/2 request exchange, including its gRPC handler, incoming path, peer and effective authorization chain. Every exchange observation must refer to this same request and processing layer."
+        },
+        {
+          "id": "construct_server",
+          "kind": "operation",
+          "description": "Construction of the interceptor-bearing gRPC server, directly or through a wrapper.",
+          "selector": {
+            "kind": "symbol",
+            "component": "grpc",
+            "package": "google.golang.org/grpc",
+            "names": [
+              "NewServer"
+            ]
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "id": "server_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "google.golang.org/grpc"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The Go record identifies this exact server package, and the CNA describes routing and authorization on a gRPC-Go server. The documented route requires this package in the selected build, including when reached through dependencies. Package presence does not establish a server invocation.",
+            "evidence": [
+              {
+                "source": "go_2026_4762",
+                "locator": "fragment:go_2026_4762.7"
+              },
+              {
+                "source": "cve_2026_33186",
+                "locator": "fragment:cve_2026_33186.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "grpc_implementation",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "exchange",
+            "property": "web.http.implementation_module",
+            "operator": "eq",
+            "expected": {
+              "literal": "google.golang.org/grpc"
+            }
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The affected boundary is request handling by gRPC-Go. This observation attributes this exchange's relevant processing layer to the exact module independently of package membership.",
+            "evidence": [
+              {
+                "source": "cve_2026_33186",
+                "locator": "fragment:cve_2026_33186.4"
+              },
+              {
+                "source": "go_2026_4762",
+                "locator": "fragment:go_2026_4762.5"
+              }
+            ]
+          },
+          "manual_question": "Does google.golang.org/grpc implement gRPC request handling for this same exchange?"
+        },
+        {
+          "id": "server_role",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "exchange",
+            "property": "web.http.endpoint_role",
+            "operator": "eq",
+            "expected": {
+              "literal": "server"
+            }
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The published defect concerns the receiving gRPC-Go server.",
+            "evidence": [
+              {
+                "source": "cve_2026_33186",
+                "locator": "fragment:cve_2026_33186.4"
+              }
+            ]
+          },
+          "manual_question": "Does the affected Go endpoint act as the server for this exchange?"
+        },
+        {
+          "id": "http2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "exchange",
+            "property": "web.http.version",
+            "operator": "eq",
+            "expected": {
+              "literal": "http2"
+            }
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The description places the malformed request pseudo-header on HTTP/2.",
+            "evidence": [
+              {
+                "source": "cve_2026_33186",
+                "locator": "fragment:cve_2026_33186.4"
+              }
+            ]
+          },
+          "manual_question": "Is this exchange carried over HTTP/2 at the gRPC-Go server boundary?"
+        },
+        {
+          "id": "request_headers_processed",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "exchange",
+            "property": "web.http.message_part_processed",
+            "operator": "eq",
+            "expected": {
+              "literal": "request_headers"
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "Routing based on the incoming :path pseudo-header requires processing the request headers of this exchange.",
+            "evidence": [
+              {
+                "source": "cve_2026_33186",
+                "locator": "fragment:cve_2026_33186.4"
+              }
+            ]
+          },
+          "manual_question": "Does this gRPC-Go exchange process incoming request headers?"
+        },
+        {
+          "id": "untrusted_input",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "exchange",
+            "property": "web.input.origin",
+            "operator": "eq",
+            "expected": {
+              "literal": "untrusted_peer"
+            }
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The publication requires attacker-supplied HTTP/2 input reaching the server. This observation concerns input delivered to this exchange after preceding restrictions.",
+            "evidence": [
+              {
+                "source": "cve_2026_33186",
+                "locator": "fragment:cve_2026_33186.4"
+              }
+            ]
+          },
+          "manual_question": "Can an untrusted peer control request data delivered to this exchange after upstream restrictions?"
+        },
+        {
+          "id": "noncanonical_input_admitted",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "exchange",
+            "fact": "For the method handled on this exchange selected by this exchange, the peer-accessible request domain includes a :path lacking its leading slash that can reach the path-based authorization interceptor unchanged after effective infrastructure normalization and application validation."
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The publication requires malformed :path input reaching the server and identifies validating interceptors and infrastructure normalization as mitigations. The observation tests the admitted input domain at the relevant authorization boundary, not whether bypass has occurred. Unrestricted control of that delivered path includes the published case; a restricted domain can also include it.",
+            "evidence": [
+              {
+                "source": "cve_2026_33186",
+                "locator": "fragment:cve_2026_33186.4"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.13"
+              }
+            ]
+          },
+          "manual_question": "For this same method handled on this exchange and request path, do effective ingress and interceptor checks permit a peer-supplied path without its leading slash to reach path-based authorization unchanged?"
+        },
+        {
+          "id": "raw_path_authorization",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "exchange",
+            "fact": "Authorization for this exchange uses a path-based interceptor that evaluates the request's raw method path, including a non-canonical path, when matching the effective access policy."
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The CNA describes interceptors evaluating the raw non-canonical path and names official grpc/authz RBAC and custom interceptors using info.FullMethod or grpc.Method(ctx) as examples. The necessary fact is this behavior for the selected request, not membership in the optional authz package or a particular accessor invocation.",
+            "evidence": [
+              {
+                "source": "cve_2026_33186",
+                "locator": "fragment:cve_2026_33186.4"
+              }
+            ]
+          },
+          "manual_question": "Does the effective authorization interceptor for this exchange match policy rules against the raw method path, as in the documented RBAC or custom-interceptor uses?"
+        },
+        {
+          "id": "canonical_deny",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "exchange",
+            "fact": "The effective path-based policy for this exchange has a deny rule applicable to this peer and method handled on this exchange using its canonical leading-slash path; that rule's path matcher does not match the corresponding non-canonical representation."
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The published bypass concerns specific deny rules expressed using canonical paths that fail to match the raw non-canonical representation. Tying the rule to this exchange's peer and method handled on this exchange preserves the intended denial and accounts for effective policy hardening.",
+            "evidence": [
+              {
+                "source": "cve_2026_33186",
+                "locator": "fragment:cve_2026_33186.4"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.13"
+              }
+            ]
+          },
+          "manual_question": "Does this request's effective policy deny this peer access to the selected method handled on this exchange by its canonical path, with a path matcher that does not cover the corresponding non-canonical representation?"
+        },
+        {
+          "id": "fallback_allow",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "exchange",
+            "fact": "The effective authorization chain for this exchange has an applicable fallback allow rule that permits dispatch to the selected method when its canonical-path deny rule does not match, without an additional applicable denial."
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The publication explicitly requires a fallback allow rule and describes requests reaching the correct handler when canonical deny matching fails. This observation checks the effective chain for this same request, including policy hardening, rather than the mere existence of an allow rule elsewhere.",
+            "evidence": [
+              {
+                "source": "cve_2026_33186",
+                "locator": "fragment:cve_2026_33186.4"
+              }
+            ]
+          },
+          "manual_question": "For this same peer and method, does the effective authorization chain permit handler dispatch through a fallback allow rule when the canonical-path deny rule does not match?"
+        },
+        {
+          "id": "configured_server_constructed",
+          "kind": "operation",
+          "parameters": {
+            "subject": "construct_server",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "For v1.77.0 under supported Go APIs, NewServer initializes the private service and connection maps, applies global and explicit options and installs configured unary and streaming interceptors. Native Serve rejects a zero-value Server with no listener map. ServeHTTP can read headers, but addConn closes the transport when the connection map is nil, before serveStreams. Registered methods and the unknown-service fallback both consume server state on dispatch. Copying, embedding or constructing through a wrapper still requires a populated original. The claim concerns a gRPC server applying the profiled path authorization interceptor, not arbitrary receipt of HTTP headers or an unrelated authorization middleware.",
+            "evidence": [
+              {
+                "source": "go_2026_4762",
+                "locator": "fragment:go_2026_4762.4"
+              },
+              {
+                "source": "cve_2026_33186",
+                "locator": "fragment:cve_2026_33186.4"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.1"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.3"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.5"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.8"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.10"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.12"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.13"
+              },
+              {
+                "source": "release_excerpt_2",
+                "locator": "fragment:release_excerpt_2.1"
+              },
+              {
+                "source": "release_excerpt_2",
+                "locator": "fragment:release_excerpt_2.2"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "all": [
+              {
+                "condition": "server_package"
+              },
+              {
+                "condition": "grpc_implementation"
+              },
+              {
+                "condition": "server_role"
+              },
+              {
+                "condition": "http2"
+              },
+              {
+                "condition": "request_headers_processed"
+              },
+              {
+                "condition": "untrusted_input"
+              },
+              {
+                "condition": "noncanonical_input_admitted"
+              },
+              {
+                "condition": "raw_path_authorization"
+              },
+              {
+                "condition": "canonical_deny"
+              },
+              {
+                "condition": "fallback_allow"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "condition": "configured_server_constructed"
+              }
+            ],
+            "exclusion_coverage": {
+              "component": "grpc",
+              "version": "v1.77.0",
+              "go_sum": "h1:wVVY6/8cGA6vvffn+wWK5ToddbgdU3d8MNENr4evgXM=",
+              "entry_points": [
+                "construct_server"
+              ],
+              "support": {
+                "basis": "derived",
+                "rationale": "For v1.77.0 under supported Go APIs, NewServer initializes the private service and connection maps, applies global and explicit options and installs configured unary and streaming interceptors. Native Serve rejects a zero-value Server with no listener map. ServeHTTP can read headers, but addConn closes the transport when the connection map is nil, before serveStreams. Registered methods and the unknown-service fallback both consume server state on dispatch. Copying, embedding or constructing through a wrapper still requires a populated original. The claim concerns a gRPC server applying the profiled path authorization interceptor, not arbitrary receipt of HTTP headers or an unrelated authorization middleware. The root-package production identifier inventory is accompanied by original lines for every indexed location. The negative certificate applies only to the matching release and checksum.",
+                "evidence": [
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.3"
+                  },
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.5"
+                  },
+                  {
+                    "source": "go_2026_4762",
+                    "locator": "fragment:go_2026_4762.4"
+                  },
+                  {
+                    "source": "cve_2026_33186",
+                    "locator": "fragment:cve_2026_33186.4"
+                  },
+                  {
+                    "source": "release_excerpt_1",
+                    "locator": "fragment:release_excerpt_1.1"
+                  },
+                  {
+                    "source": "release_excerpt_1",
+                    "locator": "fragment:release_excerpt_1.3"
+                  },
+                  {
+                    "source": "release_excerpt_1",
+                    "locator": "fragment:release_excerpt_1.5"
+                  },
+                  {
+                    "source": "release_excerpt_1",
+                    "locator": "fragment:release_excerpt_1.8"
+                  },
+                  {
+                    "source": "release_excerpt_1",
+                    "locator": "fragment:release_excerpt_1.10"
+                  },
+                  {
+                    "source": "release_excerpt_1",
+                    "locator": "fragment:release_excerpt_1.12"
+                  },
+                  {
+                    "source": "release_excerpt_1",
+                    "locator": "fragment:release_excerpt_1.13"
+                  },
+                  {
+                    "source": "release_excerpt_2",
+                    "locator": "fragment:release_excerpt_2.1"
+                  },
+                  {
+                    "source": "release_excerpt_2",
+                    "locator": "fragment:release_excerpt_2.2"
+                  },
+                  {
+                    "source": "release_excerpt_3",
+                    "locator": "fragment:release_excerpt_3.1"
+                  },
+                  {
+                    "source": "release_excerpt_4",
+                    "locator": "fragment:release_excerpt_4.1"
+                  },
+                  {
+                    "source": "release_excerpt_5",
+                    "locator": "fragment:release_excerpt_5.1"
+                  },
+                  {
+                    "source": "release_excerpt_6",
+                    "locator": "fragment:release_excerpt_6.1"
+                  },
+                  {
+                    "source": "release_excerpt_7",
+                    "locator": "fragment:release_excerpt_7.1"
+                  },
+                  {
+                    "source": "release_excerpt_8",
+                    "locator": "fragment:release_excerpt_8.1"
+                  },
+                  {
+                    "source": "release_excerpt_9",
+                    "locator": "fragment:release_excerpt_9.1"
+                  },
+                  {
+                    "source": "release_excerpt_10",
+                    "locator": "fragment:release_excerpt_10.1"
+                  },
+                  {
+                    "source": "release_excerpt_11",
+                    "locator": "fragment:release_excerpt_11.1"
+                  },
+                  {
+                    "source": "release_excerpt_12",
+                    "locator": "fragment:release_excerpt_12.1"
+                  },
+                  {
+                    "source": "release_excerpt_13",
+                    "locator": "fragment:release_excerpt_13.1"
+                  },
+                  {
+                    "source": "release_excerpt_14",
+                    "locator": "fragment:release_excerpt_14.1"
+                  },
+                  {
+                    "source": "release_excerpt_15",
+                    "locator": "fragment:release_excerpt_15.1"
+                  },
+                  {
+                    "source": "release_excerpt_16",
+                    "locator": "fragment:release_excerpt_16.1"
+                  },
+                  {
+                    "source": "release_excerpt_17",
+                    "locator": "fragment:release_excerpt_17.1"
+                  },
+                  {
+                    "source": "release_excerpt_18",
+                    "locator": "fragment:release_excerpt_18.1"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "The publication's conditional claim is authorization bypass on a gRPC-Go server using raw-path authorization, canonical-path deny rules and fallback allowance when a peer can deliver the documented non-canonical request path. Necessity for exclusion: the described route requires the server package and the same-exchange protocol, implementation, input-domain and effective-policy facts in the formula. Neither the optional official authz implementation nor any particular metadata-listed server method is made mandatory. Positive sufficiency: at an affected version, joint confirmation for one exchange establishes that the documented path representation can reach authorization for a dispatched method, including an unknown service or method dispatched to a configured fallback stream handler, whose canonical representation is denied. The source states that affected routing still selects the correct handler while raw-path deny matching fails; the effective fallback then permits that method. This establishes possible authorization bypass at the server's handler-dispatch boundary, without requiring an observed bypass or claiming any later handler consequence. The input-domain and effective-policy leaves account for the published mitigations. The fixed release rejects the non-canonical path with codes.Unimplemented before authorization or handler dispatch. The added operation is a release-guarded implementation check; on any other release its absence is inconclusive. The manual premises still refer to the same actual processing and retain the original deployment and input constraints.",
+        "evidence": [
+          {
+            "source": "cve_2026_33186",
+            "locator": "fragment:cve_2026_33186.4"
+          },
+          {
+            "source": "go_2026_4762",
+            "locator": "fragment:go_2026_4762.3"
+          },
+          {
+            "source": "go_2026_4762",
+            "locator": "fragment:go_2026_4762.7"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The bulletin's symbol list is not an exhaustive entry list. The separate NewServer exclusion is restricted to v1.77.0 with verified source identity. The absence of one serving method alone is insufficient.",
+        "A positive result requires evidence that all exchange observations concern the same request, dispatched method, peer and effective authorization chain. Package presence, unrelated policy objects or unknown input provenance cannot supply those observations.",
+        "The supported consequence is unauthorized handler dispatch through the described policy mismatch. The sources do not establish any particular downstream action performed by that handler."
+      ]
+    }
+  ]
+}

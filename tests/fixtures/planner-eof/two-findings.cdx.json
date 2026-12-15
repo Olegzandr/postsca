@@ -1,0 +1,48 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "properties": [
+      {
+        "name": "postsca:fixture:kind",
+        "value": "synthetic"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "gopkg.in/yaml.v2",
+      "version": "v2.2.8",
+      "purl": "pkg:golang/gopkg.in/yaml.v2@v2.2.8",
+      "bom-ref": "yaml-v2"
+    },
+    {
+      "type": "application",
+      "bom-ref": "control-build",
+      "name": "example.org/postsca-operation-control",
+      "purl": "pkg:golang/example.org/postsca-operation-control"
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "id": "CVE-2019-11254",
+      "description": "Synthetic SCA association to check exclusion on the selected fixed release.",
+      "affects": [
+        {
+          "ref": "yaml-v2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2099-0001",
+      "description": "Fabricated finding for the local snapshot/planner control.",
+      "affects": [
+        {
+          "ref": "control-build"
+        }
+      ]
+    }
+  ]
+}

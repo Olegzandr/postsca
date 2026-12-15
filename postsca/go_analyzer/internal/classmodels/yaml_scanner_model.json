@@ -1,0 +1,134 @@
+{
+  "id": "yaml.scanner.simple_key_flow/1",
+  "feature": "yaml.input",
+  "class_id": "yaml.scanner_pathological_nesting",
+  "interpretation": "feasible",
+  "meaning": "Sufficient witnessed member and proven safe subsets of the original nested-flow scanner class for one pinned parser implementation; no universal size, depth or runtime threshold.",
+  "operation": {
+    "module": "gopkg.in/yaml.v2",
+    "package": "gopkg.in/yaml.v2",
+    "symbol": "Unmarshal",
+    "argument_index": 0
+  },
+  "dependency": {
+    "module": "gopkg.in/yaml.v2",
+    "version": "v2.2.7",
+    "files": [
+      {
+        "path": "apic.go",
+        "sha256": "5640f239e193730737ff116649327a91ce43ba45c1b711c5d5ea153f76745afc"
+      },
+      {
+        "path": "decode.go",
+        "sha256": "c0eb5cc60c4bc108e0ad3f89992f09a05b42b7920e28223a6edcccff6cee1d4c"
+      },
+      {
+        "path": "emitterc.go",
+        "sha256": "6311bafb0626f9d174ff1071f537e1a240d23c24c42a74f8d04230a9bfbedbb5"
+      },
+      {
+        "path": "encode.go",
+        "sha256": "6f842189d0530a22bd146824cf266e9c4fda56b9ba5186238c0bf539537f3a56"
+      },
+      {
+        "path": "parserc.go",
+        "sha256": "db4e41cfe88f747f8da7bcee943ab1e96cc33fc7d6a4b64cc2ac9902a0b34295"
+      },
+      {
+        "path": "readerc.go",
+        "sha256": "68ca782bd29c03d67a91c69439d04238390829f9f27520fd1fa2f0f208049e59"
+      },
+      {
+        "path": "resolve.go",
+        "sha256": "2b102c842cd923bbf9b2424a314558391b9afc73bd5bf7a0ce51cd27b9087326"
+      },
+      {
+        "path": "scannerc.go",
+        "sha256": "43ef9810df661d292b0fdd154a97ad9759729bf351dbd54ec822f90e8dd280e5"
+      },
+      {
+        "path": "sorter.go",
+        "sha256": "69dd002fd057894a61545c8d1144f1baa1d9607870269208fcebd10d7a5de44a"
+      },
+      {
+        "path": "writerc.go",
+        "sha256": "fbdc6dffbce4d3bddd5a872b8396b0a31eaded2cdd394f8728dec515d2620f7a"
+      },
+      {
+        "path": "yaml.go",
+        "sha256": "25fd965607f693818d4963d9702e7c1835e1253cc895088a2d4cbcf66a319620"
+      },
+      {
+        "path": "yamlh.go",
+        "sha256": "3996da5a8d86504a6dd2d1d38cd92fda5a06eedb4af4ce201cfe7c338899df73"
+      },
+      {
+        "path": "yamlprivateh.go",
+        "sha256": "c46816f21e39a76697c4caccc8534cdbbdba930896786cdb7762d29867f38a5c"
+      }
+    ]
+  },
+  "recipe": {
+    "id": "yaml-scanner-regression-line42",
+    "depth": 10000,
+    "repetitions": 51,
+    "byte_length": 1020153,
+    "sha256": "f7c2360761f2b1b5b21152f1d0e068048898a3b46efd14741379d55a50374100"
+  },
+  "sources": [
+    {
+      "id": "upstream_pr",
+      "path": "tests/fixtures/evidence/CVE-2019-11254/originals/yaml-pr555.json",
+      "sha256": "a83033c318221bd9ffece11792a0d105ab01e28ec550669b31b140a299f4da17",
+      "fragment": "pr.mechanism"
+    },
+    {
+      "id": "upstream_pr",
+      "path": "tests/fixtures/evidence/CVE-2019-11254/originals/yaml-pr555.json",
+      "sha256": "a83033c318221bd9ffece11792a0d105ab01e28ec550669b31b140a299f4da17",
+      "fragment": "pr.measurement"
+    },
+    {
+      "id": "fix_commit",
+      "path": "tests/fixtures/evidence/CVE-2019-11254/originals/yaml-fix.json",
+      "sha256": "51e8fc97edb89deb8dd365e759315de15cae80dc54b725f1ce269832379383ea",
+      "fragment": "fix.message"
+    },
+    {
+      "id": "before_scannerc_go",
+      "path": "tests/fixtures/evidence/CVE-2019-11254/originals/before/scannerc.go",
+      "sha256": "43ef9810df661d292b0fdd154a97ad9759729bf351dbd54ec822f90e8dd280e5",
+      "fragment": "scanner.before_lookup"
+    },
+    {
+      "id": "before_scannerc_go",
+      "path": "tests/fixtures/evidence/CVE-2019-11254/originals/before/scannerc.go",
+      "sha256": "43ef9810df661d292b0fdd154a97ad9759729bf351dbd54ec822f90e8dd280e5",
+      "fragment": "scanner.existing_depth_limit"
+    },
+    {
+      "id": "before_scannerc_go",
+      "path": "tests/fixtures/evidence/CVE-2019-11254/originals/before/scannerc.go",
+      "sha256": "43ef9810df661d292b0fdd154a97ad9759729bf351dbd54ec822f90e8dd280e5",
+      "fragment": "lines:717-723;1117-1126"
+    },
+    {
+      "id": "fix_scannerc_go",
+      "path": "tests/fixtures/evidence/CVE-2019-11254/originals/fix/scannerc.go",
+      "sha256": "9963b0d9edfb8cef2eaa5ea57ac40216cfca4fadf8c8cbb84c2e4b961aeea09b",
+      "fragment": "scanner.fixed_lookup"
+    },
+    {
+      "id": "fix_limit_test_go",
+      "path": "tests/fixtures/evidence/CVE-2019-11254/originals/fix/limit_test.go",
+      "sha256": "93e372ab5825fa4a0110ec1748fb5f63c4b2d4af360857575dcaa69cfda88fdf",
+      "fragment": "test.new_case"
+    },
+    {
+      "id": "fix_limit_test_go",
+      "path": "tests/fixtures/evidence/CVE-2019-11254/originals/fix/limit_test.go",
+      "sha256": "93e372ab5825fa4a0110ec1748fb5f63c4b2d4af360857575dcaa69cfda88fdf",
+      "fragment": "test.assertions"
+    }
+  ]
+}

@@ -1,0 +1,598 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.0",
+  "schema_version": "0.4.0",
+  "catalog_version": "0.3.0",
+  "profile_id": "synthetic:environment-reader",
+  "revision": 1,
+  "updated_on": "2026-11-19",
+  "vulnerability": {
+    "id": "CVE-2099-0501",
+    "aliases": []
+  },
+  "components": [
+    {
+      "id": "main",
+      "ecosystem": "Go",
+      "name": "example.org/stage5-reader",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "lower": {
+              "value": "v1.0.0",
+              "inclusive": true
+            },
+            "upper": {
+              "value": "v1.0.0",
+              "inclusive": true
+            }
+          }
+        ],
+        "fixed_releases": [],
+        "support": {
+          "basis": "hypothesis",
+          "rationale": "The synthetic local main module is unversioned.",
+          "evidence": [
+            {
+              "source": "fixture",
+              "locator": "tests/fixtures/stage5-environment/reader/observations.json"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "fixture",
+      "kind": "test",
+      "url": "urn:postsca:fixture:stage5-environment:reader",
+      "title": "Synthetic deployment declarations",
+      "retrieved_on": "2026-11-19"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "component_refs": [
+      "main"
+    ],
+    "description": "One declared configuration for a local call.",
+    "support": {
+      "basis": "stated",
+      "rationale": "The controls describe the declared configuration of this synthetic application.",
+      "evidence": [
+        {
+          "source": "fixture",
+          "locator": "tests/fixtures/stage5-environment/reader/observations.json"
+        }
+      ]
+    },
+    "known_gaps": [
+      "No claim about other deployments."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "settings",
+      "title": "Target display configuration",
+      "effect": "resource_exhaustion",
+      "component_refs": [
+        "main"
+      ],
+      "bindings": [
+        {
+          "id": "call",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "main",
+            "package": "example.org/stage5-reader",
+            "names": [
+              "ReadTheme"
+            ]
+          },
+          "description": "call"
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "runtime"
+        },
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "build"
+        },
+        {
+          "id": "deployment",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "deployment"
+          },
+          "description": "deployment"
+        },
+        {
+          "id": "ui",
+          "kind": "value",
+          "selector": {
+            "kind": "member",
+            "of": "deployment",
+            "path": [
+              "ui"
+            ]
+          },
+          "description": "ui"
+        },
+        {
+          "id": "theme",
+          "kind": "value",
+          "selector": {
+            "kind": "element",
+            "of": "ui",
+            "key": {
+              "literal": "theme"
+            }
+          },
+          "description": "theme"
+        },
+        {
+          "id": "threshold",
+          "kind": "value",
+          "selector": {
+            "kind": "member",
+            "of": "ui",
+            "path": [
+              "threshold"
+            ]
+          },
+          "description": "threshold"
+        },
+        {
+          "id": "peer",
+          "kind": "value",
+          "selector": {
+            "kind": "member",
+            "of": "ui",
+            "path": [
+              "peer"
+            ]
+          },
+          "description": "peer"
+        },
+        {
+          "id": "missing",
+          "kind": "value",
+          "selector": {
+            "kind": "member",
+            "of": "ui",
+            "path": [
+              "missing"
+            ]
+          },
+          "description": "missing"
+        },
+        {
+          "id": "duplicate",
+          "kind": "value",
+          "selector": {
+            "kind": "member",
+            "of": "ui",
+            "path": [
+              "duplicate"
+            ]
+          },
+          "description": "duplicate"
+        },
+        {
+          "id": "clashing",
+          "kind": "value",
+          "selector": {
+            "kind": "member",
+            "of": "ui",
+            "path": [
+              "clashing"
+            ]
+          },
+          "description": "clashing"
+        },
+        {
+          "id": "linked",
+          "kind": "value",
+          "selector": {
+            "kind": "member",
+            "of": "runtime",
+            "path": [
+              "linked"
+            ]
+          },
+          "description": "linked"
+        },
+        {
+          "id": "host",
+          "kind": "value",
+          "selector": {
+            "kind": "member",
+            "of": "runtime",
+            "path": [
+              "unlinked"
+            ]
+          },
+          "description": "host"
+        },
+        {
+          "id": "build_cgo",
+          "kind": "value",
+          "selector": {
+            "kind": "member",
+            "of": "build",
+            "path": [
+              "CGO_ENABLED"
+            ]
+          },
+          "description": "build_cgo"
+        },
+        {
+          "id": "runtime_cgo",
+          "kind": "value",
+          "selector": {
+            "kind": "member",
+            "of": "runtime",
+            "path": [
+              "CGO_ENABLED"
+            ]
+          },
+          "description": "runtime_cgo"
+        },
+        {
+          "id": "build_os",
+          "kind": "value",
+          "selector": {
+            "kind": "member",
+            "of": "build",
+            "path": [
+              "GOOS"
+            ]
+          },
+          "description": "build_os"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "present",
+          "kind": "operation",
+          "parameters": {
+            "state": "present",
+            "subject": "call"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The controls describe the declared configuration of this synthetic application.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage5-environment/reader/observations.json"
+              }
+            ]
+          }
+        },
+        {
+          "id": "theme_ok",
+          "kind": "environment",
+          "parameters": {
+            "subject": "theme",
+            "feature": "value.string",
+            "operator": "eq",
+            "expected": {
+              "literal": "day"
+            },
+            "at": "deployment"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The controls describe the declared configuration of this synthetic application.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage5-environment/reader/observations.json"
+              }
+            ]
+          }
+        },
+        {
+          "id": "theme_other",
+          "kind": "environment",
+          "parameters": {
+            "subject": "theme",
+            "feature": "value.string",
+            "operator": "eq",
+            "expected": {
+              "literal": "night"
+            },
+            "at": "deployment"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The controls describe the declared configuration of this synthetic application.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage5-environment/reader/observations.json"
+              }
+            ]
+          }
+        },
+        {
+          "id": "source_absent",
+          "kind": "environment",
+          "parameters": {
+            "subject": "missing",
+            "feature": "value.boolean",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            },
+            "at": "deployment"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The controls describe the declared configuration of this synthetic application.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage5-environment/reader/observations.json"
+              }
+            ]
+          }
+        },
+        {
+          "id": "duplicates",
+          "kind": "environment",
+          "parameters": {
+            "subject": "duplicate",
+            "feature": "value.boolean",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            },
+            "at": "deployment"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The controls describe the declared configuration of this synthetic application.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage5-environment/reader/observations.json"
+              }
+            ]
+          }
+        },
+        {
+          "id": "conflict",
+          "kind": "environment",
+          "parameters": {
+            "subject": "clashing",
+            "feature": "value.integer",
+            "operator": "gt",
+            "expected": {
+              "literal": 0
+            },
+            "at": "deployment"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The controls describe the declared configuration of this synthetic application.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage5-environment/reader/observations.json"
+              }
+            ]
+          }
+        },
+        {
+          "id": "compare_members",
+          "kind": "environment",
+          "parameters": {
+            "subject": "threshold",
+            "feature": "value.integer",
+            "operator": "gt",
+            "expected": {
+              "binding": "peer",
+              "feature": "value.integer"
+            },
+            "at": "deployment"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The controls describe the declared configuration of this synthetic application.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage5-environment/reader/observations.json"
+              }
+            ]
+          }
+        },
+        {
+          "id": "host_only",
+          "kind": "environment",
+          "parameters": {
+            "subject": "host",
+            "feature": "value.boolean",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            },
+            "at": "runtime"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The controls describe the declared configuration of this synthetic application.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage5-environment/reader/observations.json"
+              }
+            ]
+          }
+        },
+        {
+          "id": "host_linked",
+          "kind": "environment",
+          "parameters": {
+            "subject": "linked",
+            "feature": "value.boolean",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            },
+            "at": "runtime"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The controls describe the declared configuration of this synthetic application.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage5-environment/reader/observations.json"
+              }
+            ]
+          }
+        },
+        {
+          "id": "target_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build_cgo",
+            "feature": "value.string",
+            "operator": "eq",
+            "expected": {
+              "literal": "0"
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The controls describe the declared configuration of this synthetic application.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage5-environment/reader/observations.json"
+              }
+            ]
+          }
+        },
+        {
+          "id": "runtime_cgo_missing",
+          "kind": "environment",
+          "parameters": {
+            "subject": "runtime_cgo",
+            "feature": "value.string",
+            "operator": "eq",
+            "expected": {
+              "literal": "0"
+            },
+            "at": "runtime"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The controls describe the declared configuration of this synthetic application.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage5-environment/reader/observations.json"
+              }
+            ]
+          }
+        },
+        {
+          "id": "build_conflict",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build_os",
+            "feature": "value.string",
+            "operator": "ne",
+            "expected": {
+              "literal": "example-non-goos"
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The controls describe the declared configuration of this synthetic application.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage5-environment/reader/observations.json"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "present"
+          },
+          {
+            "condition": "theme_ok"
+          },
+          {
+            "condition": "theme_other"
+          },
+          {
+            "condition": "source_absent"
+          },
+          {
+            "condition": "duplicates"
+          },
+          {
+            "condition": "conflict"
+          },
+          {
+            "condition": "compare_members"
+          },
+          {
+            "condition": "host_only"
+          },
+          {
+            "condition": "host_linked"
+          },
+          {
+            "condition": "target_build"
+          },
+          {
+            "condition": "runtime_cgo_missing"
+          },
+          {
+            "condition": "build_conflict"
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The controls describe the declared configuration of this synthetic application.",
+        "evidence": [
+          {
+            "source": "fixture",
+            "locator": "tests/fixtures/stage5-environment/reader/observations.json"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The deployment declarations are explicit test inputs."
+      ]
+    }
+  ]
+}

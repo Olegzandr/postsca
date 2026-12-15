@@ -1,0 +1,66 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "xds_rbac_bypass": {
+      "status": "passed",
+      "reason": "Assuming an affected version, rbac_package and grpc_implementation identify the affected engine; enforcement and selected_xds_policy establish its use for this request; unsupported_matcher and restriction_relevance establish that omission weakens that same effective policy. The advisory explicitly links this combination to possible unauthorized access. The DENY example corroborates that link. No guarantee on every request or separate downstream harm is required.",
+      "evidence": [
+        {
+          "source": "upstream_4",
+          "locator": "fragment:upstream_4.2"
+        },
+        {
+          "source": "release_notes_upstream_3",
+          "locator": "fragment:release_notes_upstream_3.2"
+        }
+      ]
+    },
+    "http2_stream_abort_dos": {
+      "status": "passed",
+      "reason": "Assuming an affected version, transport_package and grpc_transport establish the implementation; server and http2 identify the affected protocol role; peer_control and stream_churn_admitted establish that the documented client behavior can reach this same transport under effective restrictions. The advisory explicitly links that usage to bypassed buffer accounting and possible high-CPU denial of service. Actual harmful execution, a numerical workload threshold or harm beyond the transport boundary is not an additional premise for possibility.",
+      "evidence": [
+        {
+          "source": "upstream_4",
+          "locator": "fragment:upstream_4.2"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.2"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "ad171f331c01bd19e33fe1bf0a479ab05274aa84e64e9126edeac0ff7e589666",
+  "report_sha256": "a51ab9e61c42914833fe0e6f3fa00b75e1271f977497b51b8b7e832419bd759f",
+  "manifest_sha256": "19a30fd8dde61f16b8e1a127fb70d2d3fc57f6dfa4210306438981181a37aa81",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "xds_rbac_bypass",
+      "status": "passed",
+      "blocking_check_ids": []
+    },
+    {
+      "scenario_id": "http2_stream_abort_dos",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 60
+  },
+  "profile_id": "ghsa-hrxh-6v49-42gf:go:google.golang.org/grpc",
+  "revision": 1,
+  "profile_path": "revisions/b5ab4f717635d3f60e2db71094d26432f7c60395274fff320e09e653b6f935a4/1.json",
+  "decision_path": "revisions/b5ab4f717635d3f60e2db71094d26432f7c60395274fff320e09e653b6f935a4/1.decision"
+}

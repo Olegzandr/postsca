@@ -1,0 +1,51 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "established_channel_deadlock": {
+      "status": "unverified",
+      "reason": "The formula admits an established channel whose shared dispatcher can wait temporarily for a consumer or queue space. The publications establish that particular peer messages can deadlock the connection, but do not establish that this broader wait observation supplies access to the persistent blocking path. Missing is the link between the selected channel's permitted peer-message handling and a wait that cannot progress. Sharing the channel binding prevents unrelated observations from being combined, but does not supply this missing link.",
+      "evidence": [
+        {
+          "source": "go_2026_6355",
+          "locator": "fragment:go_2026_6355.4"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.3"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.8"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "4844f620a3cbed470dbee874884a837978ab394f48b9fd1125277a084e281d23",
+  "report_sha256": "01f1220079a63194efba6a649606433873c28093a71c29b207dfa78aa94b841e",
+  "manifest_sha256": "9b8d6aed7ae3dfe29c64e84092500381a0f4278f839931869322c9301195654e",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "established_channel_deadlock",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 26
+  },
+  "profile_id": "cve-2026-56855:go:golang.org/x/crypto",
+  "revision": 2,
+  "profile_path": "revisions/9d3151cb5def942c2dd7d0361092b2a07be982a7b70dbda063bad0a5592370f8/2.json",
+  "decision_path": "revisions/9d3151cb5def942c2dd7d0361092b2a07be982a7b70dbda063bad0a5592370f8/2.decision"
+}

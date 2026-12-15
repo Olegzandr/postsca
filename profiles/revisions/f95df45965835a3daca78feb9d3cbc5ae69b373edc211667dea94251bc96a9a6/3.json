@@ -1,0 +1,786 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.7",
+  "schema_version": "0.4.7",
+  "catalog_version": "0.3.6",
+  "profile_id": "cve-2024-45338:go:golang.org/x/net",
+  "revision": 3,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "CVE-2024-45338",
+    "aliases": [
+      "GHSA-w32m-9786-jp63",
+      "GO-2024-3333"
+    ]
+  },
+  "components": [
+    {
+      "id": "net",
+      "ecosystem": "Go",
+      "name": "golang.org/x/net",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.33.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.33.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go database identifies golang.org/x/net and records an affected interval with introduced sentinel 0 and fixed release 0.33.0. The sentinel supplies no lower bound.",
+          "evidence": [
+            {
+              "source": "go_2024_3333",
+              "locator": "fragment:go_2024_3333.5"
+            },
+            {
+              "source": "go_2024_3333",
+              "locator": "fragment:go_2024_3333.6"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "cve_2024_45338",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2024-45338",
+      "title": "CVE-2024-45338",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_2024_3333",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2024-3333.json",
+      "title": "GO-2024-3333",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://go.dev/cl/637536",
+      "title": "html: use strings.EqualFold instead of lowering ourselves",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/golang/net/commit/8e66b04771e35c4e4125e8c60334b34e2423effb",
+      "title": "Fix commit 8e66b04771e35c4e4125e8c60334b34e2423effb",
+      "retrieved_on": "2026-11-23",
+      "revision": "8e66b04771e35c4e4125e8c60334b34e2423effb"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "Covers the published non-linear HTML parsing behavior in golang.org/x/net/html across the advisory's affected module range. Package absence in a complete selected build graph supports exclusion without assuming an exhaustive list of public calls.",
+    "support": {
+      "basis": "derived",
+      "rationale": "The advisory locates the defect in golang.org/x/net/html. The affected-package metadata and fix locations in html/doctype.go, html/foreign.go and html/parse.go corroborate that package boundary.",
+      "evidence": [
+        {
+          "source": "go_2024_3333",
+          "locator": "fragment:go_2024_3333.3"
+        },
+        {
+          "source": "go_2024_3333",
+          "locator": "fragment:go_2024_3333.4"
+        },
+        {
+          "source": "go_2024_3333",
+          "locator": "fragment:go_2024_3333.7"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.1"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.4"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.7"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The supplied fragments do not inventory all public wrappers and forwarding paths. No exclusion depends on absence of a finite set of named operations.",
+      "The fix fragments identify changed implementation calls but supply no complete trigger contract or regression assertions."
+    ],
+    "component_refs": [
+      "net"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "nonlinear_html_parsing",
+      "title": "Excessive CPU consumption during parsing of attacker-supplied HTML",
+      "effect": "excessive_cpu_consumption",
+      "manual_question": "Which application paths pass attacker-supplied content into golang.org/x/net/html parsing, and do existing observations show unusually slow parsing there? Inspect Parse, ParseFragment, ParseWithOptions and ParseFragmentWithOptions as published leads, including indirect callers; these names are not an exhaustive entry-point inventory.",
+      "component_refs": [
+        "net"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build and its complete package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected process or observation scope."
+        },
+        {
+          "id": "html_parse",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.parse",
+            "context": "runtime"
+          },
+          "description": "One HTML parsing operation in golang.org/x/net/html, including its specific input and resulting tree. Binding this object does not assert that parsing occurred."
+        },
+        {
+          "id": "op_parse",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "net",
+            "package": "golang.org/x/net/html",
+            "names": [
+              "Parse"
+            ]
+          },
+          "description": "Go operation golang.org/x/net/html.Parse."
+        },
+        {
+          "id": "html_parse_at_op_parse",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.parse",
+            "context": "op_parse"
+          },
+          "description": "One HTML parsing operation in golang.org/x/net/html, including its specific input and resulting tree. Binding this object does not assert that parsing occurred."
+        },
+        {
+          "id": "op_parsefragment",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "net",
+            "package": "golang.org/x/net/html",
+            "names": [
+              "ParseFragment"
+            ]
+          },
+          "description": "Go operation golang.org/x/net/html.ParseFragment."
+        },
+        {
+          "id": "html_parse_at_op_parsefragment",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.parse",
+            "context": "op_parsefragment"
+          },
+          "description": "One HTML parsing operation in golang.org/x/net/html, including its specific input and resulting tree. Binding this object does not assert that parsing occurred."
+        },
+        {
+          "id": "op_parsefragmentwithoptions",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "net",
+            "package": "golang.org/x/net/html",
+            "names": [
+              "ParseFragmentWithOptions"
+            ]
+          },
+          "description": "Go operation golang.org/x/net/html.ParseFragmentWithOptions."
+        },
+        {
+          "id": "html_parse_at_op_parsefragmentwithoptions",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.parse",
+            "context": "op_parsefragmentwithoptions"
+          },
+          "description": "One HTML parsing operation in golang.org/x/net/html, including its specific input and resulting tree. Binding this object does not assert that parsing occurred."
+        },
+        {
+          "id": "op_parsewithoptions",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "net",
+            "package": "golang.org/x/net/html",
+            "names": [
+              "ParseWithOptions"
+            ]
+          },
+          "description": "Go operation golang.org/x/net/html.ParseWithOptions."
+        },
+        {
+          "id": "html_parse_at_op_parsewithoptions",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.html.parse",
+            "context": "op_parsewithoptions"
+          },
+          "description": "One HTML parsing operation in golang.org/x/net/html, including its specific input and resulting tree. Binding this object does not assert that parsing occurred."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "html_package_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/net/html"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The documented parsing defect is in golang.org/x/net/html, as corroborated by affected-package metadata and the production fix file locations. Its execution requires this package in the selected build.",
+            "evidence": [
+              {
+                "source": "go_2024_3333",
+                "locator": "fragment:go_2024_3333.3"
+              },
+              {
+                "source": "go_2024_3333",
+                "locator": "fragment:go_2024_3333.7"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.1"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.4"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "attacker_input_parsed_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "parse_html"
+            }
+          },
+          "manual_question": "For html_parse within runtime, what evidence establishes whether processing.action equals \"parse_html\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "Attacker-supplied input is processed by the HTML parsing functionality of golang.org/x/net/html. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2024_3333",
+                "locator": "fragment:go_2024_3333.3"
+              },
+              {
+                "source": "go_2024_3333",
+                "locator": "fragment:go_2024_3333.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "attacker_input_parsed_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse",
+            "property": "web.input.origin",
+            "operator": "eq",
+            "expected": {
+              "literal": "untrusted_peer"
+            }
+          },
+          "manual_question": "For html_parse within runtime, what evidence establishes whether input.origin equals \"untrusted_peer\"? Inspect this fact: Who controls the data delivered to this observation, after preceding restrictions.",
+          "support": {
+            "basis": "stated",
+            "rationale": "Attacker-supplied input is processed by the HTML parsing functionality of golang.org/x/net/html. Who controls the data delivered to this observation, after preceding restrictions. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2024_3333",
+                "locator": "fragment:go_2024_3333.3"
+              },
+              {
+                "source": "go_2024_3333",
+                "locator": "fragment:go_2024_3333.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "op_parse_called",
+          "kind": "operation",
+          "parameters": {
+            "subject": "op_parse",
+            "state": "present"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "A source-identified typed call in this particular named route. Its absence alone does not exclude another applicable route.",
+            "evidence": [
+              {
+                "source": "go_2024_3333",
+                "locator": "fragment:go_2024_3333.3"
+              },
+              {
+                "source": "go_2024_3333",
+                "locator": "fragment:go_2024_3333.4"
+              },
+              {
+                "source": "go_2024_3333",
+                "locator": "fragment:go_2024_3333.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "attacker_input_parsed_at_1_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse_at_op_parse",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "parse_html"
+            }
+          },
+          "manual_question": "For html_parse_at_op_parse within op_parse, what evidence establishes whether processing.action equals \"parse_html\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "Attacker-supplied input is processed by the HTML parsing functionality of golang.org/x/net/html. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2024_3333",
+                "locator": "fragment:go_2024_3333.3"
+              },
+              {
+                "source": "go_2024_3333",
+                "locator": "fragment:go_2024_3333.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "attacker_input_parsed_at_1_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse_at_op_parse",
+            "property": "web.input.origin",
+            "operator": "eq",
+            "expected": {
+              "literal": "untrusted_peer"
+            }
+          },
+          "manual_question": "For html_parse_at_op_parse within op_parse, what evidence establishes whether input.origin equals \"untrusted_peer\"? Inspect this fact: Who controls the data delivered to this observation, after preceding restrictions.",
+          "support": {
+            "basis": "stated",
+            "rationale": "Attacker-supplied input is processed by the HTML parsing functionality of golang.org/x/net/html. Who controls the data delivered to this observation, after preceding restrictions. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2024_3333",
+                "locator": "fragment:go_2024_3333.3"
+              },
+              {
+                "source": "go_2024_3333",
+                "locator": "fragment:go_2024_3333.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "op_parsefragment_called",
+          "kind": "operation",
+          "parameters": {
+            "subject": "op_parsefragment",
+            "state": "present"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "A source-identified typed call in this particular named route. Its absence alone does not exclude another applicable route.",
+            "evidence": [
+              {
+                "source": "go_2024_3333",
+                "locator": "fragment:go_2024_3333.3"
+              },
+              {
+                "source": "go_2024_3333",
+                "locator": "fragment:go_2024_3333.4"
+              },
+              {
+                "source": "go_2024_3333",
+                "locator": "fragment:go_2024_3333.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "attacker_input_parsed_at_2_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse_at_op_parsefragment",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "parse_html"
+            }
+          },
+          "manual_question": "For html_parse_at_op_parsefragment within op_parsefragment, what evidence establishes whether processing.action equals \"parse_html\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "Attacker-supplied input is processed by the HTML parsing functionality of golang.org/x/net/html. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2024_3333",
+                "locator": "fragment:go_2024_3333.3"
+              },
+              {
+                "source": "go_2024_3333",
+                "locator": "fragment:go_2024_3333.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "attacker_input_parsed_at_2_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse_at_op_parsefragment",
+            "property": "web.input.origin",
+            "operator": "eq",
+            "expected": {
+              "literal": "untrusted_peer"
+            }
+          },
+          "manual_question": "For html_parse_at_op_parsefragment within op_parsefragment, what evidence establishes whether input.origin equals \"untrusted_peer\"? Inspect this fact: Who controls the data delivered to this observation, after preceding restrictions.",
+          "support": {
+            "basis": "stated",
+            "rationale": "Attacker-supplied input is processed by the HTML parsing functionality of golang.org/x/net/html. Who controls the data delivered to this observation, after preceding restrictions. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2024_3333",
+                "locator": "fragment:go_2024_3333.3"
+              },
+              {
+                "source": "go_2024_3333",
+                "locator": "fragment:go_2024_3333.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "op_parsefragmentwithoptions_called",
+          "kind": "operation",
+          "parameters": {
+            "subject": "op_parsefragmentwithoptions",
+            "state": "present"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "A source-identified typed call in this particular named route. Its absence alone does not exclude another applicable route.",
+            "evidence": [
+              {
+                "source": "go_2024_3333",
+                "locator": "fragment:go_2024_3333.3"
+              },
+              {
+                "source": "go_2024_3333",
+                "locator": "fragment:go_2024_3333.4"
+              },
+              {
+                "source": "go_2024_3333",
+                "locator": "fragment:go_2024_3333.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "attacker_input_parsed_at_3_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse_at_op_parsefragmentwithoptions",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "parse_html"
+            }
+          },
+          "manual_question": "For html_parse_at_op_parsefragmentwithoptions within op_parsefragmentwithoptions, what evidence establishes whether processing.action equals \"parse_html\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "Attacker-supplied input is processed by the HTML parsing functionality of golang.org/x/net/html. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2024_3333",
+                "locator": "fragment:go_2024_3333.3"
+              },
+              {
+                "source": "go_2024_3333",
+                "locator": "fragment:go_2024_3333.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "attacker_input_parsed_at_3_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse_at_op_parsefragmentwithoptions",
+            "property": "web.input.origin",
+            "operator": "eq",
+            "expected": {
+              "literal": "untrusted_peer"
+            }
+          },
+          "manual_question": "For html_parse_at_op_parsefragmentwithoptions within op_parsefragmentwithoptions, what evidence establishes whether input.origin equals \"untrusted_peer\"? Inspect this fact: Who controls the data delivered to this observation, after preceding restrictions.",
+          "support": {
+            "basis": "stated",
+            "rationale": "Attacker-supplied input is processed by the HTML parsing functionality of golang.org/x/net/html. Who controls the data delivered to this observation, after preceding restrictions. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2024_3333",
+                "locator": "fragment:go_2024_3333.3"
+              },
+              {
+                "source": "go_2024_3333",
+                "locator": "fragment:go_2024_3333.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "op_parsewithoptions_called",
+          "kind": "operation",
+          "parameters": {
+            "subject": "op_parsewithoptions",
+            "state": "present"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "A source-identified typed call in this particular named route. Its absence alone does not exclude another applicable route.",
+            "evidence": [
+              {
+                "source": "go_2024_3333",
+                "locator": "fragment:go_2024_3333.3"
+              },
+              {
+                "source": "go_2024_3333",
+                "locator": "fragment:go_2024_3333.4"
+              },
+              {
+                "source": "go_2024_3333",
+                "locator": "fragment:go_2024_3333.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "attacker_input_parsed_at_4_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse_at_op_parsewithoptions",
+            "property": "web.processing.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "parse_html"
+            }
+          },
+          "manual_question": "For html_parse_at_op_parsewithoptions within op_parsewithoptions, what evidence establishes whether processing.action equals \"parse_html\"? Inspect this fact: Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value.",
+          "support": {
+            "basis": "stated",
+            "rationale": "Attacker-supplied input is processed by the HTML parsing functionality of golang.org/x/net/html. Actual behavior observed for this object in the affected implementation; the package or named call's presence alone does not supply a value. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2024_3333",
+                "locator": "fragment:go_2024_3333.3"
+              },
+              {
+                "source": "go_2024_3333",
+                "locator": "fragment:go_2024_3333.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "attacker_input_parsed_at_4_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "html_parse_at_op_parsewithoptions",
+            "property": "web.input.origin",
+            "operator": "eq",
+            "expected": {
+              "literal": "untrusted_peer"
+            }
+          },
+          "manual_question": "For html_parse_at_op_parsewithoptions within op_parsewithoptions, what evidence establishes whether input.origin equals \"untrusted_peer\"? Inspect this fact: Who controls the data delivered to this observation, after preceding restrictions.",
+          "support": {
+            "basis": "stated",
+            "rationale": "Attacker-supplied input is processed by the HTML parsing functionality of golang.org/x/net/html. Who controls the data delivered to this observation, after preceding restrictions. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2024_3333",
+                "locator": "fragment:go_2024_3333.3"
+              },
+              {
+                "source": "go_2024_3333",
+                "locator": "fragment:go_2024_3333.4"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "html_package_in_build"
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "condition": "op_parse_called"
+                  },
+                  {
+                    "all": [
+                      {
+                        "condition": "attacker_input_parsed_at_1_1"
+                      },
+                      {
+                        "condition": "attacker_input_parsed_at_1_2"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "op_parsefragment_called"
+                  },
+                  {
+                    "all": [
+                      {
+                        "condition": "attacker_input_parsed_at_2_1"
+                      },
+                      {
+                        "condition": "attacker_input_parsed_at_2_2"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "op_parsefragmentwithoptions_called"
+                  },
+                  {
+                    "all": [
+                      {
+                        "condition": "attacker_input_parsed_at_3_1"
+                      },
+                      {
+                        "condition": "attacker_input_parsed_at_3_2"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "op_parsewithoptions_called"
+                  },
+                  {
+                    "all": [
+                      {
+                        "condition": "attacker_input_parsed_at_4_1"
+                      },
+                      {
+                        "condition": "attacker_input_parsed_at_4_2"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "attacker_input_parsed_1"
+                  },
+                  {
+                    "condition": "attacker_input_parsed_2"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "Both advisory descriptions explicitly report input processing non-linear in input length and extremely slow parsing. This supports excessive CPU consumption at the parser boundary. The caller experiences delayed parsing; denial of service is only a possible further consequence. The symbol metadata supplies inspection leads, not an exhaustive mandatory call list.",
+        "evidence": [
+          {
+            "source": "cve_2024_45338",
+            "locator": "fragment:cve_2024_45338.4"
+          },
+          {
+            "source": "go_2024_3333",
+            "locator": "fragment:go_2024_3333.4"
+          },
+          {
+            "source": "go_2024_3333",
+            "locator": "fragment:go_2024_3333.7"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The conditions are necessary for the documented attacker-input scenario but are not jointly sufficient: the sources assert that crafted inputs exist without specifying a checkable input-property contract.",
+        "Package inclusion alone establishes neither parser execution nor excessive CPU consumption.",
+        "The supplied fragments do not establish exhaustive public entry points across the affected range; the formula therefore does not depend on a particular wrapper or finite operation list.",
+        "The sources establish extremely slow parsing and possible denial of service, not termination or confirmed unavailability of an entire process or service."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "repository_checkout_file_modification": {
+      "status": "passed",
+      "reason": "Assuming an affected version and joint confirmation for one candidate, package presence establishes scope and checkout_input_domain establishes a reachable path implemented by this module admitting the published crafted repository data after restrictions. The CNA explicitly states that such data can affect files outside the checkout target, and the Go record confirms modification. This supports possibility at the library filesystem boundary without requiring guaranteed triggering or downstream harm.",
+      "evidence": [
+        {
+          "source": "cve_2026_45571",
+          "locator": "fragment:cve_2026_45571.4"
+        },
+        {
+          "source": "go_2026_5336",
+          "locator": "fragment:go_2026_5336.4"
+        },
+        {
+          "source": "go_2026_5336",
+          "locator": "fragment:go_2026_5336.7"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "8f0b77102b79b52d9ffc17dec188449aaf60bc8f047e9c44304139423be35f28",
+  "report_sha256": "a21cd91262b2aae5a2adac90cb252f08a06f6ce78dbbf9a0cc9d3cdc069014a8",
+  "manifest_sha256": "079d7b5a278ed9ee71b4a01f16381d50de6751df4798253807f473bea4c061a7",
+  "recommendation": "eligible_complete",
+  "scenarios": [
+    {
+      "scenario_id": "repository_checkout_file_modification",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "passed",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 21
+  },
+  "profile_id": "cve-2026-45571:go:github.com/go-git/go-git/v5",
+  "revision": 1,
+  "profile_path": "revisions/4ac2a56121f693414be2464f4a998615e797d8493644ef74abe892c1f86c08e3/1.json",
+  "decision_path": "revisions/4ac2a56121f693414be2464f4a998615e797d8493644ef74abe892c1f86c08e3/1.decision"
+}

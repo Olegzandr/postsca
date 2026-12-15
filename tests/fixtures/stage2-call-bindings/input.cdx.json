@@ -1,0 +1,33 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "properties": [
+      {
+        "name": "postsca:fixture:kind",
+        "value": "synthetic"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "mod",
+      "name": "github.com/asaskevich/govalidator",
+      "version": "v0.0.0-20210307081110-f21760c49a8d",
+      "purl": "pkg:golang/github.com/asaskevich/govalidator@v0.0.0-20210307081110-f21760c49a8d"
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "id": "CVE-2099-0008",
+      "description": "Synthetic control for static call-site correlation. No vulnerability is claimed.",
+      "affects": [
+        {
+          "ref": "mod"
+        }
+      ]
+    }
+  ]
+}

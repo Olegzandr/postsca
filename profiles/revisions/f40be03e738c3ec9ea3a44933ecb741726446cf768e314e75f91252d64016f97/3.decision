@@ -1,0 +1,66 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "incorrect_label_acceptance": {
+      "status": "passed",
+      "reason": "The advisory directly establishes possible incorrect acceptance when either conversion direction processes the specified label class. Named-call alternatives bind both properties to that operation's conversion; the broader alternative requires actual conversion behavior and the same label properties. This supports possibility at the conversion boundary, not failure under every profile configuration. The source_described automated positive verdict remains UNKNOWN.",
+      "evidence": [
+        {
+          "source": "go_2026_5026",
+          "locator": "fragment:go_2026_5026.4"
+        },
+        {
+          "source": "cve_2026_39821",
+          "locator": "fragment:cve_2026_39821.4"
+        }
+      ]
+    },
+    "authorization_before_unicode_conversion": {
+      "status": "passed",
+      "reason": "Both alternatives jointly require the documented Unicode conversion and same-host policy mismatch, with access using the encoded name's earlier permission. The advisory explicitly links this sequence to permitting access to the denied decoded name. The named branch additionally observes a ToUnicode call; the broader branch observes the conversion directly. No claim of universal bypass or additional downstream harm is needed.",
+      "evidence": [
+        {
+          "source": "cve_2026_39821",
+          "locator": "fragment:cve_2026_39821.4"
+        },
+        {
+          "source": "go_2026_5026",
+          "locator": "fragment:go_2026_5026.4"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "5c4d384d6e03ee90147be4e24a3664f9ba09bdcbbf6bba3bd91fee9165566764",
+  "report_sha256": "13b2199413b7f8704b16c864ba3b33ce14917077debb5152ab950de0a4a450fd",
+  "manifest_sha256": "ce766751e644c27eebc904407fff0e662f76ae0ec6459c498c12714dbd704e93",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "incorrect_label_acceptance",
+      "status": "passed",
+      "blocking_check_ids": []
+    },
+    {
+      "scenario_id": "authorization_before_unicode_conversion",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 104
+  },
+  "profile_id": "cve-2026-39821:go:golang.org/x/net",
+  "revision": 3,
+  "profile_path": "revisions/f40be03e738c3ec9ea3a44933ecb741726446cf768e314e75f91252d64016f97/3.json",
+  "decision_path": "revisions/f40be03e738c3ec9ea3a44933ecb741726446cf768e314e75f91252d64016f97/3.decision"
+}

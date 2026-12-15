@@ -1,0 +1,1323 @@
+{
+  "format_version": "1.0.0",
+  "status": "draft_ready_for_review",
+  "activation_allowed": false,
+  "run": {
+    "id": "cve-2019-11254-generation-1",
+    "model": null,
+    "model_parameters": null,
+    "started_at": "2026-11-08T19:36:51.044723+00:00",
+    "finished_at": "2026-11-08T19:45:13.899229+00:00"
+  },
+  "inputs": [
+    {
+      "path": "README.md",
+      "sha256": "60bb7232a365feec50231a70e1284e660d5cd9b443e6c3b3f6e4d573f3b9daff"
+    },
+    {
+      "path": "analysis/evidence-map.md",
+      "sha256": "24a0436c9d0de833e5053355028b09b1a83a307dc6ee1e080373f21703fa2ed1"
+    },
+    {
+      "path": "analysis/mechanism-review.md",
+      "sha256": "4c69b814a5f019358b48b1e99bd06bc35eedd92d6186608f3694affe1ccb7567"
+    },
+    {
+      "path": "context/catalog.json",
+      "sha256": "a2c976151247ffaf69e965828b768d9e23d5d2122d9de2b3e6d55a6d54a85963"
+    },
+    {
+      "path": "context/generation-report.schema.json",
+      "sha256": "06bebcc5b0d7394336c759a9268a59e7d7cb4e91a8063270e2a47a5b9dfb2238"
+    },
+    {
+      "path": "context/implementation/postsca/__main__.py",
+      "sha256": "1a75c0ac78bdce74f4f90f4b2f2a5e748df4416398f333111e33bda0ab8e23d6"
+    },
+    {
+      "path": "context/implementation/postsca/analyze.py",
+      "sha256": "5a7977c7d17b11ffff1c213972a31cead6c5421db80f544c316e360bb04d6a9a"
+    },
+    {
+      "path": "context/implementation/postsca/engine.py",
+      "sha256": "20e31e4ca5ef742bc30dd94ce103404031e72719584cc0a193d76e0bf393fc38"
+    },
+    {
+      "path": "context/implementation/postsca/go_analyzer/blue_baseline.go",
+      "sha256": "670735f9fc020053c141f2554e05ab3fd0ef5e3945033d56534772556e9f3134"
+    },
+    {
+      "path": "context/implementation/postsca/go_analyzer/configuration.go",
+      "sha256": "2b3ae4c4900ad0df972ac6c0aaa8adb50772f3bf8815d1fa451012b7058f8b3e"
+    },
+    {
+      "path": "context/implementation/postsca/go_analyzer/go.mod",
+      "sha256": "b7e902f897f4ac8928d79d6990fcaa00bd65ea6213fa172722e4ffb6035ecfb2"
+    },
+    {
+      "path": "context/implementation/postsca/go_analyzer/go.sum",
+      "sha256": "b2a9b8d4ce2712108876b91bb86be28c92827d4a2c5179b3afa2b3f79cba307b"
+    },
+    {
+      "path": "context/implementation/postsca/go_analyzer/main.go",
+      "sha256": "d033a1e02d20001b2ab00fc56ab918abb5da34753c40ddcd904b0dd0cdcef267"
+    },
+    {
+      "path": "context/implementation/postsca/go_analyzer/origin.go",
+      "sha256": "6b4641afdd5e92c01664de3e983ea0fc3d3b946b56577538332a45b4e51e7a05"
+    },
+    {
+      "path": "context/implementation/postsca/go_analyzer/paths.go",
+      "sha256": "2e68f579b061b5eba4fea9d0f933f37e2b194051e327f9557f971f1db59c26ee"
+    },
+    {
+      "path": "context/implementation/postsca/go_analyzer/wrapper.go",
+      "sha256": "c761d951a10d60e008201e71a3791067eb4338aa7c3171c4d1986e127fa37520"
+    },
+    {
+      "path": "context/implementation/postsca/go_runner.py",
+      "sha256": "7447df3f65391eaf599d4ded0ee605d63ff960273b429a07b46fe6a1f3166461"
+    },
+    {
+      "path": "context/implementation/postsca/profile_store.py",
+      "sha256": "d7377960fbc990205bd111661153f63460143dcb8c61ff283b96e2a13b4f6d7d"
+    },
+    {
+      "path": "context/implementation/postsca/profile_validation.py",
+      "sha256": "2e152263f449584cb11063abd3b56a3ce84bbb2e42ee18d559d4f3094b680fca"
+    },
+    {
+      "path": "context/implementation/postsca/versions.py",
+      "sha256": "b81be5fc5b3c19e83cd6b42f647e4f4f85a9ed6af12dfb92155893a59d99ae3c"
+    },
+    {
+      "path": "context/implementation/profile_validation.py",
+      "sha256": "2e152263f449584cb11063abd3b56a3ce84bbb2e42ee18d559d4f3094b680fca"
+    },
+    {
+      "path": "context/implementation/requirements.txt",
+      "sha256": "bf685541721cff32cd2160ca7e822f7a9bb45b91690296e2e9332a7e08f295a3"
+    },
+    {
+      "path": "context/implementation/schemas/catalog.json",
+      "sha256": "a2c976151247ffaf69e965828b768d9e23d5d2122d9de2b3e6d55a6d54a85963"
+    },
+    {
+      "path": "context/implementation/schemas/profile-0.1.1.schema.json",
+      "sha256": "0ec7722b1ae6b37011423530753a94c887892d87fd0add2c5982fc9c47ed5d46"
+    },
+    {
+      "path": "context/implementation/schemas/profile.schema.json",
+      "sha256": "d6cf3f7183f9ca56ef464e7220341be487da85bc8853a398a71494cadeb70ad1"
+    },
+    {
+      "path": "context/profile-0.1.1.schema.json",
+      "sha256": "0ec7722b1ae6b37011423530753a94c887892d87fd0add2c5982fc9c47ed5d46"
+    },
+    {
+      "path": "context/profile.schema.json",
+      "sha256": "d6cf3f7183f9ca56ef464e7220341be487da85bc8853a398a71494cadeb70ad1"
+    },
+    {
+      "path": "context/requirements-lock.txt",
+      "sha256": "5e2b66d544722099aa7195a37d777179722d69d8625889a804869f1f7cdb8e83"
+    },
+    {
+      "path": "context/requirements.txt",
+      "sha256": "bf685541721cff32cd2160ca7e822f7a9bb45b91690296e2e9332a7e08f295a3"
+    },
+    {
+      "path": "context/section-2.4.json",
+      "sha256": "53f1e0202593bb8fc48dcf61aa3d74fa63c215257d5ed0eb92951764610dab44"
+    },
+    {
+      "path": "context/section-2.4.txt",
+      "sha256": "326faf82d4a25681c87971c7da0125fadf6c2f8d4c9faca493136c879458e53e"
+    },
+    {
+      "path": "context/snapshot-manifest.json",
+      "sha256": "7f2a30e042ffe0c8b5c79e8e2a328aa84c25dbdefd5830e52e53b444e24d9f55"
+    },
+    {
+      "path": "context/supported-go-checks.json",
+      "sha256": "c21f367730420dc8a1375184fda9401f2601b721910cd82f83bcb2a51a754dfd"
+    },
+    {
+      "path": "context/supported-go-checks.md",
+      "sha256": "62e87ddbe0d26621ca5c4bff8a33d06056f9d34571ad4607b0a56748b1e2fcb5"
+    },
+    {
+      "path": "context/toolchain.json",
+      "sha256": "9342325bc715686500346a0612a676556e8a0505f3180d9c2a5144973d64c81b"
+    },
+    {
+      "path": "context/verification-report.schema.json",
+      "sha256": "877cdb58c831ac0e881a2ac94e290247b002db01d2694372126635678e1e5799"
+    },
+    {
+      "path": "context/example.docx",
+      "sha256": "433ecab4a8c10680a5f63e2d7fe36b0323690806fffee3aa1f23f61ba9dc9bfb"
+    },
+    {
+      "path": "facts.json",
+      "sha256": "eb8157212278a86e16fe4a2e774405e52c1a72723962a4466bb46b343aaa960f"
+    },
+    {
+      "path": "fragments.json",
+      "sha256": "e5605664e01aae1e3dd4bcfb9c877e7de2524d7cd704725923db3dafd0464fe8"
+    },
+    {
+      "path": "module-attribution.json",
+      "sha256": "d4be51e9f236bebb0c87606e512e5dac2cd8ca2aca21923508ffa56353a78e5a"
+    },
+    {
+      "path": "originals/before/decode.go",
+      "sha256": "c0eb5cc60c4bc108e0ad3f89992f09a05b42b7920e28223a6edcccff6cee1d4c"
+    },
+    {
+      "path": "originals/before/go.mod",
+      "sha256": "88d979d2f093d2397f756bc86efa2ca03f73a60d668ceb391b3510029f3f7cfc"
+    },
+    {
+      "path": "originals/before/limit_test.go",
+      "sha256": "a18864a58588af9eb2e8a4ff842804b4615ca59ab76cfbdbd7c26f93eece4a43"
+    },
+    {
+      "path": "originals/before/scannerc.go",
+      "sha256": "43ef9810df661d292b0fdd154a97ad9759729bf351dbd54ec822f90e8dd280e5"
+    },
+    {
+      "path": "originals/before/yaml.go",
+      "sha256": "25fd965607f693818d4963d9702e7c1835e1253cc895088a2d4cbcf66a319620"
+    },
+    {
+      "path": "originals/before/yamlh.go",
+      "sha256": "3996da5a8d86504a6dd2d1d38cd92fda5a06eedb4af4ce201cfe7c338899df73"
+    },
+    {
+      "path": "originals/fix/LICENSE",
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+    },
+    {
+      "path": "originals/fix/decode.go",
+      "sha256": "c0eb5cc60c4bc108e0ad3f89992f09a05b42b7920e28223a6edcccff6cee1d4c"
+    },
+    {
+      "path": "originals/fix/go.mod",
+      "sha256": "88d979d2f093d2397f756bc86efa2ca03f73a60d668ceb391b3510029f3f7cfc"
+    },
+    {
+      "path": "originals/fix/limit_test.go",
+      "sha256": "93e372ab5825fa4a0110ec1748fb5f63c4b2d4af360857575dcaa69cfda88fdf"
+    },
+    {
+      "path": "originals/fix/parserc.go",
+      "sha256": "db4e41cfe88f747f8da7bcee943ab1e96cc33fc7d6a4b64cc2ac9902a0b34295"
+    },
+    {
+      "path": "originals/fix/scannerc.go",
+      "sha256": "9963b0d9edfb8cef2eaa5ea57ac40216cfca4fadf8c8cbb84c2e4b961aeea09b"
+    },
+    {
+      "path": "originals/fix/yaml.go",
+      "sha256": "25fd965607f693818d4963d9702e7c1835e1253cc895088a2d4cbcf66a319620"
+    },
+    {
+      "path": "originals/fix/yamlh.go",
+      "sha256": "ffcc127f978e2ceca9941f6c6ed1f10982950db45f7a18253614b7b3707093d5"
+    },
+    {
+      "path": "originals/go-db.html",
+      "sha256": "10e8376bc031e4fbd7753bf26c38012a07aa397a613a1c37143541c744a0a452"
+    },
+    {
+      "path": "originals/go-db.json",
+      "sha256": "ce331ce5dd659b0e01e250621d1f743bec8e3b7cece975561c08066bd63b96bf"
+    },
+    {
+      "path": "originals/kubernetes-89535.json",
+      "sha256": "d23af462e910c62904a9bc3e972177cc607ffadcb12465ffcd1c6276bf0453a1"
+    },
+    {
+      "path": "originals/kubernetes-pr83750.json",
+      "sha256": "4f60fb1b13a2491fb938a7c78d75222e6b5a7b3074da2e8db427ca12c6b9ac61"
+    },
+    {
+      "path": "originals/kubernetes-pr83750.patch",
+      "sha256": "92bfb7b546499c0aad0aa221a349dd48cc893b1c6df577078f152db45d55ca23"
+    },
+    {
+      "path": "originals/kubernetes-pr87467.json",
+      "sha256": "a525154876b4decd557ea78041bafb6299b3f56b8baab9db523c60c8ae73335f"
+    },
+    {
+      "path": "originals/kubernetes-pr87467.patch",
+      "sha256": "f9aa8cd0e25fe2f2db5ac55c9ff8588f99b0bf7c95be3d20009de51f7b446ddc"
+    },
+    {
+      "path": "originals/oss-fuzz-18496.html",
+      "sha256": "70a29449e2d9412b3f787143c36296b749e4b3f5cdb72c8043675768e3bd838e"
+    },
+    {
+      "path": "originals/oss-fuzz-42479423.html",
+      "sha256": "7db672b9efc1245895784e634ce6d970e1471002f49d9cc1fb5121345f864625"
+    },
+    {
+      "path": "originals/releases/v2.2.7.info",
+      "sha256": "6d13ca62117c86fd4491ac69c60d219114b54c1c255ff6afa388558ca07a5e4d"
+    },
+    {
+      "path": "originals/releases/v2.2.7.mod",
+      "sha256": "88d979d2f093d2397f756bc86efa2ca03f73a60d668ceb391b3510029f3f7cfc"
+    },
+    {
+      "path": "originals/releases/v2.2.8.info",
+      "sha256": "171473c332b9c1857fdad53a4e6e6b0f39127c024c85e3b6372a9651e23eceb3"
+    },
+    {
+      "path": "originals/releases/v2.2.8.mod",
+      "sha256": "88d979d2f093d2397f756bc86efa2ca03f73a60d668ceb391b3510029f3f7cfc"
+    },
+    {
+      "path": "originals/tag-v2.2.7.json",
+      "sha256": "12e8129dab1e0991985c69f78acc0d9840b18f20f43a13d4273b6ab24d4ace4c"
+    },
+    {
+      "path": "originals/tag-v2.2.8.json",
+      "sha256": "726b9b2ff0b4b88e874b8af951842c81c6e1a0c1f56115cf37a7b1b0029f4b17"
+    },
+    {
+      "path": "originals/yaml-fix.json",
+      "sha256": "51e8fc97edb89deb8dd365e759315de15cae80dc54b725f1ce269832379383ea"
+    },
+    {
+      "path": "originals/yaml-fix.patch",
+      "sha256": "939dc0b37297a24889c6193a1057cda423904e5d191862f78d101ccfac8bba4c"
+    },
+    {
+      "path": "originals/yaml-pr555-comments.json",
+      "sha256": "52370d21479ce6fdd495a19ee5103f1fec355c6988cda12b2be652a93046d047"
+    },
+    {
+      "path": "originals/yaml-pr555.json",
+      "sha256": "a83033c318221bd9ffece11792a0d105ab01e28ec550669b31b140a299f4da17"
+    },
+    {
+      "path": "package-manifest.json",
+      "sha256": "bb2c74cf98557248fb1d36eb34574ce10e9afb6887553ceede01794a54f8b37d"
+    },
+    {
+      "path": "reports/generation-run/build_draft.py",
+      "sha256": "70926ad10db06b93129b6de7d300561074b5ef8725adfc6398f20a0f4ca5fdd3"
+    },
+    {
+      "path": "reports/generation-run/check_generation_outputs.py",
+      "sha256": "0c7830264e0b287259bc630e406ff21100d0fb2da00d3ec3a2641e5e717e9dcc"
+    },
+    {
+      "path": "reports/generation-run/metadata.json",
+      "sha256": "59b3f67efac67dea49ad3d1afbfaf97b01934ce7bbcf3bd2f9daa4a6556986b0"
+    },
+    {
+      "path": "reports/generation-run/request.md",
+      "sha256": "3a0fa608cabbfd4c2a0003d80bc0fdbb32780066a54c8af4cdeac9e2557a91ba"
+    },
+    {
+      "path": "reports/generation-run/run_checks.py",
+      "sha256": "2285d9178243d52434aca4c3b0056866ca3b69047be99110e52c658d05ac8efd"
+    },
+    {
+      "path": "reports/generation-run/supplementary-observations.json",
+      "sha256": "cbc04cd19571cd38dc4ffee0374081535f7d18de308af659321054f49ca8eb5d"
+    },
+    {
+      "path": "reports/generation-run/task-prompt.md",
+      "sha256": "aa6fddd82588a491caaf6e7bbaed5450fdbba5f88fade152dd0968d0ee4519a2"
+    },
+    {
+      "path": "sources.json",
+      "sha256": "963987638ae3215e88c922305d09771bb4e8df72a42d6063e6e4da8255b63c1f"
+    },
+    {
+      "path": "tasks/generate.md",
+      "sha256": "aa6fddd82588a491caaf6e7bbaed5450fdbba5f88fade152dd0968d0ee4519a2"
+    },
+    {
+      "path": "tasks/verify.md",
+      "sha256": "d0f1f6d5817e179f04094c2594c1efb9a485a02c5002347d79e142a47ab0cd62"
+    },
+    {
+      "path": "tools/check_profile.py",
+      "sha256": "8b0e0c345a5d548509ac48c7f8232a3d2e11c1d7490101279357507cd97e4885"
+    },
+    {
+      "path": "tools/verify_package.py",
+      "sha256": "2c03099a8a08a4d704495b318a067b72464a35b3f3e90a46c6a2de768559eb49"
+    }
+  ],
+  "draft": {
+    "path": "drafts/profile.json",
+    "sha256": "904c8243b34af9d3996a0d4890120fbd7db4e404c0114c1abf158a0f9f0f38d0"
+  },
+  "claims": [
+    {
+      "id": "identity_cve",
+      "profile_pointer": "/vulnerability/id",
+      "statement": "CVE-2019-11254 относится к записи GO-2020-0036.",
+      "basis": "stated",
+      "evidence": [
+        {
+          "source_id": "go_db",
+          "locator": "fragment:db.identity"
+        },
+        {
+          "source_id": "go_db",
+          "locator": "fragment:db.aliases"
+        },
+        {
+          "source_id": "advisory",
+          "locator": "fragment:advisory.identity"
+        }
+      ],
+      "rationale": "CVE указан среди aliases записи; advisory называет тот же CVE."
+    },
+    {
+      "id": "alias_go",
+      "profile_pointer": "/vulnerability/aliases/0",
+      "statement": "GO-2020-0036 — идентификатор той же записи.",
+      "basis": "stated",
+      "evidence": [
+        {
+          "source_id": "go_db",
+          "locator": "fragment:db.identity"
+        },
+        {
+          "source_id": "go_db",
+          "locator": "fragment:db.aliases"
+        }
+      ],
+      "rationale": "Прямое поле id Go DB."
+    },
+    {
+      "id": "alias_ghsa",
+      "profile_pointer": "/vulnerability/aliases/1",
+      "statement": "GHSA-wxc4-f4m6-wwqv — доступный псевдоним.",
+      "basis": "stated",
+      "evidence": [
+        {
+          "source_id": "go_db",
+          "locator": "fragment:db.aliases"
+        }
+      ],
+      "rationale": "Прямое значение aliases Go DB."
+    },
+    {
+      "id": "ecosystem",
+      "profile_pointer": "/components/0/ecosystem",
+      "statement": "Экосистема — Go.",
+      "basis": "stated",
+      "evidence": [
+        {
+          "source_id": "go_db",
+          "locator": "fragment:db.target.package"
+        }
+      ],
+      "rationale": "affected[0].package.ecosystem."
+    },
+    {
+      "id": "module",
+      "profile_pointer": "/components/0/name",
+      "statement": "Целевой module/import path — gopkg.in/yaml.v2.",
+      "basis": "stated",
+      "evidence": [
+        {
+          "source_id": "go_db",
+          "locator": "fragment:db.target.package"
+        },
+        {
+          "source_id": "go_db",
+          "locator": "fragment:db.target.symbols"
+        },
+        {
+          "source_id": "before_go_mod",
+          "locator": "fragment:module.before"
+        },
+        {
+          "source_id": "fix_go_mod",
+          "locator": "fragment:module.fix"
+        },
+        {
+          "source_id": "proxy_v2_2_7_mod",
+          "locator": "fragment:proxy.v2.2.7.module"
+        },
+        {
+          "source_id": "proxy_v2_2_8_mod",
+          "locator": "fragment:proxy.v2.2.8.module"
+        }
+      ],
+      "rationale": "Совпадают package и imports Go DB, go.mod обеих редакций и mod-файлы выпусков."
+    },
+    {
+      "id": "range_scheme",
+      "profile_pointer": "/components/0/affected/scheme",
+      "statement": "Диапазон сравнивается как Go semver.",
+      "basis": "derived",
+      "evidence": [
+        {
+          "source_id": "go_db",
+          "locator": "fragment:db.target.range"
+        },
+        {
+          "source_id": "proxy_v2_2_7_info",
+          "locator": "fragment:proxy.v2.2.7.info"
+        },
+        {
+          "source_id": "proxy_v2_2_8_info",
+          "locator": "fragment:proxy.v2.2.8.info"
+        }
+      ],
+      "rationale": "Исходный SEMVER относится к Go-модулю; реальные имена выпусков содержат префикс v. Это преобразование схемы сравнения, не новый диапазон."
+    },
+    {
+      "id": "range_mode",
+      "profile_pointer": "/components/0/affected/mode",
+      "statement": "Указан ограниченный диапазон ranges, не all.",
+      "basis": "derived",
+      "evidence": [
+        {
+          "source_id": "go_db",
+          "locator": "fragment:db.target.range"
+        },
+        {
+          "source_id": "go_db",
+          "locator": "fragment:db.other.range"
+        }
+      ],
+      "rationale": "Go DB содержит fixed-event для целевого пути; отсутствие fixed у другого модуля не переносится."
+    },
+    {
+      "id": "range_lower",
+      "profile_pointer": "/components/0/affected/intervals/0",
+      "statement": "Конкретная нижняя граница не задана.",
+      "basis": "derived",
+      "evidence": [
+        {
+          "source_id": "go_db",
+          "locator": "fragment:db.target.range"
+        }
+      ],
+      "rationale": "introduced=0 — sentinel начала истории в записи, не свидетельство отдельного выпуска v0.0.0. В профиле lower отсутствует; два сохранённых тега не доказывают всю историю самостоятельно."
+    },
+    {
+      "id": "range_upper",
+      "profile_pointer": "/components/0/affected/intervals/0/upper/value",
+      "statement": "Верхняя граница v2.2.8.",
+      "basis": "derived",
+      "evidence": [
+        {
+          "source_id": "go_db",
+          "locator": "fragment:db.target.range"
+        },
+        {
+          "source_id": "tag_228",
+          "locator": "fragment:release.v2.2.8"
+        },
+        {
+          "source_id": "proxy_v2_2_8_info",
+          "locator": "fragment:proxy.v2.2.8.info"
+        }
+      ],
+      "rationale": "fixed=2.2.8 приведён к имени Go release v2.2.8; тег и proxy info подтверждают написание."
+    },
+    {
+      "id": "range_exclusive",
+      "profile_pointer": "/components/0/affected/intervals/0/upper/inclusive",
+      "statement": "v2.2.8 исключена из затронутого интервала.",
+      "basis": "derived",
+      "evidence": [
+        {
+          "source_id": "go_db",
+          "locator": "fragment:db.target.range"
+        },
+        {
+          "source_id": "tag_228",
+          "locator": "fragment:release.v2.2.8"
+        },
+        {
+          "source_id": "fix_commit",
+          "locator": "fragment:fix.sha"
+        }
+      ],
+      "rationale": "fixed означает исправленный выпуск, а не последний затронутый. Тег указывает на исправляющий коммит."
+    },
+    {
+      "id": "fixed_release",
+      "profile_pointer": "/components/0/affected/fixed_releases/0",
+      "statement": "Исправленный выпуск — v2.2.8.",
+      "basis": "derived",
+      "evidence": [
+        {
+          "source_id": "go_db",
+          "locator": "fragment:db.target.range"
+        },
+        {
+          "source_id": "tag_228",
+          "locator": "fragment:release.v2.2.8"
+        },
+        {
+          "source_id": "fix_commit",
+          "locator": "fragment:fix.sha"
+        },
+        {
+          "source_id": "kubernetes_fix_patch",
+          "locator": "fragment:kubernetes.module_bump.2"
+        },
+        {
+          "source_id": "kubernetes_fix_patch",
+          "locator": "fragment:kubernetes.module_bump.3"
+        }
+      ],
+      "rationale": "Согласованы fixed-event, tag->commit и обновление зависимости Kubernetes; 1.15.10/1.16.8/1.17.3 являются другими продуктовыми версиями."
+    },
+    {
+      "id": "release_pair",
+      "profile_pointer": null,
+      "statement": "v2.2.7 соответствует родителю исправления, v2.2.8 — исправлению 53403b58ad1b561927d19068c655246f2db79d48.",
+      "basis": "derived",
+      "evidence": [
+        {
+          "source_id": "tag_227",
+          "locator": "fragment:release.v2.2.7"
+        },
+        {
+          "source_id": "tag_228",
+          "locator": "fragment:release.v2.2.8"
+        },
+        {
+          "source_id": "fix_commit",
+          "locator": "fragment:fix.parent"
+        },
+        {
+          "source_id": "fix_commit",
+          "locator": "fragment:fix.sha"
+        }
+      ],
+      "rationale": "Сравнены object.sha двух тегов с sha/parents[0].sha commit; это не независимый аудит прежних релизов."
+    },
+    {
+      "id": "other_go_scope",
+      "profile_pointer": null,
+      "statement": "github.com/go-yaml/yaml — другая запись module/import path, только introduced=0 без fixed.",
+      "basis": "stated",
+      "evidence": [
+        {
+          "source_id": "go_db",
+          "locator": "fragment:db.other.package"
+        },
+        {
+          "source_id": "go_db",
+          "locator": "fragment:db.other.range"
+        },
+        {
+          "source_id": "go_db",
+          "locator": "fragment:db.other.symbols"
+        },
+        {
+          "source_id": "go_db",
+          "locator": "fragment:db.target.range"
+        }
+      ],
+      "rationale": "affected[1] отдельно от affected[0]; профиль не присваивает этому пути исправление v2.2.8 и не переносит его отсутствие на gopkg.in/yaml.v2."
+    },
+    {
+      "id": "product_scope_15",
+      "profile_pointer": null,
+      "statement": "Kubernetes <=v1.15.9, исправлен 1.15.10; это диапазон продукта, не Go-модуля.",
+      "basis": "stated",
+      "evidence": [
+        {
+          "source_id": "advisory",
+          "locator": "fragment:advisory.kubernetes.15"
+        }
+      ],
+      "rationale": "Сверена соответствующая группа module-attribution с body официального уведомления; в affected профиля не переносится."
+    },
+    {
+      "id": "product_scope_16",
+      "profile_pointer": null,
+      "statement": "Kubernetes v1.16.0–v1.16.7, исправлен 1.16.8; это диапазон продукта, не Go-модуля.",
+      "basis": "stated",
+      "evidence": [
+        {
+          "source_id": "advisory",
+          "locator": "fragment:advisory.kubernetes.16"
+        }
+      ],
+      "rationale": "Сверена соответствующая группа module-attribution с body официального уведомления; в affected профиля не переносится."
+    },
+    {
+      "id": "product_scope_17",
+      "profile_pointer": null,
+      "statement": "Kubernetes v1.17.0–v1.17.2, исправлен 1.17.3; это диапазон продукта, не Go-модуля.",
+      "basis": "stated",
+      "evidence": [
+        {
+          "source_id": "advisory",
+          "locator": "fragment:advisory.kubernetes.17"
+        }
+      ],
+      "rationale": "Сверена соответствующая группа module-attribution с body официального уведомления; в affected профиля не переносится."
+    },
+    {
+      "id": "inventory",
+      "profile_pointer": null,
+      "statement": "Raw Go DB перечисляет 9 символов целевого import path, включая Unmarshal, UnmarshalStrict и Decoder.Decode.",
+      "basis": "stated",
+      "evidence": [
+        {
+          "source_id": "go_db",
+          "locator": "fragment:db.target.symbols"
+        }
+      ],
+      "rationale": "Полный массив imports[0].symbols сохранён; список базы не является девятью пользовательскими API или доказательством полноты сценариев."
+    },
+    {
+      "id": "symbol",
+      "profile_pointer": "/scenarios/0/bindings/0/selector",
+      "statement": "Выбран Unmarshal именно компонента yaml_v2.",
+      "basis": "derived",
+      "evidence": [
+        {
+          "source_id": "go_db",
+          "locator": "fragment:db.target.symbols"
+        },
+        {
+          "source_id": "fix_go_mod",
+          "locator": "fragment:module.fix"
+        },
+        {
+          "source_id": "fix_yaml_go",
+          "locator": "fragment:api.Unmarshal"
+        }
+      ],
+      "rationale": "Имя API в Go DB и объявление func Unmarshal совпадают, принадлежность устанавливают module/import path; имя YAMLToJSON не подменяет библиотечную операцию."
+    },
+    {
+      "id": "argument",
+      "profile_pointer": "/scenarios/0/bindings/1/selector",
+      "statement": "input — явный аргумент 0 выбранного parse.",
+      "basis": "derived",
+      "evidence": [
+        {
+          "source_id": "fix_yaml_go",
+          "locator": "fragment:api.Unmarshal"
+        },
+        {
+          "source_id": "fix_yaml_go",
+          "locator": "fragment:api.unmarshal_path"
+        },
+        {
+          "source_id": "fix_decode_go",
+          "locator": "fragment:parser.input"
+        }
+      ],
+      "rationale": "Сигнатура Unmarshal(in []byte,out interface{}), вызовы unmarshal(in,...) и newParser(in) связывают тот же вход; output не является входным YAML."
+    },
+    {
+      "id": "actor",
+      "profile_pointer": "/scenarios/0/bindings/2",
+      "statement": "actor — один субъект вне границы доверия к содержимому YAML.",
+      "basis": "derived",
+      "evidence": [
+        {
+          "source_id": "go_db",
+          "locator": "fragment:db.description"
+        },
+        {
+          "source_id": "advisory",
+          "locator": "fragment:advisory.impact"
+        },
+        {
+          "source_id": "advisory",
+          "locator": "fragment:advisory.mitigation"
+        }
+      ],
+      "rationale": "User supplied input и отправляющие YAML пользователи задают модель контролируемого ввода. Authorized в Kubernetes не означает доверенность содержимого для общего библиотечного сценария."
+    },
+    {
+      "id": "decoder_binding",
+      "profile_pointer": "/coverage/known_gaps/0",
+      "statement": "UnmarshalStrict и Decoder.Decode не включены; для Decode нельзя считать явный аргумент 0 входом YAML.",
+      "basis": "derived",
+      "evidence": [
+        {
+          "source_id": "fix_yaml_go",
+          "locator": "fragment:api.Unmarshal"
+        },
+        {
+          "source_id": "fix_yaml_go",
+          "locator": "fragment:api.Decoder"
+        },
+        {
+          "source_id": "fix_decode_go",
+          "locator": "fragment:parser.input"
+        },
+        {
+          "source_id": "go_db",
+          "locator": "fragment:db.target.symbols"
+        }
+      ],
+      "rationale": "UnmarshalStrict передаёт in в общий unmarshal, но Decode(v) разбирает dec.parser, созданный NewDecoder(r). Это отдельные пути/привязки; одинаковое правило arg0 для всех трёх было бы ошибкой."
+    },
+    {
+      "id": "scanner_mechanism",
+      "profile_pointer": "/scenarios/0/support",
+      "statement": "Механизм — повторный обход simple_keys при поиске кандидата для токена; исправление вводит индекс.",
+      "basis": "derived",
+      "evidence": [
+        {
+          "source_id": "before_scannerc_go",
+          "locator": "fragment:scanner.before_lookup"
+        },
+        {
+          "source_id": "fix_scannerc_go",
+          "locator": "fragment:scanner.fixed_lookup"
+        },
+        {
+          "source_id": "fix_commit",
+          "locator": "fragment:fix.message"
+        },
+        {
+          "source_id": "fix_patch",
+          "locator": "fragment:fix.hunk.3"
+        },
+        {
+          "source_id": "fix_patch",
+          "locator": "fragment:fix.hunk.4"
+        },
+        {
+          "source_id": "fix_patch",
+          "locator": "fragment:fix.hunk.5"
+        },
+        {
+          "source_id": "fix_patch",
+          "locator": "fragment:fix.hunk.6"
+        },
+        {
+          "source_id": "fix_patch",
+          "locator": "fragment:fix.hunk.7"
+        },
+        {
+          "source_id": "fix_patch",
+          "locator": "fragment:fix.hunk.8"
+        },
+        {
+          "source_id": "fix_patch",
+          "locator": "fragment:fix.hunk.9"
+        }
+      ],
+      "rationale": "Удалён линейный обход стека в fetch_more_tokens, добавлены simple_keys_by_tok и операции поддержки индекса. O(1) относится к поиску, не ко всему разбору."
+    },
+    {
+      "id": "parser_link",
+      "profile_pointer": "/scenarios/0/support",
+      "statement": "Unmarshal передаёт input парсеру, который использует scanner tokens.",
+      "basis": "derived",
+      "evidence": [
+        {
+          "source_id": "fix_yaml_go",
+          "locator": "fragment:api.unmarshal_path"
+        },
+        {
+          "source_id": "fix_decode_go",
+          "locator": "fragment:parser.input"
+        },
+        {
+          "source_id": "fix_decode_go",
+          "locator": "fragment:parser.events"
+        },
+        {
+          "source_id": "fix_parserc_go",
+          "locator": "fragment:parser.scanner_link"
+        },
+        {
+          "source_id": "before_scannerc_go",
+          "locator": "fragment:scanner.before_lookup"
+        }
+      ],
+      "rationale": "unmarshal -> newParser(input) -> parse; event parsing вызывает yaml_parser_parse, peek_token обращается к yaml_parser_fetch_more_tokens. Сохранённые yaml.go/decode.go совпадают побайтно before/fix; версия parserc.go сохранена для fix, не выдаётся за отдельный before-снимок."
+    },
+    {
+      "id": "new_regression",
+      "profile_pointer": "/scenarios/0/conditions/2/support",
+      "statement": "Новый регрессионный пример конечен, содержит вложенные flow-коллекции и не требует aliases.",
+      "basis": "derived",
+      "evidence": [
+        {
+          "source_id": "fix_limit_test_go",
+          "locator": "fragment:test.new_case"
+        },
+        {
+          "source_id": "fix_limit_test_go",
+          "locator": "fragment:test.import"
+        },
+        {
+          "source_id": "fix_limit_test_go",
+          "locator": "fragment:test.assertions"
+        },
+        {
+          "source_id": "fix_limit_test_go",
+          "locator": "fragment:test.benchmark"
+        }
+      ],
+      "rationale": "Состав выражения в test.new_case состоит из повторяемых строк с вложенностью; TestLimits передаёт его непосредственно в yaml.Unmarshal. Пример используется как свидетель класса, не как единственно возможный payload или числовой порог."
+    },
+    {
+      "id": "existing_guards",
+      "profile_pointer": "/scenarios/0/support",
+      "statement": "Глубинный лимит и alias-ratio guard уже были до исправления.",
+      "basis": "stated",
+      "evidence": [
+        {
+          "source_id": "before_scannerc_go",
+          "locator": "fragment:scanner.existing_depth_limit"
+        },
+        {
+          "source_id": "before_decode_go",
+          "locator": "fragment:decoder.existing_alias_guard"
+        },
+        {
+          "source_id": "before_limit_test_go",
+          "locator": "fragment:test.existing_cases"
+        },
+        {
+          "source_id": "fix_limit_test_go",
+          "locator": "fragment:test.new_case"
+        }
+      ],
+      "rationale": "В before/scannerc.go объявлен max_flow_level=10000; before/decode.go содержит alias-ratio check. Поэтому нельзя требовать их отключения для выбранного scanner-механизма только по наличию CVE."
+    },
+    {
+      "id": "condition_reachable",
+      "profile_pointer": "/scenarios/0/conditions/0",
+      "statement": "Необходим достижимый выбранный parse в возможном исполнении, не просто present и не подтверждённый executed.",
+      "basis": "derived",
+      "evidence": [
+        {
+          "source_id": "fix_yaml_go",
+          "locator": "fragment:api.Unmarshal"
+        },
+        {
+          "source_id": "fix_yaml_go",
+          "locator": "fragment:api.unmarshal_path"
+        },
+        {
+          "source_id": "fix_decode_go",
+          "locator": "fragment:parser.input"
+        },
+        {
+          "source_id": "fix_limit_test_go",
+          "locator": "fragment:test.assertions"
+        }
+      ],
+      "rationale": "Для возможности эффекта выбранный вызов Unmarshal должен быть достижим в совместимом варианте исполнения. Одна зависимость/декларация не вызывает разбор. Unmarshal передаёт байты в unmarshal и newParser, затем выполняется parse. reachable означает возможность такого выполнения, а не наблюдение executed; фактическая достижимость конкретного проекта здесь не установлена."
+    },
+    {
+      "id": "condition_control",
+      "profile_pointer": "/scenarios/0/conditions/1",
+      "statement": "Выбранный actor способен выбирать input именно при parse; частичное influence само по себе не доказывает этот узкий сценарий.",
+      "basis": "derived",
+      "evidence": [
+        {
+          "source_id": "go_db",
+          "locator": "fragment:db.description"
+        },
+        {
+          "source_id": "advisory",
+          "locator": "fragment:advisory.impact"
+        },
+        {
+          "source_id": "fix_yaml_go",
+          "locator": "fragment:api.Unmarshal"
+        },
+        {
+          "source_id": "fix_decode_go",
+          "locator": "fragment:parser.input"
+        }
+      ],
+      "rationale": "Go DB связывает DoS-вектор с user supplied input, уведомление — с отправляемым пользователем YAML; API принимает байты первым аргументом. Выбран узкий сценарий, в котором субъект вне границы доверия способен выбирать байты именно этого аргумента к моменту этого вызова. choose — достаточная специализация выбранного сценария, не утверждение, что полное управление необходимо для всех вариантов CVE; одной неуточнённой influence недостаточно для данного доказательства. Авторизованный клиент тоже может быть недоверенным относительно содержимого YAML. HTTP и права Kubernetes не являются обязательными условиями библиотеки."
+    },
+    {
+      "id": "condition_shape",
+      "profile_pointer": "/scenarios/0/conditions/2",
+      "statement": "После действующих ограничений того же пути допустим input класса yaml.scanner_pathological_nesting; interpretation=feasible.",
+      "basis": "derived",
+      "evidence": [
+        {
+          "source_id": "upstream_pr",
+          "locator": "fragment:pr.mechanism"
+        },
+        {
+          "source_id": "fix_commit",
+          "locator": "fragment:fix.message"
+        },
+        {
+          "source_id": "before_scannerc_go",
+          "locator": "fragment:scanner.before_lookup"
+        },
+        {
+          "source_id": "fix_patch",
+          "locator": "fragment:fix.hunk.3"
+        },
+        {
+          "source_id": "fix_limit_test_go",
+          "locator": "fragment:test.new_case"
+        },
+        {
+          "source_id": "fix_limit_test_go",
+          "locator": "fragment:test.assertions"
+        },
+        {
+          "source_id": "fix_limit_test_go",
+          "locator": "fragment:test.benchmark"
+        },
+        {
+          "source_id": "before_scannerc_go",
+          "locator": "fragment:scanner.existing_depth_limit"
+        },
+        {
+          "source_id": "before_decode_go",
+          "locator": "fragment:decoder.existing_alias_guard"
+        }
+      ],
+      "rationale": "В затронутом сканере повторно обходятся кандидаты simple_keys; исправление заменяет поиск индексом по token number. Добавленный конечный regression/benchmark использует вложенные потоковые коллекции без aliases; PR описывает лишние затраты CPU. Это обосновывает узкий зарегистрированный scanner-класс, а не любой YAML, любую вложенность или любой alias. feasible требует существования входа этого класса, который выбранный actor может подать в input того же parse после всех ограничений размера/структуры/содержимого и преобразований на том же пути. Возможность выбрать байты сама по себе этого не доказывает. Предел 10000 и размер/время из примера не превращаются в универсальную границу класса или безопасности; actual-пayload в исходниках не требуется."
+    },
+    {
+      "id": "effect",
+      "profile_pointer": "/scenarios/0/effect",
+      "statement": "Эффект ограничен excessive_cpu_consumption внутри разбора.",
+      "basis": "derived",
+      "evidence": [
+        {
+          "source_id": "upstream_pr",
+          "locator": "fragment:pr.mechanism"
+        },
+        {
+          "source_id": "upstream_pr",
+          "locator": "fragment:pr.measurement"
+        },
+        {
+          "source_id": "fix_commit",
+          "locator": "fragment:fix.message"
+        },
+        {
+          "source_id": "advisory",
+          "locator": "fragment:advisory.impact"
+        }
+      ],
+      "rationale": "PR/commit описывают лишние затраты алгоритма; product advisory показывает DoS в определённом kube-apiserver. Последнее не переносится как гарантированная недоступность любого приложения."
+    },
+    {
+      "id": "formula",
+      "profile_pointer": "/scenarios/0/logic",
+      "statement": "Формула all(reachable,control,shape) относится к одному parse/input/actor и совместимому варианту исполнения при применимой версии.",
+      "basis": "derived",
+      "evidence": [
+        {
+          "source_id": "go_db",
+          "locator": "fragment:db.description"
+        },
+        {
+          "source_id": "fix_yaml_go",
+          "locator": "fragment:api.unmarshal_path"
+        },
+        {
+          "source_id": "fix_decode_go",
+          "locator": "fragment:parser.input"
+        },
+        {
+          "source_id": "fix_commit",
+          "locator": "fragment:fix.message"
+        },
+        {
+          "source_id": "fix_limit_test_go",
+          "locator": "fragment:test.new_case"
+        },
+        {
+          "source_id": "fix_limit_test_go",
+          "locator": "fragment:test.assertions"
+        },
+        {
+          "source_id": "before_scannerc_go",
+          "locator": "fragment:scanner.existing_depth_limit"
+        },
+        {
+          "source_id": "before_decode_go",
+          "locator": "fragment:decoder.existing_alias_guard"
+        }
+      ],
+      "rationale": "Reach обеспечивает путь к парсеру, control — возможность выбранного субъекта подать нужные байты, feasible shape — сохранение опасного класса после ограничений. Это совместное существование свидетеля, не сумма фактов разных вызовов. Версия проверяется на уровне компонента отдельно. Для узкого потенциального алгоритмического эффекта не выведено дополнительное обязательное право, отключение штатной защиты или success-return; сильный service/budget-effect не заявляется."
+    },
+    {
+      "id": "coverage",
+      "profile_pointer": "/coverage/mode",
+      "statement": "Охват selected_scenarios; полный компонентный охват не заявлен.",
+      "basis": "derived",
+      "evidence": [
+        {
+          "source_id": "go_db",
+          "locator": "fragment:db.target.symbols"
+        },
+        {
+          "source_id": "go_db",
+          "locator": "fragment:db.description"
+        },
+        {
+          "source_id": "go_db",
+          "locator": "fragment:db.references"
+        },
+        {
+          "source_id": "fix_commit",
+          "locator": "fragment:fix.message"
+        },
+        {
+          "source_id": "fix_limit_test_go",
+          "locator": "fragment:test.assertions"
+        }
+      ],
+      "rationale": "Выбран один API/механизм; другие API и расхождение aliasing/scanner остаются. Существование одного теста/исправления не доказывает отсутствия иных сценариев."
+    },
+    {
+      "id": "alias_equivalence_rejected",
+      "profile_pointer": null,
+      "statement": "Гипотеза: вся формулировка unbounded aliasing в Go DB эквивалентна scanner-классу.",
+      "basis": "hypothesis",
+      "evidence": [
+        {
+          "source_id": "go_db",
+          "locator": "fragment:db.description"
+        },
+        {
+          "source_id": "upstream_pr",
+          "locator": "fragment:pr.mechanism"
+        },
+        {
+          "source_id": "fix_limit_test_go",
+          "locator": "fragment:test.new_case"
+        },
+        {
+          "source_id": "before_decode_go",
+          "locator": "fragment:decoder.existing_alias_guard"
+        }
+      ],
+      "rationale": "Гипотеза не принята и не включена как необходимое условие либо объяснение полного охвата. Details базы и связанный commit/test описывают разные признаки; один конечный alias-free пример не доказывает эквивалентность всех механизмов."
+    },
+    {
+      "id": "timing_limit_rejected",
+      "profile_pointer": null,
+      "statement": "Гипотеза: из одного примера можно вывести универсальный безопасный порог размера/глубины/CPU.",
+      "basis": "hypothesis",
+      "evidence": [
+        {
+          "source_id": "upstream_pr",
+          "locator": "fragment:pr.measurement"
+        },
+        {
+          "source_id": "fix_limit_test_go",
+          "locator": "fragment:test.assertions"
+        },
+        {
+          "source_id": "fix_limit_test_go",
+          "locator": "fragment:test.benchmark"
+        }
+      ],
+      "rationale": "Не принята: опубликованный benchmark относится к конкретному измерению, а TestLimits не содержит timing assertion. В профиль не включены числовые критерии безопасности."
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "mechanism_wording",
+      "scope": "completeness",
+      "profile_pointer": "/coverage/known_gaps/1",
+      "statement": "Не разрешена эквивалентность aliasing и scanner-механизма.",
+      "reason": "Положительный узкий scanner-сценарий опирается на direct FIX reference, patch и test, а не на отождествление aliases. Пробел блокирует универсальное объяснение/полноту, не устраняется переименованием класса.",
+      "needed_evidence": "Авторитетное уточнение Go DB/сопровождающих или исходный testcase с разбором обоих механизмов.",
+      "evidence": [
+        {
+          "source_id": "go_db",
+          "locator": "fragment:db.description"
+        },
+        {
+          "source_id": "go_db",
+          "locator": "fragment:db.references"
+        },
+        {
+          "source_id": "fix_commit",
+          "locator": "fragment:fix.message"
+        },
+        {
+          "source_id": "fix_limit_test_go",
+          "locator": "fragment:test.new_case"
+        }
+      ]
+    },
+    {
+      "id": "other_apis",
+      "scope": "completeness",
+      "profile_pointer": "/coverage/known_gaps/0",
+      "statement": "Не подготовлены полные самостоятельные сценарии других API.",
+      "reason": "Их наличие в DB и похожий путь разбора не заменяет анализ привязок/потока. Особенно Decode получает вход через receiver.",
+      "needed_evidence": "Отдельные полные формулы UnmarshalStrict/Decoder.Decode с входными привязками, а для streaming API при необходимости расширение каталога/анализатора.",
+      "evidence": [
+        {
+          "source_id": "go_db",
+          "locator": "fragment:db.target.symbols"
+        },
+        {
+          "source_id": "fix_yaml_go",
+          "locator": "fragment:api.Decoder"
+        },
+        {
+          "source_id": "fix_yaml_go",
+          "locator": "fragment:api.Unmarshal"
+        }
+      ]
+    },
+    {
+      "id": "historical_scope",
+      "scope": "completeness",
+      "profile_pointer": "/coverage/known_gaps/2",
+      "statement": "Не проверены исходники каждой исторической редакции и все случаи частичного влияния.",
+      "reason": "Диапазон берётся из прямой записи Go DB; tag/commit сверка охватывает граничную пару. choose задаёт выбранный сценарий, а не необходимость полного контроля для любой эксплуатации.",
+      "needed_evidence": "Для полноты — исследование иных вариантов контроля, всех API и исторических изменений в целевом диапазоне.",
+      "evidence": [
+        {
+          "source_id": "go_db",
+          "locator": "fragment:db.target.range"
+        },
+        {
+          "source_id": "tag_227",
+          "locator": "fragment:release.v2.2.7"
+        },
+        {
+          "source_id": "tag_228",
+          "locator": "fragment:release.v2.2.8"
+        },
+        {
+          "source_id": "go_db",
+          "locator": "fragment:db.target.symbols"
+        },
+        {
+          "source_id": "go_db",
+          "locator": "fragment:db.description"
+        }
+      ]
+    },
+    {
+      "id": "threshold",
+      "scope": "scenario",
+      "profile_pointer": "/scenarios/0/known_gaps/0",
+      "statement": "Нет универсальной количественной границы опасного класса.",
+      "reason": "Это ограничение применимости количественных проверок, не основание удалить shape. Допускается только доказательство класса по механизму, а неизвестный размерный фильтр сам по себе не даёт FALSE/TRUE.",
+      "needed_evidence": "Для числового критерия — применимые дополнительные доказательства по реализации/платформе/лимитам; текущий черновик не заявляет его.",
+      "evidence": [
+        {
+          "source_id": "upstream_pr",
+          "locator": "fragment:pr.measurement"
+        },
+        {
+          "source_id": "fix_limit_test_go",
+          "locator": "fragment:test.benchmark"
+        },
+        {
+          "source_id": "fix_limit_test_go",
+          "locator": "fragment:test.assertions"
+        }
+      ]
+    },
+    {
+      "id": "strong_runtime_effect",
+      "scope": "completeness",
+      "profile_pointer": "/coverage/known_gaps/3",
+      "statement": "Service DoS и фактически накопленная стоимость при произвольном внешнем CPU-budget/kill не установлены.",
+      "reason": "Выбранный эффект — потенциальная алгоритмическая работа обычного исполнения. Входное feasible не скрывает наличие runtime-защиты. Каталог не содержит YAML-specific resource-prevention criterion, и источники не дают универсальный бюджет.",
+      "needed_evidence": "Если нужен более сильный сценарий: задать измеримый effect, бюджет/модель исполнения, доказательства предотвращения и соответствующие термины каталога; до этого такой сценарий не допускается.",
+      "evidence": [
+        {
+          "source_id": "advisory",
+          "locator": "fragment:advisory.impact"
+        },
+        {
+          "source_id": "fix_yaml_go",
+          "locator": "fragment:api.unmarshal_path"
+        },
+        {
+          "source_id": "upstream_pr",
+          "locator": "fragment:pr.measurement"
+        }
+      ]
+    },
+    {
+      "id": "oss_fuzz_testcase",
+      "scope": "completeness",
+      "profile_pointer": null,
+      "statement": "Содержимое OSS-Fuzz issue и отдельный исходный testcase отсутствуют в пригодных источниках.",
+      "reason": "Два usable_for_cve_claims=false ответа показывают только доступность/redirect, не содержимое сообщения; по ним не доказывается механизм. Имеется независимый опубликованный upstream regression.",
+      "needed_evidence": "Получить оригинальное содержимое issue/testcase отдельным обновлением пакета, не подменяя существующие файлы.",
+      "evidence": [
+        {
+          "source_id": "go_db",
+          "locator": "fragment:db.references"
+        },
+        {
+          "source_id": "oss_fuzz_access",
+          "locator": "fragment:oss.redirect"
+        },
+        {
+          "source_id": "fix_limit_test_go",
+          "locator": "fragment:test.new_case"
+        }
+      ]
+    },
+    {
+      "id": "web_symbol_fragment",
+      "scope": "completeness",
+      "profile_pointer": null,
+      "statement": "Веб-представление с тремя API не имеет собственного fragment ID в фиксированном индексе.",
+      "reason": "Непосредственно прочитаны originals/go-db.html:561,567 и 577,583: разделы двух путей показывают по три API, тогда как raw DB содержит по девять symbols. Это наблюдение не используется для сужения списка или доказательства полноты. Точные локаторы сохранены в supplementary-observations.json, но не выданы за fragment-ссылки.",
+      "needed_evidence": "Для машинной содержательной сверки именно HTML-наблюдения добавить фрагменты в следующую редакцию пакета; основной профиль опирается на уже индексированный raw DB.",
+      "evidence": [
+        {
+          "source_id": "go_db",
+          "locator": "fragment:db.target.symbols"
+        },
+        {
+          "source_id": "go_db",
+          "locator": "fragment:db.other.symbols"
+        }
+      ]
+    }
+  ],
+  "support_hints": [
+    {
+      "condition_pointer": "/scenarios/0/conditions/0",
+      "representation": "expressible",
+      "analyzer_support": "partial",
+      "reason": "context/supported-go-checks.json checks go.yaml.operation_reachable, selection_plan: точный Unmarshal/arg0 и узкий main/HandlerFunc путь; произвольная достижимость, present/executed и общий граф привязок не поддержаны. HTTP — предел реализации, не обязательное CVE-условие."
+    },
+    {
+      "condition_pointer": "/scenarios/0/conditions/1",
+      "representation": "expressible",
+      "analyzer_support": "partial",
+      "reason": "Снимок checks go.yaml.input_control: choose для actor.untrusted и аргумента того же вызова, поддержанное происхождение из Request.Body; иные источники, Phi, мутации/escape требуют UNKNOWN. Наличие типа data_control не означает общую поддержку influence."
+    },
+    {
+      "condition_pointer": "/scenarios/0/conditions/2",
+      "representation": "expressible",
+      "analyzer_support": "partial",
+      "reason": "Снимок checks go.yaml.input_class_feasible: точные yaml.input/matches_class/feasible и класс, один путь/arg0 Unmarshal; действующие неизвестные фильтры остаются UNKNOWN. CPU не измеряется, определение класса helper не подтверждает. Универсальный solver совместной выполнимости/полноты отсутствует; условия разных кандидатов объединять нельзя."
+    }
+  ],
+  "repair_attempt": 0,
+  "next_step": "Отдельным запуском выполнить tasks/verify.md по этому пакету и черновику, перепроверив полный набор утверждений, формулу и отсутствие пропущенных обязательных условий. draft_ready_for_review означает только готовность передачи, не successful content review или допуск. Не активировать профиль; при замечаниях соблюдать максимум две попытки исправления по §2.4."
+}

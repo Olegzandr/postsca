@@ -1,0 +1,120 @@
+{
+  "request": {
+    "protocol_version": "2.0.0",
+    "request_id": "shape-request",
+    "snapshot_id": "shape-snapshot",
+    "query": "condition",
+    "project_ref": {
+      "directory": ".",
+      "package": ".",
+      "tags": []
+    },
+    "condition": {
+      "id": "shape",
+      "kind": "data_property",
+      "parameters": {
+        "subject": "input",
+        "at": "target",
+        "feature": "value.string",
+        "operator": "matches_class",
+        "expected": {
+          "literal": "json.array_of_strings"
+        },
+        "interpretation": "feasible"
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The fixture selects this operation.",
+        "evidence": [
+          {
+            "source": "fixture",
+            "locator": "tests/fixtures/yaml-registry-boundaries/app"
+          }
+        ]
+      }
+    },
+    "bindings": [
+      {
+        "id": "target",
+        "kind": "operation",
+        "description": "API selected by the profile.",
+        "selector": {
+          "kind": "symbol",
+          "component": "mod",
+          "package": "example.org/http-argument",
+          "names": [
+            "Label"
+          ]
+        }
+      },
+      {
+        "id": "input",
+        "kind": "value",
+        "selector": {
+          "kind": "argument",
+          "of": "target",
+          "index": 0
+        },
+        "description": "Profile-selected argument."
+      }
+    ],
+    "components": [
+      {
+        "id": "mod",
+        "name": "example.org/http-argument",
+        "ecosystem": "Go"
+      }
+    ]
+  },
+  "response": {
+    "protocol_version": "2.0.0",
+    "request_id": "shape-request",
+    "snapshot_id": "shape-snapshot",
+    "status": "TRUE",
+    "basis": {
+      "code": "property_value_known",
+      "reason": "The single value belongs to the registered class",
+      "evidence": [
+        {
+          "file": "tests/fixtures/shape-contract/source.go",
+          "line": 3,
+          "column": 18,
+          "function": "example.org/http-argument.main",
+          "detail": "Selected call",
+          "sha256": "54556929244fcedcf0be0d2f87f82c0b9513b7479f7cfba0c0ab3b3a6ce79e0a"
+        },
+        {
+          "file": "tests/fixtures/shape-contract/source.go",
+          "line": 3,
+          "column": 19,
+          "function": "example.org/http-argument.main",
+          "detail": "Selected argument",
+          "sha256": "54556929244fcedcf0be0d2f87f82c0b9513b7479f7cfba0c0ab3b3a6ce79e0a"
+        }
+      ],
+      "class_property": {
+        "model": "class-domain/1",
+        "class_id": "json.array_of_strings",
+        "interpretation": "feasible",
+        "argument_index": 0,
+        "path_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "scope": "local_main",
+        "domain": {
+          "kind": "singleton",
+          "complete": true,
+          "value": "[]"
+        },
+        "constraints": [
+          "Selected direct argument has one established value"
+        ],
+        "witness_value": "[]",
+        "target_evidence": 0,
+        "argument_evidence": 1,
+        "chain_evidence": [
+          0
+        ],
+        "reason": "The single value belongs to the registered class"
+      }
+    }
+  }
+}

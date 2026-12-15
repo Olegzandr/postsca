@@ -1,0 +1,362 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.7",
+  "schema_version": "0.4.7",
+  "catalog_version": "0.3.6",
+  "profile_id": "cve-2022-27191:go:golang.org/x/crypto",
+  "revision": 3,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "CVE-2022-27191",
+    "aliases": [
+      "GHSA-8c26-wmh5-6g9v",
+      "GO-2021-0356"
+    ]
+  },
+  "components": [
+    {
+      "id": "crypto",
+      "ecosystem": "Go",
+      "name": "golang.org/x/crypto",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.0.0-20220314234659-1baeb1ce4c0b",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.0.0-20220314234659-1baeb1ce4c0b"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go advisory identifies this module and records an unbounded introduced sentinel of 0 and this exclusive fixed boundary.",
+          "evidence": [
+            {
+              "source": "go_2021_0356",
+              "locator": "fragment:go_2021_0356.5"
+            },
+            {
+              "source": "go_2021_0356",
+              "locator": "fragment:go_2021_0356.6"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "go_2021_0356",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2021-0356.json",
+      "title": "GO-2021-0356",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_2",
+      "kind": "fix",
+      "url": "https://go.googlesource.com/crypto/+/1baeb1ce4c0b006eff0f294c47cb7617598dfb3d",
+      "title": "ssh: don't advertise rsa-sha2 algorithms if we can't use them",
+      "retrieved_on": "2026-11-23",
+      "revision": "1baeb1ce4c0b006eff0f294c47cb7617598dfb3d"
+    },
+    {
+      "id": "go_release",
+      "kind": "documentation",
+      "url": "https://github.com/golang/crypto/tree/a769d52b0f97",
+      "title": "Affected-release ServerConfig.AddHostKey declaration",
+      "retrieved_on": "2026-11-23",
+      "revision": "v0.0.0-20210711020723-a769d52b0f97"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "The documented SSH server crash involving a legacy RSA host-key Signer supplied through ServerConfig.AddHostKey.",
+    "component_refs": [
+      "crypto"
+    ],
+    "support": {
+      "basis": "stated",
+      "rationale": "The advisory specifies the host-key configuration, and the upstream fix explains the incompatible signature-algorithm negotiation.",
+      "evidence": [
+        {
+          "source": "go_2021_0356",
+          "locator": "fragment:go_2021_0356.4"
+        },
+        {
+          "source": "upstream_2",
+          "locator": "fragment:upstream_2.2"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The supplied evidence describes the crash branch but does not establish a complete application-specific handshake and peer-access context sufficient to guarantee the outcome."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "legacy_rsa_host_key_crash",
+      "title": "SSH server handshake crashes after negotiating an unsupported RSA signature algorithm",
+      "effect": "panic_or_crash",
+      "component_refs": [
+        "crypto"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build."
+        },
+        {
+          "id": "add_host_key",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "crypto",
+            "package": "golang.org/x/crypto/ssh",
+            "names": [
+              "(*ServerConfig).AddHostKey"
+            ]
+          },
+          "description": "The host-key registration operation documented as necessary by the advisory; its pointer receiver is declared in the supplied affected release."
+        },
+        {
+          "id": "server_config",
+          "kind": "object",
+          "selector": {
+            "kind": "receiver",
+            "of": "add_host_key"
+          },
+          "description": "The ServerConfig receiving this host key."
+        },
+        {
+          "id": "host_key",
+          "kind": "object",
+          "selector": {
+            "kind": "argument",
+            "of": "add_host_key",
+            "index": 0
+          },
+          "description": "The key Signer argument in the published AddHostKey declaration."
+        },
+        {
+          "id": "registered_signer",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "ssh.registered_hostkey",
+            "context": "add_host_key"
+          },
+          "description": "The host-key signer passed to the selected ServerConfig.AddHostKey invocation, and a negotiation on the server configuration to which it was registered."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "ssh_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/crypto/ssh"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The documented server implementation and mandatory host-key registration belong to this exact package, so its absence from a complete build graph excludes this branch.",
+            "evidence": [
+              {
+                "source": "go_2021_0356",
+                "locator": "fragment:go_2021_0356.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "host_key_registered",
+          "kind": "operation",
+          "parameters": {
+            "subject": "add_host_key",
+            "state": "executed"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The advisory requires configuring the server by passing a Signer to ServerConfig.AddHostKey. The affected-release declaration establishes the exact pointer receiver and sole key argument.",
+            "evidence": [
+              {
+                "source": "go_2021_0356",
+                "locator": "fragment:go_2021_0356.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.1"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.3"
+              }
+            ]
+          }
+        },
+        {
+          "id": "legacy_signer",
+          "support": {
+            "basis": "stated",
+            "rationale": "The host_key Signer passed at add_host_key does not implement ssh.AlgorithmSigner. ",
+            "evidence": [
+              {
+                "source": "go_2021_0356",
+                "locator": "fragment:go_2021_0356.4"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "registered_signer",
+            "property": "ssh.hostkey.algorithm_signer",
+            "operator": "eq",
+            "expected": {
+              "literal": false
+            }
+          },
+          "manual_question": "For this exact registered_signer observation, is ssh.hostkey.algorithm_signer eq false? Check the same object's state. Whether the registered signer implements the ssh.AlgorithmSigner interface."
+        },
+        {
+          "id": "rsa_public_key",
+          "support": {
+            "basis": "stated",
+            "rationale": "That same host_key Signer returns \"ssh-rsa\" from PublicKey().Type(). ",
+            "evidence": [
+              {
+                "source": "go_2021_0356",
+                "locator": "fragment:go_2021_0356.4"
+              },
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "registered_signer",
+            "property": "ssh.hostkey.public_type",
+            "operator": "eq",
+            "expected": {
+              "literal": "ssh_rsa"
+            }
+          },
+          "manual_question": "For this exact registered_signer observation, is ssh.hostkey.public_type eq \"ssh_rsa\"? Check the same object's state. The key algorithm returned by the registered signer's PublicKey().Type()."
+        },
+        {
+          "id": "incompatible_negotiation",
+          "support": {
+            "basis": "stated",
+            "rationale": "The SSH server using server_config uses this legacy RSA Signer as a HostKey and negotiates an rsa-sha2 host-key signature algorithm for which it cannot find a suitable signing host key. ",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "registered_signer",
+            "property": "ssh.hostkey.negotiated_family",
+            "operator": "eq",
+            "expected": {
+              "literal": "rsa_sha2"
+            }
+          },
+          "manual_question": "For this exact registered_signer observation, is ssh.hostkey.negotiated_family eq \"rsa_sha2\"? Check the same object's state. Host-key signature algorithm family negotiated by this same server configuration for this host key."
+        },
+        {
+          "id": "incompatible_negotiation_2",
+          "support": {
+            "basis": "stated",
+            "rationale": "The SSH server using server_config uses this legacy RSA Signer as a HostKey and negotiates an rsa-sha2 host-key signature algorithm for which it cannot find a suitable signing host key. ",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "registered_signer",
+            "property": "ssh.hostkey.matching_signer_available",
+            "operator": "eq",
+            "expected": {
+              "literal": false
+            }
+          },
+          "manual_question": "For this exact registered_signer observation, is ssh.hostkey.matching_signer_available eq false? Check the same object's state. Availability of a compatible signing host key in this same server configuration for this specific negotiation."
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "ssh_in_build"
+          },
+          {
+            "condition": "host_key_registered"
+          },
+          {
+            "condition": "legacy_signer"
+          },
+          {
+            "condition": "rsa_public_key"
+          },
+          {
+            "all": [
+              {
+                "condition": "incompatible_negotiation"
+              },
+              {
+                "condition": "incompatible_negotiation_2"
+              }
+            ]
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The published boundary failure is a crash in SSH server handling when signature negotiation leaves no suitable host key. The affected server application using this SSH configuration observes failed handshake handling; the sources do not identify a particular exported caller receiving a panic or establish termination of its entire process. Servers using only Signers provided by the ssh package are expressly unaffected. The fix changes algorithm advertisement to respect Signer versus AlgorithmSigner capabilities.",
+        "evidence": [
+          {
+            "source": "go_2021_0356",
+            "locator": "fragment:go_2021_0356.4"
+          },
+          {
+            "source": "upstream_2",
+            "locator": "fragment:upstream_2.2"
+          }
+        ]
+      },
+      "known_gaps": [
+        "These necessary conditions do not establish their joint sufficiency in a selected application: the publications do not supply its complete handshake execution and peer-access context.",
+        "The published crash description does not establish the exact panic propagation, recovery boundary, exported caller observing failure, or termination of the whole process or service.",
+        "The supplied partial regression observations lack setup and failure context and are not used to establish a tested boundary contract.",
+        "The release declaration verifies the AddHostKey selector; it is not an exhaustive inventory of public handshake entry points. The mandatory registration condition comes independently from advisory prose."
+      ]
+    }
+  ]
+}

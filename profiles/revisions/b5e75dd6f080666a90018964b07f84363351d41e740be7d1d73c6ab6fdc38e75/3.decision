@@ -1,0 +1,125 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "untrusted_rsa_jwk_parsing": {
+      "status": "passed",
+      "reason": "Assuming one jointly confirmed candidate, the package and runtime leaves accompany a reachable target-module private-JWK parser whose permitted untrusted input includes the published parameter class. The CNA expressly links that usage to possible CPU-exhaustion denial of service. Either supplementary reachability alternative leaves those premises intact; a public-key call alone cannot satisfy the formula. Neither observed execution nor guaranteed service outage is asserted.",
+      "evidence": [
+        {
+          "source": "cve_2026_116587",
+          "locator": "fragment:cve_2026_116587.4"
+        },
+        {
+          "source": "release_excerpt_8",
+          "locator": "fragment:release_excerpt_8.1"
+        },
+        {
+          "source": "release_excerpt_8",
+          "locator": "fragment:release_excerpt_8.2"
+        }
+      ]
+    },
+    "jws_embedded_rsa_jwk": {
+      "status": "passed",
+      "reason": "For one jointly confirmed candidate, the build and runtime leaves accompany reachable JWS header processing with an untrusted embedded JWK whose permitted values include the published private-parameter class. Header unmarshalling invokes the private validation boundary before the public-key rejection. The CNA and fix support possible CPU-exhaustion denial of service under those premises. Either supplementary conversion alternative leaves the full JWS and input premises required.",
+      "evidence": [
+        {
+          "source": "cve_2026_116587",
+          "locator": "fragment:cve_2026_116587.4"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.2"
+        },
+        {
+          "source": "release_excerpt_5",
+          "locator": "fragment:release_excerpt_5.1"
+        },
+        {
+          "source": "release_excerpt_5",
+          "locator": "fragment:release_excerpt_5.2"
+        },
+        {
+          "source": "release_excerpt_7",
+          "locator": "fragment:release_excerpt_7.3"
+        },
+        {
+          "source": "release_excerpt_8",
+          "locator": "fragment:release_excerpt_8.2"
+        }
+      ]
+    },
+    "jwe_embedded_rsa_keys": {
+      "status": "passed",
+      "reason": "With one jointly confirmed candidate and the common affected-runtime and package facts, the JWK branch delivers the qualifying untrusted private parameters through header unmarshalling; the EPK branch does so through the reachable getEPK invocation and its own receiver. Both reach the published private-key validation behavior. The CNA and fix establish possible CPU-exhaustion denial of service for that usage. Either supplementary conversion alternative still requires one complete input branch. The sources do not establish an additional algorithm or successful-decryption prerequisite.",
+      "evidence": [
+        {
+          "source": "cve_2026_116587",
+          "locator": "fragment:cve_2026_116587.4"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.2"
+        },
+        {
+          "source": "release_excerpt_6",
+          "locator": "fragment:release_excerpt_6.1"
+        },
+        {
+          "source": "release_excerpt_7",
+          "locator": "fragment:release_excerpt_7.1"
+        },
+        {
+          "source": "release_excerpt_7",
+          "locator": "fragment:release_excerpt_7.3"
+        },
+        {
+          "source": "release_excerpt_8",
+          "locator": "fragment:release_excerpt_8.1"
+        },
+        {
+          "source": "release_excerpt_8",
+          "locator": "fragment:release_excerpt_8.2"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "45d4f84de1b3daaa0ef254e1ca19cc0beb6e6077bc4fe7dda404e62b41b927fb",
+  "report_sha256": "77d58ce8337dca223b380bcad087b79ec771f7810257ea99051f1bc4fa87394b",
+  "manifest_sha256": "41a9fcb18a3b2e289d5bf8c9da2c72219831779bd855ef0a308e4b55f9ff7bb7",
+  "recommendation": "eligible_complete",
+  "scenarios": [
+    {
+      "scenario_id": "untrusted_rsa_jwk_parsing",
+      "status": "passed",
+      "blocking_check_ids": []
+    },
+    {
+      "scenario_id": "jws_embedded_rsa_jwk",
+      "status": "passed",
+      "blocking_check_ids": []
+    },
+    {
+      "scenario_id": "jwe_embedded_rsa_keys",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "passed",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 83
+  },
+  "profile_id": "cve-2026-116587:go:github.com/go-jose/go-jose/v3",
+  "revision": 3,
+  "profile_path": "revisions/b5e75dd6f080666a90018964b07f84363351d41e740be7d1d73c6ab6fdc38e75/3.json",
+  "decision_path": "revisions/b5e75dd6f080666a90018964b07f84363351d41e740be7d1d73c6ab6fdc38e75/3.decision"
+}

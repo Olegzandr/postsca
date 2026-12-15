@@ -1,0 +1,32 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "properties": [
+      {
+        "name": "postsca:fixture:kind",
+        "value": "synthetic"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "application",
+      "bom-ref": "control-build",
+      "name": "example.org/postsca-operation-control",
+      "purl": "pkg:golang/example.org/postsca-operation-control"
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "id": "CVE-2099-0001",
+      "description": "Fabricated finding for the local snapshot/planner control.",
+      "affects": [
+        {
+          "ref": "control-build"
+        }
+      ]
+    }
+  ]
+}

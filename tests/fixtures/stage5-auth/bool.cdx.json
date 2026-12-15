@@ -1,0 +1,32 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "properties": [
+      {
+        "name": "postsca:fixture:kind",
+        "value": "synthetic"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "application",
+      "bom-ref": "component:app",
+      "name": "example.org/postsca-label-check",
+      "purl": "pkg:golang/example.org/postsca-label-check"
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "id": "CVE-2099-0511",
+      "description": "Synthetic SCA entry for a local authorization recorder.",
+      "affects": [
+        {
+          "ref": "component:app"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "doctype_rendering": {
+      "status": "passed",
+      "reason": "Assuming the premises jointly hold, the upstream publication explicitly links parsed DOCTYPE character references to possible incorrect rendering, and the database identifies the unexpected-tree consequence. Every parsing alternative remains conjoined with the same parsed-tree provenance and Render execution. This supports possibility, not guaranteed triggering; the automated source_described verdict remains UNKNOWN.",
+      "evidence": [
+        {
+          "source": "upstream_2",
+          "locator": "fragment:upstream_2.2"
+        },
+        {
+          "source": "go_2026_5029",
+          "locator": "fragment:go_2026_5029.4"
+        }
+      ]
+    },
+    "sanitizing_application_browser_effect": {
+      "status": "passed",
+      "reason": "The publications explicitly support possible XSS when affected parsed HTML is rendered, including applications attempting sanitization. The formula additionally records delivery and interpretation of externally influenced markup in the same consumer context. Each parsing alternative retains these common premises. No guaranteed execution or harm is required; particular application observations remain for analysis.",
+      "evidence": [
+        {
+          "source": "go_2026_5029",
+          "locator": "fragment:go_2026_5029.4"
+        },
+        {
+          "source": "upstream_2",
+          "locator": "fragment:upstream_2.2"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "5d5d0f1393b852bcdd74950db03004f21ae544a6ae45b6ca943fe0e7e262a603",
+  "report_sha256": "ff4d6a2d056248ee5083c565daefaf8bba240d3570e8e236dd704122b93d0a86",
+  "manifest_sha256": "fd4fe424232ed81aa7cf81cac0742be3e2e76b94c13c8d8f2f7cbf092c2ce995",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "doctype_rendering",
+      "status": "passed",
+      "blocking_check_ids": []
+    },
+    {
+      "scenario_id": "sanitizing_application_browser_effect",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 87
+  },
+  "profile_id": "cve-2026-25681:go:golang.org/x/net",
+  "revision": 4,
+  "profile_path": "revisions/5efa8a9c70903b5a7b67c392a6dc0eed91e0d69973b3ee657b08c85c3916d83b/4.json",
+  "decision_path": "revisions/5efa8a9c70903b5a7b67c392a6dc0eed91e0d69973b3ee657b08c85c3916d83b/4.decision"
+}

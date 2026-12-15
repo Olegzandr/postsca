@@ -1,0 +1,102 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "external_query_path": {
+      "status": "passed",
+      "reason": "Assuming the affected version and recorded unrestricted choice at a reachable query call, the advisory explicitly supports the possibility of excessive CPU from a crafted path. The symbol record identifies all five alternatives; declarations and forwarding establish their path relationships. The upstream message independently links arbitrary patterns to long-running matches. This establishes possibility, not triggering for every document or every execution; the supplied fragments establish no additional mandatory document predicate.",
+      "evidence": [
+        {
+          "source": "go_2021_0265",
+          "locator": "fragment:go_2021_0265.4"
+        },
+        {
+          "source": "go_2021_0265",
+          "locator": "fragment:go_2021_0265.7"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.2"
+        },
+        {
+          "source": "go_release",
+          "locator": "fragment:go_release.2"
+        },
+        {
+          "source": "go_release",
+          "locator": "fragment:go_release.4"
+        },
+        {
+          "source": "go_release",
+          "locator": "fragment:go_release.5"
+        },
+        {
+          "source": "go_release",
+          "locator": "fragment:go_release.6"
+        },
+        {
+          "source": "go_release",
+          "locator": "fragment:go_release.7"
+        },
+        {
+          "source": "go_release",
+          "locator": "fragment:go_release.11"
+        }
+      ]
+    },
+    "broader_query_processing": {
+      "status": "unverified",
+      "reason": "Package membership and evaluation of some path do not establish that this processing admits the crafted paths or costly pattern matching described by the sources. The formula lacks a premise connecting the permitted path domain to that behavior; it can hold for a fixed or restricted ordinary query. This is a missing profile premise, not a request for application observations or guaranteed downstream harm.",
+      "evidence": [
+        {
+          "source": "go_2021_0265",
+          "locator": "fragment:go_2021_0265.4"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.2"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.2"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.7"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "a06083c62397a6e5bb8095df2b872b693e987dbd372ecebc0c3dc5c17e369c5a",
+  "report_sha256": "22e983f667a24407215bd335564cc4f1bc0ac16bad7ce1646f43b29dcd111de8",
+  "manifest_sha256": "539764290afe56d151af0781a13f413c2f4ce705e0619d81ee2971b9194b9afb",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "external_query_path",
+      "status": "passed",
+      "blocking_check_ids": []
+    },
+    {
+      "scenario_id": "broader_query_processing",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 54
+  },
+  "profile_id": "cve-2021-42836:go:github.com/tidwall/gjson",
+  "revision": 1,
+  "profile_path": "revisions/9b2c188a8edec95a4702227bf4da751baed5cc58eaae881b44477abe2e281c82/1.json",
+  "decision_path": "revisions/9b2c188a8edec95a4702227bf4da751baed5cc58eaae881b44477abe2e281c82/1.decision"
+}

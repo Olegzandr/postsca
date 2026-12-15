@@ -1,0 +1,58 @@
+{
+  "protocol_version": "2.0.0",
+  "target_id": "example-app",
+  "build_id": "build-17",
+  "snapshot_id": "snapshot-17",
+  "configuration_id": "staging",
+  "values": [
+    {
+      "id": "configured-workers",
+      "root": "deployment",
+      "path": [
+        "limits",
+        "workers"
+      ],
+      "value": 4,
+      "provenance": {
+        "origin": "target",
+        "source": "deployment-export",
+        "locator": "/limits/workers"
+      }
+    },
+    {
+      "id": "host-os",
+      "root": "runtime",
+      "path": [
+        "os"
+      ],
+      "value": "linux",
+      "provenance": {
+        "origin": "analyzer_host",
+        "source": "analyzer-info",
+        "locator": "/os"
+      }
+    },
+    {
+      "id": "linked-host-image",
+      "root": "build",
+      "path": [
+        "image"
+      ],
+      "value": "test-image-17",
+      "provenance": {
+        "origin": "analyzer_host",
+        "source": "analyzer-info",
+        "locator": "/image",
+        "target_link": {
+          "target_id": "example-app",
+          "build_id": "build-17",
+          "snapshot_id": "snapshot-17",
+          "configuration_id": "staging",
+          "relation": "same_property_value",
+          "source": "build-record",
+          "locator": "/shared-image"
+        }
+      }
+    }
+  ]
+}

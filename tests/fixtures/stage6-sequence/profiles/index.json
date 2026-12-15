@@ -1,0 +1,21 @@
+{
+  "store_version": 1,
+  "active": [
+    {
+      "cve": "CVE-2099-0601",
+      "ecosystem": "Go",
+      "component": "example.org/stage6-ledger",
+      "profile_id": "synthetic:stage6-events-ledger",
+      "revision": 1,
+      "path": "ledger/1.json"
+    },
+    {
+      "cve": "CVE-2099-0602",
+      "ecosystem": "Go",
+      "component": "example.org/stage6-palette",
+      "profile_id": "synthetic:stage6-events-palette",
+      "revision": 1,
+      "path": "palette/1.json"
+    }
+  ]
+}

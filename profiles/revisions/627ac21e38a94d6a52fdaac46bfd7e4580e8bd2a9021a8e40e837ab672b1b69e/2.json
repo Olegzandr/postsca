@@ -1,0 +1,261 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.9",
+  "schema_version": "0.4.9",
+  "catalog_version": "0.3.8",
+  "profile_id": "cve-2026-78662:go:golang.org/x/crypto",
+  "revision": 2,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "CVE-2026-78662",
+    "aliases": [
+      "GO-2026-6354"
+    ]
+  },
+  "components": [
+    {
+      "id": "crypto",
+      "ecosystem": "Go",
+      "name": "golang.org/x/crypto",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.56.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.56.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go advisory identifies this module and records an unbounded introduced sentinel of 0 with fixed release 0.56.0.",
+          "evidence": [
+            {
+              "source": "go_2026_6354",
+              "locator": "fragment:go_2026_6354.5"
+            },
+            {
+              "source": "go_2026_6354",
+              "locator": "fragment:go_2026_6354.6"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "cve_2026_78662",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-78662",
+      "title": "Prevent DoS on deadlocked undecided channel in golang.org/x/crypto/ssh",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_2026_6354",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-6354.json",
+      "title": "GO-2026-6354",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://go.dev/cl/826504",
+      "title": "ssh: drop traffic on undecided channels",
+      "retrieved_on": "2026-11-23"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "The documented SSH connection deadlock caused by incoming requests on a registered channel that is not yet established.",
+    "component_refs": [
+      "crypto"
+    ],
+    "support": {
+      "basis": "stated",
+      "rationale": "The advisory describes this channel-state-dependent connection deadlock and identifies golang.org/x/crypto/ssh as the affected package.",
+      "evidence": [
+        {
+          "source": "go_2026_6354",
+          "locator": "fragment:go_2026_6354.4"
+        },
+        {
+          "source": "go_2026_6354",
+          "locator": "fragment:go_2026_6354.7"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The supplied affected-symbol list is not a production-source inventory of public entry points and forwarding paths. It does not establish exhaustive operation-based exclusion for any selected release; no release checksum or complete inventory is supplied.",
+      "Package absence can exclude this scenario only when established from the complete selected build's package graph. Package inclusion alone establishes advisory scope, not execution or the deadlock."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "undecided_channel_deadlock",
+      "title": "Incoming requests on an unestablished SSH channel deadlock its connection",
+      "effect": "resource_exhaustion",
+      "component_refs": [
+        "crypto"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build and its complete package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected application runtime."
+        },
+        {
+          "id": "connection",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "ssh.connection",
+            "context": "runtime"
+          },
+          "description": "One golang.org/x/crypto/ssh connection in the selected process. Nested observations refer to this exact connection."
+        },
+        {
+          "id": "channel",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "ssh.channel",
+            "context": "connection"
+          },
+          "description": "One SSH channel on the parent connection in the selected process."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "ssh_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/crypto/ssh"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The advisory names golang.org/x/crypto/ssh as the affected import path.",
+            "evidence": [
+              {
+                "source": "go_2026_6354",
+                "locator": "fragment:go_2026_6354.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "registered_unestablished_channel",
+          "support": {
+            "basis": "stated",
+            "rationale": "The SSH connection has a channel registered in the mux's chanList that is not yet established and usable. ",
+            "evidence": [
+              {
+                "source": "go_2026_6354",
+                "locator": "fragment:go_2026_6354.4"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "channel",
+            "property": "ssh.channel.phase",
+            "operator": "eq",
+            "expected": {
+              "literal": "registered_pending"
+            }
+          },
+          "manual_question": "For this exact channel observation, is ssh.channel.phase eq \"registered_pending\"? Check the same object's state. Lifecycle state of this channel at the selected observation."
+        },
+        {
+          "id": "channel_ingress_blocks_shared_dispatch",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "channel",
+            "property": "ssh.channel.ingress_wait_blocks_dispatch",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The advisory attributes the connection-wide deadlock to the pending channel reception path and describes the corrected handoff as nonblocking. Waiting on the consumer or its delivery capacity must affect shared dispatch on this same registered channel for this mechanism to stop other work on the connection.",
+            "evidence": [
+              {
+                "source": "go_2026_6354",
+                "locator": "fragment:go_2026_6354.4"
+              },
+              {
+                "source": "cve_2026_78662",
+                "locator": "fragment:cve_2026_78662.4"
+              }
+            ]
+          },
+          "manual_question": "Can dispatch on this connection wait for the consumer of the same registered pending establishment channel or for space in its queue? Inspect every applicable handoff for a negative conclusion, or inspect an existing blocking stack for a positive observation."
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "ssh_in_build"
+          },
+          {
+            "condition": "registered_unestablished_channel"
+          },
+          {
+            "condition": "channel_ingress_blocks_shared_dispatch"
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "The explicit effect is deadlock of the entire SSH connection. This is represented as resource_exhaustion because connection processing becomes blocked and unavailable; no CPU-exhaustion or service-wide outage claim is made. The advisory states that the fix drops packets other than open confirmation/failure until the channel becomes usable, without blocking or tearing down the connection. The formula tests the corresponding dispatch behavior of the selected component. It does not assert that every peer input on that route causes a deadlock.",
+        "evidence": [
+          {
+            "source": "go_2026_6354",
+            "locator": "fragment:go_2026_6354.4"
+          },
+          {
+            "source": "cve_2026_78662",
+            "locator": "fragment:cve_2026_78662.4"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The sources establish the necessary channel state and peer behavior but do not provide a checkable threshold or timing contract establishing their joint sufficiency in a particular application.",
+        "The supported effect is deadlock of the affected connection. Process termination, excessive CPU consumption, and unavailability of other connections or the entire application are not established.",
+        "The advisory lists Dial, NewClientConn, NewControlClientConn, NewServerConn, channel.Accept, channel.handlePacket, and channel.responseMessageReceived as affected symbols, but does not establish that any particular public API call is mandatory for this scenario. No exhaustive public-entry-point formula is asserted.",
+        "The supplied fix metadata establishes a merged change titled 'ssh: drop traffic on undecided channels', but contains no implementation diff or regression assertions. The packet-dropping contract is supported by the advisory description only.",
+        "This scenario inherits the full component range ending exclusively at v0.56.0; the supplied evidence establishes no narrower scenario-specific version bounds.",
+        "The ingress predicate checks a dispatch mechanism required for the published connection-wide effect. The ordinary possibility of blocking does not establish permanent loss of progress. Incomplete path coverage, or no blocked stack in a finite observation, leaves this predicate unknown."
+      ],
+      "manual_question": "For the same registered pending establishment channel, do source or existing diagnostics link a synchronous consumer wait to the connection-wide dispatcher, and is there evidence that the wait cannot make progress? The observation of a temporary wait alone cannot show deadlock."
+    }
+  ]
+}

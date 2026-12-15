@@ -1,0 +1,51 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "oversized_channel_write": {
+      "status": "passed",
+      "reason": "Assuming the affected version and the recorded same-write premises jointly hold, the advisory links truncation in payload sizing with empty packets and an indefinitely nonprogressing write loop. The formula includes actual length loss and empty payload selection with pending caller data, not merely package presence or a potentially narrowing conversion. This supports possibility at the channel-write boundary without guaranteeing every execution or later service harm. The automated source_described verdict nevertheless remains UNKNOWN. The regression fragments only compare minPayloadSize's result with tt.want and supply no additional numeric contract.",
+      "evidence": [
+        {
+          "source": "go_2026_5020",
+          "locator": "fragment:go_2026_5020.4"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.5"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.6"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "bbb06df912282cec5dccb1eaae77a50193e1c53b90cde15231653af5a60b807d",
+  "report_sha256": "bb3d9304c0c8f710aee9eac0f62c87357b9566269b95c234ba52adc34b34fc6f",
+  "manifest_sha256": "ab6d57cd5eeaabab9bda60885187ed2e39c4116ce2147202178b88a1d0f699f8",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "oversized_channel_write",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 37
+  },
+  "profile_id": "cve-2026-39834:go:golang.org/x/crypto",
+  "revision": 7,
+  "profile_path": "revisions/684e40f2fc93e2dc54640b5905c718d3be15ea3a87379798ab52655f9eec83d8/7.json",
+  "decision_path": "revisions/684e40f2fc93e2dc54640b5905c718d3be15ea3a87379798ab52655f9eec83d8/7.decision"
+}

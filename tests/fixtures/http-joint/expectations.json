@@ -1,0 +1,17 @@
+{
+  "declared_before_execution": true,
+  "scope": "Conditional static http-admitted-body/1; no observed execution or network exposure claim",
+  "positive": {"conditions": ["TRUE", "TRUE", "TRUE"], "joint": "TRUE", "cve": "EXPLOITATION_POSSIBLE"},
+  "mixed-arguments": {"conditions": ["TRUE", "TRUE", "TRUE"], "joint": "FALSE", "cve": "UNKNOWN", "reason": "The shared argument assignment selects distinct argument positions"},
+  "actual": {"shape": "UNKNOWN", "joint": "UNKNOWN", "cve": "UNKNOWN"},
+  "any-first": {"unknown_branch": "UNKNOWN", "joint": "TRUE", "cve": "EXPLOITATION_POSSIBLE"},
+  "any-last": {"unknown_branch": "UNKNOWN", "joint": "TRUE", "cve": "EXPLOITATION_POSSIBLE"},
+  "not-unknown": {"joint": "UNKNOWN", "cve": "UNKNOWN"},
+  "two-feasible": {"joint": "TRUE", "cve": "EXPLOITATION_POSSIBLE", "reason": "One common JSON string witness satisfies both properties of the same value"},
+  "literal": {"controlled": "FALSE", "shape": "FALSE", "cve": "UNKNOWN", "reason": "An individual FALSE is not a joint incompatibility proof or a complete CVE exclusion"},
+  "limited": {"controlled": "UNKNOWN", "shape": "TRUE", "joint": "UNKNOWN", "cve": "UNKNOWN"},
+  "unknown": {"called": "UNKNOWN", "controlled": "UNKNOWN", "shape": "UNKNOWN", "joint": "UNKNOWN", "cve": "UNKNOWN"},
+  "branch": {"called": "UNKNOWN", "controlled": "UNKNOWN", "shape": "UNKNOWN", "joint": "UNKNOWN", "cve": "UNKNOWN", "reason": "The request method is not established; mutually exclusive branches cannot be treated as one path"},
+  "exhausted-first": {"called": "TRUE", "controlled": "TRUE", "shape": "TRUE", "joint": "TRUE", "cve": "EXPLOITATION_POSSIBLE"},
+  "exhausted-second": {"called": "TRUE", "controlled": "FALSE", "shape": "FALSE", "joint": "UNKNOWN", "cve": "UNKNOWN", "reason": "The second complete read of the same body returns the established empty remainder, not another arbitrary client value"}
+}

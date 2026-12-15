@@ -1,0 +1,21 @@
+{
+  "store_version": 1,
+  "active": [
+    {
+      "cve": "CVE-2019-11254",
+      "ecosystem": "Go",
+      "component": "gopkg.in/yaml.v2",
+      "profile_id": "cve-2019-11254:consistency",
+      "revision": 2,
+      "path": "CVE-2019-11254/2.json"
+    },
+    {
+      "cve": "CVE-2021-42576",
+      "ecosystem": "Go",
+      "component": "github.com/microcosm-cc/bluemonday",
+      "profile_id": "cve-2021-42576:consistency",
+      "revision": 1,
+      "path": "CVE-2021-42576/1.json"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "unexpected_success_response": {
+      "status": "passed",
+      "reason": "Assuming an affected version, the formula includes actual receipt of SSH_AGENT_SUCCESS at the affected client and expectation of a typed response in that same exchange. The advisory explicitly links this combination to panic. No additional downstream outcome or guaranteed service termination is needed for the selected effect.",
+      "evidence": [
+        {
+          "source": "go_2025_4116",
+          "locator": "fragment:go_2025_4116.4"
+        },
+        {
+          "source": "cve_2025_47913",
+          "locator": "fragment:cve_2025_47913.4"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "215639cc1d9ae6a3e6ee5cb22bb5dc9ad134700758df7eada404de267c937fd5",
+  "report_sha256": "10b08e0c3f074d250833caea6e39db00ea5481339608e05a006aa5e29a73c382",
+  "manifest_sha256": "e9e59c8fc16e0ad225773b834b4b731184cc55532235d2724bd7e63dfb03c6eb",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "unexpected_success_response",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 24
+  },
+  "profile_id": "cve-2025-47913:go:golang.org/x/crypto",
+  "revision": 2,
+  "profile_path": "revisions/8212e9c45b5ff9b1a6acc15fe26fe4299dd55aec8d687c00c2563e747307db28/2.json",
+  "decision_path": "revisions/8212e9c45b5ff9b1a6acc15fe26fe4299dd55aec8d687c00c2563e747307db28/2.decision"
+}

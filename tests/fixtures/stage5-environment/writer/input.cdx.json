@@ -1,0 +1,32 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "properties": [
+      {
+        "name": "postsca:fixture:kind",
+        "value": "synthetic"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "application",
+      "bom-ref": "app",
+      "name": "example.org/stage5-writer",
+      "purl": "pkg:golang/example.org/stage5-writer"
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "id": "CVE-2099-0502",
+      "description": "Synthetic record for explicit target settings.",
+      "affects": [
+        {
+          "ref": "app"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "store_version": 1,
+  "active": [
+    {
+      "cve": "CVE-2019-11254",
+      "component": "gopkg.in/yaml.v2",
+      "ecosystem": "Go",
+      "profile_id": "test:yaml-parser-shape:arg1",
+      "revision": 1,
+      "path": "fixture/1.json"
+    }
+  ]
+}

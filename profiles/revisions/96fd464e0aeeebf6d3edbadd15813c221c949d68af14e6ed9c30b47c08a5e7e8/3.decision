@@ -1,0 +1,55 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "security_key_user_presence_bypass": {
+      "status": "passed",
+      "reason": "For each named key type, the advisory explicitly links Verify processing signatures generated without physical touch to their acceptance because User Presence was not checked. With an affected version and the branch's same-signature execution, this establishes possibility at the declared verification boundary. It need not establish acceptance of every signature or downstream authentication. The draft's demand for guaranteed acceptance or separate proof that an actor obtains the already-selected signature is unnecessary for this possibility verdict; isolated regression assertions are not needed.",
+      "evidence": [
+        {
+          "source": "upstream_2",
+          "locator": "fragment:upstream_2.2"
+        },
+        {
+          "source": "go_2026_5019",
+          "locator": "fragment:go_2026_5019.4"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.12"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.13"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "7dfb132aa6d6d95c4dc36cd5cfe174964e38950676aa4873f02d6ac6033e78f3",
+  "report_sha256": "718e22c663ee64d5e2177775bfe11d1860919e35bcaf4ecd726d9ebc016228d8",
+  "manifest_sha256": "6f3f38c67a6a793bf0d24d1bb8a79e7ea8d7438b9f978614a06e2a896f07d2e9",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "security_key_user_presence_bypass",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 28
+  },
+  "profile_id": "cve-2026-39831:go:golang.org/x/crypto",
+  "revision": 3,
+  "profile_path": "revisions/96fd464e0aeeebf6d3edbadd15813c221c949d68af14e6ed9c30b47c08a5e7e8/3.json",
+  "decision_path": "revisions/96fd464e0aeeebf6d3edbadd15813c221c949d68af14e6ed9c30b47c08a5e7e8/3.decision"
+}

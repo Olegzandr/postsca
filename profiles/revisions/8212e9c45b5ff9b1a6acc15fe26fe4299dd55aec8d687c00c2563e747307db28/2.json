@@ -1,0 +1,302 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.7",
+  "schema_version": "0.4.7",
+  "catalog_version": "0.3.6",
+  "profile_id": "cve-2025-47913:go:golang.org/x/crypto",
+  "revision": 2,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "CVE-2025-47913",
+    "aliases": [
+      "GO-2025-4116"
+    ]
+  },
+  "components": [
+    {
+      "id": "crypto",
+      "ecosystem": "Go",
+      "name": "golang.org/x/crypto",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.43.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.43.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go advisory identifies this module and records introduced:0, meaning no lower bound, and fixed:0.43.0. Go tags are normalized with the v prefix.",
+          "evidence": [
+            {
+              "source": "go_2025_4116",
+              "locator": "fragment:go_2025_4116.5"
+            },
+            {
+              "source": "go_2025_4116",
+              "locator": "fragment:go_2025_4116.6"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "cve_2025_47913",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2025-47913",
+      "title": "CVE-2025-47913",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_2025_4116",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2025-4116.json",
+      "title": "GO-2025-4116",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://go.dev/cl/700295",
+      "title": "ssh/agent: return an error for unexpected message types",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_2",
+      "kind": "advisory",
+      "url": "https://go.dev/issue/75178",
+      "title": "x/crypto/ssh/agent: client panics on SSH_AGENT_SUCCESS (0x06) replies",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/golang/crypto/commit/559e062ce8bfd6a39925294620b50906ca2a6f95",
+      "title": "SSH agent client fix observations",
+      "retrieved_on": "2026-11-23",
+      "revision": "559e062ce8bfd6a39925294620b50906ca2a6f95"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "Covers the documented SSH agent client panic on receipt of SSH_AGENT_SUCCESS where a typed response is expected, throughout the recorded affected module range. Absence of golang.org/x/crypto/ssh/agent from a complete selected build package graph excludes this scenario.",
+    "component_refs": [
+      "crypto"
+    ],
+    "support": {
+      "basis": "derived",
+      "rationale": "The advisory describes the response mismatch and panic; the upstream issue and fix locate this behavior in ssh/agent. Package membership is necessary for this component behavior, without making any metadata-listed method mandatory.",
+      "evidence": [
+        {
+          "source": "go_2025_4116",
+          "locator": "fragment:go_2025_4116.4"
+        },
+        {
+          "source": "go_2025_4116",
+          "locator": "fragment:go_2025_4116.7"
+        },
+        {
+          "source": "upstream_2",
+          "locator": "fragment:upstream_2.1"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.1"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The supplied fragments do not contain a complete production-source inventory of public entry points and forwarding paths for any release. No exclusion based on absence of a finite list of calls is asserted."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "unexpected_success_response",
+      "title": "SSH agent client panics when a success reply replaces an expected typed response",
+      "effect": "panic_or_crash",
+      "component_refs": [
+        "crypto"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build and its complete package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected application runtime."
+        },
+        {
+          "id": "exchange",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "ssh.agent_exchange",
+            "context": "runtime"
+          },
+          "description": "One request and its associated response at the affected ssh/agent client."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "agent_package_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/crypto/ssh/agent"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The upstream issue identifies the affected client as x/crypto/ssh/agent, the fix changes ssh/agent/client.go, and the Go advisory gives the exact import path. This package must be included for the documented component behavior.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.1"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.1"
+              },
+              {
+                "source": "go_2025_4116",
+                "locator": "fragment:go_2025_4116.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "success_instead_of_typed_response",
+          "support": {
+            "basis": "stated",
+            "rationale": "The SSH agent client receives SSH_AGENT_SUCCESS in an exchange where it expects a typed response. ",
+            "evidence": [
+              {
+                "source": "cve_2025_47913",
+                "locator": "fragment:cve_2025_47913.4"
+              },
+              {
+                "source": "go_2025_4116",
+                "locator": "fragment:go_2025_4116.4"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "exchange",
+            "property": "ssh.agent_exchange.response_kind",
+            "operator": "eq",
+            "expected": {
+              "literal": "success_status"
+            }
+          },
+          "manual_question": "For this exact exchange observation, is ssh.agent_exchange.response_kind eq \"success_status\"? Check the same object's state. Wire protocol response kind received by the client in this exchange."
+        },
+        {
+          "id": "success_instead_of_typed_response_2",
+          "support": {
+            "basis": "stated",
+            "rationale": "The SSH agent client receives SSH_AGENT_SUCCESS in an exchange where it expects a typed response. ",
+            "evidence": [
+              {
+                "source": "cve_2025_47913",
+                "locator": "fragment:cve_2025_47913.4"
+              },
+              {
+                "source": "go_2025_4116",
+                "locator": "fragment:go_2025_4116.4"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "exchange",
+            "property": "ssh.agent_exchange.expected_kind",
+            "operator": "eq",
+            "expected": {
+              "literal": "typed_reply"
+            }
+          },
+          "manual_question": "For this exact exchange observation, is ssh.agent_exchange.expected_kind eq \"typed_reply\"? Check the same object's state. Response kind specified by the client operation in this same exchange."
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "agent_package_in_build"
+          },
+          {
+            "all": [
+              {
+                "condition": "success_instead_of_typed_response"
+              },
+              {
+                "condition": "success_instead_of_typed_response_2"
+              }
+            ]
+          }
+        ]
+      },
+      "manual_question": "Which application paths use the SSH agent client to request typed responses? Inspect the published leads client.List, client.Sign, client.SignWithFlags, client.Signers, agentKeyringSigner.Sign and agentKeyringSigner.SignWithAlgorithm, including their callers; these names are not an exhaustive entry-point requirement.",
+      "support": {
+        "basis": "stated",
+        "rationale": "The earliest documented effect is a panic during SSH agent client response handling: normal completion of the affected operation stops and its caller encounters the panic. The advisories also report early termination of the client process. This profile selects the component-boundary panic, without assuming every embedding application allows it to terminate the whole process. The upstream issue independently identifies the panic; the merged fix subject describes returning an error for unexpected message types. Metadata-listed symbols are inspection leads only.",
+        "evidence": [
+          {
+            "source": "cve_2025_47913",
+            "locator": "fragment:cve_2025_47913.4"
+          },
+          {
+            "source": "go_2025_4116",
+            "locator": "fragment:go_2025_4116.4"
+          },
+          {
+            "source": "upstream_2",
+            "locator": "fragment:upstream_2.1"
+          },
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.3"
+          },
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.4"
+          },
+          {
+            "source": "go_2025_4116",
+            "locator": "fragment:go_2025_4116.7"
+          }
+        ]
+      },
+      "known_gaps": [
+        "Package inclusion alone establishes scope, not execution or receipt of the documented mismatched response. The advisory states the panic consequence, but the fragments do not establish that a particular application's path reaches this response state.",
+        "The fragments do not describe application panic recovery or service supervision. The reported early client-process termination is not evidence that every embedding process or service terminates.",
+        "The fix observations identify fmt.Errorf calls in List and SignWithFlags (fix_upstream_1.2 and fix_upstream_1.3), but provide no full control flow. The isolated err-versus-nil observation from TestInvalidResponses (fix_upstream_1.5) lacks its surrounding assertion and response cases, so it cannot establish a more detailed return-value contract or exhaustive entry-point coverage."
+      ]
+    }
+  ]
+}

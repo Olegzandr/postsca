@@ -1,0 +1,1722 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.25",
+  "schema_version": "0.4.25",
+  "catalog_version": "0.3.21",
+  "profile_id": "ghsa-w5pp-99ch-qj29:go:github.com/go-git/go-git/v5",
+  "revision": 2,
+  "updated_on": "2026-12-10",
+  "vulnerability": {
+    "id": "GHSA-w5pp-99ch-qj29",
+    "aliases": [
+      "GO-2026-5693"
+    ]
+  },
+  "components": [
+    {
+      "id": "go_git_v5",
+      "ecosystem": "Go",
+      "name": "github.com/go-git/go-git/v5",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v5.19.1",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v5.19.1"
+        ],
+        "support": {
+          "basis": "derived",
+          "rationale": "The exact-module Go Vulnerability Database record supplies an unbounded introduction sentinel and an exclusive fixed endpoint of v5.19.1. GitHub lists <= v5.19.0 and independently identifies v5.19.1 as patched. The Go database endpoint takes priority over the external GitHub database range; the supplied fragments do not establish authorship of the unavailable repository advisory. No range is transferred to a pre-v5 module.",
+          "evidence": [
+            {
+              "source": "go_2026_5693",
+              "locator": "fragment:go_2026_5693.5"
+            },
+            {
+              "source": "go_2026_5693",
+              "locator": "fragment:go_2026_5693.6"
+            },
+            {
+              "source": "ghsa_w5pp_99ch_qj29",
+              "locator": "fragment:ghsa_w5pp_99ch_qj29.4"
+            },
+            {
+              "source": "ghsa_w5pp_99ch_qj29",
+              "locator": "fragment:ghsa_w5pp_99ch_qj29.5"
+            },
+            {
+              "source": "ghsa_w5pp_99ch_qj29",
+              "locator": "fragment:ghsa_w5pp_99ch_qj29.6"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghsa_w5pp_99ch_qj29",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-w5pp-99ch-qj29",
+      "title": "GHSA-w5pp-99ch-qj29",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "go_2026_5693",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-5693.json",
+      "title": "GO-2026-5693",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "go_release",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-git/go-git/v5/@v/v5.16.2.zip",
+      "title": "go_release",
+      "retrieved_on": "2026-12-10",
+      "revision": "v5.16.2"
+    },
+    {
+      "id": "release_excerpt_1",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-git/go-git/v5/@v/v5.16.2.zip",
+      "title": "release_excerpt_1",
+      "retrieved_on": "2026-12-10",
+      "revision": "v5.16.2"
+    },
+    {
+      "id": "release_excerpt_2",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-git/go-git/v5/@v/v5.16.2.zip",
+      "title": "release_excerpt_2",
+      "retrieved_on": "2026-12-10",
+      "revision": "v5.16.2"
+    },
+    {
+      "id": "release_excerpt_3",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-git/go-git/v5/@v/v5.16.2.zip",
+      "title": "release_excerpt_3",
+      "retrieved_on": "2026-12-10",
+      "revision": "v5.16.2"
+    },
+    {
+      "id": "release_excerpt_4",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-git/go-git/v5/@v/v5.16.2.zip",
+      "title": "release_excerpt_4",
+      "retrieved_on": "2026-12-10",
+      "revision": "v5.16.2"
+    },
+    {
+      "id": "release_excerpt_5",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-git/go-git/v5/@v/v5.16.2.zip",
+      "title": "release_excerpt_5",
+      "retrieved_on": "2026-12-10",
+      "revision": "v5.16.2"
+    },
+    {
+      "id": "release_excerpt_6",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-git/go-git/v5/@v/v5.16.2.zip",
+      "title": "release_excerpt_6",
+      "retrieved_on": "2026-12-10",
+      "revision": "v5.16.2"
+    },
+    {
+      "id": "release_excerpt_7",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-git/go-git/v5/@v/v5.16.2.zip",
+      "title": "release_excerpt_7",
+      "retrieved_on": "2026-12-10",
+      "revision": "v5.16.2"
+    },
+    {
+      "id": "release_excerpt_8",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-git/go-git/v5/@v/v5.16.2.zip",
+      "title": "release_excerpt_8",
+      "retrieved_on": "2026-12-10",
+      "revision": "v5.16.2"
+    },
+    {
+      "id": "release_excerpt_9",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-git/go-git/v5/@v/v5.16.2.zip",
+      "title": "release_excerpt_9",
+      "retrieved_on": "2026-12-10",
+      "revision": "v5.16.2"
+    },
+    {
+      "id": "release_excerpt_10",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-git/go-git/v5/@v/v5.16.2.zip",
+      "title": "release_excerpt_10",
+      "retrieved_on": "2026-12-10",
+      "revision": "v5.16.2"
+    },
+    {
+      "id": "release_excerpt_11",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-git/go-git/v5/@v/v5.16.2.zip",
+      "title": "release_excerpt_11",
+      "retrieved_on": "2026-12-10",
+      "revision": "v5.16.2"
+    }
+  ],
+  "coverage": {
+    "mode": "complete_for_component_scope",
+    "description": "Covers the published local-repository and malicious-remote routes, each with panic and excessive resource consumption at the go-git processing boundary. Processing includes clone, fetch, open and other processing of repository or Git object data. Every scenario inherits the full component range.",
+    "support": {
+      "basis": "derived",
+      "rationale": "The GitHub description identifies both input routes and both consequences. The Go record corroborates the consequences and exact-module range. Its packfile symbol metadata supplies inspection leads, not proof that every loose-object, index or repository-processing route requires those symbols or that package.",
+      "evidence": [
+        {
+          "source": "ghsa_w5pp_99ch_qj29",
+          "locator": "fragment:ghsa_w5pp_99ch_qj29.3"
+        },
+        {
+          "source": "go_2026_5693",
+          "locator": "fragment:go_2026_5693.4"
+        },
+        {
+          "source": "go_2026_5693",
+          "locator": "fragment:go_2026_5693.6"
+        },
+        {
+          "source": "go_2026_5693",
+          "locator": "fragment:go_2026_5693.7"
+        }
+      ]
+    },
+    "known_gaps": [],
+    "component_refs": [
+      "go_git_v5"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "local_object_panic",
+      "title": "Panic while processing locally alterable repository data",
+      "effect": "panic_or_crash",
+      "component_refs": [
+        "go_git_v5"
+      ],
+      "bindings": [
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected application runtime; observations below concern one identified local repository-processing invocation implemented by github.com/go-git/go-git/v5."
+        },
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "Selected transitive Go build."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "local_processing",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "An application path reaches parsing of local repository .pack, .idx or loose-object data by github.com/go-git/go-git/v5 during clone, fetch, open or other repository/object processing."
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The advisory places the defect in parsing repository data and explicitly includes clone, fetch, open and other processing.",
+            "evidence": [
+              {
+                "source": "ghsa_w5pp_99ch_qj29",
+                "locator": "fragment:ghsa_w5pp_99ch_qj29.3"
+              }
+            ]
+          },
+          "manual_question": "Identify a reachable local repository/object-processing invocation, including calls through dependencies. Does this exact invocation parse .pack, .idx or loose-object data using github.com/go-git/go-git/v5?"
+        },
+        {
+          "id": "local_alteration",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "For that same local processing invocation, an untrusted party can alter the repository files supplying its input, including the normally read-only repository files described by the advisory, such as .pack or .idx under .git/objects/pack/."
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The publication expressly requires the ability to alter normally read-only local repository files on this route.",
+            "evidence": [
+              {
+                "source": "ghsa_w5pp_99ch_qj29",
+                "locator": "fragment:ghsa_w5pp_99ch_qj29.3"
+              }
+            ]
+          },
+          "manual_question": "Can an untrusted party alter the repository files that supply the selected invocation's input, despite their normal read-only status? Establish this for that repository and invocation."
+        },
+        {
+          "id": "local_input_domain",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "The data admissible at that same parsing invocation after upstream restrictions includes maliciously crafted .pack, .idx or loose-object data of the kind described by the advisory."
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "Crafted repository data is the published input qualifier. Unrestricted choice of the complete relevant input reaching this parser establishes inclusion of the documented case. Restricted influence requires evidence about the remaining accepted input domain; mere file access or a finite input limit does not decide it.",
+            "evidence": [
+              {
+                "source": "ghsa_w5pp_99ch_qj29",
+                "locator": "fragment:ghsa_w5pp_99ch_qj29.3"
+              }
+            ]
+          },
+          "manual_question": "After restrictions, can the untrusted party choose the complete relevant file/object data delivered to this parser? If choice is restricted, does evidence establish that the permitted data still includes the advisory's crafted-data case? Otherwise leave this observation UNKNOWN."
+        },
+        {
+          "id": "processing_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "github.com/go-git/go-git/v5",
+                "github.com/go-git/go-git/v5/_examples",
+                "github.com/go-git/go-git/v5/_examples/azure_devops",
+                "github.com/go-git/go-git/v5/_examples/blame",
+                "github.com/go-git/go-git/v5/_examples/branch",
+                "github.com/go-git/go-git/v5/_examples/checkout",
+                "github.com/go-git/go-git/v5/_examples/checkout-branch",
+                "github.com/go-git/go-git/v5/_examples/clone",
+                "github.com/go-git/go-git/v5/_examples/clone/auth/basic/access_token",
+                "github.com/go-git/go-git/v5/_examples/clone/auth/basic/username_password",
+                "github.com/go-git/go-git/v5/_examples/clone/auth/ssh/private_key",
+                "github.com/go-git/go-git/v5/_examples/clone/auth/ssh/ssh_agent",
+                "github.com/go-git/go-git/v5/_examples/commit",
+                "github.com/go-git/go-git/v5/_examples/context",
+                "github.com/go-git/go-git/v5/_examples/custom_http",
+                "github.com/go-git/go-git/v5/_examples/find-if-any-tag-point-head",
+                "github.com/go-git/go-git/v5/_examples/log",
+                "github.com/go-git/go-git/v5/_examples/ls",
+                "github.com/go-git/go-git/v5/_examples/ls-remote",
+                "github.com/go-git/go-git/v5/_examples/merge_base",
+                "github.com/go-git/go-git/v5/_examples/open",
+                "github.com/go-git/go-git/v5/_examples/progress",
+                "github.com/go-git/go-git/v5/_examples/pull",
+                "github.com/go-git/go-git/v5/_examples/push",
+                "github.com/go-git/go-git/v5/_examples/remotes",
+                "github.com/go-git/go-git/v5/_examples/restore",
+                "github.com/go-git/go-git/v5/_examples/revision",
+                "github.com/go-git/go-git/v5/_examples/sha256",
+                "github.com/go-git/go-git/v5/_examples/showcase",
+                "github.com/go-git/go-git/v5/_examples/sparse-checkout",
+                "github.com/go-git/go-git/v5/_examples/submodule",
+                "github.com/go-git/go-git/v5/_examples/tag",
+                "github.com/go-git/go-git/v5/_examples/tag-create-push",
+                "github.com/go-git/go-git/v5/config",
+                "github.com/go-git/go-git/v5/internal/path_util",
+                "github.com/go-git/go-git/v5/internal/reference",
+                "github.com/go-git/go-git/v5/internal/revision",
+                "github.com/go-git/go-git/v5/internal/test",
+                "github.com/go-git/go-git/v5/internal/url",
+                "github.com/go-git/go-git/v5/plumbing",
+                "github.com/go-git/go-git/v5/plumbing/cache",
+                "github.com/go-git/go-git/v5/plumbing/color",
+                "github.com/go-git/go-git/v5/plumbing/filemode",
+                "github.com/go-git/go-git/v5/plumbing/format/commitgraph",
+                "github.com/go-git/go-git/v5/plumbing/format/commitgraph/v2",
+                "github.com/go-git/go-git/v5/plumbing/format/diff",
+                "github.com/go-git/go-git/v5/plumbing/format/gitattributes",
+                "github.com/go-git/go-git/v5/plumbing/format/gitignore",
+                "github.com/go-git/go-git/v5/plumbing/format/idxfile",
+                "github.com/go-git/go-git/v5/plumbing/format/index",
+                "github.com/go-git/go-git/v5/plumbing/format/objfile",
+                "github.com/go-git/go-git/v5/plumbing/format/packfile",
+                "github.com/go-git/go-git/v5/plumbing/hash",
+                "github.com/go-git/go-git/v5/plumbing/object",
+                "github.com/go-git/go-git/v5/plumbing/object/commitgraph",
+                "github.com/go-git/go-git/v5/plumbing/protocol/packp",
+                "github.com/go-git/go-git/v5/plumbing/protocol/packp/capability",
+                "github.com/go-git/go-git/v5/plumbing/protocol/packp/sideband",
+                "github.com/go-git/go-git/v5/plumbing/revlist",
+                "github.com/go-git/go-git/v5/plumbing/serverinfo",
+                "github.com/go-git/go-git/v5/plumbing/storer",
+                "github.com/go-git/go-git/v5/plumbing/transport",
+                "github.com/go-git/go-git/v5/plumbing/transport/client",
+                "github.com/go-git/go-git/v5/plumbing/transport/file",
+                "github.com/go-git/go-git/v5/plumbing/transport/git",
+                "github.com/go-git/go-git/v5/plumbing/transport/http",
+                "github.com/go-git/go-git/v5/plumbing/transport/http/internal/test",
+                "github.com/go-git/go-git/v5/plumbing/transport/internal/common",
+                "github.com/go-git/go-git/v5/plumbing/transport/server",
+                "github.com/go-git/go-git/v5/plumbing/transport/ssh",
+                "github.com/go-git/go-git/v5/plumbing/transport/ssh/internal/test",
+                "github.com/go-git/go-git/v5/plumbing/transport/test",
+                "github.com/go-git/go-git/v5/storage",
+                "github.com/go-git/go-git/v5/storage/filesystem",
+                "github.com/go-git/go-git/v5/storage/filesystem/dotgit",
+                "github.com/go-git/go-git/v5/storage/memory",
+                "github.com/go-git/go-git/v5/storage/test",
+                "github.com/go-git/go-git/v5/storage/transactional",
+                "github.com/go-git/go-git/v5/utils/binary",
+                "github.com/go-git/go-git/v5/utils/diff",
+                "github.com/go-git/go-git/v5/utils/ioutil",
+                "github.com/go-git/go-git/v5/utils/merkletrie",
+                "github.com/go-git/go-git/v5/utils/merkletrie/filesystem",
+                "github.com/go-git/go-git/v5/utils/merkletrie/index",
+                "github.com/go-git/go-git/v5/utils/merkletrie/internal/frame",
+                "github.com/go-git/go-git/v5/utils/merkletrie/internal/fsnoder",
+                "github.com/go-git/go-git/v5/utils/merkletrie/noder",
+                "github.com/go-git/go-git/v5/utils/sync"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "At this exact release, at least one package outside the three inventoried configuration-file, pkt-line framing and trace packages must participate in the documented operation. The inventory includes every other production Go package in the module, even unrelated ones. The supplied complete sources of the three omitted packages perform only config I/O, packet-line framing and tracing; they implement neither Git object/index/pack interpretation, signing nor the SSH transport. A caller or external git executable implementing similar behavior is outside this module finding. Only a matching unmodified release with complete build evidence can refute this branch through the new inventory.",
+            "evidence": [
+              {
+                "source": "ghsa_w5pp_99ch_qj29",
+                "locator": "fragment:ghsa_w5pp_99ch_qj29.3"
+              },
+              {
+                "source": "go_2026_5693",
+                "locator": "fragment:go_2026_5693.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.3"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.5"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.7"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.1"
+              },
+              {
+                "source": "release_excerpt_2",
+                "locator": "fragment:release_excerpt_2.1"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.1"
+              },
+              {
+                "source": "release_excerpt_4",
+                "locator": "fragment:release_excerpt_4.1"
+              },
+              {
+                "source": "release_excerpt_5",
+                "locator": "fragment:release_excerpt_5.1"
+              },
+              {
+                "source": "release_excerpt_6",
+                "locator": "fragment:release_excerpt_6.1"
+              },
+              {
+                "source": "release_excerpt_7",
+                "locator": "fragment:release_excerpt_7.1"
+              },
+              {
+                "source": "release_excerpt_8",
+                "locator": "fragment:release_excerpt_8.1"
+              },
+              {
+                "source": "release_excerpt_9",
+                "locator": "fragment:release_excerpt_9.1"
+              },
+              {
+                "source": "release_excerpt_10",
+                "locator": "fragment:release_excerpt_10.1"
+              },
+              {
+                "source": "release_excerpt_11",
+                "locator": "fragment:release_excerpt_11.1"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "all": [
+              {
+                "condition": "local_processing"
+              },
+              {
+                "condition": "local_alteration"
+              },
+              {
+                "condition": "local_input_domain"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "condition": "processing_package"
+              }
+            ],
+            "exclusion_coverage": {
+              "component": "go_git_v5",
+              "version": "v5.16.2",
+              "go_sum": "h1:fT6ZIOjE5iEnkzKyxTHK1W4HGAsPhqEqiSAssSO77hM=",
+              "entry_points": [
+                "processing_package"
+              ],
+              "support": {
+                "basis": "derived",
+                "rationale": "At this exact release, at least one package outside the three inventoried configuration-file, pkt-line framing and trace packages must participate in the documented operation. The inventory includes every other production Go package in the module, even unrelated ones. The supplied complete sources of the three omitted packages perform only config I/O, packet-line framing and tracing; they implement neither Git object/index/pack interpretation, signing nor the SSH transport. A caller or external git executable implementing similar behavior is outside this module finding. Only a matching unmodified release with complete build evidence can refute this branch through the new inventory.",
+                "evidence": [
+                  {
+                    "source": "ghsa_w5pp_99ch_qj29",
+                    "locator": "fragment:ghsa_w5pp_99ch_qj29.3"
+                  },
+                  {
+                    "source": "go_2026_5693",
+                    "locator": "fragment:go_2026_5693.4"
+                  },
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.3"
+                  },
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.5"
+                  },
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.7"
+                  },
+                  {
+                    "source": "release_excerpt_1",
+                    "locator": "fragment:release_excerpt_1.1"
+                  },
+                  {
+                    "source": "release_excerpt_2",
+                    "locator": "fragment:release_excerpt_2.1"
+                  },
+                  {
+                    "source": "release_excerpt_3",
+                    "locator": "fragment:release_excerpt_3.1"
+                  },
+                  {
+                    "source": "release_excerpt_4",
+                    "locator": "fragment:release_excerpt_4.1"
+                  },
+                  {
+                    "source": "release_excerpt_5",
+                    "locator": "fragment:release_excerpt_5.1"
+                  },
+                  {
+                    "source": "release_excerpt_6",
+                    "locator": "fragment:release_excerpt_6.1"
+                  },
+                  {
+                    "source": "release_excerpt_7",
+                    "locator": "fragment:release_excerpt_7.1"
+                  },
+                  {
+                    "source": "release_excerpt_8",
+                    "locator": "fragment:release_excerpt_8.1"
+                  },
+                  {
+                    "source": "release_excerpt_9",
+                    "locator": "fragment:release_excerpt_9.1"
+                  },
+                  {
+                    "source": "release_excerpt_10",
+                    "locator": "fragment:release_excerpt_10.1"
+                  },
+                  {
+                    "source": "release_excerpt_11",
+                    "locator": "fragment:release_excerpt_11.1"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "Given an affected version, a reachable go-git parsing invocation, local alteration capability over its own input, and an accepted input domain containing the published crafted case, the advisory establishes that parsing can panic. Normal processing of this invocation can stop by panic, observable by its application caller through panic propagation or recovery. The advisory describes possible application denial of service; this profile does not infer termination of the whole process from a recoverable panic.",
+        "evidence": [
+          {
+            "source": "ghsa_w5pp_99ch_qj29",
+            "locator": "fragment:ghsa_w5pp_99ch_qj29.3"
+          },
+          {
+            "source": "go_2026_5693",
+            "locator": "fragment:go_2026_5693.4"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The excerpts do not identify which malformed structures produce which individual panic. The input-domain observation retains the publication's qualitative scope and requires evidence independent of whether a panic occurred.",
+        "The published packfile symbols Parser.Parse and UpdateObjectStorage are inspection leads, not an exhaustive entry-point inventory or proof of necessity for every local-data route. No receiver syntax or mandatory API call is inferred."
+      ]
+    },
+    {
+      "id": "local_object_resources",
+      "title": "Excessive resource consumption while processing locally alterable repository data",
+      "effect": "resource_exhaustion",
+      "component_refs": [
+        "go_git_v5"
+      ],
+      "bindings": [
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected application runtime; all observations concern one identified local repository-processing invocation implemented by github.com/go-git/go-git/v5."
+        },
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "Selected transitive Go build."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "local_processing",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "An application path reaches parsing of local repository .pack, .idx or loose-object data by github.com/go-git/go-git/v5 during clone, fetch, open or other repository/object processing."
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The publication identifies repository-data parsing and these application uses.",
+            "evidence": [
+              {
+                "source": "ghsa_w5pp_99ch_qj29",
+                "locator": "fragment:ghsa_w5pp_99ch_qj29.3"
+              }
+            ]
+          },
+          "manual_question": "Does an identified reachable invocation, directly or through dependencies, parse local .pack, .idx or loose-object data using this exact module?"
+        },
+        {
+          "id": "local_alteration",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "For that same local processing invocation, an untrusted party can alter the repository files supplying its input, including the normally read-only repository files described by the advisory, such as .pack or .idx under .git/objects/pack/."
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "Ability to alter the local repository files is the publication's explicit prerequisite for this route.",
+            "evidence": [
+              {
+                "source": "ghsa_w5pp_99ch_qj29",
+                "locator": "fragment:ghsa_w5pp_99ch_qj29.3"
+              }
+            ]
+          },
+          "manual_question": "Can an untrusted party alter the repository files consumed by this particular invocation, despite their normal read-only status?"
+        },
+        {
+          "id": "local_input_domain",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "The data admissible at that same parsing invocation after upstream restrictions includes maliciously crafted .pack, .idx or loose-object data of the kind described by the advisory."
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The published claim concerns crafted data reaching parsing. Complete choice of the relevant delivered input establishes that the documented case is included. Restricted sources need assessment of their allowed data; a finite size limit alone supplies no exclusion.",
+            "evidence": [
+              {
+                "source": "ghsa_w5pp_99ch_qj29",
+                "locator": "fragment:ghsa_w5pp_99ch_qj29.3"
+              }
+            ]
+          },
+          "manual_question": "Can the untrusted party choose the complete relevant parser input after restrictions? If not, is the advisory's crafted-data case still admitted by the restrictions? Leave unsupported conclusions UNKNOWN."
+        },
+        {
+          "id": "processing_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "github.com/go-git/go-git/v5",
+                "github.com/go-git/go-git/v5/_examples",
+                "github.com/go-git/go-git/v5/_examples/azure_devops",
+                "github.com/go-git/go-git/v5/_examples/blame",
+                "github.com/go-git/go-git/v5/_examples/branch",
+                "github.com/go-git/go-git/v5/_examples/checkout",
+                "github.com/go-git/go-git/v5/_examples/checkout-branch",
+                "github.com/go-git/go-git/v5/_examples/clone",
+                "github.com/go-git/go-git/v5/_examples/clone/auth/basic/access_token",
+                "github.com/go-git/go-git/v5/_examples/clone/auth/basic/username_password",
+                "github.com/go-git/go-git/v5/_examples/clone/auth/ssh/private_key",
+                "github.com/go-git/go-git/v5/_examples/clone/auth/ssh/ssh_agent",
+                "github.com/go-git/go-git/v5/_examples/commit",
+                "github.com/go-git/go-git/v5/_examples/context",
+                "github.com/go-git/go-git/v5/_examples/custom_http",
+                "github.com/go-git/go-git/v5/_examples/find-if-any-tag-point-head",
+                "github.com/go-git/go-git/v5/_examples/log",
+                "github.com/go-git/go-git/v5/_examples/ls",
+                "github.com/go-git/go-git/v5/_examples/ls-remote",
+                "github.com/go-git/go-git/v5/_examples/merge_base",
+                "github.com/go-git/go-git/v5/_examples/open",
+                "github.com/go-git/go-git/v5/_examples/progress",
+                "github.com/go-git/go-git/v5/_examples/pull",
+                "github.com/go-git/go-git/v5/_examples/push",
+                "github.com/go-git/go-git/v5/_examples/remotes",
+                "github.com/go-git/go-git/v5/_examples/restore",
+                "github.com/go-git/go-git/v5/_examples/revision",
+                "github.com/go-git/go-git/v5/_examples/sha256",
+                "github.com/go-git/go-git/v5/_examples/showcase",
+                "github.com/go-git/go-git/v5/_examples/sparse-checkout",
+                "github.com/go-git/go-git/v5/_examples/submodule",
+                "github.com/go-git/go-git/v5/_examples/tag",
+                "github.com/go-git/go-git/v5/_examples/tag-create-push",
+                "github.com/go-git/go-git/v5/config",
+                "github.com/go-git/go-git/v5/internal/path_util",
+                "github.com/go-git/go-git/v5/internal/reference",
+                "github.com/go-git/go-git/v5/internal/revision",
+                "github.com/go-git/go-git/v5/internal/test",
+                "github.com/go-git/go-git/v5/internal/url",
+                "github.com/go-git/go-git/v5/plumbing",
+                "github.com/go-git/go-git/v5/plumbing/cache",
+                "github.com/go-git/go-git/v5/plumbing/color",
+                "github.com/go-git/go-git/v5/plumbing/filemode",
+                "github.com/go-git/go-git/v5/plumbing/format/commitgraph",
+                "github.com/go-git/go-git/v5/plumbing/format/commitgraph/v2",
+                "github.com/go-git/go-git/v5/plumbing/format/diff",
+                "github.com/go-git/go-git/v5/plumbing/format/gitattributes",
+                "github.com/go-git/go-git/v5/plumbing/format/gitignore",
+                "github.com/go-git/go-git/v5/plumbing/format/idxfile",
+                "github.com/go-git/go-git/v5/plumbing/format/index",
+                "github.com/go-git/go-git/v5/plumbing/format/objfile",
+                "github.com/go-git/go-git/v5/plumbing/format/packfile",
+                "github.com/go-git/go-git/v5/plumbing/hash",
+                "github.com/go-git/go-git/v5/plumbing/object",
+                "github.com/go-git/go-git/v5/plumbing/object/commitgraph",
+                "github.com/go-git/go-git/v5/plumbing/protocol/packp",
+                "github.com/go-git/go-git/v5/plumbing/protocol/packp/capability",
+                "github.com/go-git/go-git/v5/plumbing/protocol/packp/sideband",
+                "github.com/go-git/go-git/v5/plumbing/revlist",
+                "github.com/go-git/go-git/v5/plumbing/serverinfo",
+                "github.com/go-git/go-git/v5/plumbing/storer",
+                "github.com/go-git/go-git/v5/plumbing/transport",
+                "github.com/go-git/go-git/v5/plumbing/transport/client",
+                "github.com/go-git/go-git/v5/plumbing/transport/file",
+                "github.com/go-git/go-git/v5/plumbing/transport/git",
+                "github.com/go-git/go-git/v5/plumbing/transport/http",
+                "github.com/go-git/go-git/v5/plumbing/transport/http/internal/test",
+                "github.com/go-git/go-git/v5/plumbing/transport/internal/common",
+                "github.com/go-git/go-git/v5/plumbing/transport/server",
+                "github.com/go-git/go-git/v5/plumbing/transport/ssh",
+                "github.com/go-git/go-git/v5/plumbing/transport/ssh/internal/test",
+                "github.com/go-git/go-git/v5/plumbing/transport/test",
+                "github.com/go-git/go-git/v5/storage",
+                "github.com/go-git/go-git/v5/storage/filesystem",
+                "github.com/go-git/go-git/v5/storage/filesystem/dotgit",
+                "github.com/go-git/go-git/v5/storage/memory",
+                "github.com/go-git/go-git/v5/storage/test",
+                "github.com/go-git/go-git/v5/storage/transactional",
+                "github.com/go-git/go-git/v5/utils/binary",
+                "github.com/go-git/go-git/v5/utils/diff",
+                "github.com/go-git/go-git/v5/utils/ioutil",
+                "github.com/go-git/go-git/v5/utils/merkletrie",
+                "github.com/go-git/go-git/v5/utils/merkletrie/filesystem",
+                "github.com/go-git/go-git/v5/utils/merkletrie/index",
+                "github.com/go-git/go-git/v5/utils/merkletrie/internal/frame",
+                "github.com/go-git/go-git/v5/utils/merkletrie/internal/fsnoder",
+                "github.com/go-git/go-git/v5/utils/merkletrie/noder",
+                "github.com/go-git/go-git/v5/utils/sync"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "At this exact release, at least one package outside the three inventoried configuration-file, pkt-line framing and trace packages must participate in the documented operation. The inventory includes every other production Go package in the module, even unrelated ones. The supplied complete sources of the three omitted packages perform only config I/O, packet-line framing and tracing; they implement neither Git object/index/pack interpretation, signing nor the SSH transport. A caller or external git executable implementing similar behavior is outside this module finding. Only a matching unmodified release with complete build evidence can refute this branch through the new inventory.",
+            "evidence": [
+              {
+                "source": "ghsa_w5pp_99ch_qj29",
+                "locator": "fragment:ghsa_w5pp_99ch_qj29.2"
+              },
+              {
+                "source": "ghsa_w5pp_99ch_qj29",
+                "locator": "fragment:ghsa_w5pp_99ch_qj29.3"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.3"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.5"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.7"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.1"
+              },
+              {
+                "source": "release_excerpt_2",
+                "locator": "fragment:release_excerpt_2.1"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.1"
+              },
+              {
+                "source": "release_excerpt_4",
+                "locator": "fragment:release_excerpt_4.1"
+              },
+              {
+                "source": "release_excerpt_5",
+                "locator": "fragment:release_excerpt_5.1"
+              },
+              {
+                "source": "release_excerpt_6",
+                "locator": "fragment:release_excerpt_6.1"
+              },
+              {
+                "source": "release_excerpt_7",
+                "locator": "fragment:release_excerpt_7.1"
+              },
+              {
+                "source": "release_excerpt_8",
+                "locator": "fragment:release_excerpt_8.1"
+              },
+              {
+                "source": "release_excerpt_9",
+                "locator": "fragment:release_excerpt_9.1"
+              },
+              {
+                "source": "release_excerpt_10",
+                "locator": "fragment:release_excerpt_10.1"
+              },
+              {
+                "source": "release_excerpt_11",
+                "locator": "fragment:release_excerpt_11.1"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "all": [
+              {
+                "condition": "local_processing"
+              },
+              {
+                "condition": "local_alteration"
+              },
+              {
+                "condition": "local_input_domain"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "condition": "processing_package"
+              }
+            ],
+            "exclusion_coverage": {
+              "component": "go_git_v5",
+              "version": "v5.16.2",
+              "go_sum": "h1:fT6ZIOjE5iEnkzKyxTHK1W4HGAsPhqEqiSAssSO77hM=",
+              "entry_points": [
+                "processing_package"
+              ],
+              "support": {
+                "basis": "derived",
+                "rationale": "At this exact release, at least one package outside the three inventoried configuration-file, pkt-line framing and trace packages must participate in the documented operation. The inventory includes every other production Go package in the module, even unrelated ones. The supplied complete sources of the three omitted packages perform only config I/O, packet-line framing and tracing; they implement neither Git object/index/pack interpretation, signing nor the SSH transport. A caller or external git executable implementing similar behavior is outside this module finding. Only a matching unmodified release with complete build evidence can refute this branch through the new inventory.",
+                "evidence": [
+                  {
+                    "source": "ghsa_w5pp_99ch_qj29",
+                    "locator": "fragment:ghsa_w5pp_99ch_qj29.2"
+                  },
+                  {
+                    "source": "ghsa_w5pp_99ch_qj29",
+                    "locator": "fragment:ghsa_w5pp_99ch_qj29.3"
+                  },
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.3"
+                  },
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.5"
+                  },
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.7"
+                  },
+                  {
+                    "source": "release_excerpt_1",
+                    "locator": "fragment:release_excerpt_1.1"
+                  },
+                  {
+                    "source": "release_excerpt_2",
+                    "locator": "fragment:release_excerpt_2.1"
+                  },
+                  {
+                    "source": "release_excerpt_3",
+                    "locator": "fragment:release_excerpt_3.1"
+                  },
+                  {
+                    "source": "release_excerpt_4",
+                    "locator": "fragment:release_excerpt_4.1"
+                  },
+                  {
+                    "source": "release_excerpt_5",
+                    "locator": "fragment:release_excerpt_5.1"
+                  },
+                  {
+                    "source": "release_excerpt_6",
+                    "locator": "fragment:release_excerpt_6.1"
+                  },
+                  {
+                    "source": "release_excerpt_7",
+                    "locator": "fragment:release_excerpt_7.1"
+                  },
+                  {
+                    "source": "release_excerpt_8",
+                    "locator": "fragment:release_excerpt_8.1"
+                  },
+                  {
+                    "source": "release_excerpt_9",
+                    "locator": "fragment:release_excerpt_9.1"
+                  },
+                  {
+                    "source": "release_excerpt_10",
+                    "locator": "fragment:release_excerpt_10.1"
+                  },
+                  {
+                    "source": "release_excerpt_11",
+                    "locator": "fragment:release_excerpt_11.1"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "Together with the affected version, the conditions establish the published local input route into go-git's parser and admission of the crafted data. The advisory states that such parsing can consume excessive resources, potentially denying service to the application. This is a possibility at the processing boundary, not a guarantee of application-wide unavailability or a claim about a particular resource type.",
+        "evidence": [
+          {
+            "source": "ghsa_w5pp_99ch_qj29",
+            "locator": "fragment:ghsa_w5pp_99ch_qj29.2"
+          },
+          {
+            "source": "ghsa_w5pp_99ch_qj29",
+            "locator": "fragment:ghsa_w5pp_99ch_qj29.3"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The publication does not distinguish CPU, memory or another resource, quantify excessive consumption, or map individual malformed structures to individual defects. No quantitative threshold is inferred.",
+        "Packfile symbol metadata is not used to exclude the broader index and loose-object processing described by the publication."
+      ]
+    },
+    {
+      "id": "remote_object_panic",
+      "title": "Panic while processing repository data from a malicious remote server",
+      "effect": "panic_or_crash",
+      "component_refs": [
+        "go_git_v5"
+      ],
+      "bindings": [
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected application runtime; observations concern one repository-data processing invocation and the remote server supplying that invocation's data."
+        },
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "Selected transitive Go build."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "remote_processing",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "An application path reaches parsing of repository .pack, .idx or loose-object data by github.com/go-git/go-git/v5 during clone, fetch, open or other repository/object processing."
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The advisory describes these uses of go-git to process untrusted repositories or Git object data.",
+            "evidence": [
+              {
+                "source": "ghsa_w5pp_99ch_qj29",
+                "locator": "fragment:ghsa_w5pp_99ch_qj29.3"
+              }
+            ]
+          },
+          "manual_question": "Identify a reachable invocation that parses repository/object data using this module, including dependency calls. Which repository interaction supplies its input?"
+        },
+        {
+          "id": "remote_source",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "The same processing invocation consumes repository/object data supplied through interaction with a remote server whose relevant data can be chosen by an untrusted party."
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The publication identifies interaction with a malicious remote server as the alternative to alteration of local read-only files. The relevant server must supply the data consumed on this processing path.",
+            "evidence": [
+              {
+                "source": "ghsa_w5pp_99ch_qj29",
+                "locator": "fragment:ghsa_w5pp_99ch_qj29.3"
+              }
+            ]
+          },
+          "manual_question": "Can an untrusted remote server supply the repository/object data consumed by this exact invocation? Establish provenance through any intervening storage or transformations."
+        },
+        {
+          "id": "remote_input_domain",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "The remote-supplied data admissible at that same parsing invocation after protocol and application restrictions includes maliciously crafted .pack, .idx or loose-object data of the kind described by the advisory."
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The crafted-input qualifier applies at the parser, not merely to a remote address or an unrelated argument. Complete control of the relevant input delivered to parsing covers the published case; restricted input requires evidence about its remaining domain.",
+            "evidence": [
+              {
+                "source": "ghsa_w5pp_99ch_qj29",
+                "locator": "fragment:ghsa_w5pp_99ch_qj29.3"
+              }
+            ]
+          },
+          "manual_question": "After protocol and application restrictions, can the server choose the complete relevant data delivered to this parser? For restricted data, is the advisory's crafted case still admitted? Do not infer exclusion solely from a finite input limit."
+        },
+        {
+          "id": "processing_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "github.com/go-git/go-git/v5",
+                "github.com/go-git/go-git/v5/_examples",
+                "github.com/go-git/go-git/v5/_examples/azure_devops",
+                "github.com/go-git/go-git/v5/_examples/blame",
+                "github.com/go-git/go-git/v5/_examples/branch",
+                "github.com/go-git/go-git/v5/_examples/checkout",
+                "github.com/go-git/go-git/v5/_examples/checkout-branch",
+                "github.com/go-git/go-git/v5/_examples/clone",
+                "github.com/go-git/go-git/v5/_examples/clone/auth/basic/access_token",
+                "github.com/go-git/go-git/v5/_examples/clone/auth/basic/username_password",
+                "github.com/go-git/go-git/v5/_examples/clone/auth/ssh/private_key",
+                "github.com/go-git/go-git/v5/_examples/clone/auth/ssh/ssh_agent",
+                "github.com/go-git/go-git/v5/_examples/commit",
+                "github.com/go-git/go-git/v5/_examples/context",
+                "github.com/go-git/go-git/v5/_examples/custom_http",
+                "github.com/go-git/go-git/v5/_examples/find-if-any-tag-point-head",
+                "github.com/go-git/go-git/v5/_examples/log",
+                "github.com/go-git/go-git/v5/_examples/ls",
+                "github.com/go-git/go-git/v5/_examples/ls-remote",
+                "github.com/go-git/go-git/v5/_examples/merge_base",
+                "github.com/go-git/go-git/v5/_examples/open",
+                "github.com/go-git/go-git/v5/_examples/progress",
+                "github.com/go-git/go-git/v5/_examples/pull",
+                "github.com/go-git/go-git/v5/_examples/push",
+                "github.com/go-git/go-git/v5/_examples/remotes",
+                "github.com/go-git/go-git/v5/_examples/restore",
+                "github.com/go-git/go-git/v5/_examples/revision",
+                "github.com/go-git/go-git/v5/_examples/sha256",
+                "github.com/go-git/go-git/v5/_examples/showcase",
+                "github.com/go-git/go-git/v5/_examples/sparse-checkout",
+                "github.com/go-git/go-git/v5/_examples/submodule",
+                "github.com/go-git/go-git/v5/_examples/tag",
+                "github.com/go-git/go-git/v5/_examples/tag-create-push",
+                "github.com/go-git/go-git/v5/config",
+                "github.com/go-git/go-git/v5/internal/path_util",
+                "github.com/go-git/go-git/v5/internal/reference",
+                "github.com/go-git/go-git/v5/internal/revision",
+                "github.com/go-git/go-git/v5/internal/test",
+                "github.com/go-git/go-git/v5/internal/url",
+                "github.com/go-git/go-git/v5/plumbing",
+                "github.com/go-git/go-git/v5/plumbing/cache",
+                "github.com/go-git/go-git/v5/plumbing/color",
+                "github.com/go-git/go-git/v5/plumbing/filemode",
+                "github.com/go-git/go-git/v5/plumbing/format/commitgraph",
+                "github.com/go-git/go-git/v5/plumbing/format/commitgraph/v2",
+                "github.com/go-git/go-git/v5/plumbing/format/diff",
+                "github.com/go-git/go-git/v5/plumbing/format/gitattributes",
+                "github.com/go-git/go-git/v5/plumbing/format/gitignore",
+                "github.com/go-git/go-git/v5/plumbing/format/idxfile",
+                "github.com/go-git/go-git/v5/plumbing/format/index",
+                "github.com/go-git/go-git/v5/plumbing/format/objfile",
+                "github.com/go-git/go-git/v5/plumbing/format/packfile",
+                "github.com/go-git/go-git/v5/plumbing/hash",
+                "github.com/go-git/go-git/v5/plumbing/object",
+                "github.com/go-git/go-git/v5/plumbing/object/commitgraph",
+                "github.com/go-git/go-git/v5/plumbing/protocol/packp",
+                "github.com/go-git/go-git/v5/plumbing/protocol/packp/capability",
+                "github.com/go-git/go-git/v5/plumbing/protocol/packp/sideband",
+                "github.com/go-git/go-git/v5/plumbing/revlist",
+                "github.com/go-git/go-git/v5/plumbing/serverinfo",
+                "github.com/go-git/go-git/v5/plumbing/storer",
+                "github.com/go-git/go-git/v5/plumbing/transport",
+                "github.com/go-git/go-git/v5/plumbing/transport/client",
+                "github.com/go-git/go-git/v5/plumbing/transport/file",
+                "github.com/go-git/go-git/v5/plumbing/transport/git",
+                "github.com/go-git/go-git/v5/plumbing/transport/http",
+                "github.com/go-git/go-git/v5/plumbing/transport/http/internal/test",
+                "github.com/go-git/go-git/v5/plumbing/transport/internal/common",
+                "github.com/go-git/go-git/v5/plumbing/transport/server",
+                "github.com/go-git/go-git/v5/plumbing/transport/ssh",
+                "github.com/go-git/go-git/v5/plumbing/transport/ssh/internal/test",
+                "github.com/go-git/go-git/v5/plumbing/transport/test",
+                "github.com/go-git/go-git/v5/storage",
+                "github.com/go-git/go-git/v5/storage/filesystem",
+                "github.com/go-git/go-git/v5/storage/filesystem/dotgit",
+                "github.com/go-git/go-git/v5/storage/memory",
+                "github.com/go-git/go-git/v5/storage/test",
+                "github.com/go-git/go-git/v5/storage/transactional",
+                "github.com/go-git/go-git/v5/utils/binary",
+                "github.com/go-git/go-git/v5/utils/diff",
+                "github.com/go-git/go-git/v5/utils/ioutil",
+                "github.com/go-git/go-git/v5/utils/merkletrie",
+                "github.com/go-git/go-git/v5/utils/merkletrie/filesystem",
+                "github.com/go-git/go-git/v5/utils/merkletrie/index",
+                "github.com/go-git/go-git/v5/utils/merkletrie/internal/frame",
+                "github.com/go-git/go-git/v5/utils/merkletrie/internal/fsnoder",
+                "github.com/go-git/go-git/v5/utils/merkletrie/noder",
+                "github.com/go-git/go-git/v5/utils/sync"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "At this exact release, at least one package outside the three inventoried configuration-file, pkt-line framing and trace packages must participate in the documented operation. The inventory includes every other production Go package in the module, even unrelated ones. The supplied complete sources of the three omitted packages perform only config I/O, packet-line framing and tracing; they implement neither Git object/index/pack interpretation, signing nor the SSH transport. A caller or external git executable implementing similar behavior is outside this module finding. Only a matching unmodified release with complete build evidence can refute this branch through the new inventory.",
+            "evidence": [
+              {
+                "source": "ghsa_w5pp_99ch_qj29",
+                "locator": "fragment:ghsa_w5pp_99ch_qj29.3"
+              },
+              {
+                "source": "go_2026_5693",
+                "locator": "fragment:go_2026_5693.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.3"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.5"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.7"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.1"
+              },
+              {
+                "source": "release_excerpt_2",
+                "locator": "fragment:release_excerpt_2.1"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.1"
+              },
+              {
+                "source": "release_excerpt_4",
+                "locator": "fragment:release_excerpt_4.1"
+              },
+              {
+                "source": "release_excerpt_5",
+                "locator": "fragment:release_excerpt_5.1"
+              },
+              {
+                "source": "release_excerpt_6",
+                "locator": "fragment:release_excerpt_6.1"
+              },
+              {
+                "source": "release_excerpt_7",
+                "locator": "fragment:release_excerpt_7.1"
+              },
+              {
+                "source": "release_excerpt_8",
+                "locator": "fragment:release_excerpt_8.1"
+              },
+              {
+                "source": "release_excerpt_9",
+                "locator": "fragment:release_excerpt_9.1"
+              },
+              {
+                "source": "release_excerpt_10",
+                "locator": "fragment:release_excerpt_10.1"
+              },
+              {
+                "source": "release_excerpt_11",
+                "locator": "fragment:release_excerpt_11.1"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "all": [
+              {
+                "condition": "remote_processing"
+              },
+              {
+                "condition": "remote_source"
+              },
+              {
+                "condition": "remote_input_domain"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "condition": "processing_package"
+              }
+            ],
+            "exclusion_coverage": {
+              "component": "go_git_v5",
+              "version": "v5.16.2",
+              "go_sum": "h1:fT6ZIOjE5iEnkzKyxTHK1W4HGAsPhqEqiSAssSO77hM=",
+              "entry_points": [
+                "processing_package"
+              ],
+              "support": {
+                "basis": "derived",
+                "rationale": "At this exact release, at least one package outside the three inventoried configuration-file, pkt-line framing and trace packages must participate in the documented operation. The inventory includes every other production Go package in the module, even unrelated ones. The supplied complete sources of the three omitted packages perform only config I/O, packet-line framing and tracing; they implement neither Git object/index/pack interpretation, signing nor the SSH transport. A caller or external git executable implementing similar behavior is outside this module finding. Only a matching unmodified release with complete build evidence can refute this branch through the new inventory.",
+                "evidence": [
+                  {
+                    "source": "ghsa_w5pp_99ch_qj29",
+                    "locator": "fragment:ghsa_w5pp_99ch_qj29.3"
+                  },
+                  {
+                    "source": "go_2026_5693",
+                    "locator": "fragment:go_2026_5693.4"
+                  },
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.3"
+                  },
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.5"
+                  },
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.7"
+                  },
+                  {
+                    "source": "release_excerpt_1",
+                    "locator": "fragment:release_excerpt_1.1"
+                  },
+                  {
+                    "source": "release_excerpt_2",
+                    "locator": "fragment:release_excerpt_2.1"
+                  },
+                  {
+                    "source": "release_excerpt_3",
+                    "locator": "fragment:release_excerpt_3.1"
+                  },
+                  {
+                    "source": "release_excerpt_4",
+                    "locator": "fragment:release_excerpt_4.1"
+                  },
+                  {
+                    "source": "release_excerpt_5",
+                    "locator": "fragment:release_excerpt_5.1"
+                  },
+                  {
+                    "source": "release_excerpt_6",
+                    "locator": "fragment:release_excerpt_6.1"
+                  },
+                  {
+                    "source": "release_excerpt_7",
+                    "locator": "fragment:release_excerpt_7.1"
+                  },
+                  {
+                    "source": "release_excerpt_8",
+                    "locator": "fragment:release_excerpt_8.1"
+                  },
+                  {
+                    "source": "release_excerpt_9",
+                    "locator": "fragment:release_excerpt_9.1"
+                  },
+                  {
+                    "source": "release_excerpt_10",
+                    "locator": "fragment:release_excerpt_10.1"
+                  },
+                  {
+                    "source": "release_excerpt_11",
+                    "locator": "fragment:release_excerpt_11.1"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "For an affected version, the joint conditions connect an untrusted remote server's data to one go-git parsing invocation and preserve the published crafted-data qualifier at that invocation. The advisory establishes possible panic on this alternative route without requiring local file-alteration capability. The panic interrupts normal processing and can propagate to the application caller or be recovered there; whole-process termination is not established by panic alone. Application denial of service remains the publication's possible broader consequence.",
+        "evidence": [
+          {
+            "source": "ghsa_w5pp_99ch_qj29",
+            "locator": "fragment:ghsa_w5pp_99ch_qj29.3"
+          },
+          {
+            "source": "go_2026_5693",
+            "locator": "fragment:go_2026_5693.4"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The sources provide no exhaustive API-to-defect mapping. The generic activities clone, fetch and open are retained without inventing exact function names or receiver declarations.",
+        "Remote interaction alone does not establish that the relevant crafted data reaches parsing. The separate input-domain observation requires project evidence."
+      ]
+    },
+    {
+      "id": "remote_object_resources",
+      "title": "Excessive resource consumption while processing repository data from a malicious remote server",
+      "effect": "resource_exhaustion",
+      "component_refs": [
+        "go_git_v5"
+      ],
+      "bindings": [
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected application runtime; all observations concern one repository-data processing invocation and its associated remote input source."
+        },
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "Selected transitive Go build."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "remote_processing",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "An application path reaches parsing of repository .pack, .idx or loose-object data by github.com/go-git/go-git/v5 during clone, fetch, open or other repository/object processing."
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The advisory names these processing activities and repository-data forms.",
+            "evidence": [
+              {
+                "source": "ghsa_w5pp_99ch_qj29",
+                "locator": "fragment:ghsa_w5pp_99ch_qj29.3"
+              }
+            ]
+          },
+          "manual_question": "Which reachable invocation, including calls through dependencies, parses repository/object data using this module?"
+        },
+        {
+          "id": "remote_source",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "The same processing invocation consumes repository/object data supplied through interaction with a remote server whose relevant data can be chosen by an untrusted party."
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The publication explicitly permits the malicious-remote route as an alternative to local file alteration; provenance must connect that remote data to this invocation.",
+            "evidence": [
+              {
+                "source": "ghsa_w5pp_99ch_qj29",
+                "locator": "fragment:ghsa_w5pp_99ch_qj29.3"
+              }
+            ]
+          },
+          "manual_question": "Does this exact invocation consume repository/object data supplied by a remote server under untrusted control? Trace the same data through intervening steps."
+        },
+        {
+          "id": "remote_input_domain",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "The remote-supplied data admissible at that same parsing invocation after protocol and application restrictions includes maliciously crafted .pack, .idx or loose-object data of the kind described by the advisory."
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The documented resource effect concerns crafted data processed by go-git. Unrestricted choice of the complete relevant parser input includes that case; restricted sources require assessment of their permitted values. Input size bounds alone do not prove the effect impossible.",
+            "evidence": [
+              {
+                "source": "ghsa_w5pp_99ch_qj29",
+                "locator": "fragment:ghsa_w5pp_99ch_qj29.3"
+              }
+            ]
+          },
+          "manual_question": "Can the remote server choose the complete relevant input actually admitted to this parser? If restrictions apply, does the allowed domain still include the published crafted-data case? Missing evidence remains UNKNOWN."
+        },
+        {
+          "id": "processing_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "github.com/go-git/go-git/v5",
+                "github.com/go-git/go-git/v5/_examples",
+                "github.com/go-git/go-git/v5/_examples/azure_devops",
+                "github.com/go-git/go-git/v5/_examples/blame",
+                "github.com/go-git/go-git/v5/_examples/branch",
+                "github.com/go-git/go-git/v5/_examples/checkout",
+                "github.com/go-git/go-git/v5/_examples/checkout-branch",
+                "github.com/go-git/go-git/v5/_examples/clone",
+                "github.com/go-git/go-git/v5/_examples/clone/auth/basic/access_token",
+                "github.com/go-git/go-git/v5/_examples/clone/auth/basic/username_password",
+                "github.com/go-git/go-git/v5/_examples/clone/auth/ssh/private_key",
+                "github.com/go-git/go-git/v5/_examples/clone/auth/ssh/ssh_agent",
+                "github.com/go-git/go-git/v5/_examples/commit",
+                "github.com/go-git/go-git/v5/_examples/context",
+                "github.com/go-git/go-git/v5/_examples/custom_http",
+                "github.com/go-git/go-git/v5/_examples/find-if-any-tag-point-head",
+                "github.com/go-git/go-git/v5/_examples/log",
+                "github.com/go-git/go-git/v5/_examples/ls",
+                "github.com/go-git/go-git/v5/_examples/ls-remote",
+                "github.com/go-git/go-git/v5/_examples/merge_base",
+                "github.com/go-git/go-git/v5/_examples/open",
+                "github.com/go-git/go-git/v5/_examples/progress",
+                "github.com/go-git/go-git/v5/_examples/pull",
+                "github.com/go-git/go-git/v5/_examples/push",
+                "github.com/go-git/go-git/v5/_examples/remotes",
+                "github.com/go-git/go-git/v5/_examples/restore",
+                "github.com/go-git/go-git/v5/_examples/revision",
+                "github.com/go-git/go-git/v5/_examples/sha256",
+                "github.com/go-git/go-git/v5/_examples/showcase",
+                "github.com/go-git/go-git/v5/_examples/sparse-checkout",
+                "github.com/go-git/go-git/v5/_examples/submodule",
+                "github.com/go-git/go-git/v5/_examples/tag",
+                "github.com/go-git/go-git/v5/_examples/tag-create-push",
+                "github.com/go-git/go-git/v5/config",
+                "github.com/go-git/go-git/v5/internal/path_util",
+                "github.com/go-git/go-git/v5/internal/reference",
+                "github.com/go-git/go-git/v5/internal/revision",
+                "github.com/go-git/go-git/v5/internal/test",
+                "github.com/go-git/go-git/v5/internal/url",
+                "github.com/go-git/go-git/v5/plumbing",
+                "github.com/go-git/go-git/v5/plumbing/cache",
+                "github.com/go-git/go-git/v5/plumbing/color",
+                "github.com/go-git/go-git/v5/plumbing/filemode",
+                "github.com/go-git/go-git/v5/plumbing/format/commitgraph",
+                "github.com/go-git/go-git/v5/plumbing/format/commitgraph/v2",
+                "github.com/go-git/go-git/v5/plumbing/format/diff",
+                "github.com/go-git/go-git/v5/plumbing/format/gitattributes",
+                "github.com/go-git/go-git/v5/plumbing/format/gitignore",
+                "github.com/go-git/go-git/v5/plumbing/format/idxfile",
+                "github.com/go-git/go-git/v5/plumbing/format/index",
+                "github.com/go-git/go-git/v5/plumbing/format/objfile",
+                "github.com/go-git/go-git/v5/plumbing/format/packfile",
+                "github.com/go-git/go-git/v5/plumbing/hash",
+                "github.com/go-git/go-git/v5/plumbing/object",
+                "github.com/go-git/go-git/v5/plumbing/object/commitgraph",
+                "github.com/go-git/go-git/v5/plumbing/protocol/packp",
+                "github.com/go-git/go-git/v5/plumbing/protocol/packp/capability",
+                "github.com/go-git/go-git/v5/plumbing/protocol/packp/sideband",
+                "github.com/go-git/go-git/v5/plumbing/revlist",
+                "github.com/go-git/go-git/v5/plumbing/serverinfo",
+                "github.com/go-git/go-git/v5/plumbing/storer",
+                "github.com/go-git/go-git/v5/plumbing/transport",
+                "github.com/go-git/go-git/v5/plumbing/transport/client",
+                "github.com/go-git/go-git/v5/plumbing/transport/file",
+                "github.com/go-git/go-git/v5/plumbing/transport/git",
+                "github.com/go-git/go-git/v5/plumbing/transport/http",
+                "github.com/go-git/go-git/v5/plumbing/transport/http/internal/test",
+                "github.com/go-git/go-git/v5/plumbing/transport/internal/common",
+                "github.com/go-git/go-git/v5/plumbing/transport/server",
+                "github.com/go-git/go-git/v5/plumbing/transport/ssh",
+                "github.com/go-git/go-git/v5/plumbing/transport/ssh/internal/test",
+                "github.com/go-git/go-git/v5/plumbing/transport/test",
+                "github.com/go-git/go-git/v5/storage",
+                "github.com/go-git/go-git/v5/storage/filesystem",
+                "github.com/go-git/go-git/v5/storage/filesystem/dotgit",
+                "github.com/go-git/go-git/v5/storage/memory",
+                "github.com/go-git/go-git/v5/storage/test",
+                "github.com/go-git/go-git/v5/storage/transactional",
+                "github.com/go-git/go-git/v5/utils/binary",
+                "github.com/go-git/go-git/v5/utils/diff",
+                "github.com/go-git/go-git/v5/utils/ioutil",
+                "github.com/go-git/go-git/v5/utils/merkletrie",
+                "github.com/go-git/go-git/v5/utils/merkletrie/filesystem",
+                "github.com/go-git/go-git/v5/utils/merkletrie/index",
+                "github.com/go-git/go-git/v5/utils/merkletrie/internal/frame",
+                "github.com/go-git/go-git/v5/utils/merkletrie/internal/fsnoder",
+                "github.com/go-git/go-git/v5/utils/merkletrie/noder",
+                "github.com/go-git/go-git/v5/utils/sync"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "At this exact release, at least one package outside the three inventoried configuration-file, pkt-line framing and trace packages must participate in the documented operation. The inventory includes every other production Go package in the module, even unrelated ones. The supplied complete sources of the three omitted packages perform only config I/O, packet-line framing and tracing; they implement neither Git object/index/pack interpretation, signing nor the SSH transport. A caller or external git executable implementing similar behavior is outside this module finding. Only a matching unmodified release with complete build evidence can refute this branch through the new inventory.",
+            "evidence": [
+              {
+                "source": "ghsa_w5pp_99ch_qj29",
+                "locator": "fragment:ghsa_w5pp_99ch_qj29.2"
+              },
+              {
+                "source": "ghsa_w5pp_99ch_qj29",
+                "locator": "fragment:ghsa_w5pp_99ch_qj29.3"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.3"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.5"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.7"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.1"
+              },
+              {
+                "source": "release_excerpt_2",
+                "locator": "fragment:release_excerpt_2.1"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.1"
+              },
+              {
+                "source": "release_excerpt_4",
+                "locator": "fragment:release_excerpt_4.1"
+              },
+              {
+                "source": "release_excerpt_5",
+                "locator": "fragment:release_excerpt_5.1"
+              },
+              {
+                "source": "release_excerpt_6",
+                "locator": "fragment:release_excerpt_6.1"
+              },
+              {
+                "source": "release_excerpt_7",
+                "locator": "fragment:release_excerpt_7.1"
+              },
+              {
+                "source": "release_excerpt_8",
+                "locator": "fragment:release_excerpt_8.1"
+              },
+              {
+                "source": "release_excerpt_9",
+                "locator": "fragment:release_excerpt_9.1"
+              },
+              {
+                "source": "release_excerpt_10",
+                "locator": "fragment:release_excerpt_10.1"
+              },
+              {
+                "source": "release_excerpt_11",
+                "locator": "fragment:release_excerpt_11.1"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "all": [
+              {
+                "condition": "remote_processing"
+              },
+              {
+                "condition": "remote_source"
+              },
+              {
+                "condition": "remote_input_domain"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "condition": "processing_package"
+              }
+            ],
+            "exclusion_coverage": {
+              "component": "go_git_v5",
+              "version": "v5.16.2",
+              "go_sum": "h1:fT6ZIOjE5iEnkzKyxTHK1W4HGAsPhqEqiSAssSO77hM=",
+              "entry_points": [
+                "processing_package"
+              ],
+              "support": {
+                "basis": "derived",
+                "rationale": "At this exact release, at least one package outside the three inventoried configuration-file, pkt-line framing and trace packages must participate in the documented operation. The inventory includes every other production Go package in the module, even unrelated ones. The supplied complete sources of the three omitted packages perform only config I/O, packet-line framing and tracing; they implement neither Git object/index/pack interpretation, signing nor the SSH transport. A caller or external git executable implementing similar behavior is outside this module finding. Only a matching unmodified release with complete build evidence can refute this branch through the new inventory.",
+                "evidence": [
+                  {
+                    "source": "ghsa_w5pp_99ch_qj29",
+                    "locator": "fragment:ghsa_w5pp_99ch_qj29.2"
+                  },
+                  {
+                    "source": "ghsa_w5pp_99ch_qj29",
+                    "locator": "fragment:ghsa_w5pp_99ch_qj29.3"
+                  },
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.3"
+                  },
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.5"
+                  },
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.7"
+                  },
+                  {
+                    "source": "release_excerpt_1",
+                    "locator": "fragment:release_excerpt_1.1"
+                  },
+                  {
+                    "source": "release_excerpt_2",
+                    "locator": "fragment:release_excerpt_2.1"
+                  },
+                  {
+                    "source": "release_excerpt_3",
+                    "locator": "fragment:release_excerpt_3.1"
+                  },
+                  {
+                    "source": "release_excerpt_4",
+                    "locator": "fragment:release_excerpt_4.1"
+                  },
+                  {
+                    "source": "release_excerpt_5",
+                    "locator": "fragment:release_excerpt_5.1"
+                  },
+                  {
+                    "source": "release_excerpt_6",
+                    "locator": "fragment:release_excerpt_6.1"
+                  },
+                  {
+                    "source": "release_excerpt_7",
+                    "locator": "fragment:release_excerpt_7.1"
+                  },
+                  {
+                    "source": "release_excerpt_8",
+                    "locator": "fragment:release_excerpt_8.1"
+                  },
+                  {
+                    "source": "release_excerpt_9",
+                    "locator": "fragment:release_excerpt_9.1"
+                  },
+                  {
+                    "source": "release_excerpt_10",
+                    "locator": "fragment:release_excerpt_10.1"
+                  },
+                  {
+                    "source": "release_excerpt_11",
+                    "locator": "fragment:release_excerpt_11.1"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "An affected version and the jointly established remote-source, processing and input-domain conditions instantiate the publication's remote route. The advisory states that processing such data can consume excessive resources and can lead to application denial of service. The supported component effect is excessive resource consumption during parsing, without a claim that every execution exhausts resources or that the whole service necessarily becomes unavailable.",
+        "evidence": [
+          {
+            "source": "ghsa_w5pp_99ch_qj29",
+            "locator": "fragment:ghsa_w5pp_99ch_qj29.2"
+          },
+          {
+            "source": "ghsa_w5pp_99ch_qj29",
+            "locator": "fragment:ghsa_w5pp_99ch_qj29.3"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The publication does not identify a resource type, quantitative exhaustion threshold or per-defect input structure.",
+        "The catalog has no Git-processing domain object or equivalent input-domain predicate. Manual observations preserve implementation ownership, same-invocation provenance and the published qualifier; they remain UNKNOWN without evidence for those relations."
+      ]
+    }
+  ]
+}

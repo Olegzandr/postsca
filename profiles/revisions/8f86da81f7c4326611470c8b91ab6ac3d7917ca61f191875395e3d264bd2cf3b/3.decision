@@ -1,0 +1,55 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "http2_encoder_race": {
+      "status": "passed",
+      "reason": "Assuming an affected version, http2_package supplies build scope; server_use_1, server_use_2 and exchange_implementation identify the affected HTTP/2 server exchange; concurrent_encoder_modification_1 and concurrent_encoder_modification_2 establish response encoding with unsynchronized concurrent table-size modification; same_connection_encoder links that encoder to the exchange. Joint truth for one candidate reproduces the behavior the advisory explicitly says can crash the server. Neither a guaranteed interleaving nor proof of whole-process termination is required for this component-boundary possibility.",
+      "evidence": [
+        {
+          "source": "go_2026_6617",
+          "locator": "fragment:go_2026_6617.4"
+        },
+        {
+          "source": "go_2026_6617",
+          "locator": "fragment:go_2026_6617.5"
+        },
+        {
+          "source": "go_2026_6617",
+          "locator": "fragment:go_2026_6617.7"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.3"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "64d1d22e82ee26d8db5297d73bbb0b97b3aabb6e6765d8859a060323b3838e3a",
+  "report_sha256": "fe389005b93489eeac404dee6544c4cbefe2bce46ffe6f37d6cae55feea2c3ac",
+  "manifest_sha256": "0898df2f0d8f565fce7b77e51da2fe01b8a92ef1758abb1d19084a94938ca94f",
+  "recommendation": "eligible_complete",
+  "scenarios": [
+    {
+      "scenario_id": "http2_encoder_race",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "passed",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 37
+  },
+  "profile_id": "cve-2026-97032:go:golang.org/x/net",
+  "revision": 3,
+  "profile_path": "revisions/8f86da81f7c4326611470c8b91ab6ac3d7917ca61f191875395e3d264bd2cf3b/3.json",
+  "decision_path": "revisions/8f86da81f7c4326611470c8b91ab6ac3d7917ca61f191875395e3d264bd2cf3b/3.decision"
+}

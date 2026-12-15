@@ -1,0 +1,623 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.15",
+  "schema_version": "0.4.15",
+  "catalog_version": "0.3.14",
+  "profile_id": "cve-2025-22869:go:golang.org/x/crypto",
+  "revision": 2,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "CVE-2025-22869",
+    "aliases": [
+      "GHSA-hcg3-q754-cr77",
+      "GO-2025-3487"
+    ]
+  },
+  "components": [
+    {
+      "id": "crypto",
+      "ecosystem": "Go",
+      "name": "golang.org/x/crypto",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.35.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.35.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go advisory identifies golang.org/x/crypto with an unbounded introduction sentinel and a fixed boundary of v0.35.0. GHSA independently confirms this range and first patched release.",
+          "evidence": [
+            {
+              "source": "go_2025_3487",
+              "locator": "fragment:go_2025_3487.5"
+            },
+            {
+              "source": "go_2025_3487",
+              "locator": "fragment:go_2025_3487.6"
+            },
+            {
+              "source": "ghsa_hcg3_q754_cr77",
+              "locator": "fragment:ghsa_hcg3_q754_cr77.6"
+            },
+            {
+              "source": "ghsa_hcg3_q754_cr77",
+              "locator": "fragment:ghsa_hcg3_q754_cr77.7"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "go_2025_3487",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2025-3487.json",
+      "title": "GO-2025-3487",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "ghsa_hcg3_q754_cr77",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-hcg3-q754-cr77",
+      "title": "GHSA-hcg3-q754-cr77",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/golang/crypto/commit/7292932d45d55c7199324ab0027cc86e8198aa22",
+      "title": "ssh: limit the size of the internal packet queue while waiting for KEX",
+      "retrieved_on": "2026-11-23",
+      "revision": "7292932d45d55c7199324ab0027cc86e8198aa22"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/golang/crypto/commit/7292932d45d55c7199324ab0027cc86e8198aa22",
+      "title": "SSH pending-packet queue fix and regression observations",
+      "retrieved_on": "2026-11-23",
+      "revision": "7292932d45d55c7199324ab0027cc86e8198aa22"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "Both the file-transfer server and the general queue growth described for either SSH peer are covered.",
+    "component_refs": [
+      "crypto"
+    ],
+    "support": {
+      "basis": "stated",
+      "rationale": "The advisory describes file-transfer servers and slow or incomplete client key exchange; the fix explains the internal queue and memory consequence.",
+      "evidence": [
+        {
+          "source": "go_2025_3487",
+          "locator": "fragment:go_2025_3487.4"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.2"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The advisory's affected-symbol list is not a complete production-source inventory of public forwarding paths. No reviewed-release checksum or exhaustive entry-point inventory is supplied, so this profile does not support exclusion by absence of enumerated API calls."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "ssh_pending_content_memory",
+      "title": "SSH file-transfer content accumulates while client key exchange stalls",
+      "effect": "resource_exhaustion",
+      "component_refs": [
+        "crypto"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build and its complete package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected application runtime."
+        },
+        {
+          "id": "connection",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "ssh.connection",
+            "context": "runtime"
+          },
+          "description": "One golang.org/x/crypto/ssh connection in the selected process. Nested observations refer to this exact connection."
+        },
+        {
+          "id": "pending_queue",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "ssh.key_exchange_queue",
+            "context": "connection"
+          },
+          "description": "The outgoing packet queue on one endpoint of the parent SSH connection during one key exchange."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "ssh_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/crypto/ssh"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The Go advisory identifies this exact affected import path.",
+            "evidence": [
+              {
+                "source": "go_2025_3487",
+                "locator": "fragment:go_2025_3487.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "file_transfer_server",
+          "support": {
+            "basis": "stated",
+            "rationale": "The application uses golang.org/x/crypto/ssh as an SSH server implementing a file-transfer protocol. ",
+            "evidence": [
+              {
+                "source": "go_2025_3487",
+                "locator": "fragment:go_2025_3487.4"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "connection",
+            "property": "ssh.connection.role",
+            "operator": "eq",
+            "expected": {
+              "literal": "server"
+            }
+          },
+          "manual_question": "For this exact connection observation, is ssh.connection.role eq \"server\"? Check the same object's state. Local SSH endpoint role on this connection."
+        },
+        {
+          "id": "file_transfer_server_2",
+          "support": {
+            "basis": "stated",
+            "rationale": "The application uses golang.org/x/crypto/ssh as an SSH server implementing a file-transfer protocol. ",
+            "evidence": [
+              {
+                "source": "go_2025_3487",
+                "locator": "fragment:go_2025_3487.4"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "connection",
+            "property": "ssh.connection.application_protocol",
+            "operator": "eq",
+            "expected": {
+              "literal": "file_transfer"
+            }
+          },
+          "manual_question": "For this exact connection observation, is ssh.connection.application_protocol eq \"file_transfer\"? Check the same object's state. Application protocol served over this SSH connection."
+        },
+        {
+          "id": "pending_transfer_content",
+          "support": {
+            "basis": "stated",
+            "rationale": "On the file-transfer connection, content continues to be supplied for transmission while key exchange is in progress and packets await the client's SSH_MSG_KEXINIT response in the internal queue. ",
+            "evidence": [
+              {
+                "source": "go_2025_3487",
+                "locator": "fragment:go_2025_3487.4"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "pending_queue",
+            "property": "ssh.queue.waiting_for_peer",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "manual_question": "For this exact pending_queue observation, is ssh.queue.waiting_for_peer eq true? Check the same object's state. Whether this exchange still awaits the peer key-exchange response at the observation."
+        },
+        {
+          "id": "pending_transfer_content_2",
+          "support": {
+            "basis": "stated",
+            "rationale": "On the file-transfer connection, content continues to be supplied for transmission while key exchange is in progress and packets await the client's SSH_MSG_KEXINIT response in the internal queue. ",
+            "evidence": [
+              {
+                "source": "go_2025_3487",
+                "locator": "fragment:go_2025_3487.4"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "pending_queue",
+            "property": "ssh.queue.receives_content",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "manual_question": "For this exact pending_queue observation, is ssh.queue.receives_content eq true? Check the same object's state. Whether application data is being queued for transmission while this same exchange awaits its peer."
+        },
+        {
+          "id": "content_retained_during_wait",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "pending_queue",
+            "property": "ssh.queue.retention_across_peer_wait",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "An item retained in this queue while awaiting the same peer is necessary for the documented accumulation. This observation alone measures neither delay nor excess memory.",
+            "evidence": [
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              },
+              {
+                "source": "go_2025_3487",
+                "locator": "fragment:go_2025_3487.4"
+              }
+            ]
+          },
+          "manual_question": "Do two ordered observations, or the selected code path, show the same content retained unsent on this exchange while it continues to await the peer?"
+        },
+        {
+          "id": "missing_client_response",
+          "support": {
+            "basis": "stated",
+            "rationale": "The client on that same file-transfer connection does not respond to the server's SSH_MSG_KEXINIT packet. ",
+            "evidence": [
+              {
+                "source": "go_2025_3487",
+                "locator": "fragment:go_2025_3487.4"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "pending_queue",
+            "property": "ssh.queue.response_outcome",
+            "operator": "eq",
+            "expected": {
+              "literal": "never_replied"
+            }
+          },
+          "manual_question": "For this exact pending_queue observation, is ssh.queue.response_outcome eq \"never_replied\"? Check the same object's state. Whether the peer ever replies for this exchange. A finite observation of no reply establishes only pending."
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "ssh_in_build"
+          },
+          {
+            "all": [
+              {
+                "condition": "file_transfer_server"
+              },
+              {
+                "condition": "file_transfer_server_2"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "condition": "pending_transfer_content"
+              },
+              {
+                "condition": "pending_transfer_content_2"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "condition": "content_retained_during_wait"
+              },
+              {
+                "condition": "missing_client_response"
+              }
+            ]
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The earliest documented effect is excessive memory retained in the SSH transport's pending-packet queue; the fix describes high memory usage for slow responses and possible memory exhaustion during a large transfer with no response. The fix caps the queue at 64 packets and blocks further writes until key exchange completes or a read/write error occurs. At the internal server.writePacket test boundary, supplied observations assert a nil result in TestHandshakePendingPacketsWait and io.EOF in TestHandshakePendingPacketsError. These assertions concern internal transport writes, not end-to-end service availability. The published scenario and its effect are distinguished from whether the observable prerequisites suffice for a positive verdict.",
+        "evidence": [
+          {
+            "source": "go_2025_3487",
+            "locator": "fragment:go_2025_3487.4"
+          },
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.2"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.2"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.9"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.10"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.12"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.13"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The conditions identify the documented exposure but do not establish their joint sufficiency for memory exhaustion or service unavailability in a particular deployment. Transfer volume, response delay and available memory are not quantified as necessary thresholds.",
+        "The supplied regression observations omit complete test setup and timing assertions; they establish the listed return expectations but do not independently demonstrate every queue-blocking and wakeup behavior described in the fix message.",
+        "The queue limit is 64 packets; the stated 2 MB estimate assumes typical 32 KB packets and is not an unconditional byte limit.",
+        "Package inclusion alone establishes scope, not execution. Absence supports exclusion only when the selected build's package graph is complete.",
+        "The duration of retention and the amount of retained content required for high memory use or exhaustion in this deployment are open. Ordinary transient retention is a necessary observation that can also occur in a healthy connection; a positive conclusion needs independent support linking the same queue to the stated degree of resource use.",
+        "The formula records necessary observations for refutation. Retention at two instants does not by itself establish a slow response or the scale of accumulation. Positive sufficiency depends on that missing link."
+      ],
+      "manual_question": "For this connection, does the pending exchange retain increasing amounts of outgoing content over the peer's delay, to a degree that supports the reported memory impact? Inspect existing deployment and queue evidence."
+    },
+    {
+      "id": "ssh_queue_pressure",
+      "title": "SSH queue growth while either peer awaits a key-exchange reply",
+      "effect": "source_described",
+      "component_refs": [
+        "crypto"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build and its complete package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected application runtime."
+        },
+        {
+          "id": "connection",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "ssh.connection",
+            "context": "runtime"
+          },
+          "description": "One golang.org/x/crypto/ssh connection in the selected process. Nested observations refer to this exact connection."
+        },
+        {
+          "id": "pending_queue",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "ssh.key_exchange_queue",
+            "context": "connection"
+          },
+          "description": "The outgoing packet queue on one endpoint of the parent SSH connection during one key exchange."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "ssh_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/crypto/ssh"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The Go advisory identifies this exact affected import path.",
+            "evidence": [
+              {
+                "source": "go_2025_3487",
+                "locator": "fragment:go_2025_3487.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "pending_transfer_content",
+          "support": {
+            "basis": "stated",
+            "rationale": "The local endpoint queues outgoing data while its key exchange still awaits the remote peer's response. ",
+            "evidence": [
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "pending_queue",
+            "property": "ssh.queue.waiting_for_peer",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "manual_question": "For this exact pending_queue observation, is ssh.queue.waiting_for_peer eq true? Check the same object's state. Whether this exchange still awaits the peer key-exchange response at the observation."
+        },
+        {
+          "id": "pending_transfer_content_2",
+          "support": {
+            "basis": "stated",
+            "rationale": "The local endpoint queues outgoing data while its key exchange still awaits the remote peer's response. ",
+            "evidence": [
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "pending_queue",
+            "property": "ssh.queue.receives_content",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "manual_question": "For this exact pending_queue observation, is ssh.queue.receives_content eq true? Check the same object's state. Whether application data is being queued for transmission while this same exchange awaits its peer."
+        },
+        {
+          "id": "content_retained_during_wait",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "pending_queue",
+            "property": "ssh.queue.retention_across_peer_wait",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "An item retained in this queue while awaiting the same peer is necessary for the documented accumulation. This observation alone measures neither delay nor excess memory.",
+            "evidence": [
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              },
+              {
+                "source": "go_2025_3487",
+                "locator": "fragment:go_2025_3487.4"
+              }
+            ]
+          },
+          "manual_question": "Do two ordered observations, or the selected code path, show the same content retained unsent on this exchange while it continues to await the peer?"
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "ssh_in_build"
+          },
+          {
+            "all": [
+              {
+                "condition": "pending_transfer_content"
+              },
+              {
+                "condition": "pending_transfer_content_2"
+              }
+            ]
+          },
+          {
+            "condition": "content_retained_during_wait"
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The fix's description explicitly applies the queue to peers in both roles and distinguishes this memory growth from the file-transfer exhaustion example. The published scenario and its effect are distinguished from whether the observable prerequisites suffice for a positive verdict.",
+        "evidence": [
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.2"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The fix does not quantify a delay that is necessary for the described memory growth.",
+        "The duration of retention and the amount of retained content required for high memory use or exhaustion in this deployment are open. Ordinary transient retention is a necessary observation that can also occur in a healthy connection; a positive conclusion needs independent support linking the same queue to the stated degree of resource use.",
+        "The formula records necessary observations for refutation. Retention at two instants does not by itself establish a slow response or the scale of accumulation. Positive sufficiency depends on that missing link."
+      ],
+      "effect_detail": {
+        "statement": "High memory usage by the endpoint accumulating outgoing packets while waiting for the other party to finish the key exchange.",
+        "support": {
+          "basis": "stated",
+          "rationale": "The fix's description explicitly applies the queue to peers in both roles and distinguishes this memory growth from the file-transfer exhaustion example.",
+          "evidence": [
+            {
+              "source": "upstream_1",
+              "locator": "fragment:upstream_1.2"
+            }
+          ]
+        }
+      },
+      "manual_question": "For this connection, does the pending exchange retain increasing amounts of outgoing content over the peer's delay, to a degree that supports the reported memory impact? Inspect existing deployment and queue evidence."
+    }
+  ]
+}

@@ -1,0 +1,394 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.7",
+  "schema_version": "0.4.7",
+  "catalog_version": "0.3.6",
+  "profile_id": "cve-2026-39831:go:golang.org/x/crypto",
+  "revision": 3,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "CVE-2026-39831",
+    "aliases": [
+      "GHSA-89gr-r52h-f8rx",
+      "GO-2026-5019"
+    ]
+  },
+  "components": [
+    {
+      "id": "crypto",
+      "ecosystem": "Go",
+      "name": "golang.org/x/crypto",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.52.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.52.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go database identifies this module and an interval from the unbounded introduced sentinel to the exclusive fixed release 0.52.0. GHSA independently confirms the range and first patched release.",
+          "evidence": [
+            {
+              "source": "go_2026_5019",
+              "locator": "fragment:go_2026_5019.5"
+            },
+            {
+              "source": "go_2026_5019",
+              "locator": "fragment:go_2026_5019.6"
+            },
+            {
+              "source": "ghsa_89gr_r52h_f8rx",
+              "locator": "fragment:ghsa_89gr_r52h_f8rx.6"
+            },
+            {
+              "source": "ghsa_89gr_r52h_f8rx",
+              "locator": "fragment:ghsa_89gr_r52h_f8rx.7"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "cve_2026_39831",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-39831",
+      "title": "CVE-2026-39831",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_2026_5019",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-5019.json",
+      "title": "GO-2026-5019",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "ghsa_89gr_r52h_f8rx",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-89gr-r52h-f8rx",
+      "title": "golang.org/x/crypto: FIDO/U2F security key physical presence check can be bypassed",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://go.dev/cl/781662",
+      "title": "ssh: enforce user presence verification for security keys",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_2",
+      "kind": "advisory",
+      "url": "https://go.dev/issue/79566",
+      "title": "x/crypto/ssh: bypass of FIDO/U2F security keys physical interaction",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/golang/crypto/commit/b61cf853a89d82cad68da5e12a6beca2116f8456",
+      "title": "Security-key user-presence fix fragments",
+      "retrieved_on": "2026-11-23",
+      "revision": "b61cf853a89d82cad68da5e12a6beca2116f8456"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "Covers the documented acceptance of FIDO/U2F signatures generated without physical touch by security-key Verify methods in golang.org/x/crypto/ssh, throughout the recorded component range.",
+    "component_refs": [
+      "crypto"
+    ],
+    "support": {
+      "basis": "stated",
+      "rationale": "The upstream advisory describes the missing User Presence check for both security-key types. The database identifies the affected package and component range.",
+      "evidence": [
+        {
+          "source": "upstream_2",
+          "locator": "fragment:upstream_2.2"
+        },
+        {
+          "source": "go_2026_5019",
+          "locator": "fragment:go_2026_5019.6"
+        },
+        {
+          "source": "go_2026_5019",
+          "locator": "fragment:go_2026_5019.7"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The fragments do not provide an exhaustive inventory of public wrappers or build-selected forwarding paths. The profile does not require any particular public wrapper; operation checks concern the defective Verify methods, including indirect invocation.",
+      "The published range establishes affectedness but does not document the historical implementation of each boundary."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "security_key_user_presence_bypass",
+      "title": "Security-key verification accepts signatures without physical touch",
+      "effect": "signature_verification_bypass",
+      "component_refs": [
+        "crypto"
+      ],
+      "manual_question": "Which application paths reach security-key verification in golang.org/x/crypto/ssh, and is there existing evidence of acceptance without physical touch? Inspect direct Verify use and relevant certificate, client, or server paths; the published symbol list supplies inspection leads, not an exhaustive list of required public calls.",
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build and its complete package graph."
+        },
+        {
+          "id": "verify_ecdsa",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "crypto",
+            "package": "golang.org/x/crypto/ssh",
+            "names": [
+              "(*skECDSAPublicKey).Verify"
+            ]
+          },
+          "description": "Verification for sk-ecdsa-sha2-nistp256@openssh.com, including invocation through an interface or wrapper."
+        },
+        {
+          "id": "verify_ed25519",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "crypto",
+            "package": "golang.org/x/crypto/ssh",
+            "names": [
+              "(*skEd25519PublicKey).Verify"
+            ]
+          },
+          "description": "Verification for sk-ssh-ed25519@openssh.com, including invocation through an interface or wrapper."
+        },
+        {
+          "id": "verify_ecdsa_signature",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "ssh.security_key_signature",
+            "context": "verify_ecdsa"
+          },
+          "description": "The signature passed to the selected security-key Verify operation; origin is the generation of that exact signature."
+        },
+        {
+          "id": "verify_ed25519_signature",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "ssh.security_key_signature",
+            "context": "verify_ed25519"
+          },
+          "description": "The signature passed to the selected security-key Verify operation; origin is the generation of that exact signature."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "ssh_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/crypto/ssh"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The documented defect resides in the ssh package's security-key verification methods, so the selected build must include that exact package. Presence alone does not establish invocation or acceptance.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              },
+              {
+                "source": "go_2026_5019",
+                "locator": "fragment:go_2026_5019.7"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.10"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ecdsa_verify_executed",
+          "kind": "operation",
+          "parameters": {
+            "subject": "verify_ecdsa",
+            "state": "executed"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The advisory defines the defect at security-key Verify. The database supplies the ECDSA method name and the fix hunk explicitly supplies its pointer receiver.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              },
+              {
+                "source": "go_2026_5019",
+                "locator": "fragment:go_2026_5019.7"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.12"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ecdsa_without_touch",
+          "support": {
+            "basis": "stated",
+            "rationale": "The signature processed by the selected ECDSA security-key Verify invocation was generated without physical touch. ",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "verify_ecdsa_signature",
+            "property": "ssh.security_key_signature.user_presence",
+            "operator": "eq",
+            "expected": {
+              "literal": "absent"
+            }
+          },
+          "manual_question": "For this exact verify_ecdsa_signature observation, is ssh.security_key_signature.user_presence eq \"absent\"? Check the same object's state. Whether physical user presence was verified when generating this exact signature."
+        },
+        {
+          "id": "ed25519_verify_executed",
+          "kind": "operation",
+          "parameters": {
+            "subject": "verify_ed25519",
+            "state": "executed"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The advisory defines the defect at security-key Verify. The database supplies the Ed25519 method name and the fix hunk explicitly supplies its pointer receiver.",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              },
+              {
+                "source": "go_2026_5019",
+                "locator": "fragment:go_2026_5019.7"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.13"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ed25519_without_touch",
+          "support": {
+            "basis": "stated",
+            "rationale": "The signature processed by the selected Ed25519 security-key Verify invocation was generated without physical touch. ",
+            "evidence": [
+              {
+                "source": "upstream_2",
+                "locator": "fragment:upstream_2.2"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "verify_ed25519_signature",
+            "property": "ssh.security_key_signature.user_presence",
+            "operator": "eq",
+            "expected": {
+              "literal": "absent"
+            }
+          },
+          "manual_question": "For this exact verify_ed25519_signature observation, is ssh.security_key_signature.user_presence eq \"absent\"? Check the same object's state. Whether physical user presence was verified when generating this exact signature."
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "ssh_in_build"
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "condition": "ecdsa_verify_executed"
+                  },
+                  {
+                    "condition": "ecdsa_without_touch"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "ed25519_verify_executed"
+                  },
+                  {
+                    "condition": "ed25519_without_touch"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The earliest documented effect is acceptance by Verify of a security-key signature generated without physical touch because the User Presence flag was not checked. This bypasses the presence requirement at the signature-verification boundary; it does not by itself establish successful application authentication or authorization. Either named security-key type supplies a branch.",
+        "evidence": [
+          {
+            "source": "upstream_2",
+            "locator": "fragment:upstream_2.2"
+          },
+          {
+            "source": "go_2026_5019",
+            "locator": "fragment:go_2026_5019.4"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.12"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.13"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The formula captures necessary conditions, not joint sufficiency. The sources do not establish that every signature generated without touch passes the remaining verification requirements or that an actor can obtain such a signature in the selected application.",
+        "The fix observations identify nil-error assertions in TestSKUserPresence, TestSKKeyWithoutUP and TestSKUserPresenceEd25519, but omit the corresponding calls, inputs and surrounding assertions. Fragments fix_upstream_1.15 through fix_upstream_1.20 and fix_upstream_1.23 therefore do not establish a more precise per-call regression contract.",
+        "The advisory states that returning no-touch-required in Permissions.Extensions from PublicKeyCallback restores the previous behavior after the fix. Its absence is not established as a prerequisite in the affected range and is not required by this formula.",
+        "CheckCert and server verification are concrete inspection leads in fix_upstream_1.2 and fix_upstream_1.26. The fragments do not establish that either wrapper is necessary, nor do the isolated TestCheckCertSKAuthorityNoUPRequired assertions establish a separate vulnerable certificate scenario.",
+        "No complete release inventory or module checksum is supplied for public-entry-point exclusion. The alternatives identify the defective verification operations themselves; exclusion must account for indirect execution rather than merely absence of direct application calls."
+      ]
+    }
+  ]
+}

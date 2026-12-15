@@ -1,0 +1,569 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.0",
+  "schema_version": "0.4.0",
+  "catalog_version": "0.3.0",
+  "profile_id": "synthetic:stage4-config",
+  "revision": 1,
+  "updated_on": "2026-11-19",
+  "vulnerability": {
+    "id": "CVE-2099-0402",
+    "aliases": []
+  },
+  "components": [
+    {
+      "id": "mod",
+      "ecosystem": "Go",
+      "name": "example.org/stage4-config",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "lower": {
+              "value": "v1.0.0",
+              "inclusive": true
+            },
+            "upper": {
+              "value": "v1.0.0",
+              "inclusive": true
+            }
+          }
+        ],
+        "fixed_releases": [],
+        "support": {
+          "basis": "hypothesis",
+          "rationale": "The local main module has no selected release version.",
+          "evidence": [
+            {
+              "source": "fixture",
+              "locator": "tests/fixtures/stage4-config/app/main_configured.go"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "fixture",
+      "kind": "test",
+      "url": "urn:postsca:fixture:stage4-config",
+      "title": "Two local configured consumers",
+      "retrieved_on": "2026-11-19"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "component_refs": [
+      "mod"
+    ],
+    "description": "Settings of two selected receiver instances.",
+    "support": {
+      "basis": "stated",
+      "rationale": "Read the declared setting of the object at its selected method call.",
+      "evidence": [
+        {
+          "source": "fixture",
+          "locator": "tests/fixtures/stage4-config/app/main_configured.go"
+        }
+      ]
+    },
+    "known_gaps": [
+      "Only the selected build and call arguments are observed."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "panel",
+      "title": "Local receiver panel.Show",
+      "effect": "excessive_cpu_consumption",
+      "component_refs": [
+        "mod"
+      ],
+      "bindings": [
+        {
+          "id": "target",
+          "kind": "operation",
+          "description": "target",
+          "selector": {
+            "kind": "symbol",
+            "component": "mod",
+            "package": "example.org/stage4-config/panel",
+            "names": [
+              "(*Panel).Show"
+            ]
+          }
+        },
+        {
+          "id": "policy",
+          "kind": "object",
+          "description": "policy",
+          "selector": {
+            "kind": "receiver",
+            "of": "target"
+          }
+        },
+        {
+          "id": "key",
+          "kind": "value",
+          "description": "key",
+          "selector": {
+            "kind": "argument",
+            "of": "target",
+            "index": 0
+          }
+        },
+        {
+          "id": "selected",
+          "kind": "value",
+          "description": "selected",
+          "selector": {
+            "kind": "member",
+            "of": "policy",
+            "path": [
+              "Enabled"
+            ]
+          }
+        },
+        {
+          "id": "backup",
+          "kind": "value",
+          "description": "backup",
+          "selector": {
+            "kind": "member",
+            "of": "policy",
+            "path": [
+              "Backup"
+            ]
+          }
+        },
+        {
+          "id": "settings",
+          "kind": "value",
+          "description": "settings",
+          "selector": {
+            "kind": "member",
+            "of": "policy",
+            "path": [
+              "Options"
+            ]
+          }
+        },
+        {
+          "id": "literal_option",
+          "kind": "value",
+          "description": "literal option",
+          "selector": {
+            "kind": "element",
+            "of": "settings",
+            "key": {
+              "literal": "key"
+            }
+          }
+        },
+        {
+          "id": "bound_option",
+          "kind": "value",
+          "description": "bound option",
+          "selector": {
+            "kind": "element",
+            "of": "settings",
+            "key": {
+              "binding": "key"
+            }
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "id": "present",
+          "kind": "operation",
+          "parameters": {
+            "subject": "target",
+            "state": "present"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "Read the declared setting of the object at its selected method call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-config/app/main_configured.go"
+              }
+            ]
+          }
+        },
+        {
+          "id": "enabled",
+          "kind": "configuration",
+          "support": {
+            "basis": "stated",
+            "rationale": "Read the declared setting of the object at its selected method call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-config/app/main_configured.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "selected",
+            "feature": "value.boolean",
+            "operator": "eq",
+            "at": "target",
+            "expected": {
+              "literal": true
+            }
+          }
+        },
+        {
+          "id": "backup_on",
+          "kind": "configuration",
+          "support": {
+            "basis": "stated",
+            "rationale": "Read the declared setting of the object at its selected method call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-config/app/main_configured.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "backup",
+            "feature": "value.boolean",
+            "operator": "eq",
+            "at": "target",
+            "expected": {
+              "literal": true
+            }
+          }
+        },
+        {
+          "id": "literal_option_ok",
+          "kind": "configuration",
+          "support": {
+            "basis": "stated",
+            "rationale": "Read the declared setting of the object at its selected method call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-config/app/main_configured.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "literal_option",
+            "feature": "value.string",
+            "operator": "eq",
+            "at": "target",
+            "expected": {
+              "literal": "literal"
+            }
+          }
+        },
+        {
+          "id": "option_large",
+          "kind": "configuration",
+          "support": {
+            "basis": "stated",
+            "rationale": "Read the declared setting of the object at its selected method call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-config/app/main_configured.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "bound_option",
+            "feature": "value.string",
+            "operator": "eq",
+            "at": "target",
+            "expected": {
+              "literal": "large"
+            }
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "present"
+          },
+          {
+            "condition": "enabled"
+          },
+          {
+            "condition": "backup_on"
+          },
+          {
+            "condition": "literal_option_ok"
+          },
+          {
+            "condition": "option_large"
+          }
+        ]
+      },
+      "known_gaps": [
+        "Only this selected local call is covered."
+      ],
+      "support": {
+        "basis": "stated",
+        "rationale": "Read the declared setting of the object at its selected method call.",
+        "evidence": [
+          {
+            "source": "fixture",
+            "locator": "tests/fixtures/stage4-config/app/main_configured.go"
+          }
+        ]
+      }
+    },
+    {
+      "id": "journal",
+      "title": "Local receiver journal.Commit",
+      "effect": "excessive_cpu_consumption",
+      "component_refs": [
+        "mod"
+      ],
+      "bindings": [
+        {
+          "id": "target",
+          "kind": "operation",
+          "description": "target",
+          "selector": {
+            "kind": "symbol",
+            "component": "mod",
+            "package": "example.org/stage4-config/journal",
+            "names": [
+              "(*Log).Commit"
+            ]
+          }
+        },
+        {
+          "id": "policy",
+          "kind": "object",
+          "description": "policy",
+          "selector": {
+            "kind": "receiver",
+            "of": "target"
+          }
+        },
+        {
+          "id": "key",
+          "kind": "value",
+          "description": "key",
+          "selector": {
+            "kind": "argument",
+            "of": "target",
+            "index": 0
+          }
+        },
+        {
+          "id": "selected",
+          "kind": "value",
+          "description": "selected",
+          "selector": {
+            "kind": "member",
+            "of": "policy",
+            "path": [
+              "Enabled"
+            ]
+          }
+        },
+        {
+          "id": "backup",
+          "kind": "value",
+          "description": "backup",
+          "selector": {
+            "kind": "member",
+            "of": "policy",
+            "path": [
+              "Backup"
+            ]
+          }
+        },
+        {
+          "id": "settings",
+          "kind": "value",
+          "description": "settings",
+          "selector": {
+            "kind": "member",
+            "of": "policy",
+            "path": [
+              "Options"
+            ]
+          }
+        },
+        {
+          "id": "literal_option",
+          "kind": "value",
+          "description": "literal option",
+          "selector": {
+            "kind": "element",
+            "of": "settings",
+            "key": {
+              "literal": "key"
+            }
+          }
+        },
+        {
+          "id": "bound_option",
+          "kind": "value",
+          "description": "bound option",
+          "selector": {
+            "kind": "element",
+            "of": "settings",
+            "key": {
+              "binding": "key"
+            }
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "id": "present",
+          "kind": "operation",
+          "parameters": {
+            "subject": "target",
+            "state": "present"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "Read the declared setting of the object at its selected method call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-config/app/main_configured.go"
+              }
+            ]
+          }
+        },
+        {
+          "id": "enabled",
+          "kind": "configuration",
+          "support": {
+            "basis": "stated",
+            "rationale": "Read the declared setting of the object at its selected method call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-config/app/main_configured.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "selected",
+            "feature": "value.boolean",
+            "operator": "eq",
+            "at": "target",
+            "expected": {
+              "literal": true
+            }
+          }
+        },
+        {
+          "id": "backup_on",
+          "kind": "configuration",
+          "support": {
+            "basis": "stated",
+            "rationale": "Read the declared setting of the object at its selected method call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-config/app/main_configured.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "backup",
+            "feature": "value.boolean",
+            "operator": "eq",
+            "at": "target",
+            "expected": {
+              "literal": true
+            }
+          }
+        },
+        {
+          "id": "literal_option_ok",
+          "kind": "configuration",
+          "support": {
+            "basis": "stated",
+            "rationale": "Read the declared setting of the object at its selected method call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-config/app/main_configured.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "literal_option",
+            "feature": "value.string",
+            "operator": "eq",
+            "at": "target",
+            "expected": {
+              "literal": "literal"
+            }
+          }
+        },
+        {
+          "id": "option_large",
+          "kind": "configuration",
+          "support": {
+            "basis": "stated",
+            "rationale": "Read the declared setting of the object at its selected method call.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage4-config/app/main_configured.go"
+              }
+            ]
+          },
+          "parameters": {
+            "subject": "bound_option",
+            "feature": "value.string",
+            "operator": "eq",
+            "at": "target",
+            "expected": {
+              "literal": "large"
+            }
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "present"
+          },
+          {
+            "condition": "enabled"
+          },
+          {
+            "condition": "backup_on"
+          },
+          {
+            "condition": "literal_option_ok"
+          },
+          {
+            "condition": "option_large"
+          }
+        ]
+      },
+      "known_gaps": [
+        "Only this selected local call is covered."
+      ],
+      "support": {
+        "basis": "stated",
+        "rationale": "Read the declared setting of the object at its selected method call.",
+        "evidence": [
+          {
+            "source": "fixture",
+            "locator": "tests/fixtures/stage4-config/app/main_configured.go"
+          }
+        ]
+      }
+    }
+  ]
+}

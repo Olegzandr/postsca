@@ -1,0 +1,16 @@
+{
+  "run_id": "cve-2019-11254-generation-1",
+  "started_at": "2026-11-08T19:36:51.044723+00:00",
+  "start_definition": "Timestamp of the first package integrity check in this generation turn.",
+  "model": null,
+  "model_parameters": null,
+  "limitations": [
+    "The desktop session does not expose an exact reproducible model deployment ID, sampling parameters, seed, or full service request/response payload.",
+    "Recorded prompt comprises the exact current user instruction and the task file; inaccessible service context is not claimed to be captured.",
+    "The available authored response consists of drafts/profile.json, drafts/generation-report.json and reports/generation-run/response.md; hidden reasoning is not an output artifact.",
+    "Read-only assistants contributed source extraction and representation advice within generation; no independent content review was performed."
+  ],
+  "evidence_policy": "Only the frozen package. No web retrieval, old manual profile, control application, or active store used as CVE evidence.",
+  "repair_attempt": 0,
+  "artifact_scope": "Draft only; no activation or project analysis."
+}

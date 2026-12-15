@@ -1,0 +1,1705 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.25",
+  "schema_version": "0.4.25",
+  "catalog_version": "0.3.21",
+  "profile_id": "cve-2026-116587:go:github.com/go-jose/go-jose/v3",
+  "revision": 3,
+  "updated_on": "2026-12-10",
+  "vulnerability": {
+    "id": "CVE-2026-116587",
+    "aliases": [
+      "GHSA-mgcc-cww5-fp2q"
+    ]
+  },
+  "components": [
+    {
+      "id": "go_jose_v3",
+      "ecosystem": "Go",
+      "name": "github.com/go-jose/go-jose/v3",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v3.0.5",
+              "inclusive": true
+            }
+          }
+        ],
+        "fixed_releases": [],
+        "support": {
+          "basis": "stated",
+          "rationale": "The repository advisory, published by inahga, explicitly identifies github.com/go-jose/go-jose/v3 and an inclusive upper endpoint of v3.0.5 without a lower endpoint. The external GHSA agrees. The separately published v4.1.6 patched release belongs to github.com/go-jose/go-jose/v4 and is not a fix release of this component.",
+          "evidence": [
+            {
+              "source": "upstream_3",
+              "locator": "fragment:upstream_3.5"
+            },
+            {
+              "source": "upstream_3",
+              "locator": "fragment:upstream_3.9"
+            },
+            {
+              "source": "upstream_3",
+              "locator": "fragment:upstream_3.10"
+            },
+            {
+              "source": "ghsa_mgcc_cww5_fp2q",
+              "locator": "fragment:ghsa_mgcc_cww5_fp2q.5"
+            },
+            {
+              "source": "ghsa_mgcc_cww5_fp2q",
+              "locator": "fragment:ghsa_mgcc_cww5_fp2q.6"
+            },
+            {
+              "source": "upstream_3",
+              "locator": "fragment:upstream_3.6"
+            },
+            {
+              "source": "upstream_3",
+              "locator": "fragment:upstream_3.8"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghsa_mgcc_cww5_fp2q",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-mgcc-cww5-fp2q",
+      "title": "GHSA-mgcc-cww5-fp2q",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "cve_2026_116587",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-116587",
+      "title": "CVE-2026-116587",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/go-jose/go-jose/commit/a0111f82742fa92bceec9ede40845e73319e6230",
+      "title": "upstream_1",
+      "retrieved_on": "2026-12-09",
+      "revision": "a0111f82742fa92bceec9ede40845e73319e6230"
+    },
+    {
+      "id": "upstream_2",
+      "kind": "documentation",
+      "url": "https://github.com/go-jose/go-jose/releases/tag/v4.1.6",
+      "title": "upstream_2",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "upstream_3",
+      "kind": "advisory",
+      "url": "https://github.com/go-jose/go-jose/security/advisories/GHSA-mgcc-cww5-fp2q",
+      "title": "upstream_3",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "go_release",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-jose/go-jose/v3/@v/v3.0.4.zip",
+      "title": "go_release",
+      "retrieved_on": "2026-12-10",
+      "revision": "v3.0.4"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/go-jose/go-jose/commit/a0111f82742fa92bceec9ede40845e73319e6230",
+      "title": "fix_upstream_1",
+      "retrieved_on": "2026-12-09",
+      "revision": "a0111f82742fa92bceec9ede40845e73319e6230"
+    },
+    {
+      "id": "release_excerpt_1",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-jose/go-jose/v3/@v/v3.0.0.zip",
+      "title": "release_excerpt_1",
+      "retrieved_on": "2026-12-09",
+      "revision": "v3.0.0"
+    },
+    {
+      "id": "release_excerpt_2",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-jose/go-jose/v3/@v/v3.0.0.zip",
+      "title": "release_excerpt_2",
+      "retrieved_on": "2026-12-09",
+      "revision": "v3.0.0"
+    },
+    {
+      "id": "release_excerpt_3",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-jose/go-jose/v3/@v/v3.0.0.zip",
+      "title": "release_excerpt_3",
+      "retrieved_on": "2026-12-09",
+      "revision": "v3.0.0"
+    },
+    {
+      "id": "release_excerpt_4",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-jose/go-jose/v3/@v/v3.0.0.zip",
+      "title": "release_excerpt_4",
+      "retrieved_on": "2026-12-09",
+      "revision": "v3.0.0"
+    },
+    {
+      "id": "release_excerpt_5",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-jose/go-jose/v3/@v/v3.0.5.zip",
+      "title": "release_excerpt_5",
+      "retrieved_on": "2026-12-09",
+      "revision": "v3.0.5"
+    },
+    {
+      "id": "release_excerpt_6",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-jose/go-jose/v3/@v/v3.0.5.zip",
+      "title": "release_excerpt_6",
+      "retrieved_on": "2026-12-09",
+      "revision": "v3.0.5"
+    },
+    {
+      "id": "release_excerpt_7",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-jose/go-jose/v3/@v/v3.0.5.zip",
+      "title": "release_excerpt_7",
+      "retrieved_on": "2026-12-09",
+      "revision": "v3.0.5"
+    },
+    {
+      "id": "release_excerpt_8",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-jose/go-jose/v3/@v/v3.0.5.zip",
+      "title": "release_excerpt_8",
+      "retrieved_on": "2026-12-09",
+      "revision": "v3.0.5"
+    },
+    {
+      "id": "release_excerpt_9",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-jose/go-jose/v3/@v/v3.0.4.zip",
+      "title": "release_excerpt_9",
+      "retrieved_on": "2026-12-10",
+      "revision": "v3.0.4"
+    }
+  ],
+  "coverage": {
+    "mode": "complete_for_component_scope",
+    "description": "Covers general RSA JWK parsing and the documented JWS and JWE embedded-key routes for the published affected v3 range. The new v3 production excerpts resolve the former embedded-key applicability question. All scenarios retain the component range.",
+    "component_refs": [
+      "go_jose_v3"
+    ],
+    "known_gaps": [],
+    "support": {
+      "basis": "derived",
+      "rationale": "The repository advisory establishes the v3 affected scope and the CNA establishes the untrusted RSA private-key validation consequence on Go 1.24 and later. The fix explains why parsing embedded private keys can incur the cost before later rejection. Unlike the prior package, the supplied v3.0.0 and v3.0.5 excerpts directly show JWS and JWE header sanitization, embedded JWK unmarshalling, EPK unmarshalling, RSA private-key selection and Validate. These are the same validation boundary, so the CNA runtime qualifier applies to the represented routes. No supplied source establishes a different scenario range or another documented exception. The release excerpts corroborate route applicability; they are not treated as an exhaustive public API inventory or as proof of new version endpoints. Manual observations preserve routes without narrowing them to unverified wrappers.",
+      "evidence": [
+        {
+          "source": "upstream_3",
+          "locator": "fragment:upstream_3.9"
+        },
+        {
+          "source": "upstream_3",
+          "locator": "fragment:upstream_3.10"
+        },
+        {
+          "source": "cve_2026_116587",
+          "locator": "fragment:cve_2026_116587.4"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.2"
+        },
+        {
+          "source": "release_excerpt_1",
+          "locator": "fragment:release_excerpt_1.1"
+        },
+        {
+          "source": "release_excerpt_1",
+          "locator": "fragment:release_excerpt_1.2"
+        },
+        {
+          "source": "release_excerpt_2",
+          "locator": "fragment:release_excerpt_2.1"
+        },
+        {
+          "source": "release_excerpt_3",
+          "locator": "fragment:release_excerpt_3.1"
+        },
+        {
+          "source": "release_excerpt_3",
+          "locator": "fragment:release_excerpt_3.3"
+        },
+        {
+          "source": "release_excerpt_4",
+          "locator": "fragment:release_excerpt_4.1"
+        },
+        {
+          "source": "release_excerpt_4",
+          "locator": "fragment:release_excerpt_4.2"
+        },
+        {
+          "source": "release_excerpt_5",
+          "locator": "fragment:release_excerpt_5.1"
+        },
+        {
+          "source": "release_excerpt_5",
+          "locator": "fragment:release_excerpt_5.2"
+        },
+        {
+          "source": "release_excerpt_6",
+          "locator": "fragment:release_excerpt_6.1"
+        },
+        {
+          "source": "release_excerpt_7",
+          "locator": "fragment:release_excerpt_7.1"
+        },
+        {
+          "source": "release_excerpt_7",
+          "locator": "fragment:release_excerpt_7.3"
+        },
+        {
+          "source": "release_excerpt_8",
+          "locator": "fragment:release_excerpt_8.1"
+        },
+        {
+          "source": "release_excerpt_8",
+          "locator": "fragment:release_excerpt_8.2"
+        }
+      ]
+    }
+  },
+  "scenarios": [
+    {
+      "id": "untrusted_rsa_jwk_parsing",
+      "title": "Denial of service through RSA JWK validation",
+      "effect": "resource_exhaustion",
+      "component_refs": [
+        "go_jose_v3"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "Selected Go build, including dependency packages."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected process and one identified general JWK parsing path implemented by the target module. All path observations must identify the same processing operation and input."
+        },
+        {
+          "id": "reviewed_entry_0",
+          "kind": "operation",
+          "description": "The versioned Go operation (rawJSONWebKey).rsaPublicKey.",
+          "selector": {
+            "kind": "symbol",
+            "component": "go_jose_v3",
+            "package": "github.com/go-jose/go-jose/v3",
+            "names": [
+              "(rawJSONWebKey).rsaPublicKey"
+            ]
+          }
+        },
+        {
+          "id": "reviewed_entry_1",
+          "kind": "operation",
+          "description": "The versioned Go operation (rawJSONWebKey).rsaPrivateKey.",
+          "selector": {
+            "kind": "symbol",
+            "component": "go_jose_v3",
+            "package": "github.com/go-jose/go-jose/v3",
+            "names": [
+              "(rawJSONWebKey).rsaPrivateKey"
+            ]
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "id": "target_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "github.com/go-jose/go-jose/v3"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The target module's root jwk.go implements the RSA parsing and validation boundary. This package is necessary on the documented path, including use through dependencies; membership alone establishes neither invocation nor input provenance.",
+            "evidence": [
+              {
+                "source": "release_excerpt_4",
+                "locator": "fragment:release_excerpt_4.1"
+              },
+              {
+                "source": "release_excerpt_4",
+                "locator": "fragment:release_excerpt_4.2"
+              },
+              {
+                "source": "release_excerpt_8",
+                "locator": "fragment:release_excerpt_8.1"
+              },
+              {
+                "source": "release_excerpt_8",
+                "locator": "fragment:release_excerpt_8.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "go_runtime_affected",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "The selected process uses Go 1.24 or later."
+          },
+          "manual_question": "Was the selected application binary built with Go 1.24 or later?",
+          "support": {
+            "basis": "stated",
+            "rationale": "The CNA explicitly qualifies the cubic-CPU validation claim by Go 1.24 or later. No supplied typed feature expresses the Go version.",
+            "evidence": [
+              {
+                "source": "cve_2026_116587",
+                "locator": "fragment:cve_2026_116587.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "untrusted_jwk_parse_path",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "The selected process has a reachable path delivering JWK input from a remote untrusted source to RSA private-key parsing implemented by github.com/go-jose/go-jose/v3."
+          },
+          "manual_question": "Identify the general JWK processing operation, including dependency calls: can a remote untrusted source deliver JWK input to the target v3 RSA private-key parser on this path?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The CNA describes applications parsing untrusted JWKs and the private-key Validate boundary. The exact-module release excerpts show RSA input with private material selecting rsaPrivateKey and calling Validate. No mandatory public v3 wrapper is established by these excerpts.",
+            "evidence": [
+              {
+                "source": "cve_2026_116587",
+                "locator": "fragment:cve_2026_116587.4"
+              },
+              {
+                "source": "release_excerpt_4",
+                "locator": "fragment:release_excerpt_4.1"
+              },
+              {
+                "source": "release_excerpt_4",
+                "locator": "fragment:release_excerpt_4.2"
+              },
+              {
+                "source": "release_excerpt_8",
+                "locator": "fragment:release_excerpt_8.1"
+              },
+              {
+                "source": "release_excerpt_8",
+                "locator": "fragment:release_excerpt_8.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "accepted_rsa_parameter_domain",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "At that same identified v3 JWK parsing operation, the untrusted source's permitted JWK input after preceding restrictions includes RSA private-key material with modulus and prime values in the advisory's large or degenerate parameter class."
+          },
+          "manual_question": "Does the input domain actually deliverable to that same parser include the published large or degenerate RSA private-parameter class? Unrestricted choice of the complete JWK is sufficient evidence; assess restricted domains on their allowed values rather than the mere existence of a finite byte limit.",
+          "support": {
+            "basis": "derived",
+            "rationale": "This preserves the published crafted-input qualifier at the receiving operation without requiring a constructed input, an observed effect, or a particular numerical threshold. Complete choice of the relevant JWK includes the documented case; influence over unrelated input does not.",
+            "evidence": [
+              {
+                "source": "cve_2026_116587",
+                "locator": "fragment:cve_2026_116587.4"
+              },
+              {
+                "source": "release_excerpt_8",
+                "locator": "fragment:release_excerpt_8.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "entry_reachable_0",
+          "kind": "operation",
+          "parameters": {
+            "subject": "reviewed_entry_0",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The versioned implementation and its source references identify the necessary processing family for this branch. The alternatives are a conservative superset of library code needed to perform this operation; included code alone is insufficient. Only a matching unmodified release with complete build evidence can refute this branch through the new inventory.",
+            "evidence": [
+              {
+                "source": "cve_2026_116587",
+                "locator": "fragment:cve_2026_116587.4"
+              },
+              {
+                "source": "upstream_3",
+                "locator": "fragment:upstream_3.1"
+              },
+              {
+                "source": "upstream_3",
+                "locator": "fragment:upstream_3.9"
+              },
+              {
+                "source": "upstream_3",
+                "locator": "fragment:upstream_3.10"
+              },
+              {
+                "source": "release_excerpt_4",
+                "locator": "fragment:release_excerpt_4.2"
+              },
+              {
+                "source": "release_excerpt_8",
+                "locator": "fragment:release_excerpt_8.2"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.6"
+              },
+              {
+                "source": "release_excerpt_9",
+                "locator": "fragment:release_excerpt_9.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "entry_reachable_1",
+          "kind": "operation",
+          "parameters": {
+            "subject": "reviewed_entry_1",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The versioned implementation and its source references identify the necessary processing family for this branch. The alternatives are a conservative superset of library code needed to perform this operation; included code alone is insufficient. Only a matching unmodified release with complete build evidence can refute this branch through the new inventory.",
+            "evidence": [
+              {
+                "source": "cve_2026_116587",
+                "locator": "fragment:cve_2026_116587.4"
+              },
+              {
+                "source": "upstream_3",
+                "locator": "fragment:upstream_3.1"
+              },
+              {
+                "source": "upstream_3",
+                "locator": "fragment:upstream_3.9"
+              },
+              {
+                "source": "upstream_3",
+                "locator": "fragment:upstream_3.10"
+              },
+              {
+                "source": "release_excerpt_4",
+                "locator": "fragment:release_excerpt_4.2"
+              },
+              {
+                "source": "release_excerpt_8",
+                "locator": "fragment:release_excerpt_8.2"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.6"
+              },
+              {
+                "source": "release_excerpt_9",
+                "locator": "fragment:release_excerpt_9.1"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "all": [
+              {
+                "condition": "target_package"
+              },
+              {
+                "condition": "go_runtime_affected"
+              },
+              {
+                "condition": "untrusted_jwk_parse_path"
+              },
+              {
+                "condition": "accepted_rsa_parameter_domain"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "condition": "entry_reachable_0"
+              },
+              {
+                "condition": "entry_reachable_1"
+              }
+            ],
+            "exclusion_coverage": {
+              "component": "go_jose_v3",
+              "version": "v3.0.4",
+              "go_sum": "h1:Wp5HA7bLQcKnf6YYao/4kpRpVMp/yf6+pJKV8WFSaNY=",
+              "entry_points": [
+                "reviewed_entry_0",
+                "reviewed_entry_1"
+              ],
+              "support": {
+                "basis": "derived",
+                "rationale": "The versioned implementation and its source references identify the necessary processing family for this branch. The alternatives are a conservative superset of library code needed to perform this operation; included code alone is insufficient. Only a matching unmodified release with complete build evidence can refute this branch through the new inventory.",
+                "evidence": [
+                  {
+                    "source": "cve_2026_116587",
+                    "locator": "fragment:cve_2026_116587.4"
+                  },
+                  {
+                    "source": "upstream_3",
+                    "locator": "fragment:upstream_3.1"
+                  },
+                  {
+                    "source": "upstream_3",
+                    "locator": "fragment:upstream_3.9"
+                  },
+                  {
+                    "source": "upstream_3",
+                    "locator": "fragment:upstream_3.10"
+                  },
+                  {
+                    "source": "release_excerpt_4",
+                    "locator": "fragment:release_excerpt_4.2"
+                  },
+                  {
+                    "source": "release_excerpt_8",
+                    "locator": "fragment:release_excerpt_8.2"
+                  },
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.4"
+                  },
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.6"
+                  },
+                  {
+                    "source": "release_excerpt_9",
+                    "locator": "fragment:release_excerpt_9.1"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "The publication's claim is possible remote denial of service when applications parse untrusted RSA JWKs on Go 1.24 or later. For an affected target version, joint confirmation of the formula identifies the relevant process, an attributable reachable parsing operation, and an accepted input domain containing the documented private-parameter case. The parser sends those RSA values to crypto/rsa.PrivateKey.Validate without the published size and consistency bounds; the resulting cubic CPU work can exhaust CPU availability and deny service to the consuming application. The v3 excerpts corroborate this validation boundary. This retains the prior resource_exhaustion consequence rather than replacing denial of service with its CPU mechanism. Successful key acceptance or subsequent cryptographic use is unnecessary.",
+        "evidence": [
+          {
+            "source": "cve_2026_116587",
+            "locator": "fragment:cve_2026_116587.4"
+          },
+          {
+            "source": "upstream_3",
+            "locator": "fragment:upstream_3.1"
+          },
+          {
+            "source": "upstream_3",
+            "locator": "fragment:upstream_3.9"
+          },
+          {
+            "source": "upstream_3",
+            "locator": "fragment:upstream_3.10"
+          },
+          {
+            "source": "release_excerpt_4",
+            "locator": "fragment:release_excerpt_4.2"
+          },
+          {
+            "source": "release_excerpt_8",
+            "locator": "fragment:release_excerpt_8.2"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The v4 fix's public UnmarshalJSON declaration does not independently establish a mandatory public v3 symbol. The formula therefore retains the general processing path rather than enumerating wrappers.",
+        "Manual observations must jointly identify the same operation, accepted input domain and process. Missing provenance remains UNKNOWN; package membership cannot supply it.",
+        "The sources establish possible denial of service, not a quantitative CPU threshold, guaranteed whole-service outage, or process crash."
+      ]
+    },
+    {
+      "id": "jws_embedded_rsa_jwk",
+      "title": "Denial of service while parsing an embedded JWS RSA JWK",
+      "effect": "resource_exhaustion",
+      "component_refs": [
+        "go_jose_v3"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "Selected Go build and dependency package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected process and one identified v3 JWS header parsing operation; the input-domain observation refers to the embedded JWK of that operation."
+        },
+        {
+          "id": "reviewed_entry_0",
+          "kind": "operation",
+          "description": "The versioned Go operation (rawJSONWebKey).rsaPublicKey.",
+          "selector": {
+            "kind": "symbol",
+            "component": "go_jose_v3",
+            "package": "github.com/go-jose/go-jose/v3",
+            "names": [
+              "(rawJSONWebKey).rsaPublicKey"
+            ]
+          }
+        },
+        {
+          "id": "reviewed_entry_1",
+          "kind": "operation",
+          "description": "The versioned Go operation (rawJSONWebKey).rsaPrivateKey.",
+          "selector": {
+            "kind": "symbol",
+            "component": "go_jose_v3",
+            "package": "github.com/go-jose/go-jose/v3",
+            "names": [
+              "(rawJSONWebKey).rsaPrivateKey"
+            ]
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "id": "target_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "github.com/go-jose/go-jose/v3"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The documented JWS header and JWK parsing code is in the target root package.",
+            "evidence": [
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.1"
+              },
+              {
+                "source": "release_excerpt_5",
+                "locator": "fragment:release_excerpt_5.1"
+              },
+              {
+                "source": "release_excerpt_7",
+                "locator": "fragment:release_excerpt_7.3"
+              }
+            ]
+          }
+        },
+        {
+          "id": "go_runtime_affected",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "The selected process uses Go 1.24 or later."
+          },
+          "manual_question": "Was the binary containing this JWS processing path built with Go 1.24 or later?",
+          "support": {
+            "basis": "derived",
+            "rationale": "This embedded-key route reaches the RSA private-key validation boundary to which the CNA assigns the Go 1.24-or-later qualifier.",
+            "evidence": [
+              {
+                "source": "cve_2026_116587",
+                "locator": "fragment:cve_2026_116587.4"
+              },
+              {
+                "source": "release_excerpt_7",
+                "locator": "fragment:release_excerpt_7.3"
+              },
+              {
+                "source": "release_excerpt_8",
+                "locator": "fragment:release_excerpt_8.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "jws_header_path",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "The selected process has a reachable JWS processing path implemented by github.com/go-jose/go-jose/v3 that delivers a remotely supplied, untrusted embedded JWK to header parsing."
+          },
+          "manual_question": "Identify a reachable v3 JWS header parsing operation, including dependency calls: can its embedded JWK come from a remote untrusted source?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The fix documents the JWS embedded-private-key route. Both v3 releases show header sanitization and subsequent rejection of an invalid or non-public embedded JWK; shared header processing unmarshals the JWK first.",
+            "evidence": [
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.1"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.2"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.3"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.3"
+              },
+              {
+                "source": "release_excerpt_5",
+                "locator": "fragment:release_excerpt_5.1"
+              },
+              {
+                "source": "release_excerpt_5",
+                "locator": "fragment:release_excerpt_5.2"
+              },
+              {
+                "source": "release_excerpt_5",
+                "locator": "fragment:release_excerpt_5.3"
+              },
+              {
+                "source": "release_excerpt_7",
+                "locator": "fragment:release_excerpt_7.3"
+              }
+            ]
+          }
+        },
+        {
+          "id": "accepted_embedded_rsa_domain",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "At that same JWS header parsing operation, the embedded JWK values deliverable by the untrusted source after preceding restrictions include RSA private-key material with modulus and prime values in the published large or degenerate parameter class."
+          },
+          "manual_question": "After all restrictions before this same embedded-JWK parsing step, can its accepted input domain still contain the published RSA private-parameter class? Full choice of the embedded JWK establishes inclusion; a finite message limit alone does not establish exclusion.",
+          "support": {
+            "basis": "derived",
+            "rationale": "The qualifier concerns the key actually unmarshalled during this header operation. The private RSA branch calls validation before the caller can reject the resulting non-public key.",
+            "evidence": [
+              {
+                "source": "cve_2026_116587",
+                "locator": "fragment:cve_2026_116587.4"
+              },
+              {
+                "source": "release_excerpt_7",
+                "locator": "fragment:release_excerpt_7.3"
+              },
+              {
+                "source": "release_excerpt_8",
+                "locator": "fragment:release_excerpt_8.1"
+              },
+              {
+                "source": "release_excerpt_8",
+                "locator": "fragment:release_excerpt_8.2"
+              },
+              {
+                "source": "release_excerpt_5",
+                "locator": "fragment:release_excerpt_5.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "entry_reachable_0",
+          "kind": "operation",
+          "parameters": {
+            "subject": "reviewed_entry_0",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The versioned implementation and its source references identify the necessary processing family for this branch. The alternatives are a conservative superset of library code needed to perform this operation; included code alone is insufficient. Only a matching unmodified release with complete build evidence can refute this branch through the new inventory.",
+            "evidence": [
+              {
+                "source": "cve_2026_116587",
+                "locator": "fragment:cve_2026_116587.4"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.2"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.3"
+              },
+              {
+                "source": "release_excerpt_4",
+                "locator": "fragment:release_excerpt_4.2"
+              },
+              {
+                "source": "release_excerpt_5",
+                "locator": "fragment:release_excerpt_5.2"
+              },
+              {
+                "source": "release_excerpt_7",
+                "locator": "fragment:release_excerpt_7.3"
+              },
+              {
+                "source": "release_excerpt_8",
+                "locator": "fragment:release_excerpt_8.2"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.6"
+              },
+              {
+                "source": "release_excerpt_9",
+                "locator": "fragment:release_excerpt_9.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "entry_reachable_1",
+          "kind": "operation",
+          "parameters": {
+            "subject": "reviewed_entry_1",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The versioned implementation and its source references identify the necessary processing family for this branch. The alternatives are a conservative superset of library code needed to perform this operation; included code alone is insufficient. Only a matching unmodified release with complete build evidence can refute this branch through the new inventory.",
+            "evidence": [
+              {
+                "source": "cve_2026_116587",
+                "locator": "fragment:cve_2026_116587.4"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.2"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.3"
+              },
+              {
+                "source": "release_excerpt_4",
+                "locator": "fragment:release_excerpt_4.2"
+              },
+              {
+                "source": "release_excerpt_5",
+                "locator": "fragment:release_excerpt_5.2"
+              },
+              {
+                "source": "release_excerpt_7",
+                "locator": "fragment:release_excerpt_7.3"
+              },
+              {
+                "source": "release_excerpt_8",
+                "locator": "fragment:release_excerpt_8.2"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.6"
+              },
+              {
+                "source": "release_excerpt_9",
+                "locator": "fragment:release_excerpt_9.1"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "all": [
+              {
+                "condition": "target_package"
+              },
+              {
+                "condition": "go_runtime_affected"
+              },
+              {
+                "condition": "jws_header_path"
+              },
+              {
+                "condition": "accepted_embedded_rsa_domain"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "condition": "entry_reachable_0"
+              },
+              {
+                "condition": "entry_reachable_1"
+              }
+            ],
+            "exclusion_coverage": {
+              "component": "go_jose_v3",
+              "version": "v3.0.4",
+              "go_sum": "h1:Wp5HA7bLQcKnf6YYao/4kpRpVMp/yf6+pJKV8WFSaNY=",
+              "entry_points": [
+                "reviewed_entry_0",
+                "reviewed_entry_1"
+              ],
+              "support": {
+                "basis": "derived",
+                "rationale": "The versioned implementation and its source references identify the necessary processing family for this branch. The alternatives are a conservative superset of library code needed to perform this operation; included code alone is insufficient. Only a matching unmodified release with complete build evidence can refute this branch through the new inventory.",
+                "evidence": [
+                  {
+                    "source": "cve_2026_116587",
+                    "locator": "fragment:cve_2026_116587.4"
+                  },
+                  {
+                    "source": "upstream_1",
+                    "locator": "fragment:upstream_1.2"
+                  },
+                  {
+                    "source": "release_excerpt_1",
+                    "locator": "fragment:release_excerpt_1.2"
+                  },
+                  {
+                    "source": "release_excerpt_3",
+                    "locator": "fragment:release_excerpt_3.3"
+                  },
+                  {
+                    "source": "release_excerpt_4",
+                    "locator": "fragment:release_excerpt_4.2"
+                  },
+                  {
+                    "source": "release_excerpt_5",
+                    "locator": "fragment:release_excerpt_5.2"
+                  },
+                  {
+                    "source": "release_excerpt_7",
+                    "locator": "fragment:release_excerpt_7.3"
+                  },
+                  {
+                    "source": "release_excerpt_8",
+                    "locator": "fragment:release_excerpt_8.2"
+                  },
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.4"
+                  },
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.6"
+                  },
+                  {
+                    "source": "release_excerpt_9",
+                    "locator": "fragment:release_excerpt_9.1"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "For an affected v3 version, these jointly confirmed facts make possible the published CPU-exhaustion denial of service during JWS embedded-key parsing. Header sanitization unmarshals the embedded JWK, RSA private material selects private-key validation, and Go 1.24-or-later validation can incur the documented cubic CPU work for the admitted parameter class. The later Valid/IsPublic rejection shown in both v3 releases occurs after parsing and therefore cannot exclude this consequence. The operation's caller incurs the parsing cost even when the JWS is ultimately rejected. No successful signature verification is a prerequisite.",
+        "evidence": [
+          {
+            "source": "cve_2026_116587",
+            "locator": "fragment:cve_2026_116587.4"
+          },
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.2"
+          },
+          {
+            "source": "release_excerpt_1",
+            "locator": "fragment:release_excerpt_1.2"
+          },
+          {
+            "source": "release_excerpt_3",
+            "locator": "fragment:release_excerpt_3.3"
+          },
+          {
+            "source": "release_excerpt_4",
+            "locator": "fragment:release_excerpt_4.2"
+          },
+          {
+            "source": "release_excerpt_5",
+            "locator": "fragment:release_excerpt_5.2"
+          },
+          {
+            "source": "release_excerpt_7",
+            "locator": "fragment:release_excerpt_7.3"
+          },
+          {
+            "source": "release_excerpt_8",
+            "locator": "fragment:release_excerpt_8.2"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The excerpts do not identify an exhaustive public v3 JWS entry-point family. A manual path observation covers direct and dependency-mediated use without requiring a guessed wrapper.",
+        "The two runtime observations must concern the same header operation and embedded key. An unrelated untrusted key or another reachable call supplies no evidence.",
+        "Possible application denial of service does not establish a guaranteed whole-process outage or abnormal termination."
+      ]
+    },
+    {
+      "id": "jwe_embedded_rsa_keys",
+      "title": "Denial of service while parsing embedded JWE RSA key material",
+      "effect": "resource_exhaustion",
+      "component_refs": [
+        "go_jose_v3"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "Selected Go build and dependency package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected process and one identified JWE embedded-key parsing path. Each alternative selects its own JWK or EPK processing operation."
+        },
+        {
+          "id": "get_epk",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "go_jose_v3",
+            "package": "github.com/go-jose/go-jose/v3",
+            "names": [
+              "(rawHeader).getEPK"
+            ]
+          },
+          "description": "One reachable v3 getEPK call on the JWE path, including calls inside dependencies."
+        },
+        {
+          "id": "epk_header",
+          "kind": "object",
+          "selector": {
+            "kind": "receiver",
+            "of": "get_epk"
+          },
+          "description": "The actual rawHeader receiver of this getEPK invocation and its embedded EPK."
+        },
+        {
+          "id": "reviewed_entry_0",
+          "kind": "operation",
+          "description": "The versioned Go operation (rawJSONWebKey).rsaPublicKey.",
+          "selector": {
+            "kind": "symbol",
+            "component": "go_jose_v3",
+            "package": "github.com/go-jose/go-jose/v3",
+            "names": [
+              "(rawJSONWebKey).rsaPublicKey"
+            ]
+          }
+        },
+        {
+          "id": "reviewed_entry_1",
+          "kind": "operation",
+          "description": "The versioned Go operation (rawJSONWebKey).rsaPrivateKey.",
+          "selector": {
+            "kind": "symbol",
+            "component": "go_jose_v3",
+            "package": "github.com/go-jose/go-jose/v3",
+            "names": [
+              "(rawJSONWebKey).rsaPrivateKey"
+            ]
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "id": "target_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "github.com/go-jose/go-jose/v3"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "JWE header sanitization and embedded-key unmarshalling reside in the target root package.",
+            "evidence": [
+              {
+                "source": "release_excerpt_2",
+                "locator": "fragment:release_excerpt_2.1"
+              },
+              {
+                "source": "release_excerpt_6",
+                "locator": "fragment:release_excerpt_6.1"
+              },
+              {
+                "source": "release_excerpt_7",
+                "locator": "fragment:release_excerpt_7.1"
+              },
+              {
+                "source": "release_excerpt_7",
+                "locator": "fragment:release_excerpt_7.3"
+              }
+            ]
+          }
+        },
+        {
+          "id": "go_runtime_affected",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "The selected process uses Go 1.24 or later."
+          },
+          "manual_question": "Was the binary containing the selected JWE processing operation built with Go 1.24 or later?",
+          "support": {
+            "basis": "derived",
+            "rationale": "Both alternatives process an RSA private JWK through the same validation boundary described by the CNA.",
+            "evidence": [
+              {
+                "source": "cve_2026_116587",
+                "locator": "fragment:cve_2026_116587.4"
+              },
+              {
+                "source": "release_excerpt_8",
+                "locator": "fragment:release_excerpt_8.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "jwe_jwk_path",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "The selected process has a reachable JWE header sanitization path implemented by github.com/go-jose/go-jose/v3 that delivers an embedded JWK from a remote untrusted source to JWK parsing."
+          },
+          "manual_question": "Identify the JWE header sanitization operation: can it deliver a remotely supplied embedded JWK to this v3 parser, including through dependency code?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The fix identifies JWE embedded-key parsing. Both supplied v3 releases invoke merged-header sanitization, whose headerJWK case unmarshals a JSONWebKey.",
+            "evidence": [
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              },
+              {
+                "source": "release_excerpt_2",
+                "locator": "fragment:release_excerpt_2.1"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.3"
+              },
+              {
+                "source": "release_excerpt_6",
+                "locator": "fragment:release_excerpt_6.1"
+              },
+              {
+                "source": "release_excerpt_7",
+                "locator": "fragment:release_excerpt_7.3"
+              }
+            ]
+          }
+        },
+        {
+          "id": "jwe_jwk_input_domain",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "At that same JWE header sanitization operation, the embedded JWK values deliverable by the untrusted source after preceding restrictions include RSA private material with modulus and prime values in the published large or degenerate parameter class."
+          },
+          "manual_question": "Does the accepted embedded-JWK domain at this same JWE operation include the published RSA private-parameter class? Unrestricted choice of that JWK establishes inclusion; a finite input limit alone does not establish exclusion.",
+          "support": {
+            "basis": "derived",
+            "rationale": "The relevant qualifier applies to the embedded JWK actually passed to private-key parsing, rather than to unrelated JWE fields or later decryption.",
+            "evidence": [
+              {
+                "source": "cve_2026_116587",
+                "locator": "fragment:cve_2026_116587.4"
+              },
+              {
+                "source": "release_excerpt_7",
+                "locator": "fragment:release_excerpt_7.3"
+              },
+              {
+                "source": "release_excerpt_8",
+                "locator": "fragment:release_excerpt_8.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "epk_call_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "get_epk",
+            "state": "reachable"
+          },
+          "manual_question": "Is this exact v3 (rawHeader).getEPK call reachable from a selected entry point, including through dependencies?",
+          "support": {
+            "basis": "derived",
+            "rationale": "Both v3 release excerpts establish the qualified value-receiver method and show that it reads the receiver's EPK and unmarshals it as a JSONWebKey. This typed call is required only for the EPK alternative, not for the general JWK or headerJWK routes.",
+            "evidence": [
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.1"
+              },
+              {
+                "source": "release_excerpt_7",
+                "locator": "fragment:release_excerpt_7.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "epk_jwe_origin",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "get_epk",
+            "fact": "This getEPK invocation is on a JWE processing path in the selected process and reads an embedded EPK supplied by a remote untrusted source from its own rawHeader receiver."
+          },
+          "manual_question": "For this exact getEPK invocation, is its receiver the header of the identified JWE operation, and can a remote untrusted source supply the EPK that it reads?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The fix describes JWE embedded JWK/EPK processing; the exact v3 method reads and unmarshals its own headerEPK value. The invocation-specific observation establishes the application route and provenance, which the method declaration or package membership cannot establish.",
+            "evidence": [
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.1"
+              },
+              {
+                "source": "release_excerpt_7",
+                "locator": "fragment:release_excerpt_7.1"
+              },
+              {
+                "source": "cve_2026_116587",
+                "locator": "fragment:cve_2026_116587.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "epk_input_domain",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "epk_header",
+            "fact": "At the associated getEPK invocation, the EPK values deliverable by the untrusted source in this receiver after preceding restrictions include RSA private-key material with modulus and prime values in the published large or degenerate parameter class."
+          },
+          "manual_question": "Can the EPK actually read from this receiver at this getEPK call contain the published RSA private-parameter class after preceding restrictions? Full choice of that EPK is sufficient evidence; a finite input limit alone is not evidence of exclusion.",
+          "support": {
+            "basis": "derived",
+            "rationale": "getEPK unmarshals its receiver's embedded value as a JSONWebKey, and the v3 RSA private-material branch calls private-key validation. This observation preserves the published input qualifier on that same receiver and invocation.",
+            "evidence": [
+              {
+                "source": "cve_2026_116587",
+                "locator": "fragment:cve_2026_116587.4"
+              },
+              {
+                "source": "release_excerpt_7",
+                "locator": "fragment:release_excerpt_7.1"
+              },
+              {
+                "source": "release_excerpt_8",
+                "locator": "fragment:release_excerpt_8.1"
+              },
+              {
+                "source": "release_excerpt_8",
+                "locator": "fragment:release_excerpt_8.2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "entry_reachable_0",
+          "kind": "operation",
+          "parameters": {
+            "subject": "reviewed_entry_0",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The versioned implementation and its source references identify the necessary processing family for this branch. The alternatives are a conservative superset of library code needed to perform this operation; included code alone is insufficient. Only a matching unmodified release with complete build evidence can refute this branch through the new inventory.",
+            "evidence": [
+              {
+                "source": "cve_2026_116587",
+                "locator": "fragment:cve_2026_116587.4"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              },
+              {
+                "source": "release_excerpt_2",
+                "locator": "fragment:release_excerpt_2.1"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.1"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.3"
+              },
+              {
+                "source": "release_excerpt_4",
+                "locator": "fragment:release_excerpt_4.2"
+              },
+              {
+                "source": "release_excerpt_6",
+                "locator": "fragment:release_excerpt_6.1"
+              },
+              {
+                "source": "release_excerpt_7",
+                "locator": "fragment:release_excerpt_7.1"
+              },
+              {
+                "source": "release_excerpt_7",
+                "locator": "fragment:release_excerpt_7.3"
+              },
+              {
+                "source": "release_excerpt_8",
+                "locator": "fragment:release_excerpt_8.2"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.6"
+              },
+              {
+                "source": "release_excerpt_9",
+                "locator": "fragment:release_excerpt_9.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "entry_reachable_1",
+          "kind": "operation",
+          "parameters": {
+            "subject": "reviewed_entry_1",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The versioned implementation and its source references identify the necessary processing family for this branch. The alternatives are a conservative superset of library code needed to perform this operation; included code alone is insufficient. Only a matching unmodified release with complete build evidence can refute this branch through the new inventory.",
+            "evidence": [
+              {
+                "source": "cve_2026_116587",
+                "locator": "fragment:cve_2026_116587.4"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              },
+              {
+                "source": "release_excerpt_2",
+                "locator": "fragment:release_excerpt_2.1"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.1"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.3"
+              },
+              {
+                "source": "release_excerpt_4",
+                "locator": "fragment:release_excerpt_4.2"
+              },
+              {
+                "source": "release_excerpt_6",
+                "locator": "fragment:release_excerpt_6.1"
+              },
+              {
+                "source": "release_excerpt_7",
+                "locator": "fragment:release_excerpt_7.1"
+              },
+              {
+                "source": "release_excerpt_7",
+                "locator": "fragment:release_excerpt_7.3"
+              },
+              {
+                "source": "release_excerpt_8",
+                "locator": "fragment:release_excerpt_8.2"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.6"
+              },
+              {
+                "source": "release_excerpt_9",
+                "locator": "fragment:release_excerpt_9.1"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "all": [
+              {
+                "condition": "target_package"
+              },
+              {
+                "condition": "go_runtime_affected"
+              },
+              {
+                "any": [
+                  {
+                    "all": [
+                      {
+                        "condition": "jwe_jwk_path"
+                      },
+                      {
+                        "condition": "jwe_jwk_input_domain"
+                      }
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "condition": "epk_call_reachable"
+                      },
+                      {
+                        "condition": "epk_jwe_origin"
+                      },
+                      {
+                        "condition": "epk_input_domain"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "condition": "entry_reachable_0"
+              },
+              {
+                "condition": "entry_reachable_1"
+              }
+            ],
+            "exclusion_coverage": {
+              "component": "go_jose_v3",
+              "version": "v3.0.4",
+              "go_sum": "h1:Wp5HA7bLQcKnf6YYao/4kpRpVMp/yf6+pJKV8WFSaNY=",
+              "entry_points": [
+                "reviewed_entry_0",
+                "reviewed_entry_1"
+              ],
+              "support": {
+                "basis": "derived",
+                "rationale": "The versioned implementation and its source references identify the necessary processing family for this branch. The alternatives are a conservative superset of library code needed to perform this operation; included code alone is insufficient. Only a matching unmodified release with complete build evidence can refute this branch through the new inventory.",
+                "evidence": [
+                  {
+                    "source": "cve_2026_116587",
+                    "locator": "fragment:cve_2026_116587.4"
+                  },
+                  {
+                    "source": "upstream_1",
+                    "locator": "fragment:upstream_1.2"
+                  },
+                  {
+                    "source": "release_excerpt_2",
+                    "locator": "fragment:release_excerpt_2.1"
+                  },
+                  {
+                    "source": "release_excerpt_3",
+                    "locator": "fragment:release_excerpt_3.1"
+                  },
+                  {
+                    "source": "release_excerpt_3",
+                    "locator": "fragment:release_excerpt_3.3"
+                  },
+                  {
+                    "source": "release_excerpt_4",
+                    "locator": "fragment:release_excerpt_4.2"
+                  },
+                  {
+                    "source": "release_excerpt_6",
+                    "locator": "fragment:release_excerpt_6.1"
+                  },
+                  {
+                    "source": "release_excerpt_7",
+                    "locator": "fragment:release_excerpt_7.1"
+                  },
+                  {
+                    "source": "release_excerpt_7",
+                    "locator": "fragment:release_excerpt_7.3"
+                  },
+                  {
+                    "source": "release_excerpt_8",
+                    "locator": "fragment:release_excerpt_8.2"
+                  },
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.4"
+                  },
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.6"
+                  },
+                  {
+                    "source": "release_excerpt_9",
+                    "locator": "fragment:release_excerpt_9.1"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "The publication describes expensive embedded-private-key parsing in JWE, and the CNA establishes possible remote denial of service through RSA validation. In the first alternative, JWE merged-header sanitization unmarshals its embedded JWK. In the second, the qualified getEPK call unmarshals the EPK from its own receiver. The v3.0.0 and v3.0.5 production excerpts establish both parsing mechanisms and the RSA private-key Validate boundary. Given an affected version and the common Go runtime condition, either branch jointly identifies a reachable untrusted input path whose allowed values include the documented parameter class. Validation can therefore consume cubic CPU time and exhaust CPU availability during that JWE processing operation, allowing denial of service. Subsequent rejection or unsuccessful decryption does not undo work already performed. The branches do not require a selected algorithm or successful use of the parsed private key, neither of which the supplied sources establish as necessary.",
+        "evidence": [
+          {
+            "source": "cve_2026_116587",
+            "locator": "fragment:cve_2026_116587.4"
+          },
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.2"
+          },
+          {
+            "source": "release_excerpt_2",
+            "locator": "fragment:release_excerpt_2.1"
+          },
+          {
+            "source": "release_excerpt_3",
+            "locator": "fragment:release_excerpt_3.1"
+          },
+          {
+            "source": "release_excerpt_3",
+            "locator": "fragment:release_excerpt_3.3"
+          },
+          {
+            "source": "release_excerpt_4",
+            "locator": "fragment:release_excerpt_4.2"
+          },
+          {
+            "source": "release_excerpt_6",
+            "locator": "fragment:release_excerpt_6.1"
+          },
+          {
+            "source": "release_excerpt_7",
+            "locator": "fragment:release_excerpt_7.1"
+          },
+          {
+            "source": "release_excerpt_7",
+            "locator": "fragment:release_excerpt_7.3"
+          },
+          {
+            "source": "release_excerpt_8",
+            "locator": "fragment:release_excerpt_8.2"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The supplied v3 excerpts identify getEPK precisely but do not enumerate all public JWE wrappers. The headerJWK alternative uses an attributable processing-path observation; the EPK alternative includes its necessary typed call and a separate observation of the JWE route.",
+        "The inner header-route alternatives do not enumerate all public JWE wrappers. The separate outer exclusion guard covers common RSA conversion operations only for the exact reviewed release and build. Absence of one public wrapper alone does not exclude this branch.",
+        "All observations in a satisfied alternative must concern the same selected process and embedded-key operation. The presence of a different getEPK call, different receiver, or unrelated untrusted input is insufficient.",
+        "The effect is possible denial of service through CPU exhaustion during component processing, not guaranteed whole-service failure or a crash."
+      ]
+    }
+  ]
+}

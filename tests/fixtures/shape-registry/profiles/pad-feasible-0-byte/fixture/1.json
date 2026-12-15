@@ -1,0 +1,177 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.0",
+  "schema_version": "0.4.0",
+  "catalog_version": "0.3.0",
+  "profile_id": "synthetic:shape-registry:pad-feasible-0-byte",
+  "revision": 1,
+  "updated_on": "2026-11-21",
+  "vulnerability": {
+    "id": "CVE-2099-0711",
+    "aliases": []
+  },
+  "components": [
+    {
+      "id": "mod",
+      "ecosystem": "Go",
+      "name": "example.org/shape-registry",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "lower": {
+              "value": "v1.0.0",
+              "inclusive": true
+            },
+            "upper": {
+              "value": "v1.0.0",
+              "inclusive": true
+            }
+          }
+        ],
+        "fixed_releases": [],
+        "support": {
+          "basis": "hypothesis",
+          "rationale": "The local main module has no selected release version.",
+          "evidence": [
+            {
+              "source": "fixture",
+              "locator": "tests/fixtures/shape-registry/app"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "fixture",
+      "kind": "test",
+      "url": "urn:postsca:test:shape-registry",
+      "title": "Ordinary JSON string class controls",
+      "retrieved_on": "2026-11-19"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "component_refs": [
+      "mod"
+    ],
+    "description": "Selected call in one synthetic executable.",
+    "support": {
+      "basis": "stated",
+      "rationale": "Only the listed functional checks are in scope.",
+      "evidence": [
+        {
+          "source": "fixture",
+          "locator": "tests/fixtures/shape-registry/app"
+        }
+      ]
+    },
+    "known_gaps": [
+      "Only the profiled call and the selected build are in scope."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "shape_argument",
+      "title": "Class membership at the selected string argument",
+      "effect": "excessive_cpu_consumption",
+      "component_refs": [
+        "mod"
+      ],
+      "bindings": [
+        {
+          "id": "target",
+          "kind": "operation",
+          "description": "API selected by the profile.",
+          "selector": {
+            "kind": "symbol",
+            "component": "mod",
+            "package": "example.org/shape-registry",
+            "names": [
+              "(BytePad).Stamp"
+            ]
+          }
+        },
+        {
+          "id": "input",
+          "kind": "value",
+          "selector": {
+            "kind": "argument",
+            "of": "target",
+            "index": 0
+          },
+          "description": "Profile-selected argument."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "target",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The fixture selects this operation.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/shape-registry/app"
+              }
+            ]
+          }
+        },
+        {
+          "id": "shape",
+          "kind": "data_property",
+          "parameters": {
+            "subject": "input",
+            "feature": "value.string",
+            "operator": "matches_class",
+            "expected": {
+              "literal": "json.array_of_strings"
+            },
+            "at": "target",
+            "interpretation": "feasible"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The fixture selects this operation.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/shape-registry/app"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "reachable"
+          },
+          {
+            "condition": "shape"
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "Audit of the local fixture only.",
+        "evidence": [
+          {
+            "source": "fixture",
+            "locator": "tests/fixtures/shape-registry/app"
+          }
+        ]
+      },
+      "known_gaps": [
+        "This synthetic profile makes no coverage claims about other scenarios."
+      ]
+    }
+  ]
+}

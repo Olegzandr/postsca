@@ -1,0 +1,177 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.7",
+  "schema_version": "0.4.7",
+  "catalog_version": "0.3.6",
+  "profile_id": "go-2026-5932:go:golang.org/x/crypto",
+  "revision": 4,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "GO-2026-5932",
+    "aliases": []
+  },
+  "components": [
+    {
+      "id": "x_crypto",
+      "ecosystem": "Go",
+      "name": "golang.org/x/crypto",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.58.1-0.20261009181718-2f1f834330b2",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.58.1-0.20261009181718-2f1f834330b2"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The database names golang.org/x/crypto and records an interval from the introduced:0 sentinel, with no lower bound, to the exclusive fixed pseudo-version. Go tags are normalized with the v prefix.",
+          "evidence": [
+            {
+              "source": "go_2026_5932",
+              "locator": "fragment:go_2026_5932.4"
+            },
+            {
+              "source": "go_2026_5932",
+              "locator": "fragment:go_2026_5932.5"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "go_2026_5932",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-5932.json",
+      "title": "The golang.org/x/crypto/openpgp package is unmaintained, unsafe by design, and has known security issues",
+      "retrieved_on": "2026-11-22"
+    },
+    {
+      "id": "upstream_2",
+      "kind": "advisory",
+      "url": "https://go.dev/issue/81227",
+      "title": "x/crypto/openpgp: isolate, tag, delete",
+      "retrieved_on": "2026-11-22"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "Package-wide OpenPGP warning for the seven documented import paths belonging to golang.org/x/crypto within its recorded affected range.",
+    "support": {
+      "basis": "stated",
+      "rationale": "The database warns against using OpenPGP and enumerates seven affected packages. The upstream proposal repeats the warning and proposes carving out a module and removing the code.",
+      "evidence": [
+        {
+          "source": "go_2026_5932",
+          "locator": "fragment:go_2026_5932.3"
+        },
+        {
+          "source": "go_2026_5932",
+          "locator": "fragment:go_2026_5932.6"
+        },
+        {
+          "source": "upstream_2",
+          "locator": "fragment:upstream_2.2"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The supplied fragments document a package-wide warning without identifying individual defective operations or their consequences.",
+      "The database establishes the fixed boundary for golang.org/x/crypto, but the supplied upstream proposal does not establish how that release implemented the boundary. This profile does not claim that OpenPGP defects were repaired or assign affected versions to a separate module."
+    ],
+    "component_refs": [
+      "x_crypto"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "openpgp_package_in_build",
+      "title": "Selected build includes a package covered by the OpenPGP warning",
+      "effect": "unsafe_package_use",
+      "component_refs": [
+        "x_crypto"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build's package graph, including dependencies and their module ownership."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "affected_package_present",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/crypto/openpgp",
+                "golang.org/x/crypto/openpgp/packet",
+                "golang.org/x/crypto/openpgp/armor",
+                "golang.org/x/crypto/openpgp/clearsign",
+                "golang.org/x/crypto/openpgp/errors",
+                "golang.org/x/crypto/openpgp/elgamal",
+                "golang.org/x/crypto/openpgp/s2k"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The database lists these seven exact import paths as affected packages of golang.org/x/crypto; inclusion of any one places the selected build within the package warning's scope.",
+            "evidence": [
+              {
+                "source": "go_2026_5932",
+                "locator": "fragment:go_2026_5932.4"
+              },
+              {
+                "source": "go_2026_5932",
+                "locator": "fragment:go_2026_5932.6"
+              }
+            ]
+          },
+          "manual_question": "Does the complete package graph for the selected Go build include any of the seven listed import paths supplied by golang.org/x/crypto?"
+        }
+      ],
+      "logic": {
+        "condition": "affected_package_present"
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The advisory states that OpenPGP is unsafe by design, has numerous known security issues, is not maintained, and should not be used. This supports the package-wide unsafe_package_use effect.",
+        "evidence": [
+          {
+            "source": "go_2026_5932",
+            "locator": "fragment:go_2026_5932.3"
+          },
+          {
+            "source": "go_2026_5932",
+            "locator": "fragment:go_2026_5932.6"
+          },
+          {
+            "source": "upstream_2",
+            "locator": "fragment:upstream_2.2"
+          }
+        ]
+      },
+      "known_gaps": [
+        "Package inclusion establishes advisory scope only; it does not establish execution, a particular defect, or exploitability. The sources do not establish conditions sufficient for a concrete security consequence.",
+        "Exclusion through package absence requires a complete package graph for the selected build, including dependencies and module ownership."
+      ]
+    }
+  ]
+}

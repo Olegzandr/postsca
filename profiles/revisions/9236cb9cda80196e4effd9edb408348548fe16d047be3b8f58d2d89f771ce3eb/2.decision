@@ -1,0 +1,66 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "remote_constraint_omission": {
+      "status": "passed",
+      "reason": "Assuming an affected version, either alternative establishes an actual key addition through the affected client to a remote agent with constraint extensions on that same key. The advisory directly links this behavior to omitted serialization. No later remote action or regression assertion is needed to establish possibility at this boundary. The source_described automated positive verdict nevertheless remains UNKNOWN.",
+      "evidence": [
+        {
+          "source": "upstream_3",
+          "locator": "fragment:upstream_3.2"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.3"
+        }
+      ]
+    },
+    "keyring_ignores_extensions": {
+      "status": "passed",
+      "reason": "Assuming an affected version, the formula identifies a key addition to the NewKeyring instance with unsupported extensions on that same key. The advisory directly establishes silent ignoring instead of rejection for this behavior, supporting possibility at the declared acceptance boundary. Specific later key use is unnecessary. Automated source_described evaluation remains UNKNOWN.",
+      "evidence": [
+        {
+          "source": "upstream_3",
+          "locator": "fragment:upstream_3.2"
+        },
+        {
+          "source": "upstream_2",
+          "locator": "fragment:upstream_2.3"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "b632f1e235b6245382e2ccd7c762263e475180bc4e5a59a82cdf54c12af34c07",
+  "report_sha256": "de429f2a052e4888c8e442d19fb7867eb3a7100fc970491bf31d0b3c6b4c2287",
+  "manifest_sha256": "e83ae13dfed7385750275b1d84d6d6e8ebb5c31aca40169223a919337004d4de",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "remote_constraint_omission",
+      "status": "passed",
+      "blocking_check_ids": []
+    },
+    {
+      "scenario_id": "keyring_ignores_extensions",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 52
+  },
+  "profile_id": "cve-2026-39832:go:golang.org/x/crypto",
+  "revision": 2,
+  "profile_path": "revisions/9236cb9cda80196e4effd9edb408348548fe16d047be3b8f58d2d89f771ce3eb/2.json",
+  "decision_path": "revisions/9236cb9cda80196e4effd9edb408348548fe16d047be3b8f58d2d89f771ce3eb/2.decision"
+}

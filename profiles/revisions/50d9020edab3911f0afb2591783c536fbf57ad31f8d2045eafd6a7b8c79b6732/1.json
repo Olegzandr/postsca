@@ -1,0 +1,652 @@
+{
+    "$schema": "urn:vkr:cve-profile:schema:0.4.24",
+    "schema_version": "0.4.24",
+    "catalog_version": "0.3.21",
+    "profile_id": "cve-2026-40898:go:github.com/quic-go/quic-go",
+    "revision": 1,
+    "updated_on": "2026-11-28",
+    "vulnerability": {
+      "id": "CVE-2026-40898",
+      "aliases": [
+        "GHSA-vvgj-x9jq-8cj9",
+        "GO-2026-5676"
+      ]
+    },
+    "components": [
+      {
+        "id": "quic_go",
+        "ecosystem": "Go",
+        "name": "github.com/quic-go/quic-go",
+        "affected": {
+          "scheme": "go",
+          "mode": "ranges",
+          "intervals": [
+            {
+              "upper": {
+                "value": "v0.59.0",
+                "inclusive": true
+              }
+            }
+          ],
+          "fixed_releases": [
+            "v0.59.1"
+          ],
+          "support": {
+            "basis": "derived",
+            "rationale": "The repository advisory published by marten-seemann identifies this exact module, states an affected range of <= v0.59.0 without a lower bound, and names v0.59.1 as patched. These maintainer endpoints are selected. The Go database instead expresses an unbounded introduction and an exclusive v0.59.1 fix boundary; the external GHSA agrees with the maintainer's inclusive v0.59.0 endpoint. The competing upper-bound formulations are retained as evidence; the explicit maintainer range takes precedence, including for versions between those endpoints. The Go introduced:0 event is an unbounded sentinel, not v0.0.0.",
+            "evidence": [
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.5"
+              },
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.6"
+              },
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.7"
+              },
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.8"
+              },
+              {
+                "source": "go_2026_5676",
+                "locator": "fragment:go_2026_5676.5"
+              },
+              {
+                "source": "go_2026_5676",
+                "locator": "fragment:go_2026_5676.6"
+              },
+              {
+                "source": "ghsa_vvgj_x9jq_8cj9",
+                "locator": "fragment:ghsa_vvgj_x9jq_8cj9.6"
+              },
+              {
+                "source": "ghsa_vvgj_x9jq_8cj9",
+                "locator": "fragment:ghsa_vvgj_x9jq_8cj9.7"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      {
+        "id": "upstream_4",
+        "kind": "advisory",
+        "url": "https://github.com/quic-go/quic-go/security/advisories/GHSA-vvgj-x9jq-8cj9",
+        "title": "HTTP/3 QPACK Trailer Expansion Memory Exhaustion",
+        "retrieved_on": "2026-11-28"
+      },
+      {
+        "id": "go_2026_5676",
+        "kind": "database",
+        "url": "https://vuln.go.dev/ID/GO-2026-5676.json",
+        "title": "GO-2026-5676",
+        "retrieved_on": "2026-11-28"
+      },
+      {
+        "id": "ghsa_vvgj_x9jq_8cj9",
+        "kind": "database",
+        "url": "https://api.github.com/advisories/GHSA-vvgj-x9jq-8cj9",
+        "title": "GHSA-vvgj-x9jq-8cj9",
+        "retrieved_on": "2026-11-28"
+      },
+      {
+        "id": "cve_2026_40898",
+        "kind": "database",
+        "url": "https://cveawg.mitre.org/api/cve/CVE-2026-40898",
+        "title": "CVE-2026-40898",
+        "retrieved_on": "2026-11-28"
+      }
+    ],
+    "coverage": {
+      "mode": "selected_scenarios",
+      "description": "Covers the documented server request-trailer and client response-trailer paths in github.com/quic-go/quic-go/http3. Both concern memory exhaustion during QPACK trailer decoding and http.Header construction. The CVE is PUBLISHED; its GHSA and Go aliases are confirmed by the supplied records.",
+      "component_refs": [
+        "quic_go"
+      ],
+      "support": {
+        "basis": "derived",
+        "rationale": "The maintainer explicitly describes both endpoint roles and symmetric construction of request and response trailers. The Go record identifies the http3 package. The CVE record is published, and the Go alias record links the CVE and GHSA to GO-2026-5676.",
+        "evidence": [
+          {
+            "source": "upstream_4",
+            "locator": "fragment:upstream_4.2"
+          },
+          {
+            "source": "go_2026_5676",
+            "locator": "fragment:go_2026_5676.7"
+          },
+          {
+            "source": "go_2026_5676",
+            "locator": "fragment:go_2026_5676.1"
+          },
+          {
+            "source": "go_2026_5676",
+            "locator": "fragment:go_2026_5676.2"
+          },
+          {
+            "source": "cve_2026_40898",
+            "locator": "fragment:cve_2026_40898.2"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The supplied symbol metadata is not a complete, release-specific inventory of public routes to trailer processing. These scenarios use same-exchange processing observations rather than excluding builds by an enumerated API list.",
+        "The advisory establishes possible memory exhaustion and resulting denial of service, potentially including crashes. It does not establish a universal resource threshold or guarantee termination of the entire process."
+      ]
+    },
+    "scenarios": [
+      {
+        "id": "server_request_trailers",
+        "title": "HTTP/3 server memory exhaustion while decoding request trailers",
+        "effect": "resource_exhaustion",
+        "component_refs": [
+          "quic_go"
+        ],
+        "bindings": [
+          {
+            "id": "build",
+            "kind": "context",
+            "selector": {
+              "kind": "root_context",
+              "name": "build"
+            },
+            "description": "The selected Go build, including dependency packages."
+          },
+          {
+            "id": "runtime",
+            "kind": "context",
+            "selector": {
+              "kind": "root_context",
+              "name": "runtime"
+            },
+            "description": "The runtime observation context for the selected application."
+          },
+          {
+            "id": "exchange",
+            "kind": "object",
+            "selector": {
+              "kind": "domain_object",
+              "type": "web.http.exchange",
+              "context": "runtime"
+            },
+            "description": "One HTTP exchange whose implementation, endpoint role, peer input and request-trailer processing must all be established on this same stream."
+          }
+        ],
+        "conditions": [
+          {
+            "id": "http3_package",
+            "kind": "environment",
+            "parameters": {
+              "subject": "build",
+              "feature": "go.build.packages",
+              "operator": "contains_any",
+              "expected": {
+                "literal": [
+                  "github.com/quic-go/quic-go/http3"
+                ]
+              },
+              "at": "build"
+            },
+            "support": {
+              "basis": "derived",
+              "rationale": "The documented behavior belongs to quic-go's HTTP/3 implementation, and the exact-module Go record identifies its http3 import path. This necessary build condition includes calls through dependencies and does not establish any processing invocation.",
+              "evidence": [
+                {
+                  "source": "upstream_4",
+                  "locator": "fragment:upstream_4.2"
+                },
+                {
+                  "source": "go_2026_5676",
+                  "locator": "fragment:go_2026_5676.7"
+                }
+              ]
+            }
+          },
+          {
+            "id": "implementation",
+            "kind": "domain_property",
+            "parameters": {
+              "subject": "exchange",
+              "property": "web.http.implementation_module",
+              "operator": "eq",
+              "expected": {
+                "literal": "github.com/quic-go/quic-go"
+              }
+            },
+            "support": {
+              "basis": "stated",
+              "rationale": "The advisory attributes the affected HTTP/3 trailer handling to this exact module.",
+              "evidence": [
+                {
+                  "source": "upstream_4",
+                  "locator": "fragment:upstream_4.2"
+                },
+                {
+                  "source": "upstream_4",
+                  "locator": "fragment:upstream_4.6"
+                }
+              ]
+            },
+            "manual_question": "Does github.com/quic-go/quic-go implement HTTP/3 handling of this particular exchange?"
+          },
+          {
+            "id": "http3",
+            "kind": "domain_property",
+            "parameters": {
+              "subject": "exchange",
+              "property": "web.http.version",
+              "operator": "eq",
+              "expected": {
+                "literal": "http3"
+              }
+            },
+            "support": {
+              "basis": "stated",
+              "rationale": "The advisory concerns QPACK field sections in HTTP/3.",
+              "evidence": [
+                {
+                  "source": "upstream_4",
+                  "locator": "fragment:upstream_4.2"
+                }
+              ]
+            },
+            "manual_question": "Does this exchange use HTTP/3?"
+          },
+          {
+            "id": "server",
+            "kind": "domain_property",
+            "parameters": {
+              "subject": "exchange",
+              "property": "web.http.endpoint_role",
+              "operator": "eq",
+              "expected": {
+                "literal": "server"
+              }
+            },
+            "support": {
+              "basis": "stated",
+              "rationale": "This branch is the explicitly affected HTTP/3 server implementation receiving request trailers.",
+              "evidence": [
+                {
+                  "source": "upstream_4",
+                  "locator": "fragment:upstream_4.2"
+                }
+              ]
+            },
+            "manual_question": "Is the affected endpoint acting as the receiving server on this exchange?"
+          },
+          {
+            "id": "peer_input",
+            "kind": "domain_property",
+            "parameters": {
+              "subject": "exchange",
+              "property": "web.input.origin",
+              "operator": "eq",
+              "expected": {
+                "literal": "untrusted_peer"
+              }
+            },
+            "support": {
+              "basis": "stated",
+              "rationale": "The published scenario requires data supplied by a misbehaving or malicious peer; package membership supplies no input provenance.",
+              "evidence": [
+                {
+                  "source": "upstream_4",
+                  "locator": "fragment:upstream_4.2"
+                }
+              ]
+            },
+            "manual_question": "Can an untrusted peer control the request-trailer data delivered for processing in this exchange after preceding restrictions?"
+          },
+          {
+            "id": "request_trailers_processed",
+            "kind": "domain_property",
+            "parameters": {
+              "subject": "exchange",
+              "property": "web.http.message_part_processed",
+              "operator": "eq",
+              "expected": {
+                "literal": "request_trailers"
+              }
+            },
+            "support": {
+              "basis": "derived",
+              "rationale": "The server branch decodes trailer field sections and constructs the corresponding http.Request header storage. This concerns actual trailers, not initial headers or trailer declarations.",
+              "evidence": [
+                {
+                  "source": "upstream_4",
+                  "locator": "fragment:upstream_4.2"
+                }
+              ]
+            },
+            "manual_question": "Does this same server exchange proceed to process request trailers?"
+          },
+          {
+            "id": "trailer_input_admitted",
+            "kind": "manual_observation",
+            "parameters": {
+              "subject": "exchange",
+              "fact": "The effective input restrictions on this exchange permit peer-supplied QPACK request-trailer field sections with many unique field names and/or large values to reach trailer decoding."
+            },
+            "support": {
+              "basis": "derived",
+              "rationale": "The advisory identifies a large decoded trailer section with many unique names and/or large values as the relevant input characteristic. This observation links that admissible input to decoding on the same exchange. No catalogued property expresses this QPACK input-admission relation; HTTP/2 input_form and aggregate header-limit comparisons do not have equivalent meaning.",
+              "evidence": [
+                {
+                  "source": "upstream_4",
+                  "locator": "fragment:upstream_4.2"
+                }
+              ]
+            },
+            "manual_question": "Under the effective configuration and preceding checks for this exchange, can QPACK request trailers with many unique field names and/or large values reach trailer decoding?"
+          }
+        ],
+        "logic": {
+          "all": [
+            {
+              "condition": "http3_package"
+            },
+            {
+              "condition": "implementation"
+            },
+            {
+              "condition": "http3"
+            },
+            {
+              "condition": "server"
+            },
+            {
+              "condition": "peer_input"
+            },
+            {
+              "condition": "request_trailers_processed"
+            },
+            {
+              "condition": "trailer_input_admitted"
+            }
+          ]
+        },
+        "support": {
+          "basis": "derived",
+          "rationale": "Necessity for this documented branch: the selected build contains the http3 package, and the same exchange is handled by the affected module as an HTTP/3 server processing peer-controlled request trailers of the documented admissible form. Positive sufficiency: given an affected version and joint truth of these conditions, the maintainer states that QPACK trailer decoding constructs http.Header storage while enforcing the compressed frame limit but not the decoded field-section limit. The resulting excessive allocations can exhaust server memory and cause denial of service, potentially including a crash. This is a possibility claim at the receiving component boundary, not a guarantee that every such exchange exhausts memory. The published fix adds incremental decoded-size checking and stream abortion. A finite MaxHeaderBytes setting alone does not establish exclusion.",
+          "evidence": [
+            {
+              "source": "upstream_4",
+              "locator": "fragment:upstream_4.2"
+            },
+            {
+              "source": "go_2026_5676",
+              "locator": "fragment:go_2026_5676.7"
+            },
+            {
+              "source": "cve_2026_40898",
+              "locator": "fragment:cve_2026_40898.4"
+            }
+          ]
+        },
+        "known_gaps": [
+          "The evidence establishes possible memory exhaustion, not a universal allocation threshold or inevitable whole-process crash.",
+          "The source does not establish an exhaustive public API inventory across the affected range. Absence of a particular named server API call is therefore not used for exclusion."
+        ]
+      },
+      {
+        "id": "client_response_trailers",
+        "title": "HTTP/3 client memory exhaustion while decoding response trailers",
+        "effect": "resource_exhaustion",
+        "component_refs": [
+          "quic_go"
+        ],
+        "bindings": [
+          {
+            "id": "build",
+            "kind": "context",
+            "selector": {
+              "kind": "root_context",
+              "name": "build"
+            },
+            "description": "The selected Go build, including dependency packages."
+          },
+          {
+            "id": "runtime",
+            "kind": "context",
+            "selector": {
+              "kind": "root_context",
+              "name": "runtime"
+            },
+            "description": "The runtime observation context for the selected application."
+          },
+          {
+            "id": "exchange",
+            "kind": "object",
+            "selector": {
+              "kind": "domain_object",
+              "type": "web.http.exchange",
+              "context": "runtime"
+            },
+            "description": "One HTTP exchange whose implementation, endpoint role, peer input and response-trailer processing must all be established on this same stream."
+          }
+        ],
+        "conditions": [
+          {
+            "id": "http3_package",
+            "kind": "environment",
+            "parameters": {
+              "subject": "build",
+              "feature": "go.build.packages",
+              "operator": "contains_any",
+              "expected": {
+                "literal": [
+                  "github.com/quic-go/quic-go/http3"
+                ]
+              },
+              "at": "build"
+            },
+            "support": {
+              "basis": "derived",
+              "rationale": "The documented behavior belongs to quic-go's HTTP/3 implementation, and the exact-module Go record identifies its http3 import path. This includes use through dependencies but establishes neither an invocation nor input provenance.",
+              "evidence": [
+                {
+                  "source": "upstream_4",
+                  "locator": "fragment:upstream_4.2"
+                },
+                {
+                  "source": "go_2026_5676",
+                  "locator": "fragment:go_2026_5676.7"
+                }
+              ]
+            }
+          },
+          {
+            "id": "implementation",
+            "kind": "domain_property",
+            "parameters": {
+              "subject": "exchange",
+              "property": "web.http.implementation_module",
+              "operator": "eq",
+              "expected": {
+                "literal": "github.com/quic-go/quic-go"
+              }
+            },
+            "support": {
+              "basis": "stated",
+              "rationale": "The advisory attributes the affected HTTP/3 trailer handling to this exact module.",
+              "evidence": [
+                {
+                  "source": "upstream_4",
+                  "locator": "fragment:upstream_4.2"
+                },
+                {
+                  "source": "upstream_4",
+                  "locator": "fragment:upstream_4.6"
+                }
+              ]
+            },
+            "manual_question": "Does github.com/quic-go/quic-go implement HTTP/3 handling of this particular exchange?"
+          },
+          {
+            "id": "http3",
+            "kind": "domain_property",
+            "parameters": {
+              "subject": "exchange",
+              "property": "web.http.version",
+              "operator": "eq",
+              "expected": {
+                "literal": "http3"
+              }
+            },
+            "support": {
+              "basis": "stated",
+              "rationale": "The advisory concerns QPACK field sections in HTTP/3.",
+              "evidence": [
+                {
+                  "source": "upstream_4",
+                  "locator": "fragment:upstream_4.2"
+                }
+              ]
+            },
+            "manual_question": "Does this exchange use HTTP/3?"
+          },
+          {
+            "id": "client",
+            "kind": "domain_property",
+            "parameters": {
+              "subject": "exchange",
+              "property": "web.http.endpoint_role",
+              "operator": "eq",
+              "expected": {
+                "literal": "client"
+              }
+            },
+            "support": {
+              "basis": "stated",
+              "rationale": "This branch is the explicitly affected HTTP/3 client implementation receiving response trailers.",
+              "evidence": [
+                {
+                  "source": "upstream_4",
+                  "locator": "fragment:upstream_4.2"
+                }
+              ]
+            },
+            "manual_question": "Is the affected endpoint acting as the receiving client on this exchange?"
+          },
+          {
+            "id": "peer_input",
+            "kind": "domain_property",
+            "parameters": {
+              "subject": "exchange",
+              "property": "web.input.origin",
+              "operator": "eq",
+              "expected": {
+                "literal": "untrusted_peer"
+              }
+            },
+            "support": {
+              "basis": "stated",
+              "rationale": "The advisory explicitly includes a misbehaving or malicious peer causing memory exhaustion in a client. Initiating the request does not establish trust in the returned trailer data.",
+              "evidence": [
+                {
+                  "source": "upstream_4",
+                  "locator": "fragment:upstream_4.2"
+                }
+              ]
+            },
+            "manual_question": "Can an untrusted peer control the response-trailer data delivered for processing in this exchange after preceding restrictions?"
+          },
+          {
+            "id": "response_trailers_processed",
+            "kind": "domain_property",
+            "parameters": {
+              "subject": "exchange",
+              "property": "web.http.message_part_processed",
+              "operator": "eq",
+              "expected": {
+                "literal": "response_trailers"
+              }
+            },
+            "support": {
+              "basis": "derived",
+              "rationale": "The client branch decodes trailer field sections and constructs the corresponding http.Response header storage. Initial response-header processing alone does not establish this observation.",
+              "evidence": [
+                {
+                  "source": "upstream_4",
+                  "locator": "fragment:upstream_4.2"
+                }
+              ]
+            },
+            "manual_question": "Does this same client exchange proceed to process response trailers?"
+          },
+          {
+            "id": "trailer_input_admitted",
+            "kind": "manual_observation",
+            "parameters": {
+              "subject": "exchange",
+              "fact": "The effective input restrictions on this exchange permit peer-supplied QPACK response-trailer field sections with many unique field names and/or large values to reach trailer decoding."
+            },
+            "support": {
+              "basis": "derived",
+              "rationale": "The advisory identifies a large decoded trailer section with many unique names and/or large values as the relevant input characteristic for both endpoint roles. This observation links that admissible input to decoding on the same client exchange. No catalogued property expresses this QPACK input-admission relation; HTTP/2 input_form and aggregate header-limit comparisons do not have equivalent meaning.",
+              "evidence": [
+                {
+                  "source": "upstream_4",
+                  "locator": "fragment:upstream_4.2"
+                }
+              ]
+            },
+            "manual_question": "Under the effective configuration and preceding checks for this exchange, can QPACK response trailers with many unique field names and/or large values reach trailer decoding?"
+          }
+        ],
+        "logic": {
+          "all": [
+            {
+              "condition": "http3_package"
+            },
+            {
+              "condition": "implementation"
+            },
+            {
+              "condition": "http3"
+            },
+            {
+              "condition": "client"
+            },
+            {
+              "condition": "peer_input"
+            },
+            {
+              "condition": "response_trailers_processed"
+            },
+            {
+              "condition": "trailer_input_admitted"
+            }
+          ]
+        },
+        "support": {
+          "basis": "derived",
+          "rationale": "Necessity for this documented branch: the selected build contains the http3 package, and the same exchange is handled by the affected module as an HTTP/3 client processing peer-controlled response trailers of the documented admissible form. Positive sufficiency: given an affected version and joint truth of these conditions, the maintainer explicitly attributes the same decoded-field-section accounting defect to client http.Header construction. Excessive allocations can exhaust client memory and cause denial of service, potentially including a crash. This component effect does not require a downstream consumer or server failure. The advisory states that MaxResponseHeaderBytes bounds the compressed frame rather than decoded trailer size; a finite value alone does not prove the effect impossible. The fix adds incremental decoded-size checking and stream abortion.",
+          "evidence": [
+            {
+              "source": "upstream_4",
+              "locator": "fragment:upstream_4.2"
+            },
+            {
+              "source": "go_2026_5676",
+              "locator": "fragment:go_2026_5676.7"
+            },
+            {
+              "source": "cve_2026_40898",
+              "locator": "fragment:cve_2026_40898.4"
+            }
+          ]
+        },
+        "known_gaps": [
+          "The evidence establishes possible memory exhaustion, not a universal allocation threshold or inevitable whole-process crash.",
+          "The source does not establish an exhaustive public API inventory across the affected range. Absence of a particular named client API call is therefore not used for exclusion."
+        ]
+      }
+    ]
+  }

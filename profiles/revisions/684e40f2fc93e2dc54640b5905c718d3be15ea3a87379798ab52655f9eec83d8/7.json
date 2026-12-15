@@ -1,0 +1,600 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.12",
+  "schema_version": "0.4.12",
+  "catalog_version": "0.3.11",
+  "profile_id": "cve-2026-39834:go:golang.org/x/crypto",
+  "revision": 7,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "CVE-2026-39834",
+    "aliases": [
+      "GHSA-rm3j-f69w-wqmq",
+      "GO-2026-5020"
+    ]
+  },
+  "components": [
+    {
+      "id": "crypto",
+      "ecosystem": "Go",
+      "name": "golang.org/x/crypto",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.52.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.52.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go record identifies this module and an interval without a lower bound, ending exclusively at fixed release v0.52.0. GitHub confirms the range and fixed release.",
+          "evidence": [
+            {
+              "source": "go_2026_5020",
+              "locator": "fragment:go_2026_5020.5"
+            },
+            {
+              "source": "go_2026_5020",
+              "locator": "fragment:go_2026_5020.6"
+            },
+            {
+              "source": "ghsa_rm3j_f69w_wqmq",
+              "locator": "fragment:ghsa_rm3j_f69w_wqmq.6"
+            },
+            {
+              "source": "ghsa_rm3j_f69w_wqmq",
+              "locator": "fragment:ghsa_rm3j_f69w_wqmq.7"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "cve_2026_39834",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-39834",
+      "title": "CVE-2026-39834",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_2026_5020",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-5020.json",
+      "title": "GO-2026-5020",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "ghsa_rm3j_f69w_wqmq",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-rm3j-f69w-wqmq",
+      "title": "GHSA-rm3j-f69w-wqmq",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://go.dev/cl/781663",
+      "title": "ssh: fix infinite loop on large channel writes due to integer overflow",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_release",
+      "kind": "documentation",
+      "url": "https://github.com/golang/crypto/tree/a769d52b0f97",
+      "title": "SSH declarations and direct forwarding witnesses in the inspected release",
+      "retrieved_on": "2026-11-23",
+      "revision": "v0.0.0-20210711020723-a769d52b0f97"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/golang/crypto/commit/e052873987615dc96fe67607a9a6adb76311344f",
+      "title": "SSH channel write fix",
+      "retrieved_on": "2026-11-23",
+      "revision": "e052873987615dc96fe67607a9a6adb76311344f"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "The published oversized single SSH channel write scenario across the complete recorded affected range. Exclusion uses common necessary prerequisites, without requiring a particular wrapper or extrapolating the inspected release's forwarding relationships to other versions.",
+    "component_refs": [
+      "crypto"
+    ],
+    "support": {
+      "basis": "derived",
+      "rationale": "The advisory locates the behavior in SSH channel writes, the Go record identifies the exact ssh import path, and the fix changes ssh/channel.go. The inspected release supplies concrete forwarding witnesses but does not establish an exhaustive inventory across the advisory range.",
+      "evidence": [
+        {
+          "source": "go_2026_5020",
+          "locator": "fragment:go_2026_5020.4"
+        },
+        {
+          "source": "go_2026_5020",
+          "locator": "fragment:go_2026_5020.7"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.1"
+        },
+        {
+          "source": "go_release",
+          "locator": "fragment:go_release.10"
+        },
+        {
+          "source": "go_release",
+          "locator": "fragment:go_release.11"
+        }
+      ]
+    },
+    "known_gaps": [
+      "Package absence supports exclusion only when the selected build's package graph is complete. Package inclusion establishes scope, not execution or the documented effect.",
+      "The supplied declarations and forwarding witnesses do not establish an exhaustive public-entry-point inventory, including build-selected variants. No exclusion depends on absence of a particular named method.",
+      "The conditions express necessary prerequisites; the sources do not establish their joint sufficiency across channel and runtime states."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "oversized_channel_write",
+      "title": "Very large single SSH channel write fails to make progress",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "When writing data described as larger than 4GB in a single SSH channel Write call, an integer overflow in the internal payload size calculation causes the write loop to spin indefinitely, sending empty packets without making progress. The caller performing that write loses normal write progress. The published correction uses int64 for the size comparison to prevent truncation.",
+        "support": {
+          "basis": "derived",
+          "rationale": "The publications explicitly describe the single-write circumstance, indefinite loop, empty packets and corrected comparison. Loss of normal progress for that write's caller follows from the described loop. They do not document a panic, process termination or resource exhaustion. The catalog's excessive_cpu_consumption definition concerns algorithmic complexity while parsing controlled input and does not precisely describe this channel-write failure.",
+          "evidence": [
+            {
+              "source": "cve_2026_39834",
+              "locator": "fragment:cve_2026_39834.4"
+            },
+            {
+              "source": "go_2026_5020",
+              "locator": "fragment:go_2026_5020.4"
+            },
+            {
+              "source": "upstream_1",
+              "locator": "fragment:upstream_1.3"
+            }
+          ]
+        }
+      },
+      "component_refs": [
+        "crypto"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build and its complete package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected application runtime."
+        },
+        {
+          "id": "connection",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "ssh.connection",
+            "context": "runtime"
+          },
+          "description": "One golang.org/x/crypto/ssh connection in the selected process. Nested observations refer to this exact connection."
+        },
+        {
+          "id": "channel",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "ssh.channel",
+            "context": "connection"
+          },
+          "description": "One SSH channel on the parent connection in the selected process."
+        },
+        {
+          "id": "channel_io",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "ssh.channel_io",
+            "context": "channel"
+          },
+          "description": "One Go SSH channel I/O operation on the parent SSH channel."
+        },
+        {
+          "id": "channel_write",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "crypto",
+            "package": "golang.org/x/crypto/ssh",
+            "names": [
+              "(*channel).Write"
+            ]
+          },
+          "description": "Invocation of the source-documented declaration in the selected Go module."
+        },
+        {
+          "id": "extended_write",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "crypto",
+            "package": "golang.org/x/crypto/ssh",
+            "names": [
+              "(*extChannel).Write"
+            ]
+          },
+          "description": "Invocation of the source-documented declaration in the selected Go module."
+        },
+        {
+          "id": "channel_write_extended",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "crypto",
+            "package": "golang.org/x/crypto/ssh",
+            "names": [
+              "(*channel).WriteExtended"
+            ]
+          },
+          "description": "Invocation of the source-documented declaration in the selected Go module."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "ssh_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/crypto/ssh"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The documented behavior requires code in this exact package, as established by the advisory's SSH channel description, affected import metadata and fix path. Absence from a complete build graph excludes the scenario independently of wrapper choice.",
+            "evidence": [
+              {
+                "source": "go_2026_5020",
+                "locator": "fragment:go_2026_5020.4"
+              },
+              {
+                "source": "go_2026_5020",
+                "locator": "fragment:go_2026_5020.7"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "channel_write",
+          "support": {
+            "basis": "stated",
+            "rationale": "The application performs an SSH channel write through golang.org/x/crypto/ssh. ",
+            "evidence": [
+              {
+                "source": "go_2026_5020",
+                "locator": "fragment:go_2026_5020.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.1"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.2"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.3"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.10"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.11"
+              }
+            ]
+          },
+          "kind": "operation",
+          "parameters": {
+            "subject": "channel_write",
+            "state": "executed"
+          }
+        },
+        {
+          "id": "channel_write_2",
+          "support": {
+            "basis": "stated",
+            "rationale": "The application performs an SSH channel write through golang.org/x/crypto/ssh. ",
+            "evidence": [
+              {
+                "source": "go_2026_5020",
+                "locator": "fragment:go_2026_5020.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.1"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.2"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.3"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.10"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.11"
+              }
+            ]
+          },
+          "kind": "operation",
+          "parameters": {
+            "subject": "extended_write",
+            "state": "executed"
+          }
+        },
+        {
+          "id": "channel_write_3",
+          "support": {
+            "basis": "stated",
+            "rationale": "The application performs an SSH channel write through golang.org/x/crypto/ssh. ",
+            "evidence": [
+              {
+                "source": "go_2026_5020",
+                "locator": "fragment:go_2026_5020.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.1"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.2"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.3"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.10"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.11"
+              }
+            ]
+          },
+          "kind": "operation",
+          "parameters": {
+            "subject": "channel_write_extended",
+            "state": "executed"
+          }
+        },
+        {
+          "id": "channel_write_4",
+          "support": {
+            "basis": "stated",
+            "rationale": "The application performs an SSH channel write through golang.org/x/crypto/ssh. ",
+            "evidence": [
+              {
+                "source": "go_2026_5020",
+                "locator": "fragment:go_2026_5020.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.1"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.2"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.3"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.10"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.11"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "channel_io",
+            "property": "ssh.channel_io.direction",
+            "operator": "eq",
+            "expected": {
+              "literal": "write"
+            }
+          },
+          "manual_question": "For this exact channel_io observation, is ssh.channel_io.direction eq \"write\"? Check the same object's state. Direction of the local application operation on this SSH channel."
+        },
+        {
+          "id": "same_write_length_lost",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "channel_io",
+            "property": "ssh.channel_io.input_length_preserved",
+            "operator": "eq",
+            "expected": {
+              "literal": false
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The Go and CVE records attribute loss of progress on the affected write to truncation during the internal payload-size calculation. The fixed comparison preserves the wider length. Testing the width loss on this very write records that distinction without treating the label for an input size as an exact numeric boundary.",
+            "evidence": [
+              {
+                "source": "go_2026_5020",
+                "locator": "fragment:go_2026_5020.4"
+              },
+              {
+                "source": "cve_2026_39834",
+                "locator": "fragment:cve_2026_39834.4"
+              }
+            ]
+          },
+          "manual_question": "Does the selected comparison preserve the original length of this very SSH channel write? Inspect existing diagnostics or a source proof for its selected operand types and value."
+        },
+        {
+          "id": "audit_same_write_length_lost_payload_empty",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "channel_io",
+            "property": "ssh.channel_io.payload_empty",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "manual_question": "With caller data still pending, does the affected accounting step select an empty outgoing payload on this same write?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The Go record attributes loss of progress to the empty outgoing payload chosen by the affected calculation while data remains. Merely narrowing the length to another positive size does not capture that case.",
+            "evidence": [
+              {
+                "source": "go_2026_5020",
+                "locator": "fragment:go_2026_5020.4"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "ssh_package"
+          },
+          {
+            "any": [
+              {
+                "condition": "channel_write"
+              },
+              {
+                "condition": "channel_write_2"
+              },
+              {
+                "condition": "channel_write_3"
+              },
+              {
+                "condition": "channel_write_4"
+              }
+            ]
+          },
+          {
+            "condition": "channel_write_4"
+          },
+          {
+            "all": [
+              {
+                "condition": "same_write_length_lost"
+              },
+              {
+                "condition": "audit_same_write_length_lost_payload_empty"
+              }
+            ]
+          }
+        ]
+      },
+      "manual_question": "In the same SSH channel write, does the payload-size comparison lose part of its original length, and do existing observations attribute lack of forward progress to that write? A conversion allowed to narrow in general does not establish a value change in the observed call.",
+      "support": {
+        "basis": "derived",
+        "rationale": "The advisory establishes the common package, channel-write and single-call magnitude prerequisites across its recorded range. In v0.0.0-20210711020723-a769d52b0f97, identified by go_sum h1:/UOmuWzQfxxo9UtlXMwuQU8CMgg1eZXqTRwkSQJWKOI=, declarations and both direct-return witnesses establish that (*extChannel).Write and (*channel).Write delegate to (*channel).WriteExtended. This settles those named relationships for that release only. The formula does not depend on either wrapper being mandatory or on forwarding remaining identical in other releases.",
+        "evidence": [
+          {
+            "source": "go_2026_5020",
+            "locator": "fragment:go_2026_5020.4"
+          },
+          {
+            "source": "go_2026_5020",
+            "locator": "fragment:go_2026_5020.6"
+          },
+          {
+            "source": "go_2026_5020",
+            "locator": "fragment:go_2026_5020.7"
+          },
+          {
+            "source": "go_release",
+            "locator": "fragment:go_release.1"
+          },
+          {
+            "source": "go_release",
+            "locator": "fragment:go_release.2"
+          },
+          {
+            "source": "go_release",
+            "locator": "fragment:go_release.3"
+          },
+          {
+            "source": "go_release",
+            "locator": "fragment:go_release.6"
+          },
+          {
+            "source": "go_release",
+            "locator": "fragment:go_release.7"
+          },
+          {
+            "source": "go_release",
+            "locator": "fragment:go_release.8"
+          },
+          {
+            "source": "go_release",
+            "locator": "fragment:go_release.10"
+          },
+          {
+            "source": "go_release",
+            "locator": "fragment:go_release.11"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The conditions preserve necessary prerequisites but do not establish that every qualifying write encounters the loop in every channel or runtime state. The automated positive verdict for source_described remains UNKNOWN.",
+        "The inspected release establishes the two named forwarding relationships, not exhaustive public route coverage or their necessity throughout the affected range. Those broader claims are not prerequisites of this formula.",
+        "A negative observation on one application path does not establish absence of qualifying writes elsewhere. An exclusion based on application behavior requires evidence covering the selected build's relevant paths.",
+        "The supplied sources do not establish attacker control, remote triggering, resource exhaustion, process termination or whole-service unavailability.",
+        "The supplied fix fragments do not establish a concrete minPayloadSize return-value contract or a sufficient characterization of affected executions.",
+        "A matching method name, a wide input type or a potentially narrowing conversion does not establish a value change on this write. Source or same-write diagnostics must establish the actual loss. Whether the loop fails to progress on that write is a separate effect question."
+      ]
+    }
+  ]
+}

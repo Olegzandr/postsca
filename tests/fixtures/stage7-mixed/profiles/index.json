@@ -1,0 +1,13 @@
+{
+  "store_version": 1,
+  "active": [
+    {
+      "cve": "CVE-2099-0701",
+      "component": "example.org/stage7-board",
+      "ecosystem": "Go",
+      "profile_id": "synthetic:board-observations",
+      "revision": 1,
+      "path": "board/1.json"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "foreign_content_rendering": {
+      "status": "unverified",
+      "reason": "Every parsing alternative still permits an unaffected element in foreign content. Missing is evidence that the selected tree admits the particular mishandled elements or state. The issue says 'certain HTML elements'; the supplied buffer-equality assertion does not identify that state or establish the link for every formula alternative. The broader published consequence is supported, but this formula's positive conclusion and the automated source_described verdict remain UNKNOWN.",
+      "evidence": [
+        {
+          "source": "upstream_2",
+          "locator": "fragment:upstream_2.2"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.3"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.2"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.5"
+        }
+      ]
+    },
+    "sanitizing_application_browser_effect": {
+      "status": "unverified",
+      "reason": "None of the parsing alternatives establishes that defect-relevant content reaches this Render input, survives the selected sanitizer and remains capable of active browser interpretation under its effective controls. External influence plus sanitization and markup consumption does not supply those links. The regression compares Go output, not downstream execution; the advisory establishes possible XSS generally but not sufficiency of this formula.",
+      "evidence": [
+        {
+          "source": "go_2026_5027",
+          "locator": "fragment:go_2026_5027.4"
+        },
+        {
+          "source": "upstream_2",
+          "locator": "fragment:upstream_2.2"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.5"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "9a2e463d8c91d6d09a3ab9163c7194103393cbc6980d1376877b4eaa71ab5843",
+  "report_sha256": "229855b3134a6050bc67bef820bb49c1e1373e367287d8a99e44a021abb81711",
+  "manifest_sha256": "a20f04d8cb2f495f064be5c165be81ff25d721db3884f5a0424c2963239d3114",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "foreign_content_rendering",
+      "status": "passed",
+      "blocking_check_ids": []
+    },
+    {
+      "scenario_id": "sanitizing_application_browser_effect",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 88
+  },
+  "profile_id": "cve-2026-42502:go:golang.org/x/net",
+  "revision": 3,
+  "profile_path": "revisions/101a46d375c852be08e8f5528f9de45dad6306f797aa45d1d3bdb949ac7fd856/3.json",
+  "decision_path": "revisions/101a46d375c852be08e8f5528f9de45dad6306f797aa45d1d3bdb949ac7fd856/3.decision"
+}

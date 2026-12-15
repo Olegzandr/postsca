@@ -1,0 +1,295 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.7",
+  "schema_version": "0.4.7",
+  "catalog_version": "0.3.6",
+  "profile_id": "cve-2022-29526:go:golang.org/x/sys",
+  "revision": 2,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "CVE-2022-29526",
+    "aliases": [
+      "GHSA-p782-xgp4-8hr8",
+      "GO-2022-0493"
+    ]
+  },
+  "components": [
+    {
+      "id": "sys",
+      "ecosystem": "Go",
+      "name": "golang.org/x/sys",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.0.0-20220412211240-33da011f77ad",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.0.0-20220412211240-33da011f77ad"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go advisory identifies this module and an interval from the introduced:0 sentinel to the exclusive fixed pseudo-version. The sentinel supplies no lower bound; the Go toolchain versions in the CVE description are not module bounds.",
+          "evidence": [
+            {
+              "source": "go_2022_0493",
+              "locator": "fragment:go_2022_0493.5"
+            },
+            {
+              "source": "go_2022_0493",
+              "locator": "fragment:go_2022_0493.6"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "cve_2022_29526",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2022-29526",
+      "title": "CVE-2022-29526",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_2022_0493",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2022-0493.json",
+      "title": "Incorrect privilege reporting in syscall and golang.org/x/sys/unix",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_2",
+      "kind": "fix",
+      "url": "https://go.dev/cl/400074",
+      "title": "unix: check correct group in Faccessat",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "fix_upstream_2",
+      "kind": "fix",
+      "url": "https://github.com/golang/sys/commit/33da011f77ade50ff5b6a6fb4a9a1e6d6b285809",
+      "title": "Faccessat fix metadata",
+      "retrieved_on": "2026-11-23",
+      "revision": "33da011f77ade50ff5b6a6fb4a9a1e6d6b285809"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "Incorrect accessibility reporting by golang.org/x/sys/unix.Faccessat when called with non-zero flags, across the module's recorded affected range.",
+    "component_refs": [
+      "sys"
+    ],
+    "support": {
+      "basis": "stated",
+      "rationale": "The advisory describes the defective function and non-zero flags prerequisite and identifies its exact module and import path.",
+      "evidence": [
+        {
+          "source": "go_2022_0493",
+          "locator": "fragment:go_2022_0493.4"
+        },
+        {
+          "source": "go_2022_0493",
+          "locator": "fragment:go_2022_0493.5"
+        },
+        {
+          "source": "go_2022_0493",
+          "locator": "fragment:go_2022_0493.7"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The supplied fix fragments identify a group-check correction and a Faccessat hunk in unix/syscall_linux.go, but provide no implementation or regression assertions establishing the precise failing permission states or completeness across platform variants (fragment:upstream_2.3; fragment:fix_upstream_2.1; fragment:fix_upstream_2.2)."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "incorrect_accessibility_report",
+      "title": "Faccessat incorrectly reports file accessibility",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "When called with a non-zero flags parameter, golang.org/x/sys/unix.Faccessat can incorrectly report to its caller that a file is accessible.",
+        "support": {
+          "basis": "stated",
+          "rationale": "The published consequence is an incorrect accessibility report at the function boundary. No supplied fragment establishes that an application subsequently permits an unauthorized action.",
+          "evidence": [
+            {
+              "source": "go_2022_0493",
+              "locator": "fragment:go_2022_0493.4"
+            },
+            {
+              "source": "go_2022_0493",
+              "locator": "fragment:go_2022_0493.7"
+            },
+            {
+              "source": "cve_2022_29526",
+              "locator": "fragment:cve_2022_29526.3"
+            }
+          ]
+        }
+      },
+      "component_refs": [
+        "sys"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build."
+        },
+        {
+          "id": "faccessat",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "sys",
+            "package": "golang.org/x/sys/unix",
+            "names": [
+              "Faccessat"
+            ]
+          },
+          "description": "The Faccessat function invocation whose accessibility report is in scope, including invocation through a caller's wrapper."
+        },
+        {
+          "id": "unix_access",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.unix.access",
+            "context": "faccessat"
+          },
+          "description": "One call of golang.org/x/sys/unix.Faccessat, including the flags formal parameter."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "unix_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/sys/unix"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "Execution of the documented function in this module requires its package in the selected build. Absence must be established from a complete build package graph.",
+            "evidence": [
+              {
+                "source": "go_2022_0493",
+                "locator": "fragment:go_2022_0493.4"
+              },
+              {
+                "source": "go_2022_0493",
+                "locator": "fragment:go_2022_0493.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "faccessat_executed",
+          "kind": "operation",
+          "parameters": {
+            "subject": "faccessat",
+            "state": "executed"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The narrative defines the defect at a call to Faccessat, rather than merely listing a symbol to inspect. The import metadata supplies the exact package.",
+            "evidence": [
+              {
+                "source": "go_2022_0493",
+                "locator": "fragment:go_2022_0493.4"
+              },
+              {
+                "source": "go_2022_0493",
+                "locator": "fragment:go_2022_0493.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "nonzero_flags",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "unix_access",
+            "property": "web.unix.flags",
+            "operator": "ne",
+            "expected": {
+              "literal": 0
+            }
+          },
+          "manual_question": "For unix_access within faccessat, what evidence establishes whether unix.flags differs from 0? Inspect this fact: Integer value of the flags parameter of this Faccessat call, identified by its documented formal name.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The selected Faccessat invocation has a non-zero flags parameter. Integer value of the flags parameter of this Faccessat call, identified by its documented formal name. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2022_0493",
+                "locator": "fragment:go_2022_0493.4"
+              },
+              {
+                "source": "cve_2022_29526",
+                "locator": "fragment:cve_2022_29526.3"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "unix_in_build"
+          },
+          {
+            "condition": "faccessat_executed"
+          },
+          {
+            "condition": "nonzero_flags"
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The Go advisory documents incorrect file accessibility reporting on Faccessat calls with non-zero flags. The merged fix subject identifies a group-check correction but does not establish additional necessary runtime conditions.",
+        "evidence": [
+          {
+            "source": "go_2022_0493",
+            "locator": "fragment:go_2022_0493.4"
+          },
+          {
+            "source": "go_2022_0493",
+            "locator": "fragment:go_2022_0493.7"
+          },
+          {
+            "source": "upstream_2",
+            "locator": "fragment:upstream_2.3"
+          },
+          {
+            "source": "upstream_2",
+            "locator": "fragment:upstream_2.4"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The stated prerequisites are necessary for the documented scenario but are not established as jointly sufficient; the supplied fragments do not describe the precise file permissions, group state or implementation path needed for an incorrect report.",
+        "The sources do not establish downstream application authorization behavior. An incorrect accessibility report alone does not establish authorization bypass.",
+        "The source_described effect retains an automated positive verdict of UNKNOWN."
+      ]
+    }
+  ]
+}

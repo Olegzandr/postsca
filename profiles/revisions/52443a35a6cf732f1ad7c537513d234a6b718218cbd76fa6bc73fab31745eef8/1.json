@@ -1,0 +1,1008 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.16",
+  "schema_version": "0.4.16",
+  "catalog_version": "0.3.15",
+  "profile_id": "cve-2020-36066:go:github.com/tidwall/gjson",
+  "revision": 1,
+  "updated_on": "2026-11-26",
+  "vulnerability": {
+    "id": "CVE-2020-36066",
+    "aliases": [
+      "GHSA-wjm3-fq3r-5x46",
+      "GO-2022-0957"
+    ]
+  },
+  "components": [
+    {
+      "id": "gjson",
+      "ecosystem": "Go",
+      "name": "github.com/tidwall/gjson",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v1.6.5",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v1.6.5"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The exact-module Go Vulnerability Database record specifies introduced:0 and fixed:1.6.5. The sentinel supplies no lower bound. GitHub's external advisory agrees on the exclusive upper bound and first patched release, and the CNA description agrees on affected versions. No supplied maintainer statement competes with these endpoints. Versions are normalized to Go tags.",
+          "evidence": [
+            {
+              "source": "go_2022_0957",
+              "locator": "fragment:go_2022_0957.5"
+            },
+            {
+              "source": "go_2022_0957",
+              "locator": "fragment:go_2022_0957.6"
+            },
+            {
+              "source": "ghsa_wjm3_fq3r_5x46",
+              "locator": "fragment:ghsa_wjm3_fq3r_5x46.6"
+            },
+            {
+              "source": "ghsa_wjm3_fq3r_5x46",
+              "locator": "fragment:ghsa_wjm3_fq3r_5x46.7"
+            },
+            {
+              "source": "cve_2020_36066",
+              "locator": "fragment:cve_2020_36066.3"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghsa_wjm3_fq3r_5x46",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-wjm3-fq3r-5x46",
+      "title": "GHSA-wjm3-fq3r-5x46",
+      "retrieved_on": "2026-11-25"
+    },
+    {
+      "id": "go_2022_0957",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2022-0957.json",
+      "title": "GO-2022-0957",
+      "retrieved_on": "2026-11-25"
+    },
+    {
+      "id": "cve_2020_36066",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2020-36066",
+      "title": "CVE-2020-36066",
+      "retrieved_on": "2026-11-25"
+    },
+    {
+      "id": "go_release",
+      "kind": "documentation",
+      "url": "https://github.com/tidwall/gjson/tree/v1.6.0",
+      "title": "GJSON v1.6.0 declarations and production identifier index",
+      "retrieved_on": "2026-11-25",
+      "revision": "v1.6.0"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "Preserves the general crafted-JSON denial-of-service warning and the previously selected external-input query paths. The broad scenario records necessary package membership and actual document processing without requiring unrestricted external control. The narrower scenario retains separate observations for five named public entry points. Package absence in a complete build graph supports exclusion; the named alternatives do not form an exhaustive call inventory.",
+    "component_refs": [
+      "gjson"
+    ],
+    "support": {
+      "basis": "derived",
+      "rationale": "The Go and CNA records establish the affected module, package and crafted-JSON consequence. The Go symbol list supplies inspection leads, while release declarations and forwarding excerpts resolve selected calls. The prose does not restrict the entire advisory to an enumerated API family or to unrestricted control of every document byte. The GO identifier and its aliases independently confirm the advisory identities.",
+      "evidence": [
+        {
+          "source": "go_2022_0957",
+          "locator": "fragment:go_2022_0957.1"
+        },
+        {
+          "source": "go_2022_0957",
+          "locator": "fragment:go_2022_0957.2"
+        },
+        {
+          "source": "go_2022_0957",
+          "locator": "fragment:go_2022_0957.4"
+        },
+        {
+          "source": "go_2022_0957",
+          "locator": "fragment:go_2022_0957.7"
+        },
+        {
+          "source": "cve_2020_36066",
+          "locator": "fragment:cve_2020_36066.3"
+        },
+        {
+          "source": "go_release",
+          "locator": "fragment:go_release.11"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The publications describe denial of service without specifying its mechanism or exact extent. Catalog 0.3.15 has no generic denial-of-service effect; source_described preserves the consequence and the automated positive verdict remains UNKNOWN.",
+      "The declarations and identifier index describe v1.6.0. They establish neither an exhaustive behavioral inventory at that release nor completeness across the full affected range. No exclusion_coverage assertion is made.",
+      "The broad formula is necessary-only. It does not encode the unpublished crafted-document constraint or any unpublished relation between the document and query arguments.",
+      "The external-input alternatives prioritize concrete observations for review. Their absence does not exclude restricted external influence or other processing covered by the general published warning."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "crafted_json_processing",
+      "title": "Published denial of service through crafted JSON processing",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "Processing crafted JSON in affected GJSON can cause denial of service, described as remote by the CNA and GitHub advisory. The sources do not identify which caller-visible work becomes unavailable or establish panic, whole-process termination, excessive CPU consumption or memory exhaustion.",
+        "support": {
+          "basis": "stated",
+          "rationale": "Retains the common published consequence at the GJSON processing boundary without replacing it with an unsupported mechanism or inventing a more precise failure boundary.",
+          "evidence": [
+            {
+              "source": "go_2022_0957",
+              "locator": "fragment:go_2022_0957.4"
+            },
+            {
+              "source": "ghsa_wjm3_fq3r_5x46",
+              "locator": "fragment:ghsa_wjm3_fq3r_5x46.4"
+            },
+            {
+              "source": "cve_2020_36066",
+              "locator": "fragment:cve_2020_36066.3"
+            }
+          ]
+        }
+      },
+      "manual_question": "Which GJSON processing observation in this build consumes the document under review, including processing through dependencies, and what restrictions apply to that document and any associated query? The published Get, GetBytes, GetMany, GetManyBytes and Result.Get names are inspection leads, not an exhaustive inventory.",
+      "component_refs": [
+        "gjson"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected complete Go package graph, including dependencies."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Observation context for the selected process; it supplies no processing or provenance facts by itself."
+        },
+        {
+          "id": "processing",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "gjson.processing",
+            "context": "runtime",
+            "component": "gjson"
+          },
+          "description": "One particular GJSON processing invocation and its own document or Result and query arguments."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "package_present",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "github.com/tidwall/gjson"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The Go record identifies this exact affected import path. Package membership includes dependencies but establishes no invocation.",
+            "evidence": [
+              {
+                "source": "go_2022_0957",
+                "locator": "fragment:go_2022_0957.7"
+              }
+            ]
+          },
+          "manual_question": "Does the complete package graph of the selected build include github.com/tidwall/gjson?"
+        },
+        {
+          "id": "document_consumed",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "processing",
+            "property": "gjson.processing.document_consumed",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "Denial of service via crafted JSON requires GJSON to process that JSON. This is an observation of consumption by one invocation, independent of which wrapper reaches it; package membership or an unused Result cannot establish it.",
+            "evidence": [
+              {
+                "source": "go_2022_0957",
+                "locator": "fragment:go_2022_0957.4"
+              },
+              {
+                "source": "cve_2020_36066",
+                "locator": "fragment:cve_2020_36066.3"
+              }
+            ]
+          },
+          "manual_question": "Does this particular GJSON invocation actually process its document or the JSON backing its Result?"
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "package_present"
+          },
+          {
+            "condition": "document_consumed"
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "The advisory independently establishes the possibility of denial of service through crafted JSON. Package inclusion and consumption of a document are necessary for this component behavior, but their conjunction does not establish that the document and invocation permit the defect. This formula deliberately does not require unrestricted control, a named wrapper, query evaluation, or a particular action across the whole advisory because the prose establishes none of them as universally necessary. It is a necessary-only draft; omitted material input and invocation qualifiers remain unresolved rather than being treated as satisfied. Automated positive evaluation of source_described remains UNKNOWN.",
+        "evidence": [
+          {
+            "source": "go_2022_0957",
+            "locator": "fragment:go_2022_0957.4"
+          },
+          {
+            "source": "go_2022_0957",
+            "locator": "fragment:go_2022_0957.7"
+          },
+          {
+            "source": "cve_2020_36066",
+            "locator": "fragment:cve_2020_36066.3"
+          }
+        ]
+      },
+      "known_gaps": [
+        "Consumption alone does not establish feasibility of the unspecified crafted-JSON constraint or denial of service in this invocation.",
+        "An observation of no consumption for one call does not exclude consumption by another call. Build-wide exclusion requires complete coverage of relevant processing observations.",
+        "The broad scenario leaves document origin unconstrained: unrestricted external choice is not established as a necessary prerequisite across the advisory. Unknown origin is not evidence of application-fixed input.",
+        "No supplied source establishes a finite input-size bound that rules out the published effect.",
+        "The scenario inherits the full component range. The v1.6.0 inventory does not establish a scenario-specific version boundary."
+      ]
+    },
+    {
+      "id": "externally_chosen_json",
+      "title": "Externally chosen JSON on selected reachable GJSON query paths",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "Affected GJSON can cause denial of service through crafted JSON, described by the CNA and GitHub advisory as remote. These selected public query paths are review candidates for that published consequence; the sources do not establish a particular failure mechanism or the extent of service unavailability.",
+        "support": {
+          "basis": "stated",
+          "rationale": "Preserves the advisory's denial-of-service consequence without asserting that every invocation of an affected symbol produces it.",
+          "evidence": [
+            {
+              "source": "go_2022_0957",
+              "locator": "fragment:go_2022_0957.4"
+            },
+            {
+              "source": "cve_2020_36066",
+              "locator": "fragment:cve_2020_36066.3"
+            },
+            {
+              "source": "ghsa_wjm3_fq3r_5x46",
+              "locator": "fragment:ghsa_wjm3_fq3r_5x46.4"
+            }
+          ]
+        }
+      },
+      "manual_question": "For each selected reachable call, do the actual document and query arguments allow the affected processing described by the advisory? Inspect the same invocation through application and dependency code; external document choice alone does not answer the query-compatibility question.",
+      "component_refs": [
+        "gjson"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected build graph, including dependencies."
+        },
+        {
+          "id": "get",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "gjson",
+            "package": "github.com/tidwall/gjson",
+            "names": [
+              "Get"
+            ]
+          },
+          "description": "One Get call site and its invocation context."
+        },
+        {
+          "id": "get_processing",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "gjson.processing",
+            "context": "get",
+            "component": "gjson"
+          },
+          "description": "Processing of the json argument and query belonging to this Get invocation."
+        },
+        {
+          "id": "get_bytes",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "gjson",
+            "package": "github.com/tidwall/gjson",
+            "names": [
+              "GetBytes"
+            ]
+          },
+          "description": "One GetBytes call site and its invocation context."
+        },
+        {
+          "id": "get_bytes_processing",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "gjson.processing",
+            "context": "get_bytes",
+            "component": "gjson"
+          },
+          "description": "Processing of the json byte slice and query belonging to this GetBytes invocation."
+        },
+        {
+          "id": "get_many",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "gjson",
+            "package": "github.com/tidwall/gjson",
+            "names": [
+              "GetMany"
+            ]
+          },
+          "description": "One GetMany call site and its invocation context."
+        },
+        {
+          "id": "get_many_processing",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "gjson.processing",
+            "context": "get_many",
+            "component": "gjson"
+          },
+          "description": "Processing of the document and paths of this GetMany invocation; a variadic declaration does not establish processing."
+        },
+        {
+          "id": "get_many_bytes",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "gjson",
+            "package": "github.com/tidwall/gjson",
+            "names": [
+              "GetManyBytes"
+            ]
+          },
+          "description": "One GetManyBytes call site and its invocation context."
+        },
+        {
+          "id": "get_many_bytes_processing",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "gjson.processing",
+            "context": "get_many_bytes",
+            "component": "gjson"
+          },
+          "description": "Processing of the document and paths of this GetManyBytes invocation."
+        },
+        {
+          "id": "result_get",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "gjson",
+            "package": "github.com/tidwall/gjson",
+            "names": [
+              "(Result).Get"
+            ]
+          },
+          "description": "One call of the declared value-receiver Result.Get method."
+        },
+        {
+          "id": "result_processing",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "gjson.processing",
+            "context": "result_get",
+            "component": "gjson"
+          },
+          "description": "Processing of this Result.Get receiver's Raw JSON and this invocation's path. The source shows Get(t.Raw, path); argument zero of the method is not the document."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "package_present",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "github.com/tidwall/gjson"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The Go advisory identifies this exact affected package.",
+            "evidence": [
+              {
+                "source": "go_2022_0957",
+                "locator": "fragment:go_2022_0957.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "get_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "get",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "Get is a listed affected symbol with a published declaration. Reachability selects this particular path, including indirect calls, and is not inferred from the declaration.",
+            "evidence": [
+              {
+                "source": "go_2022_0957",
+                "locator": "fragment:go_2022_0957.7"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "get_input_chosen",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "get_processing",
+            "property": "gjson.processing.document_origin",
+            "operator": "eq",
+            "expected": {
+              "literal": "externally_chosen_unrestricted"
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "Preserves the selected full external-choice case of the crafted-JSON warning, applied to the json input of this Get invocation. This is stronger than partial influence and is not necessary across the advisory.",
+            "evidence": [
+              {
+                "source": "cve_2020_36066",
+                "locator": "fragment:cve_2020_36066.3"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.4"
+              }
+            ]
+          },
+          "manual_question": "Can an untrusted party choose arbitrary document bytes reaching this Get invocation after all upstream restrictions?"
+        },
+        {
+          "id": "get_consumes",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "get_processing",
+            "property": "gjson.processing.document_consumed",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The crafted document must actually be processed on this selected path; reaching a call site alone does not establish consumption.",
+            "evidence": [
+              {
+                "source": "go_2022_0957",
+                "locator": "fragment:go_2022_0957.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.4"
+              }
+            ]
+          },
+          "manual_question": "Does this same Get invocation actually process the selected JSON document?"
+        },
+        {
+          "id": "get_bytes_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "get_bytes",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "GetBytes is a distinct published affected entry point; its own call must be reachable for this alternative.",
+            "evidence": [
+              {
+                "source": "go_2022_0957",
+                "locator": "fragment:go_2022_0957.7"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.5"
+              }
+            ]
+          }
+        },
+        {
+          "id": "get_bytes_input_chosen",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "get_bytes_processing",
+            "property": "gjson.processing.document_origin",
+            "operator": "eq",
+            "expected": {
+              "literal": "externally_chosen_unrestricted"
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "Selects unrestricted external choice of the actual json byte slice of this GetBytes invocation, retaining the prior external-input case.",
+            "evidence": [
+              {
+                "source": "cve_2020_36066",
+                "locator": "fragment:cve_2020_36066.3"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.5"
+              }
+            ]
+          },
+          "manual_question": "Can an untrusted party choose arbitrary bytes of the document delivered to this GetBytes invocation after upstream checks?"
+        },
+        {
+          "id": "get_bytes_consumes",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "get_bytes_processing",
+            "property": "gjson.processing.document_consumed",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The published effect requires actual document processing by the selected path, not merely availability of a byte-slice argument.",
+            "evidence": [
+              {
+                "source": "go_2022_0957",
+                "locator": "fragment:go_2022_0957.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.5"
+              }
+            ]
+          },
+          "manual_question": "Does this same GetBytes invocation actually process its selected document?"
+        },
+        {
+          "id": "get_many_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "get_many",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "GetMany is a listed affected symbol. Its declaration and forwarding occurrence identify this selected wrapper without proving that every variadic invocation forwards.",
+            "evidence": [
+              {
+                "source": "go_2022_0957",
+                "locator": "fragment:go_2022_0957.7"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.6"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.11"
+              }
+            ]
+          }
+        },
+        {
+          "id": "get_many_input_chosen",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "get_many_processing",
+            "property": "gjson.processing.document_origin",
+            "operator": "eq",
+            "expected": {
+              "literal": "externally_chosen_unrestricted"
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "Retains the selected crafted-JSON case with full external choice of this GetMany invocation's json argument.",
+            "evidence": [
+              {
+                "source": "cve_2020_36066",
+                "locator": "fragment:cve_2020_36066.3"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.6"
+              }
+            ]
+          },
+          "manual_question": "Can an untrusted party choose arbitrary document bytes delivered to this same GetMany invocation?"
+        },
+        {
+          "id": "get_many_consumes",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "get_many_processing",
+            "property": "gjson.processing.document_consumed",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The effect requires actual JSON processing. The variadic declaration and isolated forwarding statement do not establish that this particular call processes a document.",
+            "evidence": [
+              {
+                "source": "go_2022_0957",
+                "locator": "fragment:go_2022_0957.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.6"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.11"
+              }
+            ]
+          },
+          "manual_question": "Does this GetMany invocation actually process its document with its actual supplied paths, rather than return without document processing?"
+        },
+        {
+          "id": "get_many_bytes_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "get_many_bytes",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "GetManyBytes is a listed affected symbol with a distinct declaration and forwarding occurrence. This selects its own reachable call.",
+            "evidence": [
+              {
+                "source": "go_2022_0957",
+                "locator": "fragment:go_2022_0957.7"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.7"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.11"
+              }
+            ]
+          }
+        },
+        {
+          "id": "get_many_bytes_input_chosen",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "get_many_bytes_processing",
+            "property": "gjson.processing.document_origin",
+            "operator": "eq",
+            "expected": {
+              "literal": "externally_chosen_unrestricted"
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "Selects complete external choice of the document byte slice of this GetManyBytes invocation, independently of other calls.",
+            "evidence": [
+              {
+                "source": "cve_2020_36066",
+                "locator": "fragment:cve_2020_36066.3"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.7"
+              }
+            ]
+          },
+          "manual_question": "Can an untrusted party choose arbitrary document bytes delivered to this same GetManyBytes invocation?"
+        },
+        {
+          "id": "get_many_bytes_consumes",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "get_many_bytes_processing",
+            "property": "gjson.processing.document_consumed",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "Actual processing is necessary for the published document-driven effect. A reachable variadic call or an isolated forwarding occurrence cannot establish consumption for this invocation.",
+            "evidence": [
+              {
+                "source": "go_2022_0957",
+                "locator": "fragment:go_2022_0957.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.7"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.11"
+              }
+            ]
+          },
+          "manual_question": "Does this GetManyBytes invocation actually process its document with its supplied paths?"
+        },
+        {
+          "id": "result_get_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "result_get",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The Go record lists Result.Get. The declaration establishes value-receiver syntax and the index shows forwarding of the same receiver's Raw member to Get.",
+            "evidence": [
+              {
+                "source": "go_2022_0957",
+                "locator": "fragment:go_2022_0957.7"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.2"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.11"
+              }
+            ]
+          }
+        },
+        {
+          "id": "result_input_chosen",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "result_processing",
+            "property": "gjson.processing.document_origin",
+            "operator": "eq",
+            "expected": {
+              "literal": "externally_chosen_unrestricted"
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "For this selected external-input case, control concerns the same receiver's Raw JSON forwarded to Get, not Result.Get's path argument or some other parsed Result.",
+            "evidence": [
+              {
+                "source": "cve_2020_36066",
+                "locator": "fragment:cve_2020_36066.3"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.2"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.11"
+              }
+            ]
+          },
+          "manual_question": "Can an untrusted party choose arbitrary JSON bytes in the Raw member of the receiver used by this exact Result.Get invocation, after all preceding transformations?"
+        },
+        {
+          "id": "result_consumes",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "result_processing",
+            "property": "gjson.processing.document_consumed",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The document-driven effect requires processing of this receiver's JSON. Forwarding identifies the relevant document but does not establish the selected runtime observation.",
+            "evidence": [
+              {
+                "source": "go_2022_0957",
+                "locator": "fragment:go_2022_0957.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.11"
+              }
+            ]
+          },
+          "manual_question": "Does this same Result.Get invocation actually process the JSON backing its selected receiver?"
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "package_present"
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "condition": "get_reachable"
+                  },
+                  {
+                    "condition": "get_input_chosen"
+                  },
+                  {
+                    "condition": "get_consumes"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "get_bytes_reachable"
+                  },
+                  {
+                    "condition": "get_bytes_input_chosen"
+                  },
+                  {
+                    "condition": "get_bytes_consumes"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "get_many_reachable"
+                  },
+                  {
+                    "condition": "get_many_input_chosen"
+                  },
+                  {
+                    "condition": "get_many_consumes"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "get_many_bytes_reachable"
+                  },
+                  {
+                    "condition": "get_many_bytes_input_chosen"
+                  },
+                  {
+                    "condition": "get_many_bytes_consumes"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "result_get_reachable"
+                  },
+                  {
+                    "condition": "result_input_chosen"
+                  },
+                  {
+                    "condition": "result_consumes"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "Each alternative combines a reachable named call, unrestricted external choice of that invocation's own document, and actual processing of that same document. This retains the prior external-input cases while preventing package membership, an unrelated input, or a wrapper that does no processing from supplying the missing observation. The advisory establishes a crafted-JSON denial-of-service possibility and identifies these symbols for inspection. It does not establish that every selected query context permits the defect. Document consumption therefore improves the necessary observations but does not repair the missing source-backed invocation-to-effect link. These alternatives prioritize review and are not asserted positively sufficient or exhaustive. source_described retains an UNKNOWN automated positive verdict.",
+        "evidence": [
+          {
+            "source": "go_2022_0957",
+            "locator": "fragment:go_2022_0957.4"
+          },
+          {
+            "source": "go_2022_0957",
+            "locator": "fragment:go_2022_0957.7"
+          },
+          {
+            "source": "cve_2020_36066",
+            "locator": "fragment:cve_2020_36066.3"
+          },
+          {
+            "source": "go_release",
+            "locator": "fragment:go_release.2"
+          },
+          {
+            "source": "go_release",
+            "locator": "fragment:go_release.4"
+          },
+          {
+            "source": "go_release",
+            "locator": "fragment:go_release.5"
+          },
+          {
+            "source": "go_release",
+            "locator": "fragment:go_release.6"
+          },
+          {
+            "source": "go_release",
+            "locator": "fragment:go_release.7"
+          },
+          {
+            "source": "go_release",
+            "locator": "fragment:go_release.11"
+          }
+        ]
+      },
+      "known_gaps": [
+        "Full external choice is a selected narrower case, not a universal prerequisite. Restricted external influence fails this comparison but does not establish safety under the broad scenario; missing provenance remains UNKNOWN.",
+        "Document consumption does not establish that the selected query reaches the defective behavior. Neither an existing path parameter nor evaluation of some path would independently settle the unresolved query-compatibility condition.",
+        "The supplied symbol list and identifier index do not establish exhaustive public-entry coverage. Failure of all five alternatives cannot exclude the entire advisory.",
+        "All alternatives inherit the component's full affected range. Release v1.6.0 declarations establish inspected signatures and forwarding facts, not a narrower scenario range.",
+        "The effect's precise mechanism and caller-visible failure boundary remain unspecified. No process-termination or resource-exhaustion claim is made.",
+        "The formula remains a full reviewable draft with unresolved source qualifiers; its conjunction is not asserted sufficient for denial of service."
+      ]
+    }
+  ]
+}

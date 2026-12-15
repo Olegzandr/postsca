@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:postsca:analysis:http-instances-response:1",
+  "type": "object", "additionalProperties": false,
+  "required": ["protocol_version", "request_id", "snapshot_id", "status", "basis"],
+  "properties": {
+    "protocol_version": {"const": "2.0.0"},
+    "request_id": {"type": "string", "minLength": 1},
+    "snapshot_id": {"type": "string", "minLength": 1},
+    "status": {"const": "OK"},
+    "basis": {
+      "type": "object", "additionalProperties": false,
+      "required": ["code", "reason", "evidence", "instances"],
+      "properties": {
+        "code": {"const": "http_instances"},
+        "reason": {"type": "string", "minLength": 1},
+        "evidence": {"type": "array", "items": {"$ref": "urn:postsca:analysis:response:1.0.0#/$defs/evidence"}},
+        "instances": {"$ref": "urn:postsca:analysis:http-instances:1"}
+      }
+    }
+  }
+}

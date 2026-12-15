@@ -1,0 +1,861 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.24",
+  "schema_version": "0.4.24",
+  "catalog_version": "0.3.21",
+  "profile_id": "cve-2026-84303:go:google.golang.org/grpc",
+  "revision": 1,
+  "updated_on": "2026-11-28",
+  "vulnerability": {
+    "id": "CVE-2026-84303",
+    "aliases": [
+      "GHSA-qc2q-p7wx-3px3",
+      "GO-2026-6441"
+    ]
+  },
+  "components": [
+    {
+      "id": "grpc",
+      "ecosystem": "Go",
+      "name": "google.golang.org/grpc",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v1.83.0",
+              "inclusive": true
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v1.83.1"
+        ],
+        "support": {
+          "basis": "derived",
+          "rationale": "The grpc/grpc-go repository advisory, published by easwars for this exact module, specifies <=1.83.0 and patched release 1.83.1. Select that maintainer range, with no stated lower bound. The external GHSA agrees. The Go database instead records an unbounded introduction and an exclusive v1.83.1 endpoint; the CNA likewise says prior to 1.83.1. Prefer the explicit maintainer endpoint over these broader formulations, including for versions ordered between v1.83.0 and v1.83.1. The supplied release reference independently identifies the v1.83.1 tag; no commit ancestry is inferred.",
+          "evidence": [
+            {
+              "source": "upstream_6",
+              "locator": "fragment:upstream_6.5"
+            },
+            {
+              "source": "upstream_6",
+              "locator": "fragment:upstream_6.6"
+            },
+            {
+              "source": "upstream_6",
+              "locator": "fragment:upstream_6.7"
+            },
+            {
+              "source": "upstream_6",
+              "locator": "fragment:upstream_6.8"
+            },
+            {
+              "source": "ghsa_qc2q_p7wx_3px3",
+              "locator": "fragment:ghsa_qc2q_p7wx_3px3.6"
+            },
+            {
+              "source": "go_2026_6441",
+              "locator": "fragment:go_2026_6441.6"
+            },
+            {
+              "source": "cve_2026_84303",
+              "locator": "fragment:cve_2026_84303.4"
+            },
+            {
+              "source": "upstream_5",
+              "locator": "fragment:upstream_5.1"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghsa_qc2q_p7wx_3px3",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-qc2q-p7wx-3px3",
+      "title": "GitHub advisory GHSA-qc2q-p7wx-3px3",
+      "retrieved_on": "2026-11-27"
+    },
+    {
+      "id": "go_2026_6441",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-6441.json",
+      "title": "Go vulnerability record GO-2026-6441",
+      "retrieved_on": "2026-11-27"
+    },
+    {
+      "id": "cve_2026_84303",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-84303",
+      "title": "CVE Program record CVE-2026-84303",
+      "retrieved_on": "2026-11-27"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/grpc/grpc-go/commit/db9482836c298f234c896cf82ab68cafc78237f8",
+      "title": "xds/rbac: lowercase header matcher names before matching",
+      "retrieved_on": "2026-11-27",
+      "revision": "db9482836c298f234c896cf82ab68cafc78237f8"
+    },
+    {
+      "id": "upstream_2",
+      "kind": "fix",
+      "url": "https://github.com/grpc/grpc-go/commit/ebba6f3f1b206e2b4dc4d1d5a96d18430302c2fe",
+      "title": "Cherry-pick #9258 and #9332 into v1.83.x",
+      "retrieved_on": "2026-11-27",
+      "revision": "ebba6f3f1b206e2b4dc4d1d5a96d18430302c2fe"
+    },
+    {
+      "id": "upstream_5",
+      "kind": "documentation",
+      "url": "https://github.com/grpc/grpc-go/releases/tag/v1.83.1",
+      "title": "gRPC-Go v1.83.1 tag",
+      "retrieved_on": "2026-11-27"
+    },
+    {
+      "id": "upstream_6",
+      "kind": "advisory",
+      "url": "https://github.com/grpc/grpc-go/security/advisories/GHSA-qc2q-p7wx-3px3",
+      "title": "Maintainer advisory for xDS RBAC header matching and validation",
+      "retrieved_on": "2026-11-27"
+    },
+    {
+      "id": "release_notes_upstream_5",
+      "kind": "documentation",
+      "url": "https://github.com/grpc/grpc-go/releases/tag/v1.83.1",
+      "retrieved_on": "2026-11-28",
+      "title": "gRPC-Go v1.83.1 release notes"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "Covers the documented mixed-case DENY enforcement failure, case-sensitive A41 configuration validation, and missing host-to-authority normalization in the xDS RBAC HTTP filter. All scenarios inherit the full component range. Configuration interpretation and request enforcement are separate observations.",
+    "component_refs": [
+      "grpc"
+    ],
+    "support": {
+      "basis": "derived",
+      "rationale": "The maintainer advisory establishes the enforcement and validation paths. The CNA and primary fix message additionally document the host alias defect. The fix message distinguishes the xDS path from the non-xDS translator, which already lowercases names. The combined backport also includes a separate nested-rule change; its presence does not establish that every nested-rule defect belongs to this target. The release notes distinguish the earlier nested-rule fixes from the three case-normalization fixes named by the target advisory; coverage follows the latter.",
+      "evidence": [
+        {
+          "source": "upstream_6",
+          "locator": "fragment:upstream_6.2"
+        },
+        {
+          "source": "cve_2026_84303",
+          "locator": "fragment:cve_2026_84303.4"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.2"
+        },
+        {
+          "source": "upstream_2",
+          "locator": "fragment:upstream_2.2"
+        },
+        {
+          "source": "release_notes_upstream_5",
+          "locator": "fragment:release_notes_upstream_5.2"
+        }
+      ]
+    },
+    "known_gaps": [
+      "No complete public entry-point inventory or release checksum is supplied. Database symbol metadata is retained as inspection guidance, not an exhaustive prerequisite for exclusion.",
+      "The two configuration-contract scenarios use source_described; their automated positive verdict remains UNKNOWN."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "mixed_case_deny",
+      "title": "Mixed-case header matching permits requests covered by a DENY policy",
+      "effect": "authorization_bypass",
+      "component_refs": [
+        "grpc"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "Selected Go build, including transitive dependencies."
+        },
+        {
+          "id": "check",
+          "kind": "operation",
+          "selector": {
+            "kind": "role",
+            "role": "authorization.request_check"
+          },
+          "description": "One request authorization check at the gRPC-Go filter boundary."
+        },
+        {
+          "id": "processing",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "authorization.policy_processing",
+            "context": "check"
+          },
+          "description": "Policy enforcement performed in this request check."
+        },
+        {
+          "id": "policy",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "authorization.effective_policy",
+            "context": "check"
+          },
+          "description": "The effective policy consulted by this same request check."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "rbac_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "google.golang.org/grpc/internal/xds/httpfilter/rbac"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The CNA locates this filter defect in internal/xds/httpfilter/rbac/rbac.go; the Go record confirms the exact affected import path. The documented filter path requires this package in the selected build, including when reached through dependencies.",
+            "evidence": [
+              {
+                "source": "cve_2026_84303",
+                "locator": "fragment:cve_2026_84303.4"
+              },
+              {
+                "source": "go_2026_6441",
+                "locator": "fragment:go_2026_6441.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "grpc_implementation",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "processing",
+            "property": "go.operation.implementation_module",
+            "operator": "eq",
+            "expected": {
+              "literal": "google.golang.org/grpc"
+            }
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The defect is in grpc-go's implementation of the xDS RBAC filter.",
+            "evidence": [
+              {
+                "source": "upstream_6",
+                "locator": "fragment:upstream_6.2"
+              }
+            ]
+          },
+          "manual_question": "Does google.golang.org/grpc implement the policy processing in this particular request check?"
+        },
+        {
+          "id": "enforcement_phase",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "processing",
+            "property": "authorization.policy_processing.phase",
+            "operator": "eq",
+            "expected": {
+              "literal": "request_enforcement"
+            }
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "This branch concerns matching incoming request metadata during policy enforcement.",
+            "evidence": [
+              {
+                "source": "upstream_6",
+                "locator": "fragment:upstream_6.2"
+              }
+            ]
+          },
+          "manual_question": "Is this processing observation enforcement of the active policy for the selected request?"
+        },
+        {
+          "id": "xds_policy_link",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "processing",
+            "fact": "This processing uses the policy bound as policy through the xDS RBAC HTTP filter in the request check bound as check."
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The advisory concerns the xDS filter's selected policy; the fix message explicitly distinguishes the non-xDS translator. Implementation ownership alone cannot establish this route or policy association.",
+            "evidence": [
+              {
+                "source": "upstream_6",
+                "locator": "fragment:upstream_6.2"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              }
+            ]
+          },
+          "manual_question": "Does this exact request check process the bound effective policy through the xDS RBAC HTTP filter?"
+        },
+        {
+          "id": "deny_action",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "policy",
+            "property": "authorization.policy.action",
+            "operator": "eq",
+            "expected": {
+              "literal": "deny"
+            }
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The documented authorization bypass concerns a DENY policy whose header rule does not match.",
+            "evidence": [
+              {
+                "source": "upstream_6",
+                "locator": "fragment:upstream_6.2"
+              }
+            ]
+          },
+          "manual_question": "Is the configured action of this effective policy DENY?"
+        },
+        {
+          "id": "uppercase_matcher",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "policy",
+            "fact": "The effective policy used by check contains a header matcher whose configured name includes an uppercase character."
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "An uppercase character in the configured matcher name creates the documented mismatch with lowercase metadata keys. A normalized HTTP header-name feature cannot express the original configured spelling.",
+            "evidence": [
+              {
+                "source": "upstream_6",
+                "locator": "fragment:upstream_6.2"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              }
+            ]
+          },
+          "manual_question": "Does the effective policy for this check contain a header matcher with an uppercase character in its configured name?"
+        },
+        {
+          "id": "request_policy_relation",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "policy",
+            "fact": "For the request evaluated by check, the effective DENY rule would match under case-insensitive header-name lookup, and its match depends on the uppercase-containing header matcher identified in this policy."
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The advisory describes requests containing values the policy is intended to block, with rejection lost because the header rule becomes a non-match. This relates the same request, effective rule and matcher; it does not assume that every request or every Boolean rule containing such a matcher is denied.",
+            "evidence": [
+              {
+                "source": "upstream_6",
+                "locator": "fragment:upstream_6.2"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              }
+            ]
+          },
+          "manual_question": "For this request, would the effective DENY rule match with case-insensitive header-name lookup, with that match dependent on the identified uppercase-containing matcher?"
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "rbac_package"
+          },
+          {
+            "condition": "grpc_implementation"
+          },
+          {
+            "condition": "enforcement_phase"
+          },
+          {
+            "condition": "xds_policy_link"
+          },
+          {
+            "condition": "deny_action"
+          },
+          {
+            "condition": "uppercase_matcher"
+          },
+          {
+            "condition": "request_policy_relation"
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "Necessity: the documented branch uses this module's xDS RBAC filter to enforce a DENY rule whose intended match for the same request depends on an uppercase-containing header name. Each prerequisite is in the formula. Positive sufficiency: in an affected version, these joint facts select the case mismatch described by the maintainer: metadata keys are lowercase, the matcher name is unchanged, and the rule becomes a non-match, making admission of a request that should be rejected possible at the filter boundary. The fix message reports an end-user regression changing an RPC result from OK to PermissionDenied. This is a component-boundary authorization bypass, not a claim that every independent downstream control also permits access.",
+        "evidence": [
+          {
+            "source": "upstream_6",
+            "locator": "fragment:upstream_6.2"
+          },
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.2"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The supplied symbol list does not establish a mandatory individual parser call across the affected range. No exclusion depends on enumerating those calls.",
+        "The formula requires evidence relating the request, effective policy and particular matcher. Package inclusion or another policy's configuration supplies none of those observations."
+      ]
+    },
+    {
+      "id": "a41_validation",
+      "title": "Case-sensitive validation accepts prohibited header matcher names",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "The xDS RBAC configuration parser accepts non-lowercase spellings of header matcher names that A41 requires it to reject: names equivalent to the prohibited scheme pseudo-header or to a name with the reserved gRPC prefix.",
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go record, CNA and primary fix message establish both prohibited-name categories. This is a configuration-validation contract violation; later request authorization bypass is a separate claim.",
+          "evidence": [
+            {
+              "source": "go_2026_6441",
+              "locator": "fragment:go_2026_6441.4"
+            },
+            {
+              "source": "cve_2026_84303",
+              "locator": "fragment:cve_2026_84303.4"
+            },
+            {
+              "source": "upstream_1",
+              "locator": "fragment:upstream_1.2"
+            }
+          ]
+        }
+      },
+      "component_refs": [
+        "grpc"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "Selected Go build including dependency packages."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected runtime observation context."
+        },
+        {
+          "id": "processing",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "authorization.policy_processing",
+            "context": "runtime"
+          },
+          "description": "One interpretation of one xDS RBAC policy configuration."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "rbac_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "google.golang.org/grpc/internal/xds/httpfilter/rbac"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The CNA locates validation in this filter's source file and the Go record supplies the exact import path.",
+            "evidence": [
+              {
+                "source": "cve_2026_84303",
+                "locator": "fragment:cve_2026_84303.4"
+              },
+              {
+                "source": "go_2026_6441",
+                "locator": "fragment:go_2026_6441.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "grpc_implementation",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "processing",
+            "property": "go.operation.implementation_module",
+            "operator": "eq",
+            "expected": {
+              "literal": "google.golang.org/grpc"
+            }
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The validation defect is attributed to grpc-go.",
+            "evidence": [
+              {
+                "source": "upstream_6",
+                "locator": "fragment:upstream_6.2"
+              }
+            ]
+          },
+          "manual_question": "Does google.golang.org/grpc implement this particular policy interpretation?"
+        },
+        {
+          "id": "interpretation_phase",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "processing",
+            "property": "authorization.policy_processing.phase",
+            "operator": "eq",
+            "expected": {
+              "literal": "configuration_interpretation"
+            }
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "A41 rejection applies while interpreting configuration schemas.",
+            "evidence": [
+              {
+                "source": "upstream_6",
+                "locator": "fragment:upstream_6.2"
+              }
+            ]
+          },
+          "manual_question": "Is this observation interpretation of the selected policy configuration?"
+        },
+        {
+          "id": "xds_route",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "processing",
+            "fact": "This policy configuration is interpreted through the xDS RBAC HTTP filter."
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The advisory scopes the validation defect to the xDS RBAC HTTP filter.",
+            "evidence": [
+              {
+                "source": "upstream_6",
+                "locator": "fragment:upstream_6.2"
+              }
+            ]
+          },
+          "manual_question": "Is this exact configuration processed by the xDS RBAC HTTP filter?"
+        },
+        {
+          "id": "reserved_name_configuration",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "processing",
+            "fact": "The same configuration interpretation receives a matcher in the reserved name class whose case differs in the portion compared by reserved-name validation."
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The advisory links incorrect acceptance to case-sensitive validation. A difference elsewhere in a name need not change the classification checked during interpretation.",
+            "evidence": [
+              {
+                "source": "go_2026_6441",
+                "locator": "fragment:go_2026_6441.4"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              }
+            ]
+          },
+          "manual_question": "For this interpretation, which reserved name-class check applies to the matcher, and how does its compared portion differ from its normalized spelling?"
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "rbac_package"
+          },
+          {
+            "condition": "grpc_implementation"
+          },
+          {
+            "condition": "interpretation_phase"
+          },
+          {
+            "condition": "xds_route"
+          },
+          {
+            "condition": "reserved_name_configuration"
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "Necessity: the documented casing-validation branch requires interpretation of the same xDS policy configuration containing a non-lowercase name from either prohibited category. Positive sufficiency at the configuration boundary follows from the published behavior: validation reads the unnormalized name and misses the required rejection. No DENY action or later request is required for this earlier contract violation. The catalog has no precise named effect for configuration acceptance contrary to A41, so source_described applies and the automated positive verdict remains UNKNOWN.",
+        "evidence": [
+          {
+            "source": "upstream_6",
+            "locator": "fragment:upstream_6.2"
+          },
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.2"
+          }
+        ]
+      },
+      "manual_question": "Which application or dependency path supplies this configuration to the xDS filter? The Go record lists builder.ParseFilterConfig, builder.ParseFilterConfigOverride and parseConfig as inspection leads, without establishing an exhaustive call inventory.",
+      "known_gaps": [
+        "This scenario establishes incorrect configuration acceptance, not a separate downstream authorization outcome.",
+        "No exhaustive API inventory is supplied; the formula uses the observed interpretation and route rather than an inferred mandatory parser symbol."
+      ]
+    },
+    {
+      "id": "host_alias_normalization",
+      "title": "Non-lowercase host matcher is not normalized to authority",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "During xDS RBAC configuration interpretation, a non-lowercase host header matcher retains its name instead of being rewritten to the authority pseudo-header, violating the documented A41 equivalence.",
+        "support": {
+          "basis": "stated",
+          "rationale": "The primary fix message identifies the missing host alias rewrite and A41 equivalence; the CNA independently includes this consequence.",
+          "evidence": [
+            {
+              "source": "upstream_1",
+              "locator": "fragment:upstream_1.2"
+            },
+            {
+              "source": "cve_2026_84303",
+              "locator": "fragment:cve_2026_84303.4"
+            }
+          ]
+        }
+      },
+      "component_refs": [
+        "grpc"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "Selected Go build including dependency packages."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected runtime observation context."
+        },
+        {
+          "id": "processing",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "authorization.policy_processing",
+            "context": "runtime"
+          },
+          "description": "One interpretation of one xDS policy containing the selected host matcher."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "rbac_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "google.golang.org/grpc/internal/xds/httpfilter/rbac"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The CNA locates the normalization defect in this package and the Go record confirms the import path.",
+            "evidence": [
+              {
+                "source": "cve_2026_84303",
+                "locator": "fragment:cve_2026_84303.4"
+              },
+              {
+                "source": "go_2026_6441",
+                "locator": "fragment:go_2026_6441.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "grpc_implementation",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "processing",
+            "property": "go.operation.implementation_module",
+            "operator": "eq",
+            "expected": {
+              "literal": "google.golang.org/grpc"
+            }
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The published normalization defect belongs to grpc-go's filter implementation.",
+            "evidence": [
+              {
+                "source": "cve_2026_84303",
+                "locator": "fragment:cve_2026_84303.4"
+              }
+            ]
+          },
+          "manual_question": "Does google.golang.org/grpc implement this exact policy interpretation?"
+        },
+        {
+          "id": "interpretation_phase",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "processing",
+            "property": "authorization.policy_processing.phase",
+            "operator": "eq",
+            "expected": {
+              "literal": "configuration_interpretation"
+            }
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The fix message describes normalization of the name passed from configuration parsing to the matching engine.",
+            "evidence": [
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              }
+            ]
+          },
+          "manual_question": "Is this observation interpretation and normalization of the selected policy configuration?"
+        },
+        {
+          "id": "xds_route",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "processing",
+            "fact": "This policy configuration is interpreted through the xDS RBAC HTTP filter."
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The primary fix concerns the xDS filter and distinguishes the non-xDS path.",
+            "evidence": [
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              }
+            ]
+          },
+          "manual_question": "Does this configuration interpretation use the xDS RBAC HTTP filter?"
+        },
+        {
+          "id": "host_matcher_configuration",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "processing",
+            "fact": "The policy configuration consumed by this interpretation contains a header matcher whose configured name is a non-lowercase spelling of the host header name."
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The published defect leaves the host alias unchanged because the configured name is not lowercased. The fix normalizes the same name before applying the alias rule.",
+            "evidence": [
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              },
+              {
+                "source": "cve_2026_84303",
+                "locator": "fragment:cve_2026_84303.4"
+              }
+            ]
+          },
+          "manual_question": "Does this exact configuration contain a non-lowercase host header matcher?"
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "rbac_package"
+          },
+          {
+            "condition": "grpc_implementation"
+          },
+          {
+            "condition": "interpretation_phase"
+          },
+          {
+            "condition": "xds_route"
+          },
+          {
+            "condition": "host_matcher_configuration"
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "The formula selects interpretation of the same non-lowercase host matcher through the affected xDS implementation. The primary fix message establishes that the original name reaches normalization unchanged and the required alias rewrite is missed. This supports the stated configuration-boundary consequence without requiring a DENY action or a later request. If the matcher participates in the documented DENY enforcement relationship, that later consequence is represented by mixed_case_deny. No named catalog effect describes the alias-contract violation itself; its automated positive verdict remains UNKNOWN.",
+        "evidence": [
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.2"
+          },
+          {
+            "source": "cve_2026_84303",
+            "locator": "fragment:cve_2026_84303.4"
+          }
+        ]
+      },
+      "known_gaps": [
+        "This scenario does not establish an authorization bypass for every policy action or rule structure.",
+        "The supplied fragments do not provide a complete inventory of forwarding APIs or production source variants."
+      ]
+    }
+  ]
+}

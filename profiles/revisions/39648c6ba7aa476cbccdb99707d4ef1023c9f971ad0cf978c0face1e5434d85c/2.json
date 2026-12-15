@@ -1,0 +1,347 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.25",
+  "schema_version": "0.4.25",
+  "catalog_version": "0.3.21",
+  "profile_id": "cve-2026-56864:go:golang.org/x/mod",
+  "revision": 2,
+  "updated_on": "2026-12-09",
+  "vulnerability": {
+    "id": "CVE-2026-56864",
+    "aliases": [
+      "GO-2026-6180"
+    ]
+  },
+  "components": [
+    {
+      "id": "x_mod",
+      "ecosystem": "Go",
+      "name": "golang.org/x/mod",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.40.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.40.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The exact-module Go Vulnerability Database record establishes an unbounded introduction sentinel and an exclusive fixed endpoint of v0.40.0. The CNA range for the module's sumdb import path agrees. The fixed event establishes the fixed release independently of the merged change metadata. The release declarations establish API identity, not different affected-version boundaries.",
+          "evidence": [
+            {
+              "source": "go_2026_6180",
+              "locator": "fragment:go_2026_6180.5"
+            },
+            {
+              "source": "go_2026_6180",
+              "locator": "fragment:go_2026_6180.6"
+            },
+            {
+              "source": "cve_2026_56864",
+              "locator": "fragment:cve_2026_56864.5"
+            },
+            {
+              "source": "cve_2026_56864",
+              "locator": "fragment:cve_2026_56864.7"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "go_2026_6180",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-6180.json",
+      "title": "GO-2026-6180",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "cve_2026_56864",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-56864",
+      "title": "CVE-2026-56864",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://go.dev/cl/815000",
+      "title": "sumdb: ignore unrelated hashes in Lookup",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "release_excerpt_1",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/golang.org/x/mod/@v/v0.1.0.zip",
+      "title": "golang.org/x/mod v0.1.0 Lookup declaration",
+      "retrieved_on": "2026-12-09",
+      "revision": "v0.1.0"
+    },
+    {
+      "id": "release_excerpt_2",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/golang.org/x/mod/@v/v0.39.0.zip",
+      "title": "golang.org/x/mod v0.39.0 Lookup declaration",
+      "retrieved_on": "2026-12-09",
+      "revision": "v0.39.0"
+    },
+    {
+      "id": "release_excerpt_3",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/golang.org/x/mod/@v/v0.40.0.zip",
+      "title": "golang.org/x/mod v0.40.0 Lookup declaration",
+      "retrieved_on": "2026-12-09",
+      "revision": "v0.40.0"
+    }
+  ],
+  "coverage": {
+    "mode": "complete_for_component_scope",
+    "description": "Covers the published coordinated GOPROXY/GOSUMDB module-content integrity scenario for golang.org/x/mod throughout its recorded affected range. The new release declarations resolve the previous lookup_receiver_identity open area and permit a qualified typed Lookup operation.",
+    "support": {
+      "basis": "derived",
+      "rationale": "The advisory describes one module-delivery route: a malicious checksum database cooperating with the module proxy. Its summary places the defect in sumdb Lookup, and the affected-symbol record identifies Client.Lookup. The production declarations in v0.1.0, v0.39.0 and v0.40.0 consistently identify (*Client).Lookup, resolving the prior receiver ambiguity. These declarations resolve the named API rather than supply an exhaustive wrapper inventory. Calls through wrappers and dependencies remain covered by reachability to that operation. The supplied primary evidence describes no additional route, configuration exception or scenario-specific version boundary. Missing implementation detail and selected-project observations do not constitute a source-grounded open area.",
+      "evidence": [
+        {
+          "source": "go_2026_6180",
+          "locator": "fragment:go_2026_6180.3"
+        },
+        {
+          "source": "go_2026_6180",
+          "locator": "fragment:go_2026_6180.4"
+        },
+        {
+          "source": "go_2026_6180",
+          "locator": "fragment:go_2026_6180.6"
+        },
+        {
+          "source": "go_2026_6180",
+          "locator": "fragment:go_2026_6180.7"
+        },
+        {
+          "source": "release_excerpt_1",
+          "locator": "fragment:release_excerpt_1.1"
+        },
+        {
+          "source": "release_excerpt_2",
+          "locator": "fragment:release_excerpt_2.1"
+        },
+        {
+          "source": "release_excerpt_3",
+          "locator": "fragment:release_excerpt_3.1"
+        }
+      ]
+    },
+    "known_gaps": [],
+    "component_refs": [
+      "x_mod"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "unlogged_module_content",
+      "title": "Coordinating module proxy and checksum database can deliver content absent from the transparency log",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "A client using the affected golang.org/x/mod/sumdb Lookup processing can be served malicious module content by a coordinating GOPROXY and GOSUMDB even though that content is not contained in the transparency log, so evaluating that log cannot detect the substituted content.",
+        "support": {
+          "basis": "derived",
+          "rationale": "The advisory explicitly describes this module-content integrity consequence and the coordinated delivery route. Its summary and affected-package metadata attribute the relevant checksum processing to Lookup in this module's sumdb package. This preserves the published consequence at the client checksum-processing boundary without claiming subsequent execution of delivered code. No named catalog effect precisely expresses this transparency-log integrity failure.",
+          "evidence": [
+            {
+              "source": "go_2026_6180",
+              "locator": "fragment:go_2026_6180.3"
+            },
+            {
+              "source": "go_2026_6180",
+              "locator": "fragment:go_2026_6180.4"
+            },
+            {
+              "source": "go_2026_6180",
+              "locator": "fragment:go_2026_6180.7"
+            },
+            {
+              "source": "cve_2026_56864",
+              "locator": "fragment:cve_2026_56864.4"
+            }
+          ]
+        }
+      },
+      "component_refs": [
+        "x_mod"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build, including dependency packages."
+        },
+        {
+          "id": "lookup",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "x_mod",
+            "package": "golang.org/x/mod/sumdb",
+            "names": [
+              "(*Client).Lookup"
+            ]
+          },
+          "description": "One selected sumdb Client.Lookup invocation on the client module-acquisition path, including calls reached through dependencies."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "sumdb_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/mod/sumdb"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The Go database and CNA identify the exact affected import path. Package inclusion supplies build scope only; it does not establish a Lookup invocation or its providers.",
+            "evidence": [
+              {
+                "source": "go_2026_6180",
+                "locator": "fragment:go_2026_6180.7"
+              },
+              {
+                "source": "cve_2026_56864",
+                "locator": "fragment:cve_2026_56864.5"
+              }
+            ]
+          }
+        },
+        {
+          "id": "lookup_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "lookup",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The publication defines the defect at Lookup, rather than merely listing a possible example call. The affected-symbol metadata identifies Client.Lookup, and the release declarations establish its pointer receiver. Reachability to this operation is required for the described client processing, whether the call originates in application or dependency code.",
+            "evidence": [
+              {
+                "source": "go_2026_6180",
+                "locator": "fragment:go_2026_6180.3"
+              },
+              {
+                "source": "go_2026_6180",
+                "locator": "fragment:go_2026_6180.7"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.1"
+              },
+              {
+                "source": "release_excerpt_2",
+                "locator": "fragment:release_excerpt_2.1"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.1"
+              }
+            ]
+          },
+          "manual_question": "Can a selected client entry point reach this golang.org/x/mod/sumdb (*Client).Lookup call, including through dependencies? A declaration, import or incomplete application-only search does not decide reachability."
+        },
+        {
+          "id": "coordinated_sources_on_lookup_path",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "lookup",
+            "fact": "For the module acquisition using this Lookup invocation's checksum processing, the effective GOPROXY supplying module content and GOSUMDB supplying checksum responses can maliciously coordinate the content and responses delivered to that client after applicable source selection and restrictions."
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The advisory's coordinated-provider premise concerns the content and checksum responses for the same client acquisition. Anchoring the observation to lookup preserves that relationship and its effective consumption path. It describes control of the relevant delivered inputs, independently of whether substitution occurred. That control includes the published case; mere influence on another acquisition or configuration of unused endpoints is insufficient. The catalog has no equivalent sumdb provider or acquisition relation, so this residual fact uses manual_observation.",
+            "evidence": [
+              {
+                "source": "go_2026_6180",
+                "locator": "fragment:go_2026_6180.3"
+              },
+              {
+                "source": "go_2026_6180",
+                "locator": "fragment:go_2026_6180.4"
+              },
+              {
+                "source": "cve_2026_56864",
+                "locator": "fragment:cve_2026_56864.4"
+              }
+            ]
+          },
+          "manual_question": "For the acquisition using this specific Lookup call, can the effective GOPROXY and GOSUMDB operators maliciously coordinate the module content and checksum responses delivered to the client after applicable restrictions? Check the sources and their relationship for that acquisition; unknown provenance remains unknown."
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "sumdb_in_build"
+          },
+          {
+            "condition": "lookup_reachable"
+          },
+          {
+            "condition": "coordinated_sources_on_lookup_path"
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "For exclusion, the published route requires the affected sumdb package, reachable Lookup processing and coordinated providers on that same acquisition; each premise appears in the conjunction. The summary establishes Lookup's role independently of the symbol metadata, while the declarations resolve its qualified identity. For positive sufficiency, given an affected version and joint confirmation for one candidate, the formula establishes a reachable client acquisition whose content and checksum responses can be coordinated by the providers described in the advisory. The advisory explicitly states that this permits malicious module content absent from the transparency log and undetectable by evaluating that log. The malicious-GOSUMDB statement and its coordinated-GOPROXY explanation describe one route, not separate scenarios. This is a possibility claim, not a claim that every invocation substitutes content. No particular path argument, version argument, payload, internal mechanism or additional project-specific limit is required by the supplied publication.",
+        "evidence": [
+          {
+            "source": "go_2026_6180",
+            "locator": "fragment:go_2026_6180.3"
+          },
+          {
+            "source": "go_2026_6180",
+            "locator": "fragment:go_2026_6180.4"
+          },
+          {
+            "source": "go_2026_6180",
+            "locator": "fragment:go_2026_6180.7"
+          },
+          {
+            "source": "cve_2026_56864",
+            "locator": "fragment:cve_2026_56864.4"
+          },
+          {
+            "source": "release_excerpt_1",
+            "locator": "fragment:release_excerpt_1.1"
+          },
+          {
+            "source": "release_excerpt_2",
+            "locator": "fragment:release_excerpt_2.1"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The supplied fix evidence is change metadata, and the release excerpts contain declarations only. They do not establish a detailed return-value contract or regression assertions; the conditional consequence is grounded in the advisory itself.",
+        "The consequence concerns module-content integrity and transparency-log visibility. It does not establish execution of delivered code or termination of a process.",
+        "The coordinated-provider relation requires evidence for the same acquisition and Lookup candidate. Package presence and unrelated calls cannot establish it; absent project evidence leaves the manual observation UNKNOWN."
+      ]
+    }
+  ]
+}

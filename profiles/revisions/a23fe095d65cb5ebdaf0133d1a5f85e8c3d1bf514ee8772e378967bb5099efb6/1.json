@@ -1,0 +1,274 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.6",
+  "schema_version": "0.4.6",
+  "catalog_version": "0.3.5",
+  "profile_id": "cve-2021-43565:go:golang.org/x/crypto",
+  "revision": 1,
+  "updated_on": "2026-11-24",
+  "vulnerability": {
+    "id": "CVE-2021-43565",
+    "aliases": [
+      "GHSA-gwc9-m7rh-j2ww",
+      "GO-2022-0968"
+    ]
+  },
+  "components": [
+    {
+      "id": "crypto",
+      "ecosystem": "Go",
+      "name": "golang.org/x/crypto",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.0.0-20211202192323-5770296d904e",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.0.0-20211202192323-5770296d904e"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go database identifies this module and records an introduced sentinel of 0 with the stated fixed pseudo-version. The sentinel supplies no lower bound. GitHub confirms the exclusive upper bound and first patched release.",
+          "evidence": [
+            {
+              "source": "go_2022_0968",
+              "locator": "fragment:go_2022_0968.5"
+            },
+            {
+              "source": "go_2022_0968",
+              "locator": "fragment:go_2022_0968.6"
+            },
+            {
+              "source": "ghsa_gwc9_m7rh_j2ww",
+              "locator": "fragment:ghsa_gwc9_m7rh_j2ww.6"
+            },
+            {
+              "source": "ghsa_gwc9_m7rh_j2ww",
+              "locator": "fragment:ghsa_gwc9_m7rh_j2ww.7"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "cve_2021_43565",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2021-43565",
+      "title": "CVE-2021-43565",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_2022_0968",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2022-0968.json",
+      "title": "GO-2022-0968",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "ghsa_gwc9_m7rh_j2ww",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-gwc9-m7rh-j2ww",
+      "title": "GHSA-gwc9-m7rh-j2ww",
+      "retrieved_on": "2026-11-23"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "The documented SSH server panic when consuming malformed packets containing empty plaintext with AES-GCM or ChaCha20Poly1305, across the component's recorded affected range.",
+    "component_refs": [
+      "crypto"
+    ],
+    "support": {
+      "basis": "stated",
+      "rationale": "The Go and GitHub descriptions agree on the server panic and its packet and cipher conditions. The CVE description independently identifies the SSH package and server panic.",
+      "evidence": [
+        {
+          "source": "go_2022_0968",
+          "locator": "fragment:go_2022_0968.4"
+        },
+        {
+          "source": "ghsa_gwc9_m7rh_j2ww",
+          "locator": "fragment:ghsa_gwc9_m7rh_j2ww.4"
+        },
+        {
+          "source": "cve_2021_43565",
+          "locator": "fragment:cve_2021_43565.3"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The supplied fragments contain no production-source inventory or regression assertions establishing exhaustive public entry points. The symbol metadata in go_2022_0968.7 includes client and internal symbols but does not independently document another scenario or establish that any named call is mandatory.",
+      "The recorded fixed boundary is supported by database ranges; the supplied fragments do not explain the implementation of the fix."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "ssh_packet_panic",
+      "title": "SSH server packet processing panics on malformed empty plaintext",
+      "effect": "panic_or_crash",
+      "component_refs": [
+        "crypto"
+      ],
+      "manual_question": "Does the application use golang.org/x/crypto/ssh to process incoming SSH client packets, and do existing connection observations show the documented cipher and malformed-empty-plaintext conditions? NewServerConn is a published inspection lead, not an exhaustive or mandatory entry point.",
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build and its complete package graph."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "ssh_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/crypto/ssh"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The published defect belongs to the SSH package, whose exact import path is recorded in the Go metadata. Its presence is necessary for this component's documented packet-processing behavior; package presence alone does not establish execution.",
+            "evidence": [
+              {
+                "source": "cve_2021_43565",
+                "locator": "fragment:cve_2021_43565.3"
+              },
+              {
+                "source": "go_2022_0968",
+                "locator": "fragment:go_2022_0968.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "server_consumes_packet",
+          "kind": "source_stated",
+          "parameters": {
+            "statement": "The SSH server using golang.org/x/crypto/ssh consumes a malformed packet containing empty plaintext."
+          },
+          "manual_question": "For the application's golang.org/x/crypto/ssh server path, do existing observations or application processing rules establish consumption of a malformed packet containing empty plaintext?",
+          "support": {
+            "basis": "stated",
+            "rationale": "Both descriptions identify consumption of this kind of packet as the triggering condition. No supplied fragment identifies a concrete plaintext value selector and observation operation suitable for a typed length check, or establishes a mandatory public call.",
+            "evidence": [
+              {
+                "source": "go_2022_0968",
+                "locator": "fragment:go_2022_0968.4"
+              },
+              {
+                "source": "ghsa_gwc9_m7rh_j2ww",
+                "locator": "fragment:ghsa_gwc9_m7rh_j2ww.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "aes_gcm",
+          "kind": "source_stated",
+          "parameters": {
+            "statement": "AES-GCM is used when consuming the malformed packet identified in server_consumes_packet."
+          },
+          "manual_question": "Is AES-GCM the cipher actually used for the same incoming SSH packet processing under review, as shown by connection configuration or existing observations?",
+          "support": {
+            "basis": "stated",
+            "rationale": "AES-GCM is one of the two expressly documented cipher alternatives. The catalog and fragments provide no typed selector for the cipher used by this packet consumption.",
+            "evidence": [
+              {
+                "source": "go_2022_0968",
+                "locator": "fragment:go_2022_0968.4"
+              },
+              {
+                "source": "ghsa_gwc9_m7rh_j2ww",
+                "locator": "fragment:ghsa_gwc9_m7rh_j2ww.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "chacha20_poly1305",
+          "kind": "source_stated",
+          "parameters": {
+            "statement": "ChaCha20Poly1305 is used when consuming the malformed packet identified in server_consumes_packet."
+          },
+          "manual_question": "Is ChaCha20Poly1305 the cipher actually used for the same incoming SSH packet processing under review, as shown by connection configuration or existing observations?",
+          "support": {
+            "basis": "stated",
+            "rationale": "ChaCha20Poly1305 is the other expressly documented cipher alternative. The catalog and fragments provide no typed selector for the cipher used by this packet consumption.",
+            "evidence": [
+              {
+                "source": "go_2022_0968",
+                "locator": "fragment:go_2022_0968.4"
+              },
+              {
+                "source": "ghsa_gwc9_m7rh_j2ww",
+                "locator": "fragment:ghsa_gwc9_m7rh_j2ww.4"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "ssh_package"
+          },
+          {
+            "condition": "server_consumes_packet"
+          },
+          {
+            "any": [
+              {
+                "condition": "aes_gcm"
+              },
+              {
+                "condition": "chacha20_poly1305"
+              }
+            ]
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The documented component-boundary effect is a panic during SSH server packet consumption: normal processing of that packet stops with a panic in the server's consuming execution path. The server application invoking that processing is the affected caller; the fragments do not identify a particular public call as the panic boundary. Unauthenticated clients can cause the panic, so successful authentication is not required. The descriptions do not establish termination of the entire process or service.",
+        "evidence": [
+          {
+            "source": "go_2022_0968",
+            "locator": "fragment:go_2022_0968.4"
+          },
+          {
+            "source": "ghsa_gwc9_m7rh_j2ww",
+            "locator": "fragment:ghsa_gwc9_m7rh_j2ww.4"
+          },
+          {
+            "source": "go_2022_0968",
+            "locator": "fragment:go_2022_0968.7"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The descriptions state the packet-and-cipher trigger, but do not establish how a particular application's inputs reach that consumption. Package inclusion and cipher availability alone are insufficient to establish the positive outcome.",
+        "The supplied fragments do not identify the exact panicking instruction, caller stack, recovery behavior, or whether the panic terminates a connection handler, process, or service.",
+        "Unauthenticated clients are expressly within scope; the sources do not say that being unauthenticated is necessary for the packet-processing defect, so authentication state is not an exclusion predicate.",
+        "The scenario inherits the full component range. No supplied primary fragment establishes narrower version bounds for either cipher alternative."
+      ]
+    }
+  ]
+}

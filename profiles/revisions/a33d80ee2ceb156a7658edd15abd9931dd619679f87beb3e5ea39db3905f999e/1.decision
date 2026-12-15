@@ -1,0 +1,55 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "auto_trace_attribute_limit": {
+      "status": "passed",
+      "reason": "Assuming an affected version and joint truth for one project candidate, trace_package establishes component scope and qualifying_attribute_processing establishes feasible affected processing with the published input qualifier and its own finite limit after restrictions. The CNA explicitly connects that usage to possible bound violation and increased retained memory and pipeline pressure. Package inclusion alone would not suffice. No guaranteed execution, process failure or later consumer harm is required for the stated consequence. Fix function and test-name metadata contain no regression assertions; the positive link rests on the publication itself.",
+      "evidence": [
+        {
+          "source": "cve_2026_128085",
+          "locator": "fragment:cve_2026_128085.4"
+        },
+        {
+          "source": "upstream_2",
+          "locator": "fragment:upstream_2.1"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.27"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.30"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "d6888b7eb19eadebe03379b002f8ff15f326316be3db4ff099a410672f20a882",
+  "report_sha256": "d163d242d9c5ad123ed29843fff020d51220fff411451ee733ff0a2ccacd3c9f",
+  "manifest_sha256": "c879203dc53bab241558947405c9de8d2c1d5ef46a2ce14d2589822416cdaa5d",
+  "recommendation": "eligible_complete",
+  "scenarios": [
+    {
+      "scenario_id": "auto_trace_attribute_limit",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "passed",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 20
+  },
+  "profile_id": "cve-2026-128085:go:go.opentelemetry.io/otel/trace",
+  "revision": 1,
+  "profile_path": "revisions/a33d80ee2ceb156a7658edd15abd9931dd619679f87beb3e5ea39db3905f999e/1.json",
+  "decision_path": "revisions/a33d80ee2ceb156a7658edd15abd9931dd619679f87beb3e5ea39db3905f999e/1.decision"
+}

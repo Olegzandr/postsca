@@ -1,0 +1,75 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "untrusted_json_parsing_crash": {
+      "status": "unverified",
+      "reason": "The shared manual leaf establishes qualifying input availability at some reachable JSON-parsing invocation, while every OR leaf establishes only executable reachability. This does not distinguish recursive decoding from source-demonstrated nonrecursive processing. In v3.0.4, Unmarshal can validate the whole document and then deliver its composite value to a RawMessage unmarshaler, which copies bytes rather than recursively decoding them; Compact and Indent likewise use iterative scanning. These are material operation modes, not merely benign individual inputs. Consequently none of the twelve OR alternatives repairs the shared missing link to the published stack-overflow crash. The advisory supports that crash as a possibility for affected parsing, but the formula does not establish that the same invocation retains the recursive behavior needed for it.",
+      "evidence": [
+        {
+          "source": "upstream_4",
+          "locator": "fragment:upstream_4.2"
+        },
+        {
+          "source": "release_excerpt_1",
+          "locator": "fragment:release_excerpt_1.3"
+        },
+        {
+          "source": "release_excerpt_1",
+          "locator": "fragment:release_excerpt_1.14"
+        },
+        {
+          "source": "release_excerpt_2",
+          "locator": "fragment:release_excerpt_2.1"
+        },
+        {
+          "source": "release_excerpt_10",
+          "locator": "fragment:release_excerpt_10.7"
+        },
+        {
+          "source": "release_excerpt_8",
+          "locator": "fragment:release_excerpt_8.2"
+        },
+        {
+          "source": "release_excerpt_7",
+          "locator": "fragment:release_excerpt_7.2"
+        },
+        {
+          "source": "release_excerpt_7",
+          "locator": "fragment:release_excerpt_7.3"
+        },
+        {
+          "source": "release_excerpt_2",
+          "locator": "fragment:release_excerpt_2.12"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "64d2d13914f4606cf468a46c53cfb66e61c2014340612c873e942d692520ecc6",
+  "report_sha256": "f95be54d87ba8ce73ac13542bde638543cfe62e722555a1d31db101750b566da",
+  "manifest_sha256": "11751fd2eb7fb45c700bc2b503215069a26947871b8a6095e89c28c0e4e55ae1",
+  "recommendation": "eligible_complete",
+  "scenarios": [
+    {
+      "scenario_id": "untrusted_json_parsing_crash",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "passed",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 41
+  },
+  "profile_id": "cve-2026-116586:go:github.com/go-jose/go-jose/v3",
+  "revision": 2,
+  "profile_path": "revisions/2a62fef8e0a38d0e75c668f100e7d8848dd37e6ce93965ca0f53b21c30143e85/2.json",
+  "decision_path": "revisions/2a62fef8e0a38d0e75c668f100e7d8848dd37e6ce93965ca0f53b21c30143e85/2.decision"
+}

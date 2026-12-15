@@ -1,0 +1,51 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "http2_server_memory_growth": {
+      "status": "passed",
+      "reason": "Assuming the affected version, the advisory expressly establishes possible unbounded memory growth when the affected implementation accepts attacker HTTP/2 requests. The formula supplies that server role, protocol and input control on the same exchange, beyond package membership. The fix identifies the server cache boundary. No guaranteed exhaustion, numeric threshold or downstream outage is needed for this stated possibility.",
+      "evidence": [
+        {
+          "source": "go_2022_0288",
+          "locator": "fragment:go_2022_0288.3"
+        },
+        {
+          "source": "go_2022_0288",
+          "locator": "fragment:go_2022_0288.4"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.3"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "471f6e52948a7eb271d6fc77a90f2fa63b070f1a0eadbb3e8a63cbcc0c1f27f2",
+  "report_sha256": "6dee384f5b1d251fb1cb26981637b8de0b21c389acfe563a1a77dbd3071982c3",
+  "manifest_sha256": "65f05291bf3b98cafe2b406a80820b07b67edb062689f10cdf81a56bbfefa6a3",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "http2_server_memory_growth",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 27
+  },
+  "profile_id": "cve-2021-44716:go:golang.org/x/net",
+  "revision": 3,
+  "profile_path": "revisions/f0bb1c8ccb1c157ad33c18237d170e6f9ac764783a686849633342833a8f5abe/3.json",
+  "decision_path": "revisions/f0bb1c8ccb1c157ad33c18237d170e6f9ac764783a686849633342833a8f5abe/3.decision"
+}

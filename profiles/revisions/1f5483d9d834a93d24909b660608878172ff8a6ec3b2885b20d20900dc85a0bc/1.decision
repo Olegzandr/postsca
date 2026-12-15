@@ -1,0 +1,55 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "xds_rpc_server_crash": {
+      "status": "passed",
+      "reason": "Assuming an affected version and all leaves for one applicable candidate, constructor_reachable and same_xds_server identify the receiving xDS server and interceptor; grpc_implementation, server_endpoint, http2 and request_headers_processed identify its affected processing layer. transport_admission establishes access for that peer, while admissible_header_omission preserves the published input qualifier at that interceptor after restrictions. The advisory and CNA explicitly establish possible unrecovered panic and entire server-process termination in this context. No further downstream premise or guaranteed triggering is needed. The isolated regression err-equals-nil observations are not used as proof of this consequence.",
+      "evidence": [
+        {
+          "source": "ghsa_2v4p_qf9q_27wj",
+          "locator": "fragment:ghsa_2v4p_qf9q_27wj.4"
+        },
+        {
+          "source": "cve_2026_84445",
+          "locator": "fragment:cve_2026_84445.4"
+        },
+        {
+          "source": "upstream_5",
+          "locator": "fragment:upstream_5.2"
+        },
+        {
+          "source": "fix_upstream_3",
+          "locator": "fragment:fix_upstream_3.12"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "9330c9d37bf57fed1bb68297a700a99c98dd7bc383db952f0185be86cdb768fa",
+  "report_sha256": "7d764f588b3afee07c0d37b4a2bdfeaf2c200da88ec44646730783c36be7f552",
+  "manifest_sha256": "e6ffa9037e28b60f05d975bd1e5bef4fe1965a8c0191e8473bd0da9334e55568",
+  "recommendation": "eligible_complete",
+  "scenarios": [
+    {
+      "scenario_id": "xds_rpc_server_crash",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "passed",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 46
+  },
+  "profile_id": "cve-2026-84445:go:google.golang.org/grpc",
+  "revision": 1,
+  "profile_path": "revisions/1f5483d9d834a93d24909b660608878172ff8a6ec3b2885b20d20900dc85a0bc/1.json",
+  "decision_path": "revisions/1f5483d9d834a93d24909b660608878172ff8a6ec3b2885b20d20900dc85a0bc/1.decision"
+}

@@ -1,0 +1,257 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.25",
+  "schema_version": "0.4.25",
+  "catalog_version": "0.3.21",
+  "profile_id": "cve-2026-56865:go:golang.org/x/mod",
+  "revision": 1,
+  "updated_on": "2026-12-09",
+  "vulnerability": {
+    "id": "CVE-2026-56865",
+    "aliases": [
+      "GO-2026-6179"
+    ]
+  },
+  "components": [
+    {
+      "id": "x_mod",
+      "ecosystem": "Go",
+      "name": "golang.org/x/mod",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.40.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.40.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go Vulnerability Database identifies the exact module and an unbounded introduced:0 interval ending exclusively at fixed:0.40.0. The CNA's affected package range agrees with this upper bound. The OSV fixed event establishes v0.40.0 as a fixed release; the merged change metadata is not used to infer release ancestry or additional version boundaries.",
+          "evidence": [
+            {
+              "source": "go_2026_6179",
+              "locator": "fragment:go_2026_6179.5"
+            },
+            {
+              "source": "go_2026_6179",
+              "locator": "fragment:go_2026_6179.6"
+            },
+            {
+              "source": "cve_2026_56865",
+              "locator": "fragment:cve_2026_56865.5"
+            },
+            {
+              "source": "cve_2026_56865",
+              "locator": "fragment:cve_2026_56865.7"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "go_2026_6179",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-6179.json",
+      "title": "GO-2026-6179",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "cve_2026_56865",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-56865",
+      "title": "CVE-2026-56865",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://go.dev/cl/814960",
+      "title": "sumdb/tlog: fix TileHashReader authentication bypass",
+      "retrieved_on": "2026-12-09"
+    }
+  ],
+  "coverage": {
+    "mode": "complete_for_component_scope",
+    "description": "The supplied target records describe one module-acquisition route: a malicious GOPROXY supplies module content and sumdb tiles, allowing the GOSUMDB check to be bypassed and attacker-controlled content to persist in a local module cache. The transparency-log verification defect and cache consequence are represented together for golang.org/x/mod throughout its published affected range. No separate execution or service-availability consequence is asserted.",
+    "support": {
+      "basis": "derived",
+      "rationale": "The Go record and CNA describe the same route and consequence, identify sumdb/tlog, and agree on the affected boundary. The supplied fix subject corroborates the tile-authentication defect but supplies no additional usage scenario or exception. The sources do not establish an exhaustive public-call inventory, so exclusion does not depend on enumerating calls.",
+      "evidence": [
+        {
+          "source": "go_2026_6179",
+          "locator": "fragment:go_2026_6179.4"
+        },
+        {
+          "source": "go_2026_6179",
+          "locator": "fragment:go_2026_6179.7"
+        },
+        {
+          "source": "cve_2026_56865",
+          "locator": "fragment:cve_2026_56865.4"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.3"
+        }
+      ]
+    },
+    "known_gaps": [],
+    "component_refs": [
+      "x_mod"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "proxy_module_cache_integrity",
+      "title": "GOPROXY-supplied content bypasses GOSUMDB verification and reaches the module cache",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "A malicious GOPROXY can cause a requested module to bypass the GOSUMDB check and persist attacker-controlled module content in a local Go module cache, without detection by evaluation of the transparency log.",
+        "support": {
+          "basis": "stated",
+          "rationale": "Both target descriptions explicitly publish this consequence. The catalog has no precise named effect for this combined transparency-log integrity failure and module-cache contamination. It is not a claim of arbitrary-path writing, signature forgery, application authorization bypass, or execution of the cached content.",
+          "evidence": [
+            {
+              "source": "go_2026_6179",
+              "locator": "fragment:go_2026_6179.4"
+            },
+            {
+              "source": "cve_2026_56865",
+              "locator": "fragment:cve_2026_56865.4"
+            }
+          ]
+        }
+      },
+      "component_refs": [
+        "x_mod"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build, including dependency packages."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "The selected build's runtime; manual evidence must identify one coherent module-acquisition path within this runtime."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "tlog_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/mod/sumdb/tlog"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The advisory identifies the tile-verification defect in this exact package, and both records identify it as affected. A route through this component requires its package in the selected build graph, including transitive use. Inclusion alone supplies no execution or input-provenance evidence.",
+            "evidence": [
+              {
+                "source": "go_2026_6179",
+                "locator": "fragment:go_2026_6179.3"
+              },
+              {
+                "source": "go_2026_6179",
+                "locator": "fragment:go_2026_6179.7"
+              },
+              {
+                "source": "cve_2026_56865",
+                "locator": "fragment:cve_2026_56865.5"
+              }
+            ]
+          }
+        },
+        {
+          "id": "proxy_input_path",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "This runtime admits a module-acquisition path where an untrusted GOPROXY supplies module content and associated sumdb tiles for the same requested module to GOSUMDB checking implemented using golang.org/x/mod/sumdb/tlog, with accepted content destined for a local Go module cache; the input restrictions on that path admit the advisory-described case of up to two forged tiles."
+          },
+          "manual_question": "For one identified module acquisition in this runtime, can an untrusted GOPROXY supply the module content and associated tiles actually delivered to golang.org/x/mod/sumdb/tlog for GOSUMDB checking before local caching, with an allowed input domain that includes the published forged-tile case? Establish the same-path implementation and provenance; unrestricted choice of both inputs suffices, but a restriction alone does not establish exclusion.",
+          "support": {
+            "basis": "derived",
+            "rationale": "The published conditional claim concerns a malicious GOPROXY's module content and associated sumdb tiles in the same acquisition, checked through the affected component and destined for the local cache. This observation preserves that relation in one runtime-scoped assertion rather than joining unrelated requests. It asks about the permitted input domain and ordinary processing path, not whether bypass or contamination occurred. Unrestricted selection of the relevant delivered inputs includes the published case; restricted input also qualifies when its allowed domain includes that case. No catalogued sumdb object, input property, or relation expresses this fact.",
+            "evidence": [
+              {
+                "source": "go_2026_6179",
+                "locator": "fragment:go_2026_6179.4"
+              },
+              {
+                "source": "go_2026_6179",
+                "locator": "fragment:go_2026_6179.7"
+              },
+              {
+                "source": "cve_2026_56865",
+                "locator": "fragment:cve_2026_56865.4"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "tlog_in_build"
+          },
+          {
+            "condition": "proxy_input_path"
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "Necessity for exclusion: the documented route requires the affected tlog package and a coherent acquisition path accepting the proxy-supplied module content and associated tiles for GOSUMDB checking and local caching. Positive sufficiency: given an affected component version and joint confirmation of both leaves for the selected build and runtime, the admitted input domain includes the published forged-tile case. The advisory explicitly establishes that this case can bypass GOSUMDB verification and persist attacker-controlled content without transparency-log detection. This supports possibility, not success for every acquisition. The statement that all tiles are now verified against their parents explains the component defect without replacing the cache-integrity consequence. The database symbol name is an inspection lead, not evidence that a specific receiver-qualified call is mandatory across all affected releases.",
+        "evidence": [
+          {
+            "source": "go_2026_6179",
+            "locator": "fragment:go_2026_6179.4"
+          },
+          {
+            "source": "go_2026_6179",
+            "locator": "fragment:go_2026_6179.7"
+          },
+          {
+            "source": "cve_2026_56865",
+            "locator": "fragment:cve_2026_56865.4"
+          },
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.3"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The supplied symbol metadata identifies tileHashReader.ReadHashes but establishes neither receiver syntax nor a complete public-entry inventory. The formula therefore does not exclude builds by absence of that particular named call.",
+        "The runtime path condition requires manual evidence linking the same module request, proxy-controlled content, associated tiles, affected implementation, and cache destination. Package membership supplies none of these facts; missing provenance or uncertain input restrictions leave the condition UNKNOWN.",
+        "The published consequence does not establish subsequent execution of cached module content or compromise of the entire runtime."
+      ]
+    }
+  ]
+}

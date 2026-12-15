@@ -1,0 +1,598 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.16",
+  "schema_version": "0.4.16",
+  "catalog_version": "0.3.15",
+  "profile_id": "cve-2020-26160:go:github.com/dgrijalva/jwt-go",
+  "revision": 1,
+  "updated_on": "2026-11-26",
+  "vulnerability": {
+    "id": "CVE-2020-26160",
+    "aliases": [
+      "GHSA-w73w-5m7g-f7qc",
+      "GO-2020-0017"
+    ]
+  },
+  "components": [
+    {
+      "id": "jwt_go",
+      "ecosystem": "Go",
+      "name": "github.com/dgrijalva/jwt-go",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "lower": {
+              "value": "v0.0.0-20150717181359-44718f8a89b0",
+              "inclusive": true
+            }
+          }
+        ],
+        "fixed_releases": [],
+        "support": {
+          "basis": "derived",
+          "rationale": "Use the exact-module Go Vulnerability Database record: introduction is inclusive at v0.0.0-20150717181359-44718f8a89b0, with no recorded upper bound or fixed release. GHSA agrees on introduction but ends its range at v3.2.0 inclusive; the CNA description states before v4.0.0-preview1. The exact-module Go record takes precedence over these external endpoint claims. No supplied maintainer release statement supersedes it. The upstream change describes support for string-array audiences but provides no publication identity establishing a fixed release of this module. GHSA's migration recommendation concerns github.com/golang-jwt/jwt, a different module.",
+          "evidence": [
+            {
+              "source": "go_2020_0017",
+              "locator": "fragment:go_2020_0017.5"
+            },
+            {
+              "source": "go_2020_0017",
+              "locator": "fragment:go_2020_0017.6"
+            },
+            {
+              "source": "ghsa_w73w_5m7g_f7qc",
+              "locator": "fragment:ghsa_w73w_5m7g_f7qc.6"
+            },
+            {
+              "source": "cve_2020_26160",
+              "locator": "fragment:cve_2020_26160.3"
+            },
+            {
+              "source": "ghsa_w73w_5m7g_f7qc",
+              "locator": "fragment:ghsa_w73w_5m7g_f7qc.4"
+            },
+            {
+              "source": "upstream_1",
+              "locator": "fragment:upstream_1.2"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghsa_w73w_5m7g_f7qc",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-w73w-5m7g-f7qc",
+      "title": "GHSA-w73w-5m7g-f7qc",
+      "retrieved_on": "2026-11-25"
+    },
+    {
+      "id": "go_2020_0017",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2020-0017.json",
+      "title": "GO-2020-0017",
+      "retrieved_on": "2026-11-25"
+    },
+    {
+      "id": "cve_2020_26160",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2020-26160",
+      "title": "CVE-2020-26160",
+      "retrieved_on": "2026-11-25"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/dgrijalva/jwt-go/commit/ec0a89a131e3e8567adcb21254a5cd20a70ea4ab",
+      "title": "Audience claim string and string-array support",
+      "retrieved_on": "2026-11-25",
+      "revision": "ec0a89a131e3e8567adcb21254a5cd20a70ea4ab"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/dgrijalva/jwt-go/commit/ec0a89a131e3e8567adcb21254a5cd20a70ea4ab",
+      "title": "Production declarations from the audience claim change",
+      "retrieved_on": "2026-11-25",
+      "revision": "ec0a89a131e3e8567adcb21254a5cd20a70ea4ab"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "Covers the documented MapClaims.VerifyAudience audience-verification failure and the corresponding downstream access-restriction bypass. Each scenario binds its audience and service observations to its own verification invocation. Both inherit the full component range.",
+    "component_refs": [
+      "jwt_go"
+    ],
+    "support": {
+      "basis": "stated",
+      "rationale": "The Go record describes audience-verification bypass at the named method with an array-valued audience and req=false. GHSA and CNA describe the additional access-restriction consequence when the corresponding token is presented to a service lacking its own audience check.",
+      "evidence": [
+        {
+          "source": "go_2020_0017",
+          "locator": "fragment:go_2020_0017.4"
+        },
+        {
+          "source": "ghsa_w73w_5m7g_f7qc",
+          "locator": "fragment:ghsa_w73w_5m7g_f7qc.4"
+        },
+        {
+          "source": "cve_2020_26160",
+          "locator": "fragment:cve_2020_26160.3"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The supplied fix fragments establish the method declaration but do not provide a complete production entry-point inventory, release checksum or regression assertions. No exclusion by exhaustive enumeration of public entry points is claimed.",
+      "The component range follows the exact-module Go database. The supplied upstream change is not mapped to a published fixed release of this module.",
+      "Coverage preserves the named verification path and its downstream usage; it does not establish completeness for every application authorization misuse."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "audience_verification",
+      "title": "Audience verification accepts an invalid audience set",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "For a JWT with an audience claim containing an array of strings, calling MapClaims.VerifyAudience with req=false bypasses audience verification, allowing an invalid set of audiences to be provided. The caller of this method observes the failed verification guarantee.",
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go advisory explicitly states this library-level consequence. It does not alone establish that an application grants access contrary to its authorization policy, and no named catalog effect precisely describes this verification failure.",
+          "evidence": [
+            {
+              "source": "go_2020_0017",
+              "locator": "fragment:go_2020_0017.4"
+            }
+          ]
+        }
+      },
+      "component_refs": [
+        "jwt_go"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "Selected Go build graph, including dependencies."
+        },
+        {
+          "id": "verify",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "jwt_go",
+            "package": "github.com/dgrijalva/jwt-go",
+            "names": [
+              "(MapClaims).VerifyAudience"
+            ]
+          },
+          "description": "One call to the documented value-receiver audience verification method."
+        },
+        {
+          "id": "required",
+          "kind": "value",
+          "selector": {
+            "kind": "argument",
+            "of": "verify",
+            "index": 1
+          },
+          "description": "The req Boolean argument of this call, following cmp in the published declaration."
+        },
+        {
+          "id": "validation",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "jwt.audience_validation",
+            "context": "verify",
+            "component": "jwt_go"
+          },
+          "description": "The audience validation of this invocation's claims receiver and its corresponding token. Observations about another token or call do not apply."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "package_present",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "github.com/dgrijalva/jwt-go"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The documented method belongs to this exact package. Its use requires inclusion in the selected build, directly or through dependencies; package presence does not establish a call.",
+            "evidence": [
+              {
+                "source": "go_2020_0017",
+                "locator": "fragment:go_2020_0017.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "verification_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "verify",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "This scenario is expressly defined at a call to MapClaims.VerifyAudience. A static path from a selected entry point to this call is necessary for the documented usage. The published declaration establishes value-receiver syntax.",
+            "evidence": [
+              {
+                "source": "go_2020_0017",
+                "locator": "fragment:go_2020_0017.4"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.10"
+              }
+            ]
+          },
+          "manual_question": "Does a selected application entry point reach this MapClaims.VerifyAudience call, including through dependencies?"
+        },
+        {
+          "id": "audience_not_required",
+          "kind": "data_property",
+          "parameters": {
+            "subject": "required",
+            "feature": "value.boolean",
+            "operator": "eq",
+            "expected": {
+              "literal": false
+            },
+            "at": "verify",
+            "interpretation": "feasible"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The advisory requires req=false. The declaration identifies req as the second argument, binding this prerequisite to the same verification invocation.",
+            "evidence": [
+              {
+                "source": "go_2020_0017",
+                "locator": "fragment:go_2020_0017.4"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.10"
+              }
+            ]
+          }
+        },
+        {
+          "id": "audience_is_string_array",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "validation",
+            "property": "jwt.audience_validation.claim_shape",
+            "operator": "eq",
+            "expected": {
+              "literal": "string_array"
+            }
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The prerequisite is the decoded audience claim's array-of-strings shape in this token at this check. A string containing serialized JSON does not establish that shape.",
+            "evidence": [
+              {
+                "source": "go_2020_0017",
+                "locator": "fragment:go_2020_0017.4"
+              }
+            ]
+          },
+          "manual_question": "Is the decoded audience claim of the token checked by this invocation an array of strings in the same case where req=false?"
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "package_present"
+          },
+          {
+            "condition": "verification_reachable"
+          },
+          {
+            "condition": "audience_not_required"
+          },
+          {
+            "condition": "audience_is_string_array"
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "Positive sufficiency for possible verification bypass is stated by the Go advisory for the conjunction of a MapClaims.VerifyAudience call, req=false and an array-of-strings audience in that call's claims. The formula now represents all these prerequisites with the same invocation identity. Neither unrestricted external control nor absence of a separate service check is necessary for this earlier library effect. The analyzer must establish joint compatibility of the observations; missing provenance remains UNKNOWN. The automated positive verdict for source_described remains UNKNOWN.",
+        "evidence": [
+          {
+            "source": "go_2020_0017",
+            "locator": "fragment:go_2020_0017.4"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.10"
+          }
+        ]
+      },
+      "known_gaps": [
+        "This scenario establishes the published library audience-verification failure, not signature-verification bypass or an application access grant.",
+        "Static reachability establishes a possible path, not actual execution. The req argument and audience shape must be established together for the selected invocation."
+      ]
+    },
+    {
+      "id": "service_access_bypass",
+      "title": "Access restrictions bypassed at a service without its own audience check",
+      "effect": "authorization_bypass",
+      "component_refs": [
+        "jwt_go"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "Selected Go build graph, including dependencies."
+        },
+        {
+          "id": "verify",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "jwt_go",
+            "package": "github.com/dgrijalva/jwt-go",
+            "names": [
+              "(MapClaims).VerifyAudience"
+            ]
+          },
+          "description": "One audience verification call on the documented downstream access path."
+        },
+        {
+          "id": "required",
+          "kind": "value",
+          "selector": {
+            "kind": "argument",
+            "of": "verify",
+            "index": 1
+          },
+          "description": "The req argument of this verification invocation."
+        },
+        {
+          "id": "validation",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "jwt.audience_validation",
+            "context": "verify",
+            "component": "jwt_go"
+          },
+          "description": "This invocation's claims and token, together with the relying service's access decision for that same token. Unrelated service decisions supply no evidence."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "package_present",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "github.com/dgrijalva/jwt-go"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The affected verification method belongs to this exact package, which must be present in the selected build graph for this path.",
+            "evidence": [
+              {
+                "source": "go_2020_0017",
+                "locator": "fragment:go_2020_0017.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "verification_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "verify",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The Go advisory identifies the verification call underlying this selected downstream usage. The declaration resolves its exact receiver notation. Reachability includes calls through dependencies.",
+            "evidence": [
+              {
+                "source": "go_2020_0017",
+                "locator": "fragment:go_2020_0017.4"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.10"
+              }
+            ]
+          },
+          "manual_question": "Does a selected service entry point reach this MapClaims.VerifyAudience call on the token's access-control path, including through dependencies?"
+        },
+        {
+          "id": "audience_not_required",
+          "kind": "data_property",
+          "parameters": {
+            "subject": "required",
+            "feature": "value.boolean",
+            "operator": "eq",
+            "expected": {
+              "literal": false
+            },
+            "at": "verify",
+            "interpretation": "feasible"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The documented verification bypass requires req=false at this call. The published signature identifies its zero-based argument index as 1.",
+            "evidence": [
+              {
+                "source": "go_2020_0017",
+                "locator": "fragment:go_2020_0017.4"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.10"
+              }
+            ]
+          }
+        },
+        {
+          "id": "audience_is_string_array",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "validation",
+            "property": "jwt.audience_validation.claim_shape",
+            "operator": "eq",
+            "expected": {
+              "literal": "string_array"
+            }
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The Go record identifies an array-of-strings audience as the verification prerequisite. GHSA and CNA likewise describe the array-valued audience mechanism for the access-restriction consequence.",
+            "evidence": [
+              {
+                "source": "go_2020_0017",
+                "locator": "fragment:go_2020_0017.4"
+              },
+              {
+                "source": "ghsa_w73w_5m7g_f7qc",
+                "locator": "fragment:ghsa_w73w_5m7g_f7qc.4"
+              },
+              {
+                "source": "cve_2020_26160",
+                "locator": "fragment:cve_2020_26160.3"
+              }
+            ]
+          },
+          "manual_question": "Does the token associated with this verification and access decision have a decoded array-of-strings audience at this check?"
+        },
+        {
+          "id": "token_used_for_access",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "validation",
+            "property": "jwt.audience_validation.token_used_for_access",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The published downstream scenario presents the JWT to a service and bypasses intended access restrictions. This requires the same token to be used as a credential in that service's access decision; unrelated token processing is insufficient.",
+            "evidence": [
+              {
+                "source": "ghsa_w73w_5m7g_f7qc",
+                "locator": "fragment:ghsa_w73w_5m7g_f7qc.4"
+              },
+              {
+                "source": "cve_2020_26160",
+                "locator": "fragment:cve_2020_26160.3"
+              }
+            ]
+          },
+          "manual_question": "Is the very token checked by this invocation presented to and used as a credential by the relying service for this access decision?"
+        },
+        {
+          "id": "service_lacks_independent_check",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "validation",
+            "property": "jwt.audience_validation.service_enforces_audience",
+            "operator": "eq",
+            "expected": {
+              "literal": false
+            }
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "GHSA and CNA expressly qualify the downstream security problem by the consuming service lacking its own audience check. This observation concerns the same token and access path.",
+            "evidence": [
+              {
+                "source": "ghsa_w73w_5m7g_f7qc",
+                "locator": "fragment:ghsa_w73w_5m7g_f7qc.4"
+              },
+              {
+                "source": "cve_2020_26160",
+                "locator": "fragment:cve_2020_26160.3"
+              }
+            ]
+          },
+          "manual_question": "Does this relying service lack independent enforcement of the expected audience before granting access using this same token?"
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "package_present"
+          },
+          {
+            "condition": "verification_reachable"
+          },
+          {
+            "condition": "audience_not_required"
+          },
+          {
+            "condition": "audience_is_string_array"
+          },
+          {
+            "condition": "token_used_for_access"
+          },
+          {
+            "condition": "service_lacks_independent_check"
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "Positive sufficiency for a possible access-restriction bypass follows from the published statements together: the Go record establishes audience verification bypass for the named call with req=false and a string-array audience; GHSA and CNA establish that this behavior can bypass intended access restrictions when the corresponding token is presented to a service lacking its own audience check. The formula retains that additional usage and absent enforcement on the same token. It describes possible application authorization bypass through the affected component, not a guaranteed grant on every execution. No source requires unrestricted control of token bytes, so no such prerequisite is introduced.",
+        "evidence": [
+          {
+            "source": "go_2020_0017",
+            "locator": "fragment:go_2020_0017.4"
+          },
+          {
+            "source": "ghsa_w73w_5m7g_f7qc",
+            "locator": "fragment:ghsa_w73w_5m7g_f7qc.4"
+          },
+          {
+            "source": "cve_2020_26160",
+            "locator": "fragment:cve_2020_26160.3"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The published effect is possible bypass of intended access restrictions; the sources do not identify a particular application's principal, resource or granted action.",
+        "Package presence and method reachability alone do not establish the downstream consequence. The selected build must supply compatible evidence for the audience shape, req argument, same-token access use and absent independent audience enforcement.",
+        "No conclusion is made about signature verification, unrestricted attacker control of token contents or every misuse of the JWT API."
+      ]
+    }
+  ]
+}

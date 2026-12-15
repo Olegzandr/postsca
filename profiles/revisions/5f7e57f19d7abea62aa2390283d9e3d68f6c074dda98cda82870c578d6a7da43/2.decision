@@ -1,0 +1,55 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "yaml_parsing_resource_consumption": {
+      "status": "passed",
+      "reason": "Assuming an affected version and jointly established leaves for one candidate, each alternative supports the published possibility. The Unmarshal and UnmarshalStrict branches combine reachability with unrestricted choice of the document actually delivered to that same decoding. The Decode branch additionally establishes consumption on the same receiver and invocation. The broader branch combines document consumption with admission of the source-described demanding document family. These premises preserve the published parsing and input qualifiers; reachability or package presence alone would not suffice. The consequence is excessive component CPU or memory consumption, without requiring a service outage or guaranteed effect on every execution.",
+      "evidence": [
+        {
+          "source": "go_2022_0956",
+          "locator": "fragment:go_2022_0956.4"
+        },
+        {
+          "source": "go_2022_0956",
+          "locator": "fragment:go_2022_0956.7"
+        },
+        {
+          "source": "cve_2022_3064",
+          "locator": "fragment:cve_2022_3064.4"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.2"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "76aea818da115ffb5f4464f710a125998d38c8aab883b2fa2cab87a9439e31a9",
+  "report_sha256": "37b65aeace665aceb5eacffd504fd6c132aaba6209a5f1be20045bc097896d56",
+  "manifest_sha256": "6701d7bb7be11e66837f4083109cadffea5c8d2af071668c446d9601c0109d24",
+  "recommendation": "eligible_complete",
+  "scenarios": [
+    {
+      "scenario_id": "yaml_parsing_resource_consumption",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "passed",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 44
+  },
+  "profile_id": "cve-2022-3064:go:gopkg.in/yaml.v2",
+  "revision": 2,
+  "profile_path": "revisions/5f7e57f19d7abea62aa2390283d9e3d68f6c074dda98cda82870c578d6a7da43/2.json",
+  "decision_path": "revisions/5f7e57f19d7abea62aa2390283d9e3d68f6c074dda98cda82870c578d6a7da43/2.decision"
+}

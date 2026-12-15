@@ -1,0 +1,326 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.0",
+  "schema_version": "0.4.0",
+  "catalog_version": "0.3.0",
+  "profile_id": "synthetic:stage6-events-palette",
+  "revision": 1,
+  "updated_on": "2026-11-19",
+  "vulnerability": {
+    "id": "CVE-2099-0602",
+    "aliases": []
+  },
+  "components": [
+    {
+      "id": "main",
+      "ecosystem": "Go",
+      "name": "example.org/stage6-palette",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "lower": {
+              "value": "v1.0.0",
+              "inclusive": true
+            },
+            "upper": {
+              "value": "v1.0.0",
+              "inclusive": true
+            }
+          }
+        ],
+        "fixed_releases": [],
+        "support": {
+          "basis": "hypothesis",
+          "rationale": "The synthetic local main module is unversioned.",
+          "evidence": [
+            {
+              "source": "fixture",
+              "locator": "tests/fixtures/stage6-sequence/palette/main.go"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "fixture",
+      "kind": "test",
+      "url": "urn:postsca:control:stage6-sequence:palette",
+      "title": "Local native event-order exercise",
+      "retrieved_on": "2026-11-19"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "component_refs": [
+      "main"
+    ],
+    "description": "Selected two-event observation in a local demo.",
+    "support": {
+      "basis": "stated",
+      "rationale": "The explicit operations and native event recorder define this functional sequence.",
+      "evidence": [
+        {
+          "source": "fixture",
+          "locator": "tests/fixtures/stage6-sequence/palette/main.go"
+        }
+      ]
+    },
+    "known_gaps": [
+      "Other runs and event sources are outside this control."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "event_order",
+      "title": "Order of events for a single local object",
+      "effect": "resource_exhaustion",
+      "component_refs": [
+        "main"
+      ],
+      "bindings": [
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected run."
+        },
+        {
+          "id": "opening_op",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "main",
+            "package": "example.org/stage6-palette",
+            "names": [
+              "Prime"
+            ]
+          },
+          "description": "Typed Go declaration."
+        },
+        {
+          "id": "opening",
+          "kind": "event",
+          "selector": {
+            "kind": "event",
+            "of": "opening_op"
+          },
+          "description": "Explicit occurrence of the selected operation."
+        },
+        {
+          "id": "closing_op",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "main",
+            "package": "example.org/stage6-palette",
+            "names": [
+              "Dry"
+            ]
+          },
+          "description": "Typed Go declaration."
+        },
+        {
+          "id": "closing",
+          "kind": "event",
+          "selector": {
+            "kind": "event",
+            "of": "closing_op"
+          },
+          "description": "Explicit occurrence of the selected operation."
+        },
+        {
+          "id": "extra_op",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "main",
+            "package": "example.org/stage6-palette",
+            "names": [
+              "Stroke"
+            ]
+          },
+          "description": "Typed Go declaration."
+        },
+        {
+          "id": "extra",
+          "kind": "event",
+          "selector": {
+            "kind": "event",
+            "of": "extra_op"
+          },
+          "description": "Explicit occurrence of the selected operation."
+        },
+        {
+          "id": "other_op",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "main",
+            "package": "example.org/stage6-palette",
+            "names": [
+              "Sign"
+            ]
+          },
+          "description": "Typed Go declaration."
+        },
+        {
+          "id": "other",
+          "kind": "event",
+          "selector": {
+            "kind": "event",
+            "of": "other_op"
+          },
+          "description": "Explicit occurrence of the selected operation."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "present",
+          "kind": "operation",
+          "parameters": {
+            "subject": "opening_op",
+            "state": "present"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The explicit operations and native event recorder define this functional sequence.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage6-sequence/palette/main.go"
+              }
+            ]
+          }
+        },
+        {
+          "id": "before",
+          "kind": "sequence",
+          "parameters": {
+            "context": "runtime",
+            "events": [
+              "opening",
+              "closing"
+            ],
+            "relation": "precedes"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The explicit operations and native event recorder define this functional sequence.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage6-sequence/palette/main.go"
+              }
+            ]
+          }
+        },
+        {
+          "id": "adjacent",
+          "kind": "sequence",
+          "parameters": {
+            "context": "runtime",
+            "events": [
+              "opening",
+              "closing"
+            ],
+            "relation": "immediately_precedes",
+            "stream": {
+              "context": "runtime",
+              "events": [
+                "opening",
+                "closing",
+                "extra",
+                "other"
+              ],
+              "intermediate": {
+                "mode": "all_in_stream"
+              }
+            }
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The explicit operations and native event recorder define this functional sequence.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage6-sequence/palette/main.go"
+              }
+            ]
+          }
+        },
+        {
+          "id": "selected",
+          "kind": "sequence",
+          "parameters": {
+            "context": "runtime",
+            "events": [
+              "opening",
+              "closing"
+            ],
+            "relation": "immediately_precedes",
+            "stream": {
+              "context": "runtime",
+              "events": [
+                "opening",
+                "closing",
+                "extra",
+                "other"
+              ],
+              "intermediate": {
+                "mode": "selected",
+                "events": [
+                  "other"
+                ]
+              }
+            }
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The explicit operations and native event recorder define this functional sequence.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage6-sequence/palette/main.go"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "present"
+          },
+          {
+            "condition": "before"
+          },
+          {
+            "condition": "adjacent"
+          },
+          {
+            "condition": "selected"
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The explicit operations and native event recorder define this functional sequence.",
+        "evidence": [
+          {
+            "source": "fixture",
+            "locator": "tests/fixtures/stage6-sequence/palette/main.go"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The comparison is scoped to observed event instances."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,311 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.7",
+  "schema_version": "0.4.7",
+  "catalog_version": "0.3.6",
+  "profile_id": "cve-2026-39824:go:golang.org/x/sys",
+  "revision": 2,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "CVE-2026-39824",
+    "aliases": [
+      "GO-2026-5024"
+    ]
+  },
+  "components": [
+    {
+      "id": "sys",
+      "ecosystem": "Go",
+      "name": "golang.org/x/sys",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.44.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.44.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go advisory identifies golang.org/x/sys and records introduced:0 with fixed:0.44.0. The sentinel supplies no lower bound.",
+          "evidence": [
+            {
+              "source": "go_2026_5024",
+              "locator": "fragment:go_2026_5024.5"
+            },
+            {
+              "source": "go_2026_5024",
+              "locator": "fragment:go_2026_5024.6"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "cve_2026_39824",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-39824",
+      "title": "CVE-2026-39824",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_2026_5024",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-5024.json",
+      "title": "GO-2026-5024",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://go.dev/cl/770080",
+      "title": "windows: avoid uint16 overflow in NewNTUnicodeString",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/golang/sys/commit/fb1facd76f95fa87c151018200ea5e4892ff115d",
+      "title": "NewNTUnicodeString fix metadata",
+      "retrieved_on": "2026-11-23",
+      "revision": "fb1facd76f95fa87c151018200ea5e4892ff115d"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "The documented Windows NewNTUnicodeString boundary behavior across the advisory's affected module range.",
+    "component_refs": [
+      "sys"
+    ],
+    "support": {
+      "basis": "stated",
+      "rationale": "The advisory describes truncation instead of an error at NewNTUnicodeString and identifies its Windows package.",
+      "evidence": [
+        {
+          "source": "go_2026_5024",
+          "locator": "fragment:go_2026_5024.4"
+        },
+        {
+          "source": "go_2026_5024",
+          "locator": "fragment:go_2026_5024.7"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The supplied fragments describe the defective API boundary but do not establish consequences of applications consuming its returned value.",
+      "The supplied fix metadata does not include the implementation change or a contextualized regression assertion establishing the overflow rejection contract."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "unicode_string_truncation",
+      "title": "NewNTUnicodeString returns a truncated string instead of an overflow error",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "When supplied a string that overflows NTUnicodeString's maximum size, expressed as a 16-bit number of bytes, NewNTUnicodeString returns a truncated string rather than an error to its caller.",
+        "support": {
+          "basis": "stated",
+          "rationale": "Both advisory descriptions explicitly identify this incorrect return behavior. No catalog category more precisely represents it.",
+          "evidence": [
+            {
+              "source": "cve_2026_39824",
+              "locator": "fragment:cve_2026_39824.4"
+            },
+            {
+              "source": "go_2026_5024",
+              "locator": "fragment:go_2026_5024.4"
+            }
+          ]
+        }
+      },
+      "component_refs": [
+        "sys"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build."
+        },
+        {
+          "id": "new_unicode_string",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "sys",
+            "package": "golang.org/x/sys/windows",
+            "names": [
+              "NewNTUnicodeString"
+            ]
+          },
+          "description": "The NewNTUnicodeString invocation whose return behavior is being assessed, including invocations reached indirectly."
+        },
+        {
+          "id": "windows_ntstring",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.windows.ntstring",
+            "context": "new_unicode_string"
+          },
+          "description": "The input string of one golang.org/x/sys/windows.NewNTUnicodeString invocation."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "windows_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/sys/windows"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The advisory identifies this exact affected import path.",
+            "evidence": [
+              {
+                "source": "go_2026_5024",
+                "locator": "fragment:go_2026_5024.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "constructor_executed",
+          "kind": "operation",
+          "parameters": {
+            "subject": "new_unicode_string",
+            "state": "executed"
+          },
+          "manual_question": "Does the application execute golang.org/x/sys/windows.NewNTUnicodeString, directly or through another call path?",
+          "support": {
+            "basis": "stated",
+            "rationale": "The description defines the defect at this specific function's return boundary when it is supplied a string, rather than merely listing a potentially affected symbol.",
+            "evidence": [
+              {
+                "source": "go_2026_5024",
+                "locator": "fragment:go_2026_5024.4"
+              },
+              {
+                "source": "go_2026_5024",
+                "locator": "fragment:go_2026_5024.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "windows_target",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.os",
+            "operator": "eq",
+            "expected": {
+              "literal": "windows"
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The affected import metadata explicitly restricts GOOS to Windows. Inspect the selected build's GOOS.",
+            "evidence": [
+              {
+                "source": "go_2026_5024",
+                "locator": "fragment:go_2026_5024.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "string_size_overflow",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "windows_ntstring",
+            "property": "web.ntstring.byte_length_fits_uint16",
+            "operator": "eq",
+            "expected": {
+              "literal": false
+            }
+          },
+          "manual_question": "For windows_ntstring within new_unicode_string, what evidence establishes whether ntstring.byte_length_fits_uint16 equals false? Inspect this fact: Whether the input's Windows Unicode string byte length fits the destination unsigned 16-bit byte length field.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The string supplied to the selected NewNTUnicodeString invocation overflows NTUnicodeString's maximum size, a 16-bit number of bytes. Whether the input's Windows Unicode string byte length fits the destination unsigned 16-bit byte length field. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "cve_2026_39824",
+                "locator": "fragment:cve_2026_39824.4"
+              },
+              {
+                "source": "go_2026_5024",
+                "locator": "fragment:go_2026_5024.4"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "windows_package"
+          },
+          {
+            "condition": "windows_target"
+          },
+          {
+            "condition": "constructor_executed"
+          },
+          {
+            "condition": "string_size_overflow"
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The advisories document unchecked string-length overflow and truncation at NewNTUnicodeString. The merged upstream change independently identifies avoidance of uint16 overflow in that function.",
+        "evidence": [
+          {
+            "source": "go_2026_5024",
+            "locator": "fragment:go_2026_5024.4"
+          },
+          {
+            "source": "go_2026_5024",
+            "locator": "fragment:go_2026_5024.7"
+          },
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.3"
+          },
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.4"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The sources state the overflow prerequisite qualitatively; the supplied fragments do not provide the complete size calculation or input acceptance rules needed to establish a particular call's outcome.",
+        "Package inclusion alone establishes scope, not execution. Assessing absence of the operation must include indirect calls, not only direct application references.",
+        "The documented effect is an incorrect returned string. The fragments establish no panic, process termination, resource exhaustion, disclosure or authorization bypass.",
+        "For source_described, the automated positive verdict remains UNKNOWN."
+      ]
+    }
+  ]
+}

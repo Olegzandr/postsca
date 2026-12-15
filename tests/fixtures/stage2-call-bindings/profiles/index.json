@@ -1,0 +1,13 @@
+{
+  "store_version": 1,
+  "active": [
+    {
+      "cve": "CVE-2099-0008",
+      "ecosystem": "Go",
+      "component": "github.com/asaskevich/govalidator",
+      "profile_id": "synthetic:same-comparison-call",
+      "revision": 1,
+      "path": "comparison/1.json"
+    }
+  ]
+}

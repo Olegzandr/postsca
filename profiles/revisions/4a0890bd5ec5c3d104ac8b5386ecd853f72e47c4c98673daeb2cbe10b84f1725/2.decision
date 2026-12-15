@@ -1,0 +1,66 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "initialized_nonidentity_receiver": {
+      "status": "passed",
+      "reason": "Assuming an affected version, the advisory directly states that calling this method on an initialized nonidentity receiver produces an incorrect result. This establishes the declared component effect without a downstream security decision. The automated source_described positive verdict nevertheless remains UNKNOWN.",
+      "evidence": [
+        {
+          "source": "upstream_3",
+          "locator": "fragment:upstream_3.2"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.2"
+        }
+      ]
+    },
+    "uninitialized_receiver": {
+      "status": "passed",
+      "reason": "For an affected version, the advisory directly links invocation with an uninitialized receiver to the declared general undefined behavior. The formula does not establish the narrower invalid-point outcome for every uninitialized state, and the draft explicitly limits that outcome to zero value. This supports the stated broader effect while the automated source_described positive verdict remains UNKNOWN.",
+      "evidence": [
+        {
+          "source": "upstream_3",
+          "locator": "fragment:upstream_3.2"
+        },
+        {
+          "source": "go_2026_4503",
+          "locator": "fragment:go_2026_4503.4"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "64eadf41e7c9ba041caf7e2a4e5cabad5558c167695d7b09744aa14e0597b6d9",
+  "report_sha256": "9ec0b3195caac928d6e7d561996f732ee89ec8b7dd8efa85e5f460fe8e29a534",
+  "manifest_sha256": "a4f2244d69b292c81cbd87eb0c08f5aaf0818a05514f66f9844524ff9148dfab",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "initialized_nonidentity_receiver",
+      "status": "passed",
+      "blocking_check_ids": []
+    },
+    {
+      "scenario_id": "uninitialized_receiver",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 37
+  },
+  "profile_id": "cve-2026-26958:go:filippo.io/edwards25519",
+  "revision": 2,
+  "profile_path": "revisions/4a0890bd5ec5c3d104ac8b5386ecd853f72e47c4c98673daeb2cbe10b84f1725/2.json",
+  "decision_path": "revisions/4a0890bd5ec5c3d104ac8b5386ecd853f72e47c4c98673daeb2cbe10b84f1725/2.decision"
+}

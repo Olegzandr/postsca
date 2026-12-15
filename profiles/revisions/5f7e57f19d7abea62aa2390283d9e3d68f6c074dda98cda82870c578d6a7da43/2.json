@@ -1,0 +1,637 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.25",
+  "schema_version": "0.4.25",
+  "catalog_version": "0.3.21",
+  "profile_id": "cve-2022-3064:go:gopkg.in/yaml.v2",
+  "revision": 2,
+  "updated_on": "2026-12-09",
+  "vulnerability": {
+    "id": "CVE-2022-3064",
+    "aliases": [
+      "GHSA-6q6q-88xp-6f2r",
+      "GO-2022-0956"
+    ]
+  },
+  "components": [
+    {
+      "id": "yaml_v2",
+      "ecosystem": "Go",
+      "name": "gopkg.in/yaml.v2",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v2.2.4",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v2.2.4"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The exact-module GoDB fixed event gives the fixed release and exclusive interval boundary. The GitHub range agrees. OSV introduced 0 supplies no positive lower bound.",
+          "evidence": [
+            {
+              "source": "go_2022_0956",
+              "locator": "fragment:go_2022_0956.5"
+            },
+            {
+              "source": "go_2022_0956",
+              "locator": "fragment:go_2022_0956.6"
+            },
+            {
+              "source": "ghsa_6q6q_88xp_6f2r",
+              "locator": "fragment:ghsa_6q6q_88xp_6f2r.6"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghsa_6q6q_88xp_6f2r",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-6q6q-88xp-6f2r",
+      "title": "GHSA-6q6q-88xp-6f2r",
+      "retrieved_on": "2026-11-25"
+    },
+    {
+      "id": "go_2022_0956",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2022-0956.json",
+      "title": "GO-2022-0956",
+      "retrieved_on": "2026-11-25"
+    },
+    {
+      "id": "cve_2022_3064",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2022-3064",
+      "title": "CVE-2022-3064",
+      "retrieved_on": "2026-11-25"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/go-yaml/yaml/commit/f221b8435cfb71e54062f6c6e99e9ade30b124d5",
+      "title": "upstream_1",
+      "retrieved_on": "2026-11-25",
+      "revision": "f221b8435cfb71e54062f6c6e99e9ade30b124d5"
+    },
+    {
+      "id": "go_release",
+      "kind": "documentation",
+      "url": "https://github.com/go-yaml/yaml/tree/v2.2.2",
+      "title": "go_release",
+      "retrieved_on": "2026-11-25",
+      "revision": "v2.2.2"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/go-yaml/yaml/commit/f221b8435cfb71e54062f6c6e99e9ade30b124d5",
+      "title": "fix_upstream_1",
+      "retrieved_on": "2026-11-25",
+      "revision": "f221b8435cfb71e54062f6c6e99e9ade30b124d5"
+    }
+  ],
+  "coverage": {
+    "mode": "complete_for_component_scope",
+    "component_refs": [
+      "yaml_v2"
+    ],
+    "known_gaps": [],
+    "description": "Parsing a qualifying document by the affected module. Public APIs, streams, restricted documents and other wrappers are represented within this scenario.",
+    "support": {
+      "basis": "derived",
+      "rationale": "GoDB and the CNA describe excessive CPU or memory while parsing malicious or large YAML. The upstream change identifies parser and decoder costs. No single API, caller or external origin is required for every route.",
+      "evidence": [
+        {
+          "source": "go_2022_0956",
+          "locator": "fragment:go_2022_0956.5"
+        },
+        {
+          "source": "go_2022_0956",
+          "locator": "fragment:go_2022_0956.7"
+        },
+        {
+          "source": "go_2022_0956",
+          "locator": "fragment:go_2022_0956.4"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.2"
+        },
+        {
+          "source": "cve_2022_3064",
+          "locator": "fragment:cve_2022_3064.4"
+        }
+      ]
+    }
+  },
+  "scenarios": [
+    {
+      "id": "yaml_parsing_resource_consumption",
+      "title": "Excessive CPU or memory consumption while parsing YAML",
+      "effect": "resource_exhaustion",
+      "component_refs": [
+        "yaml_v2"
+      ],
+      "known_gaps": [],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "Selected Go build graph, including dependencies."
+        },
+        {
+          "id": "unmarshal",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "yaml_v2",
+            "package": "gopkg.in/yaml.v2",
+            "names": [
+              "Unmarshal"
+            ]
+          },
+          "description": "One Unmarshal call in application or dependency code."
+        },
+        {
+          "id": "unmarshal_document",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "yaml.decode",
+            "context": "unmarshal",
+            "component": "yaml_v2"
+          },
+          "description": "The document consumed by this particular Unmarshal invocation, after upstream restrictions."
+        },
+        {
+          "id": "unmarshal_strict",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "yaml_v2",
+            "package": "gopkg.in/yaml.v2",
+            "names": [
+              "UnmarshalStrict"
+            ]
+          },
+          "description": "One UnmarshalStrict call in application or dependency code."
+        },
+        {
+          "id": "strict_document",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "yaml.decode",
+            "context": "unmarshal_strict",
+            "component": "yaml_v2"
+          },
+          "description": "The document consumed by this particular UnmarshalStrict invocation, independently of any Unmarshal call."
+        },
+        {
+          "id": "decode",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "yaml_v2",
+            "package": "gopkg.in/yaml.v2",
+            "names": [
+              "(*Decoder).Decode"
+            ]
+          },
+          "description": "One call to the affected pointer-receiver Decode method, including calls through dependencies."
+        },
+        {
+          "id": "stream_document",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "yaml.decode",
+            "context": "decode",
+            "component": "yaml_v2"
+          },
+          "description": "One document actually consumed by this Decode invocation from this invocation's Decoder receiver. Other readers, constructor calls and Decode invocations do not establish its provenance."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Observation scope for the selected process; selecting it establishes no execution facts."
+        },
+        {
+          "id": "document",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "yaml.decode",
+            "context": "runtime",
+            "component": "yaml_v2"
+          },
+          "description": "One decoding of one document by gopkg.in/yaml.v2, regardless of public wrapper. Every property refers to this same observation."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "package_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "gopkg.in/yaml.v2"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "Every in-scope route requires this exact Go package in the chosen build, including transitive use.",
+            "evidence": [
+              {
+                "source": "go_2022_0956",
+                "locator": "fragment:go_2022_0956.5"
+              },
+              {
+                "source": "go_2022_0956",
+                "locator": "fragment:go_2022_0956.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "unmarshal_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "unmarshal",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "GoDB lists this public API. Its reachability is required only for this alternative; the other alternatives retain other parsing paths.",
+            "evidence": [
+              {
+                "source": "go_2022_0956",
+                "locator": "fragment:go_2022_0956.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "unmarshal_input_unrestricted",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "unmarshal_document",
+            "property": "yaml.decode.input_origin",
+            "operator": "eq",
+            "expected": {
+              "literal": "externally_chosen_unrestricted"
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "Full external choice of the document actually delivered to this decoding after restrictions permits the large or structurally demanding YAML document family in the advisory and its upstream change (nesting, indentation or alias-processing costs). This is a sufficient exposure case, not a prerequisite shared by all parsing.",
+            "evidence": [
+              {
+                "source": "go_2022_0956",
+                "locator": "fragment:go_2022_0956.5"
+              },
+              {
+                "source": "go_2022_0956",
+                "locator": "fragment:go_2022_0956.7"
+              },
+              {
+                "source": "go_2022_0956",
+                "locator": "fragment:go_2022_0956.4"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              },
+              {
+                "source": "cve_2022_3064",
+                "locator": "fragment:cve_2022_3064.4"
+              }
+            ]
+          },
+          "manual_question": "Can an untrusted party choose the complete document bytes delivered to this same Unmarshal invocation after every upstream restriction?"
+        },
+        {
+          "id": "strict_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "unmarshal_strict",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "GoDB lists this public API. Its reachability is required only for this alternative; the other alternatives retain other parsing paths.",
+            "evidence": [
+              {
+                "source": "go_2022_0956",
+                "locator": "fragment:go_2022_0956.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "strict_input_unrestricted",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "strict_document",
+            "property": "yaml.decode.input_origin",
+            "operator": "eq",
+            "expected": {
+              "literal": "externally_chosen_unrestricted"
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "Full external choice of the document actually delivered to this decoding after restrictions permits the large or structurally demanding YAML document family in the advisory and its upstream change (nesting, indentation or alias-processing costs). This is a sufficient exposure case, not a prerequisite shared by all parsing.",
+            "evidence": [
+              {
+                "source": "go_2022_0956",
+                "locator": "fragment:go_2022_0956.5"
+              },
+              {
+                "source": "go_2022_0956",
+                "locator": "fragment:go_2022_0956.7"
+              },
+              {
+                "source": "go_2022_0956",
+                "locator": "fragment:go_2022_0956.4"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              },
+              {
+                "source": "cve_2022_3064",
+                "locator": "fragment:cve_2022_3064.4"
+              }
+            ]
+          },
+          "manual_question": "Can an untrusted party choose the complete document bytes delivered to this same UnmarshalStrict invocation after every upstream restriction?"
+        },
+        {
+          "id": "decode_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "decode",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "GoDB lists this public API. Its reachability is required only for this alternative; the other alternatives retain other parsing paths.",
+            "evidence": [
+              {
+                "source": "go_2022_0956",
+                "locator": "fragment:go_2022_0956.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "document_consumed",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "stream_document",
+            "property": "yaml.decode.document_consumed",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The publication concerns parsing a document. This observation belongs to the same decoding, including the reader of the same receiver on the streaming path.",
+            "evidence": [
+              {
+                "source": "go_2022_0956",
+                "locator": "fragment:go_2022_0956.5"
+              },
+              {
+                "source": "go_2022_0956",
+                "locator": "fragment:go_2022_0956.7"
+              },
+              {
+                "source": "go_2022_0956",
+                "locator": "fragment:go_2022_0956.4"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              },
+              {
+                "source": "cve_2022_3064",
+                "locator": "fragment:cve_2022_3064.4"
+              }
+            ]
+          },
+          "manual_question": "Does this exact Decode invocation parse a document from its receiver's stream?"
+        },
+        {
+          "id": "stream_input_unrestricted",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "stream_document",
+            "property": "yaml.decode.input_origin",
+            "operator": "eq",
+            "expected": {
+              "literal": "externally_chosen_unrestricted"
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "Full external choice of the document actually delivered to this decoding after restrictions permits the large or structurally demanding YAML document family in the advisory and its upstream change (nesting, indentation or alias-processing costs). This is a sufficient exposure case, not a prerequisite shared by all parsing.",
+            "evidence": [
+              {
+                "source": "go_2022_0956",
+                "locator": "fragment:go_2022_0956.5"
+              },
+              {
+                "source": "go_2022_0956",
+                "locator": "fragment:go_2022_0956.7"
+              },
+              {
+                "source": "go_2022_0956",
+                "locator": "fragment:go_2022_0956.4"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              },
+              {
+                "source": "cve_2022_3064",
+                "locator": "fragment:cve_2022_3064.4"
+              }
+            ]
+          },
+          "manual_question": "Can an untrusted party choose the complete bytes of the document consumed by this specific Decode invocation, after all restrictions on this receiver's input stream?"
+        },
+        {
+          "id": "other_document_consumed",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "document",
+            "property": "yaml.decode.document_consumed",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The publication concerns parsing a document. This observation belongs to the same decoding, including the reader of the same receiver on the streaming path.",
+            "evidence": [
+              {
+                "source": "go_2022_0956",
+                "locator": "fragment:go_2022_0956.5"
+              },
+              {
+                "source": "go_2022_0956",
+                "locator": "fragment:go_2022_0956.7"
+              },
+              {
+                "source": "go_2022_0956",
+                "locator": "fragment:go_2022_0956.4"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              },
+              {
+                "source": "cve_2022_3064",
+                "locator": "fragment:cve_2022_3064.4"
+              }
+            ]
+          },
+          "manual_question": "Does the selected application or dependency path actually parse this document with gopkg.in/yaml.v2?"
+        },
+        {
+          "id": "qualifying_input_admitted",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "document",
+            "fact": "The admitted input domain of this same decoding includes the large or structurally demanding YAML document family in the advisory and its upstream change (nesting, indentation or alias-processing costs)."
+          },
+          "manual_question": "Which documents can reach this decoding after effective restrictions? Does their domain include the large or structurally demanding YAML document family in the advisory and its upstream change (nesting, indentation or alias-processing costs)?",
+          "support": {
+            "basis": "derived",
+            "rationale": "Covers restricted or fixed input and other wrappers. The check concerns the input domain before parsing; it does not require observing the consequence. The cited material establishes no universal size cutoff.",
+            "evidence": [
+              {
+                "source": "go_2022_0956",
+                "locator": "fragment:go_2022_0956.4"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.2"
+              },
+              {
+                "source": "cve_2022_3064",
+                "locator": "fragment:cve_2022_3064.4"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "package_in_build"
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "condition": "unmarshal_reachable"
+                  },
+                  {
+                    "condition": "unmarshal_input_unrestricted"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "strict_reachable"
+                  },
+                  {
+                    "condition": "strict_input_unrestricted"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "decode_reachable"
+                  },
+                  {
+                    "condition": "document_consumed"
+                  },
+                  {
+                    "condition": "stream_input_unrestricted"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "other_document_consumed"
+                  },
+                  {
+                    "condition": "qualifying_input_admitted"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "For this affected module the publications connect parsing the large or structurally demanding YAML document family in the advisory and its upstream change (nesting, indentation or alias-processing costs) to the stated component cost. Unrestricted choice of the actual input admits the documented family. For a stream the reader must feed that decoding. The last alternative checks the input domain and consumption of one document even for fixed input. These are alternative proofs of the same parsing scenario. No service-wide outage or universal threshold is asserted.",
+        "evidence": [
+          {
+            "source": "go_2022_0956",
+            "locator": "fragment:go_2022_0956.5"
+          },
+          {
+            "source": "go_2022_0956",
+            "locator": "fragment:go_2022_0956.7"
+          },
+          {
+            "source": "go_2022_0956",
+            "locator": "fragment:go_2022_0956.4"
+          },
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.2"
+          },
+          {
+            "source": "cve_2022_3064",
+            "locator": "fragment:cve_2022_3064.4"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "server_request_headers": {
+      "status": "passed",
+      "reason": "Assuming an affected version and joint truth for one candidate, http3_package supplies code scope; implementation, http3, server and request_headers identify actual quic-go receiving behavior; peer_input and accepted_header_domain preserve the published input availability at that same decoder. The advisory explicitly connects this usage to excessive allocation and possible memory exhaustion. No guaranteed crash, numerical threshold or additional invocation premise is needed.",
+      "evidence": [
+        {
+          "source": "upstream_2",
+          "locator": "fragment:upstream_2.2"
+        },
+        {
+          "source": "cve_2025_64702",
+          "locator": "fragment:cve_2025_64702.4"
+        }
+      ]
+    },
+    "client_response_headers": {
+      "status": "passed",
+      "reason": "For one applicable candidate, http3_package establishes scope; implementation, http3, client and response_headers identify actual affected response processing; peer_input and accepted_header_domain establish the published input availability at that decoder. The advisory expressly applies symmetric excessive allocation and possible memory exhaustion to this client usage. Neither an exact public call nor a demonstrated downstream outage is an additional published prerequisite.",
+      "evidence": [
+        {
+          "source": "upstream_2",
+          "locator": "fragment:upstream_2.2"
+        },
+        {
+          "source": "cve_2025_64702",
+          "locator": "fragment:cve_2025_64702.4"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "5c2e169274c8ebd29f7438bbc35549ad21fa213d392331cc5b03f2847c9a64f7",
+  "report_sha256": "beddb17bbe25a138f458d903bec5c8affe953b89d8715f2bd290cddcee11dd9d",
+  "manifest_sha256": "0d512d50937081193f4973f5e4c2c4ffb63b461855b45f3387e893a14940a0bf",
+  "recommendation": "eligible_complete",
+  "scenarios": [
+    {
+      "scenario_id": "server_request_headers",
+      "status": "passed",
+      "blocking_check_ids": []
+    },
+    {
+      "scenario_id": "client_response_headers",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "passed",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 62
+  },
+  "profile_id": "cve-2025-64702:go:github.com/quic-go/quic-go",
+  "revision": 1,
+  "profile_path": "revisions/ec5bb9895400cf71b3d3ec2094b1451a8ada8cdb02ba091b625e65c0f9396d10/1.json",
+  "decision_path": "revisions/ec5bb9895400cf71b3d3ec2094b1451a8ada8cdb02ba091b625e65c0f9396d10/1.decision"
+}

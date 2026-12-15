@@ -1,0 +1,13 @@
+{
+  "store_version": 1,
+  "active": [
+    {
+      "cve": "CVE-2099-0001",
+      "ecosystem": "Go",
+      "component": "example.org/planner-scope",
+      "profile_id": "synthetic:candidate-search-scope",
+      "revision": 1,
+      "path": "presence/1.json"
+    }
+  ]
+}

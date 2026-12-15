@@ -1,0 +1,47 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "ssh_packet_panic": {
+      "status": "passed",
+      "reason": "Within the affected range, the publication explicitly says that consuming a malformed packet containing empty plaintext while using either specified cipher causes a panic. The formula requires that actual consumption and the cipher for the same packet, rather than mere package presence or cipher availability. This supports the component panic, including the published unauthenticated-client access model, but neither proves an application's ability to reach these conditions nor establishes process or service termination.",
+      "evidence": [
+        {
+          "source": "go_2022_0968",
+          "locator": "fragment:go_2022_0968.4"
+        },
+        {
+          "source": "ghsa_gwc9_m7rh_j2ww",
+          "locator": "fragment:ghsa_gwc9_m7rh_j2ww.4"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "c20e574faf427fca816180b4f463f03df2a1ab2180c5136c70d8b9b5948cca5e",
+  "report_sha256": "ae38789a422f3456b27e1d0349a1255e663fe0c0b162367daba8334e6e75c424",
+  "manifest_sha256": "21196358d16fae8e41c4de0f7311d04d4196c8888ec49522b1edcbef68b19c2b",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "ssh_packet_panic",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 25
+  },
+  "profile_id": "cve-2021-43565:go:golang.org/x/crypto",
+  "revision": 1,
+  "profile_path": "revisions/a23fe095d65cb5ebdaf0133d1a5f85e8c3d1bf514ee8772e378967bb5099efb6/1.json",
+  "decision_path": "revisions/a23fe095d65cb5ebdaf0133d1a5f85e8c3d1bf514ee8772e378967bb5099efb6/1.decision"
+}

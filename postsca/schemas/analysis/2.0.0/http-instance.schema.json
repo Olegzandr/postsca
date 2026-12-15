@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:postsca:analysis:http-instance:1",
+  "description": "Selection receipt negotiated by http-instances/1; not a new condition type.",
+  "type": "object", "additionalProperties": false,
+  "required": ["instance_ref", "enumeration_request_id", "snapshot_id"],
+  "properties": {
+    "instance_ref": {"type": "string", "minLength": 1},
+    "enumeration_request_id": {"type": "string", "minLength": 1},
+    "snapshot_id": {"type": "string", "minLength": 1}
+  }
+}

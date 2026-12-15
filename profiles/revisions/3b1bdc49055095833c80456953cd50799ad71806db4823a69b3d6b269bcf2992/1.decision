@@ -1,0 +1,66 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "challenge_processing_panic": {
+      "status": "passed",
+      "reason": "Assuming an affected version and joint confirmation for one invocation, package membership identifies scope, reachability establishes available challenge processing, and the input-domain observation preserves the published malformed-input qualifier. The sources explicitly establish possible panic for that usage. Observed execution or downstream process termination is unnecessary for this component-boundary possibility.",
+      "evidence": [
+        {
+          "source": "go_2026_5543",
+          "locator": "fragment:go_2026_5543.4"
+        },
+        {
+          "source": "cve_2026_32952",
+          "locator": "fragment:cve_2026_32952.4"
+        }
+      ]
+    },
+    "negotiator_transport_process_crash": {
+      "status": "passed",
+      "reason": "For one affected project candidate, package presence supplies scope, implementation attribution and Negotiator use identify the published transport path, the same path's input domain admits the documented challenge, and the panic remains unhandled. The CNA explicitly states possible process crash for this usage. These premises support that possibility without requiring a guaranteed crash on every exchange.",
+      "evidence": [
+        {
+          "source": "cve_2026_32952",
+          "locator": "fragment:cve_2026_32952.4"
+        },
+        {
+          "source": "go_2026_5543",
+          "locator": "fragment:go_2026_5543.5"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "24854c2a0cb44af144c97befd7dbd43ce075532348d693be4525d3efceda3f0b",
+  "report_sha256": "2c72ab2c86c2ba20b4ff02fca446dba380706f4137d1c579f127d67e2b45e3fa",
+  "manifest_sha256": "97b7f90ae4f098ed8464185e007dfe9afb3ea6729be501480e402f1113a4031d",
+  "recommendation": "eligible_complete",
+  "scenarios": [
+    {
+      "scenario_id": "challenge_processing_panic",
+      "status": "passed",
+      "blocking_check_ids": []
+    },
+    {
+      "scenario_id": "negotiator_transport_process_crash",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "passed",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 43
+  },
+  "profile_id": "cve-2026-32952:go:github.com/Azure/go-ntlmssp",
+  "revision": 1,
+  "profile_path": "revisions/3b1bdc49055095833c80456953cd50799ad71806db4823a69b3d6b269bcf2992/1.json",
+  "decision_path": "revisions/3b1bdc49055095833c80456953cd50799ad71806db4823a69b3d6b269bcf2992/1.decision"
+}

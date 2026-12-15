@@ -1,0 +1,120 @@
+{
+  "archive": "yaml_Yplus_Yminus_Yunknown_experiment.zip",
+  "archive_sha256": "a53fc55b36c344cb16bd7300003cabf0941655350a70ecce5b53705def06584b",
+  "files": [
+    {
+      "source_member": "yaml_probe/apps/http/go.mod",
+      "path": "http/go.mod",
+      "sha256": "210bb3c94282ee618d736b1854ffd1ac8fe732abb3c94d4eaad13ab14b32b46b"
+    },
+    {
+      "source_member": "yaml_probe/apps/http/go.sum",
+      "path": "http/go.sum",
+      "sha256": "6be59c42e683f79681c1c3227f303ba1d4f9758b08c24c7ec4ca509282e21d22"
+    },
+    {
+      "source_member": "yaml_probe/apps/http/main.go",
+      "path": "http/main.go",
+      "sha256": "a7bbd886693133e53a68d9883c0fc11c06af3f5e6081e4b5db57e2a44ece7ed4"
+    },
+    {
+      "source_member": "yaml_probe/apps/http/main_test.go",
+      "path": "http/main_test.go",
+      "sha256": "b741a762ef4845de5a46fd86d21167121abc76d79b92e3721139a6069c25831c"
+    },
+    {
+      "source_member": "yaml_probe/apps/literal/go.mod",
+      "path": "literal/go.mod",
+      "sha256": "210bb3c94282ee618d736b1854ffd1ac8fe732abb3c94d4eaad13ab14b32b46b"
+    },
+    {
+      "source_member": "yaml_probe/apps/literal/go.sum",
+      "path": "literal/go.sum",
+      "sha256": "6be59c42e683f79681c1c3227f303ba1d4f9758b08c24c7ec4ca509282e21d22"
+    },
+    {
+      "source_member": "yaml_probe/apps/literal/main.go",
+      "path": "literal/main.go",
+      "sha256": "ac47d0c1b622caa92fc62d1c19e5ae73674371e74b9ca6db199a842ec811477c"
+    },
+    {
+      "source_member": "yaml_probe/apps/literal/main_test.go",
+      "path": "literal/main_test.go",
+      "sha256": "de885b16a4bbe1871c3a60902ec8260434c29e8790c8b4bf073ec77a1bcfc196"
+    },
+    {
+      "source_member": "yaml_probe/apps/file/go.mod",
+      "path": "file/go.mod",
+      "sha256": "210bb3c94282ee618d736b1854ffd1ac8fe732abb3c94d4eaad13ab14b32b46b"
+    },
+    {
+      "source_member": "yaml_probe/apps/file/go.sum",
+      "path": "file/go.sum",
+      "sha256": "6be59c42e683f79681c1c3227f303ba1d4f9758b08c24c7ec4ca509282e21d22"
+    },
+    {
+      "source_member": "yaml_probe/apps/file/main.go",
+      "path": "file/main.go",
+      "sha256": "ce96074168f8993f58c72803c605463d1b0de91c5f355ec8a7b3421c55382c32"
+    },
+    {
+      "source_member": "yaml_probe/apps/file/main_test.go",
+      "path": "file/main_test.go",
+      "sha256": "76cbf3d67607e61a81b5163179ec669cc9e9884c92f33a62d9999c3b5e6a03e0"
+    }
+  ],
+  "expected_before_analysis": {
+    "http": {
+      "called": "TRUE",
+      "controlled": "TRUE",
+      "shape": "TRUE",
+      "scenario": "EXPLOITATION_POSSIBLE",
+      "cve": "EXPLOITATION_POSSIBLE"
+    },
+    "literal": {
+      "called": "TRUE",
+      "controlled": "FALSE",
+      "shape": "FALSE",
+      "scenario": "UNKNOWN",
+      "cve": "UNKNOWN",
+      "candidate": "EXCLUDED"
+    },
+    "file": {
+      "called": "TRUE",
+      "controlled": "UNKNOWN",
+      "shape": "UNKNOWN",
+      "scenario": "UNKNOWN",
+      "cve": "UNKNOWN"
+    }
+  },
+  "scope_note": "Expected before executing the new analyzer: literal candidate is excluded; complete enumeration of every runtime state is not claimed, so scenario aggregation is UNKNOWN. The partial CVE profile independently prevents CVE exclusion. Archive origin-probe did not prove shape; shape is a new checker.",
+  "derived_control": {
+    "path": "fixed",
+    "base": "http",
+    "changes": "go.mod selects gopkg.in/yaml.v2 v2.2.8; go.sum extended by go mod download; Go source unchanged",
+    "expected_before_analysis": {
+      "applicability": "FALSE",
+      "cve": "EXCLUDED",
+      "sca_version": "v2.2.7",
+      "selected_version": "v2.2.8"
+    },
+    "files": [
+      {
+        "path": "fixed/go.mod",
+        "sha256": "da9cbad363617c1334ef514f9214f77310b9f3a786c6828390883a84a914ce23"
+      },
+      {
+        "path": "fixed/go.sum",
+        "sha256": "7b483ed1827bd0898fb368a628e049ff6cd9f00d32e42dcbe2eb93c8f359d70a"
+      },
+      {
+        "path": "fixed/main.go",
+        "sha256": "a7bbd886693133e53a68d9883c0fc11c06af3f5e6081e4b5db57e2a44ece7ed4"
+      },
+      {
+        "path": "fixed/main_test.go",
+        "sha256": "b741a762ef4845de5a46fd86d21167121abc76d79b92e3721139a6069c25831c"
+      }
+    ]
+  }
+}

@@ -1,0 +1,425 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.25",
+  "schema_version": "0.4.25",
+  "catalog_version": "0.3.21",
+  "profile_id": "cve-2026-32952:go:github.com/Azure/go-ntlmssp",
+  "revision": 1,
+  "updated_on": "2026-12-09",
+  "vulnerability": {
+    "id": "CVE-2026-32952",
+    "aliases": [
+      "GHSA-pjcq-xvwq-hhpj",
+      "GO-2026-5543"
+    ]
+  },
+  "components": [
+    {
+      "id": "go_ntlmssp",
+      "ecosystem": "Go",
+      "name": "github.com/Azure/go-ntlmssp",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.1.1",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.1.1"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The exact-module Go Vulnerability Database record gives an unbounded introduction sentinel and an exclusive fixed endpoint of 0.1.1. The CVE description independently states that versions before 0.1.1 are affected and that 0.1.1 patches the issue. Both agree; Go tags are normalized with a leading v. These bounds apply only to github.com/Azure/go-ntlmssp.",
+          "evidence": [
+            {
+              "source": "go_2026_5543",
+              "locator": "fragment:go_2026_5543.5"
+            },
+            {
+              "source": "go_2026_5543",
+              "locator": "fragment:go_2026_5543.6"
+            },
+            {
+              "source": "cve_2026_32952",
+              "locator": "fragment:cve_2026_32952.4"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "go_2026_5543",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-5543.json",
+      "title": "GO-2026-5543",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "cve_2026_32952",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-32952",
+      "title": "CVE-2026-32952",
+      "retrieved_on": "2026-12-09"
+    }
+  ],
+  "coverage": {
+    "mode": "complete_for_component_scope",
+    "description": "Covers the published malformed NTLM challenge processing panic and the separately described process-crash consequence when using ntlmssp.Negotiator as an HTTP transport, throughout the published affected range. ProcessChallenge is an inspection lead, not an asserted exhaustive entry-point inventory.",
+    "support": {
+      "basis": "derived",
+      "rationale": "The supplied Go record describes challenge-processing panics generally and identifies the affected package. The CVE description identifies the HTTP transport usage and its possible process-crash consequence. The scenarios preserve both boundaries without requiring an unsupported enumeration of wrappers or receiver methods.",
+      "evidence": [
+        {
+          "source": "go_2026_5543",
+          "locator": "fragment:go_2026_5543.4"
+        },
+        {
+          "source": "go_2026_5543",
+          "locator": "fragment:go_2026_5543.7"
+        },
+        {
+          "source": "cve_2026_32952",
+          "locator": "fragment:cve_2026_32952.4"
+        }
+      ]
+    },
+    "known_gaps": [],
+    "component_refs": [
+      "go_ntlmssp"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "challenge_processing_panic",
+      "title": "Malformed NTLM challenge processing can panic",
+      "effect": "panic_or_crash",
+      "component_refs": [
+        "go_ntlmssp"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "Selected complete Go build graph, including dependencies."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected runtime context in which one particular NTLM challenge-processing invocation and its effective input restrictions are assessed together."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "package_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "github.com/Azure/go-ntlmssp"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The Go record identifies this exact affected import path. Package membership establishes component scope only.",
+            "evidence": [
+              {
+                "source": "go_2026_5543",
+                "locator": "fragment:go_2026_5543.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "challenge_processing_reachable",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "A selected entry point can reach an invocation that processes an NTLM challenge using github.com/Azure/go-ntlmssp, directly or through a dependency."
+          },
+          "manual_question": "Which reachable invocation processes an NTLM challenge in github.com/Azure/go-ntlmssp, including calls through dependencies? Identify that invocation for the associated input-domain observation.",
+          "support": {
+            "basis": "derived",
+            "rationale": "The published behavior requires challenge processing by the affected component. The symbol metadata names ProcessChallenge but does not establish that it is the only possible route across the affected range. No receiver method or argument position is inferred.",
+            "evidence": [
+              {
+                "source": "go_2026_5543",
+                "locator": "fragment:go_2026_5543.4"
+              },
+              {
+                "source": "go_2026_5543",
+                "locator": "fragment:go_2026_5543.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "challenge_domain_admits_malformed_input",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "The NTLM challenge input domain delivered to that same reachable github.com/Azure/go-ntlmssp processing invocation, after applicable restrictions, includes the malformed challenge class described by the advisory."
+          },
+          "manual_question": "For the identified processing invocation, can the caller choose the complete challenge bytes reaching it, or do the effective restrictions still admit the published malformed challenge class? Assess the accepted input domain independently of any observed panic; a finite byte limit alone is inconclusive.",
+          "support": {
+            "basis": "derived",
+            "rationale": "Both records condition the panic on malformed or malicious NTLM challenge input. Unrestricted choice of the complete challenge at this processing boundary includes the documented case. Restricted inputs remain potentially applicable when their allowed domain includes that case; absence of unrestricted control is not an exclusion.",
+            "evidence": [
+              {
+                "source": "go_2026_5543",
+                "locator": "fragment:go_2026_5543.4"
+              },
+              {
+                "source": "cve_2026_32952",
+                "locator": "fragment:cve_2026_32952.4"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "package_in_build"
+          },
+          {
+            "condition": "challenge_processing_reachable"
+          },
+          {
+            "condition": "challenge_domain_admits_malformed_input"
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "Necessity for exclusion: the described component panic requires the affected package, reachable challenge processing, and an input domain admitting the documented malformed challenges at that same invocation. Positive sufficiency: at an affected version, jointly confirming these facts establishes the published possibility of a slice-out-of-bounds panic during challenge processing. The processing invocation stops normal execution and its caller encounters panic propagation. This scenario establishes a component-boundary panic, not unconditional termination of the entire process. ProcessChallenge is a published inspection lead; its metadata alone does not justify making that specific call mandatory.",
+        "evidence": [
+          {
+            "source": "go_2026_5543",
+            "locator": "fragment:go_2026_5543.4"
+          },
+          {
+            "source": "go_2026_5543",
+            "locator": "fragment:go_2026_5543.7"
+          },
+          {
+            "source": "cve_2026_32952",
+            "locator": "fragment:cve_2026_32952.4"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The excerpts do not characterize the malformed challenge class structurally. Unrestricted choice of the complete challenge establishes inclusion; a restricted domain needs independent evidence of inclusion or exclusion and otherwise remains UNKNOWN.",
+        "No exhaustive public entry-point inventory or argument signature is supplied. Reachability and input admissibility are manual observations about the same identified invocation; package membership cannot establish either."
+      ]
+    },
+    {
+      "id": "negotiator_transport_process_crash",
+      "title": "NTLM challenge panic through Negotiator HTTP transport can terminate its process",
+      "effect": "panic_or_crash",
+      "component_refs": [
+        "go_ntlmssp"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "Selected Go build graph including transitive dependencies."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Runtime hosting the selected HTTP transport exchange."
+        },
+        {
+          "id": "exchange",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.http.exchange",
+            "context": "runtime"
+          },
+          "description": "One HTTP exchange whose selected NTLM authentication transport processing, challenge input and panic handling are assessed together."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "package_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "github.com/Azure/go-ntlmssp"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The exact affected package must be present for this component's transport behavior.",
+            "evidence": [
+              {
+                "source": "go_2026_5543",
+                "locator": "fragment:go_2026_5543.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "transport_implementation",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "exchange",
+            "property": "web.http.implementation_module",
+            "operator": "eq",
+            "expected": {
+              "literal": "github.com/Azure/go-ntlmssp"
+            }
+          },
+          "manual_question": "Does github.com/Azure/go-ntlmssp implement the NTLM authentication transport layer of this particular exchange?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The CVE attributes the transport behavior to go-ntlmssp, and the Go record supplies the exact module identity. Attribution concerns this exchange's authentication layer, not merely a module in the build.",
+            "evidence": [
+              {
+                "source": "cve_2026_32952",
+                "locator": "fragment:cve_2026_32952.4"
+              },
+              {
+                "source": "go_2026_5543",
+                "locator": "fragment:go_2026_5543.5"
+              }
+            ]
+          }
+        },
+        {
+          "id": "negotiator_transport_use",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "exchange",
+            "fact": "This exchange has a reachable NTLM challenge-processing path using ntlmssp.Negotiator as its HTTP transport."
+          },
+          "manual_question": "Does this exchange use ntlmssp.Negotiator as its HTTP transport on a reachable path that processes an NTLM challenge?",
+          "support": {
+            "basis": "stated",
+            "rationale": "The CVE explicitly describes the usage as ntlmssp.Negotiator acting as an HTTP transport. The excerpts do not supply a receiver-qualified method signature that could safely replace this observation.",
+            "evidence": [
+              {
+                "source": "cve_2026_32952",
+                "locator": "fragment:cve_2026_32952.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "transport_challenge_domain",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "exchange",
+            "fact": "The challenge input domain reaching the Negotiator challenge-processing path of this same exchange, after applicable restrictions, includes the malformed NTLM challenge class described by the advisory."
+          },
+          "manual_question": "Can the challenge supplier choose the complete NTLM challenge reaching this exchange's Negotiator processing, or do applicable restrictions still admit the published malformed challenge class?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The published process-crash claim is conditional on a malicious NTLM challenge reaching this transport. Complete input choice includes that case. Restricted input is not excluded merely because complete choice is absent.",
+            "evidence": [
+              {
+                "source": "cve_2026_32952",
+                "locator": "fragment:cve_2026_32952.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "panic_not_recovered",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "exchange",
+            "fact": "The goroutine processing this exchange has no effective recovery boundary that handles a panic propagated from its Negotiator challenge-processing invocation."
+          },
+          "manual_question": "Would a panic from this exchange's Negotiator challenge processing remain unrecovered in the goroutine executing it, considering the actual caller stack?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The CVE says the slice-out-of-bounds panic can crash the Go process. For this later effect boundary, the panic must escape effective recovery. This condition makes the published possibility precise without treating every recoverable component panic as process termination.",
+            "evidence": [
+              {
+                "source": "cve_2026_32952",
+                "locator": "fragment:cve_2026_32952.4"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "package_in_build"
+          },
+          {
+            "condition": "transport_implementation"
+          },
+          {
+            "condition": "negotiator_transport_use"
+          },
+          {
+            "condition": "transport_challenge_domain"
+          },
+          {
+            "condition": "panic_not_recovered"
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "Necessity for exclusion is specific to the published Negotiator transport process-crash route: the affected implementation must handle the exchange through that transport, the same challenge-processing path must admit the documented malformed input, and its panic must escape recovery. Positive sufficiency: at an affected version, joint confirmation establishes the CNA's stated possibility that the challenge causes a slice-out-of-bounds panic and terminates the Go process hosting the transport. The transport caller loses normal completion of its operation; the effect extends to that process. Recovery can exclude this process-crash scenario without excluding the earlier component panic scenario. No outcome is inferred from package membership alone.",
+        "evidence": [
+          {
+            "source": "cve_2026_32952",
+            "locator": "fragment:cve_2026_32952.4"
+          },
+          {
+            "source": "go_2026_5543",
+            "locator": "fragment:go_2026_5543.5"
+          },
+          {
+            "source": "go_2026_5543",
+            "locator": "fragment:go_2026_5543.6"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The supplied excerpts name Negotiator's transport role but do not identify its receiver-qualified callable entry point. The route is therefore a manual observation on the same exchange rather than an invented symbol selector.",
+        "The malformed input class is described qualitatively. Restricted challenge domains, implementation attribution and effective panic recovery require project evidence; missing evidence remains UNKNOWN."
+      ]
+    }
+  ]
+}

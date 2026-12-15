@@ -1,0 +1,22 @@
+{
+  "module": "example.org/http-joint-api",
+  "version": "v1.0.0",
+  "files": [
+    {
+      "path": "tests/fixtures/go-proxy/example.org/http-joint-api/@v/list",
+      "sha256": "b1a5a445b5aa7e6e98e0f7318c82256f0e0c4f62270904b918e8c72066bd4890"
+    },
+    {
+      "path": "tests/fixtures/go-proxy/example.org/http-joint-api/@v/v1.0.0.info",
+      "sha256": "fb6e1d3c937e4fa827f597ffeded9c4e23814ce6fb3c8b2dfe13bf56972f476e"
+    },
+    {
+      "path": "tests/fixtures/go-proxy/example.org/http-joint-api/@v/v1.0.0.mod",
+      "sha256": "1d2c56cecbc5c2bb9c4df92e0a1aaa0532634228d3d6752ed053982e01947197"
+    },
+    {
+      "path": "tests/fixtures/go-proxy/example.org/http-joint-api/@v/v1.0.0.zip",
+      "sha256": "ef7b200ca251a3cb0954e820eb4c03bcec25f0018a6d64949520273dd47a4f94"
+    }
+  ]
+}

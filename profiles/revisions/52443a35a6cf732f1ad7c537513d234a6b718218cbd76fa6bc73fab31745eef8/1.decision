@@ -1,0 +1,86 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "crafted_json_processing": {
+      "status": "unverified",
+      "reason": "The formula permits any consumed document, including application-fixed ordinary input. The publication establishes possibility via crafted JSON, not via consumption alone. The formula lacks a premise establishing that a defect-permitting document can reach this processing context; neither the structural constraint nor an equivalent source-backed link is supplied. The source_described automated positive verdict remains UNKNOWN.",
+      "evidence": [
+        {
+          "source": "go_2022_0957",
+          "locator": "fragment:go_2022_0957.4"
+        },
+        {
+          "source": "cve_2020_36066",
+          "locator": "fragment:cve_2020_36066.3"
+        }
+      ]
+    },
+    "externally_chosen_json": {
+      "status": "unverified",
+      "reason": "All five alternatives establish unrestricted document choice and consumption at a reachable affected symbol, but leave that invocation's query context unconstrained. The general advisory and symbol metadata do not establish that document choice alone permits the defect in each such context. Declarations and isolated forwarding occurrences supply no guards or invocation-to-effect contract. This is a missing source-backed link in the formula, not a demand for guaranteed failure, a PoC or downstream harm; source_described remains UNKNOWN.",
+      "evidence": [
+        {
+          "source": "go_2022_0957",
+          "locator": "fragment:go_2022_0957.4"
+        },
+        {
+          "source": "go_2022_0957",
+          "locator": "fragment:go_2022_0957.7"
+        },
+        {
+          "source": "go_release",
+          "locator": "fragment:go_release.4"
+        },
+        {
+          "source": "go_release",
+          "locator": "fragment:go_release.5"
+        },
+        {
+          "source": "go_release",
+          "locator": "fragment:go_release.6"
+        },
+        {
+          "source": "go_release",
+          "locator": "fragment:go_release.7"
+        },
+        {
+          "source": "go_release",
+          "locator": "fragment:go_release.11"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "5c8994cd527568eefdf5cd6ff40829a030a27cb9d8c5c8786a06127f699f57f4",
+  "report_sha256": "4b6fe7942f09497d8fbeb9b4de381e0c4230953c00e9b57acf3667e82a61dcf0",
+  "manifest_sha256": "f1ccb6b90e04819ae579e220701c27e4c6bc6d45903ee1e6a7c73f068b20082a",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "crafted_json_processing",
+      "status": "passed",
+      "blocking_check_ids": []
+    },
+    {
+      "scenario_id": "externally_chosen_json",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 79
+  },
+  "profile_id": "cve-2020-36066:go:github.com/tidwall/gjson",
+  "revision": 1,
+  "profile_path": "revisions/52443a35a6cf732f1ad7c537513d234a6b718218cbd76fa6bc73fab31745eef8/1.json",
+  "decision_path": "revisions/52443a35a6cf732f1ad7c537513d234a6b718218cbd76fa6bc73fab31745eef8/1.decision"
+}

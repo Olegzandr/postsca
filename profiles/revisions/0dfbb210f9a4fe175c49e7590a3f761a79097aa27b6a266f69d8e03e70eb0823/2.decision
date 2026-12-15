@@ -1,0 +1,47 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "malformed_identity_panic": {
+      "status": "passed",
+      "reason": "Assuming an affected version, the formula requires actual server identity-request constraint decoding with a read span extending past that request's available bytes. The advisory directly links missing size validation and such an out-of-bounds read to a possible panic; the fix identifies constraint processing. This supports possibility at the component boundary without a numeric malformed-size threshold, guaranteed triggering or proof of service termination. The draft's cautious gap statement does not negate this published link.",
+      "evidence": [
+        {
+          "source": "go_2025_4135",
+          "locator": "fragment:go_2025_4135.4"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.3"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "de4481b853671a098c3c93ed97e260c91e56b2379799fb34d81c5d17ceb56cd3",
+  "report_sha256": "7157877604188a897a6c04b0384134addb30a5c31f064f2cd18199ca14d61591",
+  "manifest_sha256": "cbbac5a417b70691ef63ba5dde80a9527e5e1fb3540ee3a28e43ad0ec2a2aa44",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "malformed_identity_panic",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 24
+  },
+  "profile_id": "cve-2025-47914:go:golang.org/x/crypto",
+  "revision": 2,
+  "profile_path": "revisions/0dfbb210f9a4fe175c49e7590a3f761a79097aa27b6a266f69d8e03e70eb0823/2.json",
+  "decision_path": "revisions/0dfbb210f9a4fe175c49e7590a3f761a79097aa27b6a266f69d8e03e70eb0823/2.decision"
+}

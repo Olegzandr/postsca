@@ -1,0 +1,66 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "unexpected_html_tree": {
+      "status": "passed",
+      "reason": "Assuming the recorded related parse provenance, arbitrary input scope and Render execution jointly hold, the advisory explicitly establishes possible unexpected-tree behavior. Every call alternative retains these common premises; call presence alone supplies no effect. This evidentiary finding does not change the required UNKNOWN automated positive verdict for source_described.",
+      "evidence": [
+        {
+          "source": "go_2026_5025",
+          "locator": "fragment:go_2026_5025.4"
+        },
+        {
+          "source": "cve_2026_42506",
+          "locator": "fragment:cve_2026_42506.4"
+        }
+      ]
+    },
+    "sanitizing_application_browser_effect": {
+      "status": "passed",
+      "reason": "The advisory explicitly states possible XSS for this parse-then-Render usage in applications attempting sanitization. Assuming the jointly recorded provenance, arbitrary parsing, rendering, sanitization and externally influenced markup reaching the browser, it supports that possibility for every retained parsing alternative. It does not guarantee execution for every document or browser configuration; lack of such a guarantee is not a missing premise for this possibility claim.",
+      "evidence": [
+        {
+          "source": "go_2026_5025",
+          "locator": "fragment:go_2026_5025.4"
+        },
+        {
+          "source": "cve_2026_42506",
+          "locator": "fragment:cve_2026_42506.4"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "3109612e7038c7d61082a6ea0d10aa6b307ca09e0f91521cef00e5f0791edb4b",
+  "report_sha256": "ea517305d69c125879df4dece0debf654c649f43ae03f4905699a858d717d813",
+  "manifest_sha256": "1f8ff63d65104359cb9393403797e970ca3c18e79ae62dea94042252e2262c29",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "unexpected_html_tree",
+      "status": "passed",
+      "blocking_check_ids": []
+    },
+    {
+      "scenario_id": "sanitizing_application_browser_effect",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 79
+  },
+  "profile_id": "cve-2026-42506:go:golang.org/x/net",
+  "revision": 4,
+  "profile_path": "revisions/7cedb87a2320c2ad9ac7557bed30003ebbc436a846d5af731d9b7db8d1ee1c26/4.json",
+  "decision_path": "revisions/7cedb87a2320c2ad9ac7557bed30003ebbc436a846d5af731d9b7db8d1ee1c26/4.decision"
+}

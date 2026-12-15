@@ -1,0 +1,1603 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.25",
+  "schema_version": "0.4.25",
+  "catalog_version": "0.3.21",
+  "profile_id": "cve-2026-116586:go:github.com/go-jose/go-jose/v3",
+  "revision": 2,
+  "updated_on": "2026-12-10",
+  "vulnerability": {
+    "id": "CVE-2026-116586",
+    "aliases": [
+      "GHSA-vvm8-gf78-28g4"
+    ]
+  },
+  "components": [
+    {
+      "id": "go_jose_v3",
+      "ecosystem": "Go",
+      "name": "github.com/go-jose/go-jose/v3",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v3.0.5",
+              "inclusive": true
+            }
+          }
+        ],
+        "fixed_releases": [],
+        "support": {
+          "basis": "stated",
+          "rationale": "The go-jose repository advisory, published by inahga, explicitly lists github.com/go-jose/go-jose/v3 as affected through v3.0.5 inclusive, without a lower bound. The GitHub database independently gives the same exact-module range. No supplied fragment establishes a fixed release for this module. The CNA's general reference to a v4.1.5 fix is scoped by the repository advisory to github.com/go-jose/go-jose/v4 and is not transferred to the v3 module.",
+          "evidence": [
+            {
+              "source": "upstream_4",
+              "locator": "fragment:upstream_4.5"
+            },
+            {
+              "source": "upstream_4",
+              "locator": "fragment:upstream_4.9"
+            },
+            {
+              "source": "upstream_4",
+              "locator": "fragment:upstream_4.10"
+            },
+            {
+              "source": "ghsa_vvm8_gf78_28g4",
+              "locator": "fragment:ghsa_vvm8_gf78_28g4.5"
+            },
+            {
+              "source": "ghsa_vvm8_gf78_28g4",
+              "locator": "fragment:ghsa_vvm8_gf78_28g4.6"
+            },
+            {
+              "source": "cve_2026_116586",
+              "locator": "fragment:cve_2026_116586.4"
+            },
+            {
+              "source": "upstream_4",
+              "locator": "fragment:upstream_4.6"
+            },
+            {
+              "source": "upstream_4",
+              "locator": "fragment:upstream_4.8"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghsa_vvm8_gf78_28g4",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-vvm8-gf78-28g4",
+      "title": "GHSA-vvm8-gf78-28g4",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "cve_2026_116586",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-116586",
+      "title": "CVE-2026-116586",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/go-jose/go-jose/commit/a31af25836222f4c45d366d6e8f9b1049dd9935a",
+      "title": "upstream_1",
+      "retrieved_on": "2026-12-09",
+      "revision": "a31af25836222f4c45d366d6e8f9b1049dd9935a"
+    },
+    {
+      "id": "upstream_2",
+      "kind": "advisory",
+      "url": "https://github.com/go-jose/go-jose/pull/290",
+      "title": "upstream_2",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "upstream_3",
+      "kind": "documentation",
+      "url": "https://github.com/go-jose/go-jose/releases/tag/v4.1.5",
+      "title": "upstream_3",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "upstream_4",
+      "kind": "advisory",
+      "url": "https://github.com/go-jose/go-jose/security/advisories/GHSA-vvm8-gf78-28g4",
+      "title": "upstream_4",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "id": "go_release",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-jose/go-jose/v3/@v/v3.0.4.zip",
+      "title": "go_release",
+      "retrieved_on": "2026-12-10",
+      "revision": "v3.0.4"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/go-jose/go-jose/commit/a31af25836222f4c45d366d6e8f9b1049dd9935a",
+      "title": "fix_upstream_1",
+      "retrieved_on": "2026-12-09",
+      "revision": "a31af25836222f4c45d366d6e8f9b1049dd9935a"
+    },
+    {
+      "id": "release_excerpt_1",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-jose/go-jose/v3/@v/v3.0.4.zip",
+      "title": "release_excerpt_1",
+      "retrieved_on": "2026-12-10",
+      "revision": "v3.0.4"
+    },
+    {
+      "id": "release_excerpt_2",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-jose/go-jose/v3/@v/v3.0.4.zip",
+      "title": "release_excerpt_2",
+      "retrieved_on": "2026-12-10",
+      "revision": "v3.0.4"
+    },
+    {
+      "id": "release_excerpt_3",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-jose/go-jose/v3/@v/v3.0.4.zip",
+      "title": "release_excerpt_3",
+      "retrieved_on": "2026-12-10",
+      "revision": "v3.0.4"
+    },
+    {
+      "id": "release_excerpt_4",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-jose/go-jose/v3/@v/v3.0.4.zip",
+      "title": "release_excerpt_4",
+      "retrieved_on": "2026-12-10",
+      "revision": "v3.0.4"
+    },
+    {
+      "id": "release_excerpt_5",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-jose/go-jose/v3/@v/v3.0.4.zip",
+      "title": "release_excerpt_5",
+      "retrieved_on": "2026-12-10",
+      "revision": "v3.0.4"
+    },
+    {
+      "id": "release_excerpt_6",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-jose/go-jose/v3/@v/v3.0.4.zip",
+      "title": "release_excerpt_6",
+      "retrieved_on": "2026-12-10",
+      "revision": "v3.0.4"
+    },
+    {
+      "id": "release_excerpt_7",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-jose/go-jose/v3/@v/v3.0.4.zip",
+      "title": "release_excerpt_7",
+      "retrieved_on": "2026-12-10",
+      "revision": "v3.0.4"
+    },
+    {
+      "id": "release_excerpt_8",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-jose/go-jose/v3/@v/v3.0.4.zip",
+      "title": "release_excerpt_8",
+      "retrieved_on": "2026-12-10",
+      "revision": "v3.0.4"
+    },
+    {
+      "id": "release_excerpt_9",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-jose/go-jose/v3/@v/v3.0.4.zip",
+      "title": "release_excerpt_9",
+      "retrieved_on": "2026-12-10",
+      "revision": "v3.0.4"
+    },
+    {
+      "id": "release_excerpt_10",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-jose/go-jose/v3/@v/v3.0.4.zip",
+      "title": "release_excerpt_10",
+      "retrieved_on": "2026-12-10",
+      "revision": "v3.0.4"
+    },
+    {
+      "id": "release_excerpt_11",
+      "kind": "documentation",
+      "url": "https://proxy.golang.org/github.com/go-jose/go-jose/v3/@v/v3.0.4.zip",
+      "title": "release_excerpt_11",
+      "retrieved_on": "2026-12-10",
+      "revision": "v3.0.4"
+    }
+  ],
+  "coverage": {
+    "mode": "complete_for_component_scope",
+    "description": "Covers the published route of parsing untrusted, deeply nested JSON through github.com/go-jose/go-jose/v3 throughout its published affected range. Input restrictions are evaluated at the parsing boundary. The supplied publications do not distinguish additional operations or effect boundaries for this module.",
+    "support": {
+      "basis": "derived",
+      "rationale": "The repository advisory establishes one JSON-parsing crash scenario and identifies rejection of large inputs before parsing as a workaround. Its exact-module entry establishes the v3 scope. The formula preserves the parsing route and the accepted-input qualification without inventing public entry points or a numerical safe limit.",
+      "evidence": [
+        {
+          "source": "upstream_4",
+          "locator": "fragment:upstream_4.2"
+        },
+        {
+          "source": "upstream_4",
+          "locator": "fragment:upstream_4.9"
+        },
+        {
+          "source": "upstream_4",
+          "locator": "fragment:upstream_4.10"
+        }
+      ]
+    },
+    "known_gaps": [],
+    "component_refs": [
+      "go_jose_v3"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "untrusted_json_parsing_crash",
+      "title": "Application crash while parsing deeply nested untrusted JSON",
+      "effect": "panic_or_crash",
+      "component_refs": [
+        "go_jose_v3"
+      ],
+      "bindings": [
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "The selected application runtime in which a reviewer identifies a particular reachable JSON-parsing invocation implemented by github.com/go-jose/go-jose/v3, including invocations through dependencies."
+        },
+        {
+          "id": "reviewed_entry_0",
+          "kind": "operation",
+          "description": "The versioned Go operation Unmarshal.",
+          "selector": {
+            "kind": "symbol",
+            "component": "go_jose_v3",
+            "package": "github.com/go-jose/go-jose/v3/json",
+            "names": [
+              "Unmarshal"
+            ]
+          }
+        },
+        {
+          "id": "reviewed_entry_1",
+          "kind": "operation",
+          "description": "The versioned Go operation (*Decoder).Decode.",
+          "selector": {
+            "kind": "symbol",
+            "component": "go_jose_v3",
+            "package": "github.com/go-jose/go-jose/v3/json",
+            "names": [
+              "(*Decoder).Decode"
+            ]
+          }
+        },
+        {
+          "id": "reviewed_entry_2",
+          "kind": "operation",
+          "description": "The versioned Go operation (*Decoder).Token.",
+          "selector": {
+            "kind": "symbol",
+            "component": "go_jose_v3",
+            "package": "github.com/go-jose/go-jose/v3/json",
+            "names": [
+              "(*Decoder).Token"
+            ]
+          }
+        },
+        {
+          "id": "reviewed_entry_3",
+          "kind": "operation",
+          "description": "The versioned Go operation (*Decoder).More.",
+          "selector": {
+            "kind": "symbol",
+            "component": "go_jose_v3",
+            "package": "github.com/go-jose/go-jose/v3/json",
+            "names": [
+              "(*Decoder).More"
+            ]
+          }
+        },
+        {
+          "id": "reviewed_entry_4",
+          "kind": "operation",
+          "description": "The versioned Go operation Compact.",
+          "selector": {
+            "kind": "symbol",
+            "component": "go_jose_v3",
+            "package": "github.com/go-jose/go-jose/v3/json",
+            "names": [
+              "Compact"
+            ]
+          }
+        },
+        {
+          "id": "reviewed_entry_5",
+          "kind": "operation",
+          "description": "The versioned Go operation Indent.",
+          "selector": {
+            "kind": "symbol",
+            "component": "go_jose_v3",
+            "package": "github.com/go-jose/go-jose/v3/json",
+            "names": [
+              "Indent"
+            ]
+          }
+        },
+        {
+          "id": "reviewed_entry_6",
+          "kind": "operation",
+          "description": "The versioned Go operation Marshal.",
+          "selector": {
+            "kind": "symbol",
+            "component": "go_jose_v3",
+            "package": "github.com/go-jose/go-jose/v3/json",
+            "names": [
+              "Marshal"
+            ]
+          }
+        },
+        {
+          "id": "reviewed_entry_7",
+          "kind": "operation",
+          "description": "The versioned Go operation MarshalIndent.",
+          "selector": {
+            "kind": "symbol",
+            "component": "go_jose_v3",
+            "package": "github.com/go-jose/go-jose/v3/json",
+            "names": [
+              "MarshalIndent"
+            ]
+          }
+        },
+        {
+          "id": "reviewed_entry_8",
+          "kind": "operation",
+          "description": "The versioned Go operation (*Encoder).Encode.",
+          "selector": {
+            "kind": "symbol",
+            "component": "go_jose_v3",
+            "package": "github.com/go-jose/go-jose/v3/json",
+            "names": [
+              "(*Encoder).Encode"
+            ]
+          }
+        },
+        {
+          "id": "reviewed_entry_9",
+          "kind": "operation",
+          "description": "The versioned Go operation HTMLEscape.",
+          "selector": {
+            "kind": "symbol",
+            "component": "go_jose_v3",
+            "package": "github.com/go-jose/go-jose/v3/json",
+            "names": [
+              "HTMLEscape"
+            ]
+          }
+        },
+        {
+          "id": "reviewed_entry_10",
+          "kind": "operation",
+          "description": "The versioned Go operation (*RawMessage).UnmarshalJSON.",
+          "selector": {
+            "kind": "symbol",
+            "component": "go_jose_v3",
+            "package": "github.com/go-jose/go-jose/v3/json",
+            "names": [
+              "(*RawMessage).UnmarshalJSON"
+            ]
+          }
+        },
+        {
+          "id": "reviewed_entry_11",
+          "kind": "operation",
+          "description": "The versioned Go operation (*RawMessage).MarshalJSON.",
+          "selector": {
+            "kind": "symbol",
+            "component": "go_jose_v3",
+            "package": "github.com/go-jose/go-jose/v3/json",
+            "names": [
+              "(*RawMessage).MarshalJSON"
+            ]
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "id": "nested_untrusted_json_reaches_parser",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "runtime",
+            "fact": "In this runtime, a reachable JSON-parsing invocation implemented by github.com/go-jose/go-jose/v3 can receive untrusted JSON whose permitted structural nesting, after all preceding input restrictions, includes the deeply nested structures described by the advisory."
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The publication places exposure at parsing untrusted JSON through go-jose and identifies deeply nested structures as the relevant input. Its workaround acts before parsing, so the observation concerns the input domain actually delivered to the same invocation. Unrestricted external choice of the complete JSON delivered there includes the documented case. Restricted input can also satisfy this condition when its allowed structures retain that case. The qualifying nesting and the origin of the document at the same parsing invocation require an observation. The separate operation inventory checks only executable availability.",
+            "evidence": [
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.2"
+              },
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.9"
+              },
+              {
+                "source": "cve_2026_116586",
+                "locator": "fragment:cve_2026_116586.4"
+              }
+            ]
+          },
+          "manual_question": "Identify a reachable JSON-parsing invocation implemented by github.com/go-jose/go-jose/v3, including through dependencies. Can the untrusted JSON delivered to that invocation still contain the advisory's deeply nested structures after effective size, structure and other input restrictions? Assess that invocation's accepted input domain; a finite byte limit alone does not answer the question."
+        },
+        {
+          "id": "entry_reachable_0",
+          "kind": "operation",
+          "parameters": {
+            "subject": "reviewed_entry_0",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The complete six-file package inventory bounds this v3.0.4 proof. Unmarshal is the byte entry. Decoder.Decode, Token and More cover stream value, delimiter and lookahead operations independently, including use through interfaces. Buffered returns unread bytes, constructors and setters do not parse. Compact and Indent have their own operation selectors. So do HTMLEscape and the two RawMessage methods, although escaping and byte copies alone do not recursively decode JSON. Marshal, MarshalIndent and Encoder.Encode each have their own separate operation for encoding paths that may scan returned JSON. EncodeToken is a commented example in stream.go. Scalar Number and error methods, sorting and tag helpers do not parse JSON. A callback reentering this library to parse JSON goes through its parsing routes. The full six production files are supplied byte-for-byte as consecutive line excerpts. The list includes conservative extra public entries; the presence of any one cannot establish exposure. Only a matching unmodified release with complete build evidence can refute this branch through the new inventory.",
+            "evidence": [
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.2"
+              },
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.9"
+              },
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.10"
+              },
+              {
+                "source": "cve_2026_116586",
+                "locator": "fragment:cve_2026_116586.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.8"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.10"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.1"
+              },
+              {
+                "source": "release_excerpt_2",
+                "locator": "fragment:release_excerpt_2.1"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.1"
+              },
+              {
+                "source": "release_excerpt_4",
+                "locator": "fragment:release_excerpt_4.1"
+              },
+              {
+                "source": "release_excerpt_5",
+                "locator": "fragment:release_excerpt_5.1"
+              },
+              {
+                "source": "release_excerpt_6",
+                "locator": "fragment:release_excerpt_6.1"
+              },
+              {
+                "source": "release_excerpt_7",
+                "locator": "fragment:release_excerpt_7.1"
+              },
+              {
+                "source": "release_excerpt_8",
+                "locator": "fragment:release_excerpt_8.1"
+              },
+              {
+                "source": "release_excerpt_9",
+                "locator": "fragment:release_excerpt_9.1"
+              },
+              {
+                "source": "release_excerpt_10",
+                "locator": "fragment:release_excerpt_10.1"
+              },
+              {
+                "source": "release_excerpt_11",
+                "locator": "fragment:release_excerpt_11.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "entry_reachable_1",
+          "kind": "operation",
+          "parameters": {
+            "subject": "reviewed_entry_1",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The complete six-file package inventory bounds this v3.0.4 proof. Unmarshal is the byte entry. Decoder.Decode, Token and More cover stream value, delimiter and lookahead operations independently, including use through interfaces. Buffered returns unread bytes, constructors and setters do not parse. Compact and Indent have their own operation selectors. So do HTMLEscape and the two RawMessage methods, although escaping and byte copies alone do not recursively decode JSON. Marshal, MarshalIndent and Encoder.Encode each have their own separate operation for encoding paths that may scan returned JSON. EncodeToken is a commented example in stream.go. Scalar Number and error methods, sorting and tag helpers do not parse JSON. A callback reentering this library to parse JSON goes through its parsing routes. The full six production files are supplied byte-for-byte as consecutive line excerpts. The list includes conservative extra public entries; the presence of any one cannot establish exposure. Only a matching unmodified release with complete build evidence can refute this branch through the new inventory.",
+            "evidence": [
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.2"
+              },
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.9"
+              },
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.10"
+              },
+              {
+                "source": "cve_2026_116586",
+                "locator": "fragment:cve_2026_116586.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.8"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.10"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.1"
+              },
+              {
+                "source": "release_excerpt_2",
+                "locator": "fragment:release_excerpt_2.1"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.1"
+              },
+              {
+                "source": "release_excerpt_4",
+                "locator": "fragment:release_excerpt_4.1"
+              },
+              {
+                "source": "release_excerpt_5",
+                "locator": "fragment:release_excerpt_5.1"
+              },
+              {
+                "source": "release_excerpt_6",
+                "locator": "fragment:release_excerpt_6.1"
+              },
+              {
+                "source": "release_excerpt_7",
+                "locator": "fragment:release_excerpt_7.1"
+              },
+              {
+                "source": "release_excerpt_8",
+                "locator": "fragment:release_excerpt_8.1"
+              },
+              {
+                "source": "release_excerpt_9",
+                "locator": "fragment:release_excerpt_9.1"
+              },
+              {
+                "source": "release_excerpt_10",
+                "locator": "fragment:release_excerpt_10.1"
+              },
+              {
+                "source": "release_excerpt_11",
+                "locator": "fragment:release_excerpt_11.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "entry_reachable_2",
+          "kind": "operation",
+          "parameters": {
+            "subject": "reviewed_entry_2",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The complete six-file package inventory bounds this v3.0.4 proof. Unmarshal is the byte entry. Decoder.Decode, Token and More cover stream value, delimiter and lookahead operations independently, including use through interfaces. Buffered returns unread bytes, constructors and setters do not parse. Compact and Indent have their own operation selectors. So do HTMLEscape and the two RawMessage methods, although escaping and byte copies alone do not recursively decode JSON. Marshal, MarshalIndent and Encoder.Encode each have their own separate operation for encoding paths that may scan returned JSON. EncodeToken is a commented example in stream.go. Scalar Number and error methods, sorting and tag helpers do not parse JSON. A callback reentering this library to parse JSON goes through its parsing routes. The full six production files are supplied byte-for-byte as consecutive line excerpts. The list includes conservative extra public entries; the presence of any one cannot establish exposure. Only a matching unmodified release with complete build evidence can refute this branch through the new inventory.",
+            "evidence": [
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.2"
+              },
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.9"
+              },
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.10"
+              },
+              {
+                "source": "cve_2026_116586",
+                "locator": "fragment:cve_2026_116586.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.8"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.10"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.1"
+              },
+              {
+                "source": "release_excerpt_2",
+                "locator": "fragment:release_excerpt_2.1"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.1"
+              },
+              {
+                "source": "release_excerpt_4",
+                "locator": "fragment:release_excerpt_4.1"
+              },
+              {
+                "source": "release_excerpt_5",
+                "locator": "fragment:release_excerpt_5.1"
+              },
+              {
+                "source": "release_excerpt_6",
+                "locator": "fragment:release_excerpt_6.1"
+              },
+              {
+                "source": "release_excerpt_7",
+                "locator": "fragment:release_excerpt_7.1"
+              },
+              {
+                "source": "release_excerpt_8",
+                "locator": "fragment:release_excerpt_8.1"
+              },
+              {
+                "source": "release_excerpt_9",
+                "locator": "fragment:release_excerpt_9.1"
+              },
+              {
+                "source": "release_excerpt_10",
+                "locator": "fragment:release_excerpt_10.1"
+              },
+              {
+                "source": "release_excerpt_11",
+                "locator": "fragment:release_excerpt_11.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "entry_reachable_3",
+          "kind": "operation",
+          "parameters": {
+            "subject": "reviewed_entry_3",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The complete six-file package inventory bounds this v3.0.4 proof. Unmarshal is the byte entry. Decoder.Decode, Token and More cover stream value, delimiter and lookahead operations independently, including use through interfaces. Buffered returns unread bytes, constructors and setters do not parse. Compact and Indent have their own operation selectors. So do HTMLEscape and the two RawMessage methods, although escaping and byte copies alone do not recursively decode JSON. Marshal, MarshalIndent and Encoder.Encode each have their own separate operation for encoding paths that may scan returned JSON. EncodeToken is a commented example in stream.go. Scalar Number and error methods, sorting and tag helpers do not parse JSON. A callback reentering this library to parse JSON goes through its parsing routes. The full six production files are supplied byte-for-byte as consecutive line excerpts. The list includes conservative extra public entries; the presence of any one cannot establish exposure. Only a matching unmodified release with complete build evidence can refute this branch through the new inventory.",
+            "evidence": [
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.2"
+              },
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.9"
+              },
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.10"
+              },
+              {
+                "source": "cve_2026_116586",
+                "locator": "fragment:cve_2026_116586.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.8"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.10"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.1"
+              },
+              {
+                "source": "release_excerpt_2",
+                "locator": "fragment:release_excerpt_2.1"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.1"
+              },
+              {
+                "source": "release_excerpt_4",
+                "locator": "fragment:release_excerpt_4.1"
+              },
+              {
+                "source": "release_excerpt_5",
+                "locator": "fragment:release_excerpt_5.1"
+              },
+              {
+                "source": "release_excerpt_6",
+                "locator": "fragment:release_excerpt_6.1"
+              },
+              {
+                "source": "release_excerpt_7",
+                "locator": "fragment:release_excerpt_7.1"
+              },
+              {
+                "source": "release_excerpt_8",
+                "locator": "fragment:release_excerpt_8.1"
+              },
+              {
+                "source": "release_excerpt_9",
+                "locator": "fragment:release_excerpt_9.1"
+              },
+              {
+                "source": "release_excerpt_10",
+                "locator": "fragment:release_excerpt_10.1"
+              },
+              {
+                "source": "release_excerpt_11",
+                "locator": "fragment:release_excerpt_11.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "entry_reachable_4",
+          "kind": "operation",
+          "parameters": {
+            "subject": "reviewed_entry_4",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The complete six-file package inventory bounds this v3.0.4 proof. Unmarshal is the byte entry. Decoder.Decode, Token and More cover stream value, delimiter and lookahead operations independently, including use through interfaces. Buffered returns unread bytes, constructors and setters do not parse. Compact and Indent have their own operation selectors. So do HTMLEscape and the two RawMessage methods, although escaping and byte copies alone do not recursively decode JSON. Marshal, MarshalIndent and Encoder.Encode each have their own separate operation for encoding paths that may scan returned JSON. EncodeToken is a commented example in stream.go. Scalar Number and error methods, sorting and tag helpers do not parse JSON. A callback reentering this library to parse JSON goes through its parsing routes. The full six production files are supplied byte-for-byte as consecutive line excerpts. The list includes conservative extra public entries; the presence of any one cannot establish exposure. Only a matching unmodified release with complete build evidence can refute this branch through the new inventory.",
+            "evidence": [
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.2"
+              },
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.9"
+              },
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.10"
+              },
+              {
+                "source": "cve_2026_116586",
+                "locator": "fragment:cve_2026_116586.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.8"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.10"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.1"
+              },
+              {
+                "source": "release_excerpt_2",
+                "locator": "fragment:release_excerpt_2.1"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.1"
+              },
+              {
+                "source": "release_excerpt_4",
+                "locator": "fragment:release_excerpt_4.1"
+              },
+              {
+                "source": "release_excerpt_5",
+                "locator": "fragment:release_excerpt_5.1"
+              },
+              {
+                "source": "release_excerpt_6",
+                "locator": "fragment:release_excerpt_6.1"
+              },
+              {
+                "source": "release_excerpt_7",
+                "locator": "fragment:release_excerpt_7.1"
+              },
+              {
+                "source": "release_excerpt_8",
+                "locator": "fragment:release_excerpt_8.1"
+              },
+              {
+                "source": "release_excerpt_9",
+                "locator": "fragment:release_excerpt_9.1"
+              },
+              {
+                "source": "release_excerpt_10",
+                "locator": "fragment:release_excerpt_10.1"
+              },
+              {
+                "source": "release_excerpt_11",
+                "locator": "fragment:release_excerpt_11.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "entry_reachable_5",
+          "kind": "operation",
+          "parameters": {
+            "subject": "reviewed_entry_5",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The complete six-file package inventory bounds this v3.0.4 proof. Unmarshal is the byte entry. Decoder.Decode, Token and More cover stream value, delimiter and lookahead operations independently, including use through interfaces. Buffered returns unread bytes, constructors and setters do not parse. Compact and Indent have their own operation selectors. So do HTMLEscape and the two RawMessage methods, although escaping and byte copies alone do not recursively decode JSON. Marshal, MarshalIndent and Encoder.Encode each have their own separate operation for encoding paths that may scan returned JSON. EncodeToken is a commented example in stream.go. Scalar Number and error methods, sorting and tag helpers do not parse JSON. A callback reentering this library to parse JSON goes through its parsing routes. The full six production files are supplied byte-for-byte as consecutive line excerpts. The list includes conservative extra public entries; the presence of any one cannot establish exposure. Only a matching unmodified release with complete build evidence can refute this branch through the new inventory.",
+            "evidence": [
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.2"
+              },
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.9"
+              },
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.10"
+              },
+              {
+                "source": "cve_2026_116586",
+                "locator": "fragment:cve_2026_116586.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.8"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.10"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.1"
+              },
+              {
+                "source": "release_excerpt_2",
+                "locator": "fragment:release_excerpt_2.1"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.1"
+              },
+              {
+                "source": "release_excerpt_4",
+                "locator": "fragment:release_excerpt_4.1"
+              },
+              {
+                "source": "release_excerpt_5",
+                "locator": "fragment:release_excerpt_5.1"
+              },
+              {
+                "source": "release_excerpt_6",
+                "locator": "fragment:release_excerpt_6.1"
+              },
+              {
+                "source": "release_excerpt_7",
+                "locator": "fragment:release_excerpt_7.1"
+              },
+              {
+                "source": "release_excerpt_8",
+                "locator": "fragment:release_excerpt_8.1"
+              },
+              {
+                "source": "release_excerpt_9",
+                "locator": "fragment:release_excerpt_9.1"
+              },
+              {
+                "source": "release_excerpt_10",
+                "locator": "fragment:release_excerpt_10.1"
+              },
+              {
+                "source": "release_excerpt_11",
+                "locator": "fragment:release_excerpt_11.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "entry_reachable_6",
+          "kind": "operation",
+          "parameters": {
+            "subject": "reviewed_entry_6",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The complete six-file package inventory bounds this v3.0.4 proof. Unmarshal is the byte entry. Decoder.Decode, Token and More cover stream value, delimiter and lookahead operations independently, including use through interfaces. Buffered returns unread bytes, constructors and setters do not parse. Compact and Indent have their own operation selectors. So do HTMLEscape and the two RawMessage methods, although escaping and byte copies alone do not recursively decode JSON. Marshal, MarshalIndent and Encoder.Encode each have their own separate operation for encoding paths that may scan returned JSON. EncodeToken is a commented example in stream.go. Scalar Number and error methods, sorting and tag helpers do not parse JSON. A callback reentering this library to parse JSON goes through its parsing routes. The full six production files are supplied byte-for-byte as consecutive line excerpts. The list includes conservative extra public entries; the presence of any one cannot establish exposure. Only a matching unmodified release with complete build evidence can refute this branch through the new inventory.",
+            "evidence": [
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.2"
+              },
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.9"
+              },
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.10"
+              },
+              {
+                "source": "cve_2026_116586",
+                "locator": "fragment:cve_2026_116586.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.8"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.10"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.1"
+              },
+              {
+                "source": "release_excerpt_2",
+                "locator": "fragment:release_excerpt_2.1"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.1"
+              },
+              {
+                "source": "release_excerpt_4",
+                "locator": "fragment:release_excerpt_4.1"
+              },
+              {
+                "source": "release_excerpt_5",
+                "locator": "fragment:release_excerpt_5.1"
+              },
+              {
+                "source": "release_excerpt_6",
+                "locator": "fragment:release_excerpt_6.1"
+              },
+              {
+                "source": "release_excerpt_7",
+                "locator": "fragment:release_excerpt_7.1"
+              },
+              {
+                "source": "release_excerpt_8",
+                "locator": "fragment:release_excerpt_8.1"
+              },
+              {
+                "source": "release_excerpt_9",
+                "locator": "fragment:release_excerpt_9.1"
+              },
+              {
+                "source": "release_excerpt_10",
+                "locator": "fragment:release_excerpt_10.1"
+              },
+              {
+                "source": "release_excerpt_11",
+                "locator": "fragment:release_excerpt_11.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "entry_reachable_7",
+          "kind": "operation",
+          "parameters": {
+            "subject": "reviewed_entry_7",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The complete six-file package inventory bounds this v3.0.4 proof. Unmarshal is the byte entry. Decoder.Decode, Token and More cover stream value, delimiter and lookahead operations independently, including use through interfaces. Buffered returns unread bytes, constructors and setters do not parse. Compact and Indent have their own operation selectors. So do HTMLEscape and the two RawMessage methods, although escaping and byte copies alone do not recursively decode JSON. Marshal, MarshalIndent and Encoder.Encode each have their own separate operation for encoding paths that may scan returned JSON. EncodeToken is a commented example in stream.go. Scalar Number and error methods, sorting and tag helpers do not parse JSON. A callback reentering this library to parse JSON goes through its parsing routes. The full six production files are supplied byte-for-byte as consecutive line excerpts. The list includes conservative extra public entries; the presence of any one cannot establish exposure. Only a matching unmodified release with complete build evidence can refute this branch through the new inventory.",
+            "evidence": [
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.2"
+              },
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.9"
+              },
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.10"
+              },
+              {
+                "source": "cve_2026_116586",
+                "locator": "fragment:cve_2026_116586.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.8"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.10"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.1"
+              },
+              {
+                "source": "release_excerpt_2",
+                "locator": "fragment:release_excerpt_2.1"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.1"
+              },
+              {
+                "source": "release_excerpt_4",
+                "locator": "fragment:release_excerpt_4.1"
+              },
+              {
+                "source": "release_excerpt_5",
+                "locator": "fragment:release_excerpt_5.1"
+              },
+              {
+                "source": "release_excerpt_6",
+                "locator": "fragment:release_excerpt_6.1"
+              },
+              {
+                "source": "release_excerpt_7",
+                "locator": "fragment:release_excerpt_7.1"
+              },
+              {
+                "source": "release_excerpt_8",
+                "locator": "fragment:release_excerpt_8.1"
+              },
+              {
+                "source": "release_excerpt_9",
+                "locator": "fragment:release_excerpt_9.1"
+              },
+              {
+                "source": "release_excerpt_10",
+                "locator": "fragment:release_excerpt_10.1"
+              },
+              {
+                "source": "release_excerpt_11",
+                "locator": "fragment:release_excerpt_11.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "entry_reachable_8",
+          "kind": "operation",
+          "parameters": {
+            "subject": "reviewed_entry_8",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The complete six-file package inventory bounds this v3.0.4 proof. Unmarshal is the byte entry. Decoder.Decode, Token and More cover stream value, delimiter and lookahead operations independently, including use through interfaces. Buffered returns unread bytes, constructors and setters do not parse. Compact and Indent have their own operation selectors. So do HTMLEscape and the two RawMessage methods, although escaping and byte copies alone do not recursively decode JSON. Marshal, MarshalIndent and Encoder.Encode each have their own separate operation for encoding paths that may scan returned JSON. EncodeToken is a commented example in stream.go. Scalar Number and error methods, sorting and tag helpers do not parse JSON. A callback reentering this library to parse JSON goes through its parsing routes. The full six production files are supplied byte-for-byte as consecutive line excerpts. The list includes conservative extra public entries; the presence of any one cannot establish exposure. Only a matching unmodified release with complete build evidence can refute this branch through the new inventory.",
+            "evidence": [
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.2"
+              },
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.9"
+              },
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.10"
+              },
+              {
+                "source": "cve_2026_116586",
+                "locator": "fragment:cve_2026_116586.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.8"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.10"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.1"
+              },
+              {
+                "source": "release_excerpt_2",
+                "locator": "fragment:release_excerpt_2.1"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.1"
+              },
+              {
+                "source": "release_excerpt_4",
+                "locator": "fragment:release_excerpt_4.1"
+              },
+              {
+                "source": "release_excerpt_5",
+                "locator": "fragment:release_excerpt_5.1"
+              },
+              {
+                "source": "release_excerpt_6",
+                "locator": "fragment:release_excerpt_6.1"
+              },
+              {
+                "source": "release_excerpt_7",
+                "locator": "fragment:release_excerpt_7.1"
+              },
+              {
+                "source": "release_excerpt_8",
+                "locator": "fragment:release_excerpt_8.1"
+              },
+              {
+                "source": "release_excerpt_9",
+                "locator": "fragment:release_excerpt_9.1"
+              },
+              {
+                "source": "release_excerpt_10",
+                "locator": "fragment:release_excerpt_10.1"
+              },
+              {
+                "source": "release_excerpt_11",
+                "locator": "fragment:release_excerpt_11.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "entry_reachable_9",
+          "kind": "operation",
+          "parameters": {
+            "subject": "reviewed_entry_9",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The complete six-file package inventory bounds this v3.0.4 proof. Unmarshal is the byte entry. Decoder.Decode, Token and More cover stream value, delimiter and lookahead operations independently, including use through interfaces. Buffered returns unread bytes, constructors and setters do not parse. Compact and Indent have their own operation selectors. So do HTMLEscape and the two RawMessage methods, although escaping and byte copies alone do not recursively decode JSON. Marshal, MarshalIndent and Encoder.Encode each have their own separate operation for encoding paths that may scan returned JSON. EncodeToken is a commented example in stream.go. Scalar Number and error methods, sorting and tag helpers do not parse JSON. A callback reentering this library to parse JSON goes through its parsing routes. The full six production files are supplied byte-for-byte as consecutive line excerpts. The list includes conservative extra public entries; the presence of any one cannot establish exposure. Only a matching unmodified release with complete build evidence can refute this branch through the new inventory.",
+            "evidence": [
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.2"
+              },
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.9"
+              },
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.10"
+              },
+              {
+                "source": "cve_2026_116586",
+                "locator": "fragment:cve_2026_116586.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.8"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.10"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.1"
+              },
+              {
+                "source": "release_excerpt_2",
+                "locator": "fragment:release_excerpt_2.1"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.1"
+              },
+              {
+                "source": "release_excerpt_4",
+                "locator": "fragment:release_excerpt_4.1"
+              },
+              {
+                "source": "release_excerpt_5",
+                "locator": "fragment:release_excerpt_5.1"
+              },
+              {
+                "source": "release_excerpt_6",
+                "locator": "fragment:release_excerpt_6.1"
+              },
+              {
+                "source": "release_excerpt_7",
+                "locator": "fragment:release_excerpt_7.1"
+              },
+              {
+                "source": "release_excerpt_8",
+                "locator": "fragment:release_excerpt_8.1"
+              },
+              {
+                "source": "release_excerpt_9",
+                "locator": "fragment:release_excerpt_9.1"
+              },
+              {
+                "source": "release_excerpt_10",
+                "locator": "fragment:release_excerpt_10.1"
+              },
+              {
+                "source": "release_excerpt_11",
+                "locator": "fragment:release_excerpt_11.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "entry_reachable_10",
+          "kind": "operation",
+          "parameters": {
+            "subject": "reviewed_entry_10",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The complete six-file package inventory bounds this v3.0.4 proof. Unmarshal is the byte entry. Decoder.Decode, Token and More cover stream value, delimiter and lookahead operations independently, including use through interfaces. Buffered returns unread bytes, constructors and setters do not parse. Compact and Indent have their own operation selectors. So do HTMLEscape and the two RawMessage methods, although escaping and byte copies alone do not recursively decode JSON. Marshal, MarshalIndent and Encoder.Encode each have their own separate operation for encoding paths that may scan returned JSON. EncodeToken is a commented example in stream.go. Scalar Number and error methods, sorting and tag helpers do not parse JSON. A callback reentering this library to parse JSON goes through its parsing routes. The full six production files are supplied byte-for-byte as consecutive line excerpts. The list includes conservative extra public entries; the presence of any one cannot establish exposure. Only a matching unmodified release with complete build evidence can refute this branch through the new inventory.",
+            "evidence": [
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.2"
+              },
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.9"
+              },
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.10"
+              },
+              {
+                "source": "cve_2026_116586",
+                "locator": "fragment:cve_2026_116586.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.8"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.10"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.1"
+              },
+              {
+                "source": "release_excerpt_2",
+                "locator": "fragment:release_excerpt_2.1"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.1"
+              },
+              {
+                "source": "release_excerpt_4",
+                "locator": "fragment:release_excerpt_4.1"
+              },
+              {
+                "source": "release_excerpt_5",
+                "locator": "fragment:release_excerpt_5.1"
+              },
+              {
+                "source": "release_excerpt_6",
+                "locator": "fragment:release_excerpt_6.1"
+              },
+              {
+                "source": "release_excerpt_7",
+                "locator": "fragment:release_excerpt_7.1"
+              },
+              {
+                "source": "release_excerpt_8",
+                "locator": "fragment:release_excerpt_8.1"
+              },
+              {
+                "source": "release_excerpt_9",
+                "locator": "fragment:release_excerpt_9.1"
+              },
+              {
+                "source": "release_excerpt_10",
+                "locator": "fragment:release_excerpt_10.1"
+              },
+              {
+                "source": "release_excerpt_11",
+                "locator": "fragment:release_excerpt_11.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "entry_reachable_11",
+          "kind": "operation",
+          "parameters": {
+            "subject": "reviewed_entry_11",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The complete six-file package inventory bounds this v3.0.4 proof. Unmarshal is the byte entry. Decoder.Decode, Token and More cover stream value, delimiter and lookahead operations independently, including use through interfaces. Buffered returns unread bytes, constructors and setters do not parse. Compact and Indent have their own operation selectors. So do HTMLEscape and the two RawMessage methods, although escaping and byte copies alone do not recursively decode JSON. Marshal, MarshalIndent and Encoder.Encode each have their own separate operation for encoding paths that may scan returned JSON. EncodeToken is a commented example in stream.go. Scalar Number and error methods, sorting and tag helpers do not parse JSON. A callback reentering this library to parse JSON goes through its parsing routes. The full six production files are supplied byte-for-byte as consecutive line excerpts. The list includes conservative extra public entries; the presence of any one cannot establish exposure. Only a matching unmodified release with complete build evidence can refute this branch through the new inventory.",
+            "evidence": [
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.2"
+              },
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.9"
+              },
+              {
+                "source": "upstream_4",
+                "locator": "fragment:upstream_4.10"
+              },
+              {
+                "source": "cve_2026_116586",
+                "locator": "fragment:cve_2026_116586.4"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.8"
+              },
+              {
+                "source": "go_release",
+                "locator": "fragment:go_release.10"
+              },
+              {
+                "source": "release_excerpt_1",
+                "locator": "fragment:release_excerpt_1.1"
+              },
+              {
+                "source": "release_excerpt_2",
+                "locator": "fragment:release_excerpt_2.1"
+              },
+              {
+                "source": "release_excerpt_3",
+                "locator": "fragment:release_excerpt_3.1"
+              },
+              {
+                "source": "release_excerpt_4",
+                "locator": "fragment:release_excerpt_4.1"
+              },
+              {
+                "source": "release_excerpt_5",
+                "locator": "fragment:release_excerpt_5.1"
+              },
+              {
+                "source": "release_excerpt_6",
+                "locator": "fragment:release_excerpt_6.1"
+              },
+              {
+                "source": "release_excerpt_7",
+                "locator": "fragment:release_excerpt_7.1"
+              },
+              {
+                "source": "release_excerpt_8",
+                "locator": "fragment:release_excerpt_8.1"
+              },
+              {
+                "source": "release_excerpt_9",
+                "locator": "fragment:release_excerpt_9.1"
+              },
+              {
+                "source": "release_excerpt_10",
+                "locator": "fragment:release_excerpt_10.1"
+              },
+              {
+                "source": "release_excerpt_11",
+                "locator": "fragment:release_excerpt_11.1"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "nested_untrusted_json_reaches_parser"
+          },
+          {
+            "any": [
+              {
+                "condition": "entry_reachable_0"
+              },
+              {
+                "condition": "entry_reachable_1"
+              },
+              {
+                "condition": "entry_reachable_2"
+              },
+              {
+                "condition": "entry_reachable_3"
+              },
+              {
+                "condition": "entry_reachable_4"
+              },
+              {
+                "condition": "entry_reachable_5"
+              },
+              {
+                "condition": "entry_reachable_6"
+              },
+              {
+                "condition": "entry_reachable_7"
+              },
+              {
+                "condition": "entry_reachable_8"
+              },
+              {
+                "condition": "entry_reachable_9"
+              },
+              {
+                "condition": "entry_reachable_10"
+              },
+              {
+                "condition": "entry_reachable_11"
+              }
+            ],
+            "exclusion_coverage": {
+              "component": "go_jose_v3",
+              "version": "v3.0.4",
+              "go_sum": "h1:Wp5HA7bLQcKnf6YYao/4kpRpVMp/yf6+pJKV8WFSaNY=",
+              "entry_points": [
+                "reviewed_entry_0",
+                "reviewed_entry_1",
+                "reviewed_entry_2",
+                "reviewed_entry_3",
+                "reviewed_entry_4",
+                "reviewed_entry_5",
+                "reviewed_entry_6",
+                "reviewed_entry_7",
+                "reviewed_entry_8",
+                "reviewed_entry_9",
+                "reviewed_entry_10",
+                "reviewed_entry_11"
+              ],
+              "support": {
+                "basis": "derived",
+                "rationale": "The complete six-file package inventory bounds this v3.0.4 proof. Unmarshal is the byte entry. Decoder.Decode, Token and More cover stream value, delimiter and lookahead operations independently, including use through interfaces. Buffered returns unread bytes, constructors and setters do not parse. Compact and Indent have their own operation selectors. So do HTMLEscape and the two RawMessage methods, although escaping and byte copies alone do not recursively decode JSON. Marshal, MarshalIndent and Encoder.Encode each have their own separate operation for encoding paths that may scan returned JSON. EncodeToken is a commented example in stream.go. Scalar Number and error methods, sorting and tag helpers do not parse JSON. A callback reentering this library to parse JSON goes through its parsing routes. The full six production files are supplied byte-for-byte as consecutive line excerpts. The list includes conservative extra public entries; the presence of any one cannot establish exposure. Only a matching unmodified release with complete build evidence can refute this branch through the new inventory.",
+                "evidence": [
+                  {
+                    "source": "upstream_4",
+                    "locator": "fragment:upstream_4.2"
+                  },
+                  {
+                    "source": "upstream_4",
+                    "locator": "fragment:upstream_4.9"
+                  },
+                  {
+                    "source": "upstream_4",
+                    "locator": "fragment:upstream_4.10"
+                  },
+                  {
+                    "source": "cve_2026_116586",
+                    "locator": "fragment:cve_2026_116586.4"
+                  },
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.8"
+                  },
+                  {
+                    "source": "go_release",
+                    "locator": "fragment:go_release.10"
+                  },
+                  {
+                    "source": "release_excerpt_1",
+                    "locator": "fragment:release_excerpt_1.1"
+                  },
+                  {
+                    "source": "release_excerpt_2",
+                    "locator": "fragment:release_excerpt_2.1"
+                  },
+                  {
+                    "source": "release_excerpt_3",
+                    "locator": "fragment:release_excerpt_3.1"
+                  },
+                  {
+                    "source": "release_excerpt_4",
+                    "locator": "fragment:release_excerpt_4.1"
+                  },
+                  {
+                    "source": "release_excerpt_5",
+                    "locator": "fragment:release_excerpt_5.1"
+                  },
+                  {
+                    "source": "release_excerpt_6",
+                    "locator": "fragment:release_excerpt_6.1"
+                  },
+                  {
+                    "source": "release_excerpt_7",
+                    "locator": "fragment:release_excerpt_7.1"
+                  },
+                  {
+                    "source": "release_excerpt_8",
+                    "locator": "fragment:release_excerpt_8.1"
+                  },
+                  {
+                    "source": "release_excerpt_9",
+                    "locator": "fragment:release_excerpt_9.1"
+                  },
+                  {
+                    "source": "release_excerpt_10",
+                    "locator": "fragment:release_excerpt_10.1"
+                  },
+                  {
+                    "source": "release_excerpt_11",
+                    "locator": "fragment:release_excerpt_11.1"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "Given an affected v3 release and confirmation of this condition for one parsing invocation, the publication establishes the possibility that parsing an accepted deeply nested structure hits Go's stack limit and crashes the application hosting that invocation, causing denial of service. The caller loses the hosting application rather than merely receiving an incorrect parsed value or an ordinary error. This process-level consequence is explicitly published, not inferred from a recoverable panic. For exclusion, the documented route requires the bound runtime to admit such input to affected parsing; disproving the condition requires coverage of relevant parsing paths and their effective input restrictions. For positive sufficiency, complete input choice includes the documented structures, and restricted sources qualify only when their accepted domain includes them. Merely importing the module or observing unrelated input control establishes neither conclusion.",
+        "evidence": [
+          {
+            "source": "upstream_4",
+            "locator": "fragment:upstream_4.2"
+          },
+          {
+            "source": "upstream_4",
+            "locator": "fragment:upstream_4.9"
+          },
+          {
+            "source": "upstream_4",
+            "locator": "fragment:upstream_4.10"
+          },
+          {
+            "source": "cve_2026_116586",
+            "locator": "fragment:cve_2026_116586.4"
+          }
+        ]
+      },
+      "known_gaps": [
+        "No specific public wrapper is necessary across releases. The reviewed v3.0.4 inventory is separate and applies only with complete build evidence and matching sources.",
+        "The workaround supplies no numerical input-size or nesting threshold that proves safety. A finite input limit, or missing provenance for the parsed JSON, leaves the manual condition UNKNOWN unless evidence establishes whether the effective accepted domain includes the published case."
+      ]
+    }
+  ]
+}

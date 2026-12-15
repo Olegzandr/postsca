@@ -1,0 +1,55 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "unlogged_module_content": {
+      "status": "passed",
+      "reason": "Assuming an affected version and joint confirmation for one candidate, sumdb_in_build establishes package scope, lookup_reachable establishes the acquisition's available processing path, and coordinated_sources_on_lookup_path establishes effective coordinated control of content and checksum responses consumed on that same path after restrictions. The advisory explicitly states that this usage permits the exact claimed unlogged-content consequence. Reachability alone would not suffice, but the bound provider observation supplies the missing usage relationship. No further argument restriction or downstream execution premise is established by the sources or required for this possibility claim.",
+      "evidence": [
+        {
+          "source": "go_2026_6180",
+          "locator": "fragment:go_2026_6180.3"
+        },
+        {
+          "source": "go_2026_6180",
+          "locator": "fragment:go_2026_6180.4"
+        },
+        {
+          "source": "go_2026_6180",
+          "locator": "fragment:go_2026_6180.7"
+        },
+        {
+          "source": "cve_2026_56864",
+          "locator": "fragment:cve_2026_56864.4"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "7a11a2318b81192ef78cfeafb0a9292173af5afe5fdc6efd9309d4ab939e7f60",
+  "report_sha256": "b40b3488fa42722c2c697ac65ad23e952784031a358f57ec21bfdb82cde7c3a6",
+  "manifest_sha256": "5f3d586b7682c3ff6866da476cde9ff1718f74dcbe3f3b1c43abdc6f3b3b0696",
+  "recommendation": "eligible_complete",
+  "scenarios": [
+    {
+      "scenario_id": "unlogged_module_content",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "passed",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 22
+  },
+  "profile_id": "cve-2026-56864:go:golang.org/x/mod",
+  "revision": 2,
+  "profile_path": "revisions/39648c6ba7aa476cbccdb99707d4ef1023c9f971ad0cf978c0face1e5434d85c/2.json",
+  "decision_path": "revisions/39648c6ba7aa476cbccdb99707d4ef1023c9f971ad0cf978c0face1e5434d85c/2.decision"
+}

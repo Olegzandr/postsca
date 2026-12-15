@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:postsca:analysis:parser-capabilities:1",
+  "type": "array",
+  "uniqueItems": true,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "handler_id",
+      "kind",
+      "feature",
+      "operator",
+      "interpretation",
+      "operand",
+      "binding"
+    ],
+    "properties": {
+      "handler_id": {
+        "const": "data_property.parser_class"
+      },
+      "kind": {
+        "const": "data_property"
+      },
+      "feature": {
+        "const": "yaml.input"
+      },
+      "operator": {
+        "const": "matches_class"
+      },
+      "interpretation": {
+        "const": "feasible"
+      },
+      "operand": {
+        "const": "literal"
+      },
+      "binding": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "symbol",
+          "subject",
+          "at",
+          "source"
+        ],
+        "properties": {
+          "symbol": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "form",
+              "names"
+            ],
+            "properties": {
+              "form": {
+                "const": "go_function"
+              },
+              "names": {
+                "const": [
+                  "Unmarshal"
+                ]
+              }
+            }
+          },
+          "subject": {
+            "const": "argument"
+          },
+          "at": {
+            "const": "same_operation"
+          },
+          "source": {
+            "const": "yaml.scanner.simple_key_flow/1"
+          }
+        }
+      }
+    }
+  }
+}

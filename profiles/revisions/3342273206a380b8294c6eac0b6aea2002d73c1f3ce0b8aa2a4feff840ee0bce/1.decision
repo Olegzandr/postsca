@@ -1,0 +1,19 @@
+{
+  "admission_version": 1,
+  "policy_version": 4,
+  "decision_owner": "official_cve",
+  "profile_sha256": "e81dd3840867756aa3b8164f23b210bf2f291a1b7a80586e40e7870031761a35",
+  "report_sha256": "3af675d7c924f3e0430422c53ada2729e91a5893af2991b99e991038bd171976",
+  "manifest_sha256": "dbfa5a47512630db119d9e312925903eebfd8eef0233d7b1823d2a0e9906a15f",
+  "recommendation": "eligible_complete",
+  "rejection": {
+    "source_url": "https://cveawg.mitre.org/api/cve/CVE-2026-33817",
+    "record_sha256": "7ce962877e121e6fb2e006fb3afd8adee40be653802ea23e8d8c408641c8c762",
+    "retrieved_on": "2026-11-28"
+  },
+  "scenarios": [],
+  "profile_id": "cve-2026-33817:go:go.etcd.io/bbolt",
+  "revision": 1,
+  "profile_path": "revisions/3342273206a380b8294c6eac0b6aea2002d73c1f3ce0b8aa2a4feff840ee0bce/1.json",
+  "decision_path": "revisions/3342273206a380b8294c6eac0b6aea2002d73c1f3ce0b8aa2a4feff840ee0bce/1.decision"
+}

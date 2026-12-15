@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:postsca:analysis:response:2.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol_version",
+    "request_id",
+    "snapshot_id",
+    "status",
+    "basis"
+  ],
+  "if": {
+    "properties": {
+      "basis": {"properties": {"code": {"const": "unsupported"}}}
+    }
+  },
+  "then": {
+    "properties": {"status": {"const": "UNKNOWN"}}
+  },
+  "properties": {
+    "protocol_version": {
+      "const": "2.0.0"
+    },
+    "request_id": {
+      "type": "string"
+    },
+    "snapshot_id": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "TRUE",
+        "FALSE",
+        "UNKNOWN",
+        "ERROR"
+      ]
+    },
+    "basis": {
+      "type": "object", "additionalProperties": false, "required": ["code", "reason", "evidence"],
+      "properties": {
+        "code": {"$ref": "urn:postsca:analysis:response:1.0.0#/$defs/text"},
+        "reason": {"$ref": "urn:postsca:analysis:response:1.0.0#/$defs/text"},
+        "evidence": {"type": "array", "items": {"$ref": "urn:postsca:analysis:response:1.0.0#/$defs/evidence"}},
+        "observations": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {
+          "type": "object", "additionalProperties": false, "required": ["sha256", "pointer"],
+          "properties": {
+            "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "pointer": {"type": "string", "pattern": "^/values/(0|[1-9][0-9]*)$"}
+          }
+        }},
+        "build_parameters": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["GOOS", "GOARCH", "CGO_ENABLED", "GOVERSION", "tags"]}},
+        "decision": {
+          "type": "object", "additionalProperties": false,
+          "required": ["run_id", "instance_id", "principal", "resource", "action", "requested", "result_json"],
+          "properties": {
+            "run_id": {"type": "string", "minLength": 1}, "instance_id": {"type": "string", "minLength": 1},
+            "principal": {"type": "string"}, "resource": {"type": "string"}, "action": {"type": "string"},
+            "requested": {"enum": ["allowed", "denied"]}, "result_json": {"type": "string", "minLength": 1},
+            "mapped": {"enum": ["allowed", "denied"]}
+          }
+        }
+      }
+    }
+  }
+}

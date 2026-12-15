@@ -1,0 +1,55 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "hpack_cpu": {
+      "status": "unverified",
+      "reason": "The formula establishes package scope and an untrusted HTTP/2 HPACK input context, but does not establish that this exchange reaches the affected decoder with permitted input characteristics that enable its excessive work. The advisory qualifies the stream as maliciously crafted without specifying those characteristics. The fix title confirms quadratic complexity, while the supplied regression assertions compare decoded Name and Value only; they do not connect this formula to CPU cost. The missing link concerns the decoder effect itself, not proof of a service outage or guaranteed triggering.",
+      "evidence": [
+        {
+          "source": "go_2023_1571",
+          "locator": "fragment:go_2023_1571.4"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.3"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.9"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.10"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "9cd2276778d83fa2cca1eeb9c12d49d26fdbae0ab03863b31871a12b87f8d579",
+  "report_sha256": "c11b5f6acd1e6a6fccb671aac67e46eb68b54ab9d69a7bc270128303e1d1352f",
+  "manifest_sha256": "9f77a9448da1729febc522caa6bd86e3fcc735ae3b6dac6183f7db0af94c6b18",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "hpack_cpu",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 27
+  },
+  "profile_id": "cve-2022-41723:go:golang.org/x/net",
+  "revision": 3,
+  "profile_path": "revisions/1dc6c5c5ebecb4f0ec1701fd49136e261f734ab9105b422fe2078edb47e2c7e8/3.json",
+  "decision_path": "revisions/1dc6c5c5ebecb4f0ec1701fd49136e261f734ab9105b422fe2078edb47e2c7e8/3.decision"
+}

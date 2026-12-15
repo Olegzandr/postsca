@@ -1,0 +1,94 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "private_field_runtime_lookup": {
+      "status": "passed",
+      "reason": "Assuming an affected version and joint truth for one candidate, ext_in_build and get_reachable establish implementation availability and access; effective_tag_mapping and eligible_omitted_field establish the receiver's affected mapping and readable field; selection_admits_same_field establishes that this call can select it. The affected mapping retains the omission name, hasField accepts the exported supported field, and Get returns its adapted value. This supports possible value exposure at the CEL boundary without requiring every execution to expose it.",
+      "evidence": [
+        {
+          "source": "maintainer_card_1",
+          "locator": "fragment:maintainer_card_1.6"
+        },
+        {
+          "source": "maintainer_card_1",
+          "locator": "fragment:maintainer_card_1.16"
+        },
+        {
+          "source": "release_excerpt_3",
+          "locator": "fragment:release_excerpt_3.2"
+        },
+        {
+          "source": "release_excerpt_3",
+          "locator": "fragment:release_excerpt_3.7"
+        },
+        {
+          "source": "release_excerpt_3",
+          "locator": "fragment:release_excerpt_3.10"
+        }
+      ]
+    },
+    "private_field_json_conversion": {
+      "status": "passed",
+      "reason": "With an affected version, ext_in_build and registration_reachable establish availability; associated_conversion identifies the same object's reachable JSON branch; conversion_tag_mapping supplies its affected handler. conversion_eligible_field admits a processed omitted field, all_processed_fields_convertible permits completion in that same state, and omitted_value_retained preserves an omitted field's final entry. The published loop then returns the structpb.Struct without an omission check. Joint confirmation for one candidate supports the exact component-level possibility without downstream serialization or recipient evidence.",
+      "evidence": [
+        {
+          "source": "maintainer_card_1",
+          "locator": "fragment:maintainer_card_1.17"
+        },
+        {
+          "source": "release_excerpt_3",
+          "locator": "fragment:release_excerpt_3.2"
+        },
+        {
+          "source": "release_excerpt_3",
+          "locator": "fragment:release_excerpt_3.3"
+        },
+        {
+          "source": "release_excerpt_1",
+          "locator": "fragment:release_excerpt_1.6"
+        },
+        {
+          "source": "release_excerpt_2",
+          "locator": "fragment:release_excerpt_2.6"
+        },
+        {
+          "source": "release_excerpt_3",
+          "locator": "fragment:release_excerpt_3.6"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "140a64dd784c429f8920b55ffa746f86a2cadcb0d5763b9c5f36fc813797316e",
+  "report_sha256": "4010551606dabe56d760abf9b5dbb6637fb14962b7e98c14f9a97fadc6d75ceb",
+  "manifest_sha256": "892da3f473bd6a92d1c8c8d0d4efb236a6a5f6ffb147fe37b659dbf6ae0dc6bf",
+  "recommendation": "eligible_complete",
+  "scenarios": [
+    {
+      "scenario_id": "private_field_runtime_lookup",
+      "status": "passed",
+      "blocking_check_ids": []
+    },
+    {
+      "scenario_id": "private_field_json_conversion",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "passed",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 57
+  },
+  "profile_id": "ghsa-gcjh-h69q-9w9g:go:github.com/google/cel-go",
+  "revision": 2,
+  "profile_path": "revisions/f7441b1c78952f48164743c0c19cfa5bb89cb3eab34535c35dd0d9ab310d02d9/2.json",
+  "decision_path": "revisions/f7441b1c78952f48164743c0c19cfa5bb89cb3eab34535c35dd0d9ab310d02d9/2.decision"
+}

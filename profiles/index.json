@@ -1,0 +1,986 @@
+{
+  "store_version": 1,
+  "active": [
+    {
+      "advisory_id": "GO-2026-5932",
+      "ecosystem": "Go",
+      "component": "golang.org/x/crypto",
+      "profile_id": "go-2026-5932:go:golang.org/x/crypto",
+      "revision": 4,
+      "path": "revisions/4d99c2d497d406fc7f4b5d20b4e79bc64ec1ec7a3e20cf98818ebe8103152731/4.json",
+      "decision_sha256": "8ee2755747aba02adc3afa324e0b8a4b9244ad85d7d9ad012f3f26298114ee9f"
+    },
+    {
+      "cve": "CVE-2026-78663",
+      "ecosystem": "Go",
+      "component": "golang.org/x/net",
+      "profile_id": "cve-2026-78663:go:golang.org/x/net",
+      "revision": 3,
+      "path": "revisions/11ae9a98fbd53e1b9cab1d2531ebddb3b9b3b0f73fb759382c6f32620f1362da/3.json",
+      "decision_sha256": "8c11e673adb24fd283f982d6bfa7ad61fcf8c8662845e5e81ea61d2560bfba82"
+    },
+    {
+      "cve": "CVE-2021-43565",
+      "ecosystem": "Go",
+      "component": "golang.org/x/crypto",
+      "profile_id": "cve-2021-43565:go:golang.org/x/crypto",
+      "revision": 1,
+      "path": "revisions/a23fe095d65cb5ebdaf0133d1a5f85e8c3d1bf514ee8772e378967bb5099efb6/1.json",
+      "decision_sha256": "a276eb1b24a7b42c6b793827222064aae88c23e144407057baa7c17c1e7bb018"
+    },
+    {
+      "cve": "CVE-2025-47913",
+      "ecosystem": "Go",
+      "component": "golang.org/x/crypto",
+      "profile_id": "cve-2025-47913:go:golang.org/x/crypto",
+      "revision": 2,
+      "path": "revisions/8212e9c45b5ff9b1a6acc15fe26fe4299dd55aec8d687c00c2563e747307db28/2.json",
+      "decision_sha256": "6885e33aa4c6de9ff1c236f23b4c8caa738c00c8c7abf42087b7b343f08f925b"
+    },
+    {
+      "cve": "CVE-2022-30636",
+      "ecosystem": "Go",
+      "component": "golang.org/x/crypto",
+      "profile_id": "cve-2022-30636:go:golang.org/x/crypto",
+      "revision": 2,
+      "path": "revisions/4675657041f6c2996f1702af26858477ae512cc033728931b1b183a6daf3d0b7/2.json",
+      "decision_sha256": "e24af93bf3543eb45e55cdf06af6638433be79d639b4b7a4dd6bc152ed517c5c"
+    },
+    {
+      "cve": "CVE-2026-39832",
+      "ecosystem": "Go",
+      "component": "golang.org/x/crypto",
+      "profile_id": "cve-2026-39832:go:golang.org/x/crypto",
+      "revision": 2,
+      "path": "revisions/9236cb9cda80196e4effd9edb408348548fe16d047be3b8f58d2d89f771ce3eb/2.json",
+      "decision_sha256": "0a1b3ea4be1a8165942ece03d93b2297ce900d7d8a8eeb5d39ee1a993d8872d6"
+    },
+    {
+      "cve": "CVE-2025-58190",
+      "ecosystem": "Go",
+      "component": "golang.org/x/net",
+      "profile_id": "cve-2025-58190:go:golang.org/x/net",
+      "revision": 3,
+      "path": "revisions/0b5db43d422f0045b21fc1e4b991f868137cb1228fda5a2ee4a261cf4126289c/3.json",
+      "decision_sha256": "631b1ba5220acb2d9adbaccaea9d08263d3fb400732c23cf028c67b7524a1528"
+    },
+    {
+      "cve": "CVE-2025-47911",
+      "ecosystem": "Go",
+      "component": "golang.org/x/net",
+      "profile_id": "cve-2025-47911:go:golang.org/x/net",
+      "revision": 2,
+      "path": "revisions/fb5caf5009b642f880e849c090f10dbd401e69481428b7534a2063df775f7ccd/2.json",
+      "decision_sha256": "0bf03a7cd8f3dfac154e1ae0b75b056e28e690e94ecbcc1219e4de6f61129339"
+    },
+    {
+      "cve": "CVE-2026-39821",
+      "ecosystem": "Go",
+      "component": "golang.org/x/net",
+      "profile_id": "cve-2026-39821:go:golang.org/x/net",
+      "revision": 3,
+      "path": "revisions/f40be03e738c3ec9ea3a44933ecb741726446cf768e314e75f91252d64016f97/3.json",
+      "decision_sha256": "0eb0c5e131cf6027b198d552793be8cce764365e94c6bf3fb7b44df0e1f2ccfd"
+    },
+    {
+      "cve": "CVE-2024-45338",
+      "ecosystem": "Go",
+      "component": "golang.org/x/net",
+      "profile_id": "cve-2024-45338:go:golang.org/x/net",
+      "revision": 3,
+      "path": "revisions/f95df45965835a3daca78feb9d3cbc5ae69b373edc211667dea94251bc96a9a6/3.json",
+      "decision_sha256": "80533d11a030cd9f60069b17947f73d2d9bbec23d560fbb8ddf371e604d940b2"
+    },
+    {
+      "cve": "CVE-2026-97045",
+      "ecosystem": "Go",
+      "component": "golang.org/x/net",
+      "profile_id": "cve-2026-97045:go:golang.org/x/net",
+      "revision": 2,
+      "path": "revisions/a44e7f7eee9b4d491406e58d73ad77dafecd489c52a1d48c860f49a11b648639/2.json",
+      "decision_sha256": "d5e0721dc00fb1ff26825b173cdff4cce4abf7af62297ca0398cf948c91249f5"
+    },
+    {
+      "cve": "CVE-2021-38561",
+      "ecosystem": "Go",
+      "component": "golang.org/x/text",
+      "profile_id": "cve-2021-38561:go:golang.org/x/text",
+      "revision": 2,
+      "path": "revisions/d814fc748dcb44e4bfc3cb03dfb412bb89eb86ddce532165f48a10b3586c9767/2.json",
+      "decision_sha256": "ddbba291d38eb729118653f92803110ba120c633af8770daf61e5a7794f63c89"
+    },
+    {
+      "cve": "CVE-2022-32149",
+      "ecosystem": "Go",
+      "component": "golang.org/x/text",
+      "profile_id": "cve-2022-32149:go:golang.org/x/text",
+      "revision": 3,
+      "path": "revisions/d3ecc36ebec73e455264077d88d5b0ac3faa067d4124a752a2e275f5d874a344/3.json",
+      "decision_sha256": "ee3579a8244038f535b99dfa2e47d13600f3920a323d3044704d0c62710b25b6"
+    },
+    {
+      "cve": "CVE-2026-39833",
+      "ecosystem": "Go",
+      "component": "golang.org/x/crypto",
+      "profile_id": "cve-2026-39833:go:golang.org/x/crypto",
+      "revision": 5,
+      "path": "revisions/d3613e25a20f1ed48ab558aff7c47ed02338c32f79266f78e7b5e81f65f3cdd8/5.json",
+      "decision_sha256": "b6f431c35968b88c3434aa4c2e62a2436a858f21ca35d0d2d4cddf219f7ad940"
+    },
+    {
+      "cve": "CVE-2026-97054",
+      "ecosystem": "Go",
+      "component": "stdlib",
+      "profile_id": "cve-2026-97054:go:stdlib",
+      "revision": 2,
+      "path": "revisions/8549499e931a1b701763de30ede0657cf18a5c4f153205144e22c870a0e43472/2.json",
+      "decision_sha256": "5e90e29630f0651b2fc743baee23cf256981a4e9f6ecd3bf3b3b8af37548a3da"
+    },
+    {
+      "cve": "CVE-2026-46597",
+      "ecosystem": "Go",
+      "component": "golang.org/x/crypto",
+      "profile_id": "cve-2026-46597:go:golang.org/x/crypto",
+      "revision": 4,
+      "path": "revisions/7e46b74b4dc0696a5e4e05e0c00959050d819871b3f727da3a2bb3fef5f3f5d3/4.json",
+      "decision_sha256": "83fbd77a311afa9b852e26c940723cdd4c1d7209e09dfdcd992095d5a24ca8d1"
+    },
+    {
+      "cve": "CVE-2021-42576",
+      "ecosystem": "Go",
+      "component": "github.com/microcosm-cc/bluemonday",
+      "profile_id": "cve-2021-42576:go:github.com/microcosm-cc/bluemonday",
+      "revision": 4,
+      "path": "revisions/43090addc0eee771ea990e74fff0faaf3debba2084da19397bbe7c5c5b4515af/4.json",
+      "decision_sha256": "d0cd62576916374b9b2e50d1bc6f4b51367c59472f3a78a4ddf1c6d3372b28ff"
+    },
+    {
+      "cve": "CVE-2021-44716",
+      "ecosystem": "Go",
+      "component": "golang.org/x/net",
+      "profile_id": "cve-2021-44716:go:golang.org/x/net",
+      "revision": 3,
+      "path": "revisions/f0bb1c8ccb1c157ad33c18237d170e6f9ac764783a686849633342833a8f5abe/3.json",
+      "decision_sha256": "d5dfed2cba647a7bf147049dde84f267d9048cb6aebc94897993e17483086de3"
+    },
+    {
+      "cve": "CVE-2022-27191",
+      "ecosystem": "Go",
+      "component": "golang.org/x/crypto",
+      "profile_id": "cve-2022-27191:go:golang.org/x/crypto",
+      "revision": 3,
+      "path": "revisions/ce554dcf78a9f893330c2ce7b84c6b2e5068ea0ff8c6c9f691344097e134a5b0/3.json",
+      "decision_sha256": "085f2acfe3b59338153dc5c6cfbb68465785fbffd2ada28869f6057beba3778d"
+    },
+    {
+      "cve": "CVE-2022-27664",
+      "ecosystem": "Go",
+      "component": "golang.org/x/net",
+      "profile_id": "cve-2022-27664:go:golang.org/x/net",
+      "revision": 3,
+      "path": "revisions/ffaf69cebfd37f1d832331e87618a52f6124567b2e1e27f908602d067e228164/3.json",
+      "decision_sha256": "a03a4d56e28ea0477e8a14a11490c92a262137240cde01fb68942b3d19c36c3a"
+    },
+    {
+      "cve": "CVE-2022-29526",
+      "ecosystem": "Go",
+      "component": "golang.org/x/sys",
+      "profile_id": "cve-2022-29526:go:golang.org/x/sys",
+      "revision": 2,
+      "path": "revisions/f76253b0dfbb709fc812b4427c66877faa93278f8f256283e715f68429e49b70/2.json",
+      "decision_sha256": "8b6deab14f5a21c6b0361d214088fa3066246ea28d2d715ac7212cc3f15dc675"
+    },
+    {
+      "cve": "CVE-2022-41723",
+      "ecosystem": "Go",
+      "component": "golang.org/x/net",
+      "profile_id": "cve-2022-41723:go:golang.org/x/net",
+      "revision": 3,
+      "path": "revisions/1dc6c5c5ebecb4f0ec1701fd49136e261f734ab9105b422fe2078edb47e2c7e8/3.json",
+      "decision_sha256": "5a03a127169ee9ee0579541c111562347f5d28d90f0a53c37303e1fc3be2034f"
+    },
+    {
+      "cve": "CVE-2023-3978",
+      "ecosystem": "Go",
+      "component": "golang.org/x/net",
+      "profile_id": "cve-2023-3978:go:golang.org/x/net",
+      "revision": 3,
+      "path": "revisions/401fb8563e7db9a37eb4b250eea869569bafd508ccb7a6cc2bbfe19c8462825b/3.json",
+      "decision_sha256": "18408d06ea7d28a2c1280f6ae04bfd50639e6f40b09c8099fb6570e0e78ec611"
+    },
+    {
+      "cve": "CVE-2025-22870",
+      "ecosystem": "Go",
+      "component": "golang.org/x/net",
+      "profile_id": "cve-2025-22870:go:golang.org/x/net",
+      "revision": 3,
+      "path": "revisions/4b58b234fc155aee55d2433b29e201f3ab85cca19345de9113bc1d7e4aef5b35/3.json",
+      "decision_sha256": "5af2ed4dade2b938887c2d7b55b8042cb3dbacab9829539993c321bd47ab0f95"
+    },
+    {
+      "cve": "CVE-2025-47914",
+      "ecosystem": "Go",
+      "component": "golang.org/x/crypto",
+      "profile_id": "cve-2025-47914:go:golang.org/x/crypto",
+      "revision": 2,
+      "path": "revisions/0dfbb210f9a4fe175c49e7590a3f761a79097aa27b6a266f69d8e03e70eb0823/2.json",
+      "decision_sha256": "e7045a42d0e7b675b874a4a09096ecdbd0d92cf0406d023811a865660f50ab35"
+    },
+    {
+      "cve": "CVE-2025-58181",
+      "ecosystem": "Go",
+      "component": "golang.org/x/crypto",
+      "profile_id": "cve-2025-58181:go:golang.org/x/crypto",
+      "revision": 3,
+      "path": "revisions/bc137c368ddcd890f6e0c56370ceb5a2940ad4f2fdb09b456478af129c6ffbff/3.json",
+      "decision_sha256": "5e317f39d4ffcfb8c3d82d6cb1ee302eb35f9fe43e77f58bb2bdc048e3966a56"
+    },
+    {
+      "cve": "CVE-2026-25680",
+      "ecosystem": "Go",
+      "component": "golang.org/x/net",
+      "profile_id": "cve-2026-25680:go:golang.org/x/net",
+      "revision": 4,
+      "path": "revisions/c35d60d1ddcbb32890e04d908f5295ab2e81e8f927ebfc863601f84b7a7008fd/4.json",
+      "decision_sha256": "dec960ca4cebe0e1e164a0c83284c3d994ba6115336581ff0bcd281134b934d4"
+    },
+    {
+      "cve": "CVE-2026-26958",
+      "ecosystem": "Go",
+      "component": "filippo.io/edwards25519",
+      "profile_id": "cve-2026-26958:go:filippo.io/edwards25519",
+      "revision": 2,
+      "path": "revisions/4a0890bd5ec5c3d104ac8b5386ecd853f72e47c4c98673daeb2cbe10b84f1725/2.json",
+      "decision_sha256": "f9c0ab9aa020a7b23286abd33038467b24cbada7693b788178246053f1c21143"
+    },
+    {
+      "cve": "CVE-2026-39824",
+      "ecosystem": "Go",
+      "component": "golang.org/x/sys",
+      "profile_id": "cve-2026-39824:go:golang.org/x/sys",
+      "revision": 2,
+      "path": "revisions/90aa1ba456f0c01e4abd18f45edeb23147014a8d882feadad9116c6c39f89ab7/2.json",
+      "decision_sha256": "f767cc6deda3cec651dffe50303d6eb8de780b7d394f45b9d79133b8d9ef2a23"
+    },
+    {
+      "cve": "CVE-2026-39827",
+      "ecosystem": "Go",
+      "component": "golang.org/x/crypto",
+      "profile_id": "cve-2026-39827:go:golang.org/x/crypto",
+      "revision": 3,
+      "path": "revisions/fef804f4097a5e348ca02365909fe94e30318869dbe0e7ac04f7f4f33117b1b3/3.json",
+      "decision_sha256": "5c40f464e982a8580fc6e9cc7a700b6856d479a42c6471a983c2828c8d885bb0"
+    },
+    {
+      "cve": "CVE-2026-39828",
+      "ecosystem": "Go",
+      "component": "golang.org/x/crypto",
+      "profile_id": "cve-2026-39828:go:golang.org/x/crypto",
+      "revision": 4,
+      "path": "revisions/7db78063787845a14ac8eaa02bc96f109f98193b81e5b0cde428ee41ed9b7247/4.json",
+      "decision_sha256": "7e71b075eda0d78c47dce07af2d112cbcac5aef0e090532932d0f69bd3cba09b"
+    },
+    {
+      "cve": "CVE-2026-39830",
+      "ecosystem": "Go",
+      "component": "golang.org/x/crypto",
+      "profile_id": "cve-2026-39830:go:golang.org/x/crypto",
+      "revision": 4,
+      "path": "revisions/5dd5c4243b51bc28245efae1a9d4e49164af005a268b4978e0489ef37925ebac/4.json",
+      "decision_sha256": "44bd5a4b607ecfed668d4e0a6a74c734a053626208c47c3d2d1d1a2a88b2bf96"
+    },
+    {
+      "cve": "CVE-2026-39831",
+      "ecosystem": "Go",
+      "component": "golang.org/x/crypto",
+      "profile_id": "cve-2026-39831:go:golang.org/x/crypto",
+      "revision": 3,
+      "path": "revisions/96fd464e0aeeebf6d3edbadd15813c221c949d68af14e6ed9c30b47c08a5e7e8/3.json",
+      "decision_sha256": "803a7a7f950e6d84b3845a77fbc3e539b03d65feef99c6ff31ad7ba8cc209b86"
+    },
+    {
+      "cve": "CVE-2026-42508",
+      "ecosystem": "Go",
+      "component": "golang.org/x/crypto",
+      "profile_id": "cve-2026-42508:go:golang.org/x/crypto",
+      "revision": 2,
+      "path": "revisions/b4df3c859689641a7ffa2cac928d98c79236c99cad2f1df9b6c052798799355a/2.json",
+      "decision_sha256": "dc0b69f3f695c336cc12869442555acd8dcecde9346d80cbe71ee32d6d183973"
+    },
+    {
+      "cve": "CVE-2026-46595",
+      "ecosystem": "Go",
+      "component": "golang.org/x/crypto",
+      "profile_id": "cve-2026-46595:go:golang.org/x/crypto",
+      "revision": 7,
+      "path": "revisions/c1cbb35e61f747d44daf87c4574bf1d92149898183b7c9c80303d314e0eb2ecc/7.json",
+      "decision_sha256": "4c78a8e0c731010da6301d022c9c1880184fbcd4d63d6aba10b7ef6a82393038"
+    },
+    {
+      "cve": "CVE-2026-46598",
+      "ecosystem": "Go",
+      "component": "golang.org/x/crypto",
+      "profile_id": "cve-2026-46598:go:golang.org/x/crypto",
+      "revision": 3,
+      "path": "revisions/e3930dc7f41f29a7ceae1a3dcd6fa3a2dbcaab7ce27b5358f74a0f3e08841952/3.json",
+      "decision_sha256": "ed392df0048d3e88cbbebe061b84fe35582a85c5f2d929cf41a7152c152b8a0d"
+    },
+    {
+      "cve": "CVE-2026-46600",
+      "ecosystem": "Go",
+      "component": "golang.org/x/net",
+      "profile_id": "cve-2026-46600:go:golang.org/x/net",
+      "revision": 2,
+      "path": "revisions/2e954546fa25261c94bfd71a065f0867d95ccd848457c77cef79ffad5592e554/2.json",
+      "decision_sha256": "835b20fd390f064f63db7125c13055b98c4593a8f004f969c52dd0174c04075d"
+    },
+    {
+      "cve": "CVE-2026-56855",
+      "ecosystem": "Go",
+      "component": "golang.org/x/crypto",
+      "profile_id": "cve-2026-56855:go:golang.org/x/crypto",
+      "revision": 2,
+      "path": "revisions/9d3151cb5def942c2dd7d0361092b2a07be982a7b70dbda063bad0a5592370f8/2.json",
+      "decision_sha256": "aa2660985094960d2c168d3e48964a4fa0322680aa48297e05186669c554fcfd"
+    },
+    {
+      "cve": "CVE-2026-78662",
+      "ecosystem": "Go",
+      "component": "golang.org/x/crypto",
+      "profile_id": "cve-2026-78662:go:golang.org/x/crypto",
+      "revision": 2,
+      "path": "revisions/627ac21e38a94d6a52fdaac46bfd7e4580e8bd2a9021a8e40e837ab672b1b69e/2.json",
+      "decision_sha256": "4971163f9a91eea776d9b94376f493a9571315b38f3930f5e6064247b5328adc"
+    },
+    {
+      "cve": "CVE-2023-45288",
+      "ecosystem": "Go",
+      "component": "golang.org/x/net",
+      "profile_id": "cve-2023-45288:go:golang.org/x/net",
+      "revision": 2,
+      "path": "revisions/680fca3b94f2950bd326bd8531f7adee5e19cfc384bdfdf3bf1dd6f388ff8c59/2.json",
+      "decision_sha256": "8587cb0e02bc77bf3777a74ab3673d15ef5989651b53cf2856f503f2ad582b4f"
+    },
+    {
+      "cve": "CVE-2026-42502",
+      "ecosystem": "Go",
+      "component": "golang.org/x/net",
+      "profile_id": "cve-2026-42502:go:golang.org/x/net",
+      "revision": 3,
+      "path": "revisions/101a46d375c852be08e8f5528f9de45dad6306f797aa45d1d3bdb949ac7fd856/3.json",
+      "decision_sha256": "794ad5f6f0af3328c55a5a35fb57546487106029cc3bf82293d2c9eef8cd4502"
+    },
+    {
+      "cve": "CVE-2026-78659",
+      "ecosystem": "Go",
+      "component": "golang.org/x/net",
+      "profile_id": "cve-2026-78659:go:golang.org/x/net",
+      "revision": 1,
+      "path": "revisions/f71263bbb2c4404d426e71ab3304e53bef91655ed4acb5bf8fcca3ad4e9d41db/1.json",
+      "decision_sha256": "dc7f61648bdffce450ab94ac8deb4ad770ffa0f168847063d6926169e8fd7895"
+    },
+    {
+      "cve": "CVE-2026-78669",
+      "ecosystem": "Go",
+      "component": "golang.org/x/net",
+      "profile_id": "cve-2026-78669:go:golang.org/x/net",
+      "revision": 2,
+      "path": "revisions/8c50fe6bd570009a767c6bdb845b04af1016bb4699230bdb3b0a1e723a4c81df/2.json",
+      "decision_sha256": "1277756d26b8c1418963752574d7d95baeb79e64494e7b8ba456789a2ffd9b74"
+    },
+    {
+      "cve": "CVE-2025-22868",
+      "ecosystem": "Go",
+      "component": "golang.org/x/oauth2",
+      "profile_id": "cve-2025-22868:go:golang.org/x/oauth2",
+      "revision": 3,
+      "path": "revisions/a5060e77315e51520cda937e79cb3a992264b24451e015d1cb8c5adcf207a783/3.json",
+      "decision_sha256": "299b3595ea2e0adc476f25ac9eece604b49b3496527516c124265637df65b074"
+    },
+    {
+      "cve": "CVE-2022-41717",
+      "ecosystem": "Go",
+      "component": "golang.org/x/net",
+      "profile_id": "cve-2022-41717:go:golang.org/x/net",
+      "revision": 4,
+      "path": "revisions/ce84293135fa26e1d67e874cf4fbfcba70fb26dbfd146f5e25c8e495cbd2ba32/4.json",
+      "decision_sha256": "9df11db78f55e106913629d1e5cf7a3d9e9ed7353143675dd61d9bd652e6352f"
+    },
+    {
+      "cve": "CVE-2026-78661",
+      "ecosystem": "Go",
+      "component": "golang.org/x/net",
+      "profile_id": "cve-2026-78661:go:golang.org/x/net",
+      "revision": 4,
+      "path": "revisions/1d5074cf1cb498fda7165836c61eb472b0de48891acc0034751df060ed77bd34/4.json",
+      "decision_sha256": "a79c6ab4fbe0930b5ca3a0044a8388a1ed00fd1c9d3797b3c1e7ab3b82a65e6c"
+    },
+    {
+      "cve": "CVE-2026-25681",
+      "ecosystem": "Go",
+      "component": "golang.org/x/net",
+      "profile_id": "cve-2026-25681:go:golang.org/x/net",
+      "revision": 4,
+      "path": "revisions/5efa8a9c70903b5a7b67c392a6dc0eed91e0d69973b3ee657b08c85c3916d83b/4.json",
+      "decision_sha256": "3735f4f9ce7df450d1cba228a3552feebe0e032adb62dab4d86984fd65cb7afb"
+    },
+    {
+      "cve": "CVE-2026-42506",
+      "ecosystem": "Go",
+      "component": "golang.org/x/net",
+      "profile_id": "cve-2026-42506:go:golang.org/x/net",
+      "revision": 4,
+      "path": "revisions/7cedb87a2320c2ad9ac7557bed30003ebbc436a846d5af731d9b7db8d1ee1c26/4.json",
+      "decision_sha256": "b4b0caac6b1756d9e0b4cfead487bd85bfb62f2a57c29bff833f4429f7648aa5"
+    },
+    {
+      "cve": "CVE-2026-78660",
+      "ecosystem": "Go",
+      "component": "golang.org/x/net",
+      "profile_id": "cve-2026-78660:go:golang.org/x/net",
+      "revision": 3,
+      "path": "revisions/b126a8ecebc0bf71ccb5b181e8572422a72a2ab9d1a51d15c5bcc099372fbc24/3.json",
+      "decision_sha256": "3358ee59d78a8d5ec5ec9c0b5b2a680652cb99d63488e133a06d0b8bb5dbb8fc"
+    },
+    {
+      "cve": "CVE-2026-39835",
+      "ecosystem": "Go",
+      "component": "golang.org/x/crypto",
+      "profile_id": "cve-2026-39835:go:golang.org/x/crypto",
+      "revision": 5,
+      "path": "revisions/36e34ce36fec90f76aa6727a9753be4370b094074aaf9e4b9b7938e9fadc8cc8/5.json",
+      "decision_sha256": "3ba463a627df1e37b5ef485794cef58b04ad609941d2ee212e16187657854fae"
+    },
+    {
+      "cve": "CVE-2026-56854",
+      "ecosystem": "Go",
+      "component": "golang.org/x/crypto",
+      "profile_id": "cve-2026-56854:go:golang.org/x/crypto",
+      "revision": 6,
+      "path": "revisions/d5883f48762055ae25fc47a4cc360cc053de7ab224fdb009dd9237ec10de48a5/6.json",
+      "decision_sha256": "03ff1a5d883d187d12c2ca5a5974c1e36f600dbde8d5c11b4cfeed3ce7def4e3"
+    },
+    {
+      "cve": "CVE-2024-45337",
+      "ecosystem": "Go",
+      "component": "golang.org/x/crypto",
+      "profile_id": "cve-2024-45337:go:golang.org/x/crypto",
+      "revision": 4,
+      "path": "revisions/898dae2aa8fbbae633e762113604349e83647b48bae6af1ab404983d9cacdf2a/4.json",
+      "decision_sha256": "ae7ad653aac030e9c01766a976d9f49a285568ef12ea91b0bbfd0faeb28ba6d2"
+    },
+    {
+      "cve": "CVE-2026-56852",
+      "ecosystem": "Go",
+      "component": "golang.org/x/text",
+      "profile_id": "cve-2026-56852:go:golang.org/x/text",
+      "revision": 4,
+      "path": "revisions/5887598f27ee8218b68a79bde3a9013a91988474f26c5dd1e4c15a6876bb725a/4.json",
+      "decision_sha256": "415f70bee6710ced73cad7c1a77a39edade9c8985fa45dc5a903f74c992b7314"
+    },
+    {
+      "cve": "CVE-2026-39834",
+      "ecosystem": "Go",
+      "component": "golang.org/x/crypto",
+      "profile_id": "cve-2026-39834:go:golang.org/x/crypto",
+      "revision": 7,
+      "path": "revisions/684e40f2fc93e2dc54640b5905c718d3be15ea3a87379798ab52655f9eec83d8/7.json",
+      "decision_sha256": "f72a77d4f14453359bf77c8d4a5981ed184f6c0a738d1dd985f52b7f136a08c4"
+    },
+    {
+      "cve": "CVE-2023-39325",
+      "ecosystem": "Go",
+      "component": "golang.org/x/net",
+      "profile_id": "cve-2023-39325:go:golang.org/x/net",
+      "revision": 3,
+      "path": "revisions/3f3e694c4a8d29346732acb964f93126adee91b96f719340b8f13e4557faa72f/3.json",
+      "decision_sha256": "2cba578fa94fa86d36fafa5c28e81201d8dcabeb3156d11b625d9b3774fdb7e9"
+    },
+    {
+      "cve": "CVE-2026-56851",
+      "ecosystem": "Go",
+      "component": "golang.org/x/text",
+      "profile_id": "cve-2026-56851:go:golang.org/x/text",
+      "revision": 3,
+      "path": "revisions/f1256ca1fce3f0f98668c534f24adabc27eb8c8c4789a8366974f4df7442a153/3.json",
+      "decision_sha256": "695e43604b298d87ee86c745d6158cccb95fcbd8a19cfcac948b222535b14e1c"
+    },
+    {
+      "cve": "CVE-2026-63209",
+      "ecosystem": "Go",
+      "component": "github.com/klauspost/compress",
+      "profile_id": "cve-2026-63209:go:github.com/klauspost/compress",
+      "revision": 2,
+      "path": "revisions/a30e42992ae50a29122a709802b82d8a0f6943a3789d3cc673380c012b5a3dff/2.json",
+      "decision_sha256": "00829bec0ad8c32aa3ab2b7b39f09d0bf175d50a243497b1f17d5f9e97f8975c"
+    },
+    {
+      "cve": "CVE-2025-22869",
+      "ecosystem": "Go",
+      "component": "golang.org/x/crypto",
+      "profile_id": "cve-2025-22869:go:golang.org/x/crypto",
+      "revision": 2,
+      "path": "revisions/cc386d561bee6441dca8858a7c7265b0d8e334dfd886e05dd238bf5285b4a574/2.json",
+      "decision_sha256": "727f985f6d1ca5f1fd325b3ce7cf679e0a11d769970ae305932950e87b74541c"
+    },
+    {
+      "cve": "CVE-2020-26160",
+      "ecosystem": "Go",
+      "component": "github.com/dgrijalva/jwt-go",
+      "profile_id": "cve-2020-26160:go:github.com/dgrijalva/jwt-go",
+      "revision": 1,
+      "path": "revisions/4826930864c7bb2bd3fd262029e6b5b5af5ec4e12ff8c5dff4ab6ca2af75a90f/1.json",
+      "decision_sha256": "85603da5c25cb37466072adae9fb15ca608719966639021eee49d18d59041074"
+    },
+    {
+      "cve": "CVE-2020-36066",
+      "ecosystem": "Go",
+      "component": "github.com/tidwall/gjson",
+      "profile_id": "cve-2020-36066:go:github.com/tidwall/gjson",
+      "revision": 1,
+      "path": "revisions/52443a35a6cf732f1ad7c537513d234a6b718218cbd76fa6bc73fab31745eef8/1.json",
+      "decision_sha256": "144a06a753d69d4e5c8698e268a4981a54c1d17d169df8806355bf617a4491dd"
+    },
+    {
+      "cve": "CVE-2021-4235",
+      "ecosystem": "Go",
+      "component": "gopkg.in/yaml.v2",
+      "profile_id": "cve-2021-4235:go:gopkg.in/yaml.v2",
+      "revision": 1,
+      "path": "revisions/1bde2e3245a463ca7f473b3dfb208400058a7e6c8af46ee50f74a5fe41950830/1.json",
+      "decision_sha256": "d0df4cbfb51f25cb3e52a68cee5ccc8cf34118270ba696fc08470f469388ae1a"
+    },
+    {
+      "cve": "CVE-2021-42836",
+      "ecosystem": "Go",
+      "component": "github.com/tidwall/gjson",
+      "profile_id": "cve-2021-42836:go:github.com/tidwall/gjson",
+      "revision": 1,
+      "path": "revisions/9b2c188a8edec95a4702227bf4da751baed5cc58eaae881b44477abe2e281c82/1.json",
+      "decision_sha256": "1f7e5a1ec7e7918bcd016898bc21024f967d46628bb8070d2c989ec0e21fce37"
+    },
+    {
+      "cve": "CVE-2026-32287",
+      "ecosystem": "Go",
+      "component": "github.com/antchfx/xpath",
+      "profile_id": "cve-2026-32287:go:github.com/antchfx/xpath",
+      "revision": 1,
+      "path": "revisions/583e01c09d33dc5a3400169b03db962549dfc6b5b4124e45aa37a8ef722b3e56/1.json",
+      "decision_sha256": "3b6d2d4a609f27458a3dfdf0f294d9f4d899c178b0bd15531a29d120b09ea804"
+    },
+    {
+      "cve": "CVE-2026-84303",
+      "ecosystem": "Go",
+      "component": "google.golang.org/grpc",
+      "profile_id": "cve-2026-84303:go:google.golang.org/grpc",
+      "revision": 1,
+      "path": "revisions/81aa84e636b05663bd3e58ac3bd430f701659eac1f0f56b6fb12639619598207/1.json",
+      "decision_sha256": "c7fd8b8b18f569a15920cdc04c2f707059c03b28034df0a3063a4764c5f297c9"
+    },
+    {
+      "cve": "CVE-2026-41567",
+      "ecosystem": "Go",
+      "component": "github.com/docker/docker",
+      "profile_id": "cve-2026-41567:go:github.com/docker/docker",
+      "revision": 1,
+      "path": "revisions/ff2c7146ec584ae3893949a81a408afe250de85b2fe1a1d850161ed652787cc9/1.json",
+      "decision_sha256": "93ab9783e34870c4f0307d387924869fa8fbbd6adad0bfe0777f6e8e5ff3edbc"
+    },
+    {
+      "cve": "CVE-2026-42306",
+      "ecosystem": "Go",
+      "component": "github.com/docker/docker",
+      "profile_id": "cve-2026-42306:go:github.com/docker/docker",
+      "revision": 1,
+      "path": "revisions/737734c325097dc451e8868d72f88d610e02453096099d95e4785ad01182a03f/1.json",
+      "decision_sha256": "eec3cc15cb40861cb5dd91d7a7775841f9409cb4539c8c6f72ccc8e119208e81"
+    },
+    {
+      "cve": "CVE-2026-41568",
+      "ecosystem": "Go",
+      "component": "github.com/docker/docker",
+      "profile_id": "cve-2026-41568:go:github.com/docker/docker",
+      "revision": 1,
+      "path": "revisions/d296d65c24a24fc65b768ad00e2c3b6fa1039fd9a99b58e911d844bd4dfa05c3/1.json",
+      "decision_sha256": "a6b1566dfd17bb99d6ee089b38054f0684620060f16bd6691eb3451608cc78e2"
+    },
+    {
+      "advisory_id": "GHSA-hrxh-6v49-42gf",
+      "ecosystem": "Go",
+      "component": "google.golang.org/grpc",
+      "profile_id": "ghsa-hrxh-6v49-42gf:go:google.golang.org/grpc",
+      "revision": 1,
+      "path": "revisions/b5ab4f717635d3f60e2db71094d26432f7c60395274fff320e09e653b6f935a4/1.json",
+      "decision_sha256": "f787cc701d3162a92d7b5d6f0748d6f761ecd720a2db40181c03da7094b1d3e8"
+    },
+    {
+      "cve": "CVE-2026-39883",
+      "ecosystem": "Go",
+      "component": "go.opentelemetry.io/otel/sdk",
+      "profile_id": "cve-2026-39883:go:go.opentelemetry.io/otel/sdk",
+      "revision": 1,
+      "path": "revisions/d478b876a12222c8d2517c9502297b65fbd281e29606c9727ce92b66b1b1b991/1.json",
+      "decision_sha256": "49fb5363f5807f190f2d5b7559838c013d06b1071b741d99ddef2dd4f9676d85"
+    },
+    {
+      "cve": "CVE-2026-84304",
+      "ecosystem": "Go",
+      "component": "google.golang.org/grpc",
+      "profile_id": "cve-2026-84304:go:google.golang.org/grpc",
+      "revision": 2,
+      "path": "revisions/dc114abd93ceb9f6ef460841c5f00d2977daba86dee39944e71797004e503992/2.json",
+      "decision_sha256": "b8f95dc6cc8b3a40ac20481af1067946a2467841a8f084a7a3136c402c887a3a"
+    },
+    {
+      "cve": "CVE-2026-40898",
+      "ecosystem": "Go",
+      "component": "github.com/quic-go/quic-go",
+      "profile_id": "cve-2026-40898:go:github.com/quic-go/quic-go",
+      "revision": 1,
+      "path": "revisions/50d9020edab3911f0afb2591783c536fbf57ad31f8d2045eafd6a7b8c79b6732/1.json",
+      "decision_sha256": "ca87428cb04470c15c9614a458702f99f1c9a84571474ecb4125cd7227ba16b9"
+    },
+    {
+      "cve": "CVE-2026-33817",
+      "ecosystem": "Go",
+      "component": "go.etcd.io/bbolt",
+      "profile_id": "cve-2026-33817:go:go.etcd.io/bbolt",
+      "revision": 1,
+      "path": "revisions/3342273206a380b8294c6eac0b6aea2002d73c1f3ce0b8aa2a4feff840ee0bce/1.json",
+      "decision_sha256": "f9214b6c4464a40956f687616e728cd47744c0ab78e5b91a0e253759084a49aa"
+    },
+    {
+      "cve": "CVE-2025-22872",
+      "ecosystem": "Go",
+      "component": "golang.org/x/net",
+      "profile_id": "cve-2025-22872:go:golang.org/x/net",
+      "revision": 7,
+      "path": "revisions/056f2f84591b3cf23cb1d46c7355c6e693e0034caa804b70f3236c1e5f823985/7.json",
+      "decision_sha256": "4b485773d47af4e4a6bc78f67e9e09f80c8e1fb68e9c3269e0636e51e14bb002"
+    },
+    {
+      "cve": "CVE-2026-27136",
+      "ecosystem": "Go",
+      "component": "golang.org/x/net",
+      "profile_id": "cve-2026-27136:go:golang.org/x/net",
+      "revision": 7,
+      "path": "revisions/044a669aea4bafdca6a4299bae10a5663cace56fdee077ff61740ee7341d1ab1/7.json",
+      "decision_sha256": "90f76d7d4441cd7edbf110d7c072565b7227d3432c42936e967b826508054b8e"
+    },
+    {
+      "cve": "CVE-2022-3064",
+      "ecosystem": "Go",
+      "component": "gopkg.in/yaml.v2",
+      "profile_id": "cve-2022-3064:go:gopkg.in/yaml.v2",
+      "revision": 2,
+      "path": "revisions/5f7e57f19d7abea62aa2390283d9e3d68f6c074dda98cda82870c578d6a7da43/2.json",
+      "decision_sha256": "565d96c06b663989617b2747d0e837e19f18fffe7c7074e7036ef8821015096e"
+    },
+    {
+      "cve": "CVE-2019-11254",
+      "ecosystem": "Go",
+      "component": "gopkg.in/yaml.v2",
+      "profile_id": "cve-2019-11254:consistency",
+      "revision": 3,
+      "path": "revisions/2863eb45552e49fd98555b588cea6920d46de6224805e8d18814d5b40625dd71/3.json",
+      "decision_sha256": "94a115e5e156867a66a793f90615743b40110dd9a9cbc4199d36bd7647f49611"
+    },
+    {
+      "cve": "CVE-2026-116586",
+      "ecosystem": "Go",
+      "component": "github.com/go-jose/go-jose/v4",
+      "profile_id": "cve-2026-116586:go:github.com/go-jose/go-jose/v4",
+      "revision": 1,
+      "path": "revisions/b371b3a9c28f47cd093651d1782007c0150353f03e9ea03859410c00d2c7e1d5/1.json",
+      "decision_sha256": "1dd40b7d6c7fab55f6b569570424a8478f8b2307b92bc4b962757f461410d45a"
+    },
+    {
+      "cve": "CVE-2025-64702",
+      "ecosystem": "Go",
+      "component": "github.com/quic-go/quic-go",
+      "profile_id": "cve-2025-64702:go:github.com/quic-go/quic-go",
+      "revision": 1,
+      "path": "revisions/ec5bb9895400cf71b3d3ec2094b1451a8ada8cdb02ba091b625e65c0f9396d10/1.json",
+      "decision_sha256": "ca1dbd8ab60e07841e1a3b9b41d6d07ccb83d6a746b66b0e2460e6320daae8e2"
+    },
+    {
+      "cve": "CVE-2026-128085",
+      "ecosystem": "Go",
+      "component": "go.opentelemetry.io/otel/sdk",
+      "profile_id": "cve-2026-128085:go:go.opentelemetry.io/otel/sdk",
+      "revision": 1,
+      "path": "revisions/df7a67a6626e69507588cd04524c8d397fcf381e94be413c00e2b25d59067cb2/1.json",
+      "decision_sha256": "a088d8385219d35d8c6829a3ff9cbcba7f3e4aa28f7e0e9ba5f695f4aa8d96ca"
+    },
+    {
+      "cve": "CVE-2026-128085",
+      "ecosystem": "Go",
+      "component": "go.opentelemetry.io/otel/trace",
+      "profile_id": "cve-2026-128085:go:go.opentelemetry.io/otel/trace",
+      "revision": 1,
+      "path": "revisions/a33d80ee2ceb156a7658edd15abd9931dd619679f87beb3e5ea39db3905f999e/1.json",
+      "decision_sha256": "d64e5ada879a7282ec8696be73790046ed22ab47b1cc0ac0d2169c21b5485bf4"
+    },
+    {
+      "cve": "CVE-2026-116587",
+      "ecosystem": "Go",
+      "component": "github.com/go-jose/go-jose/v4",
+      "profile_id": "cve-2026-116587:go:github.com/go-jose/go-jose/v4",
+      "revision": 1,
+      "path": "revisions/a497f0eac3fff78625e0ac97de68d76c7c759d63d5e9b347661442fa67e6ee38/1.json",
+      "decision_sha256": "23c9b7f765c403d31b91ed55672f5d11451bdeee6193c30197215b86530748ca"
+    },
+    {
+      "cve": "CVE-2026-32952",
+      "ecosystem": "Go",
+      "component": "github.com/Azure/go-ntlmssp",
+      "profile_id": "cve-2026-32952:go:github.com/Azure/go-ntlmssp",
+      "revision": 1,
+      "path": "revisions/3b1bdc49055095833c80456953cd50799ad71806db4823a69b3d6b269bcf2992/1.json",
+      "decision_sha256": "faea272dc97be115c3c0d4e50103a77a0b94746f173b32f45f200a4018d0f06f"
+    },
+    {
+      "cve": "CVE-2026-45571",
+      "ecosystem": "Go",
+      "component": "github.com/go-git/go-git/v5",
+      "profile_id": "cve-2026-45571:go:github.com/go-git/go-git/v5",
+      "revision": 1,
+      "path": "revisions/4ac2a56121f693414be2464f4a998615e797d8493644ef74abe892c1f86c08e3/1.json",
+      "decision_sha256": "8759f59c6d5e428ab64ed6e9293ef30d9824c33e6f90a094b639db6535f6362b"
+    },
+    {
+      "cve": "CVE-2026-41506",
+      "ecosystem": "Go",
+      "component": "github.com/go-git/go-git/v5",
+      "profile_id": "cve-2026-41506:go:github.com/go-git/go-git/v5",
+      "revision": 1,
+      "path": "revisions/32a5696fb8065bdce5f970c28d674fa5b31825a3863c9087782ae9c3625dcc4d/1.json",
+      "decision_sha256": "7f1109da41f8bc8640cbe4e49c6de10eca67b3e706f1cad78bdd47f1739e7a17"
+    },
+    {
+      "cve": "CVE-2026-56865",
+      "ecosystem": "Go",
+      "component": "golang.org/x/mod",
+      "profile_id": "cve-2026-56865:go:golang.org/x/mod",
+      "revision": 1,
+      "path": "revisions/de7048f5abbd7fd062802ec51460ab7044ecf9bfd16124011a38cc65d7e3e97b/1.json",
+      "decision_sha256": "5eae45ee4d3baa7788c4cd126d58eea57301645da18b3a93925408e493055ca3"
+    },
+    {
+      "cve": "CVE-2026-71556",
+      "ecosystem": "Go",
+      "component": "github.com/go-git/go-git/v5",
+      "profile_id": "cve-2026-71556:go:github.com/go-git/go-git/v5",
+      "revision": 1,
+      "path": "revisions/1a52ff7dd6ed247cae8e52852788619777e0c2462f338170b025486433acc210/1.json",
+      "decision_sha256": "4bccf5ee89e4139ade89bf1c4ea6ec62af06b3d4fbb28aa4943aad9aa5fe9c18"
+    },
+    {
+      "cve": "CVE-2026-71557",
+      "ecosystem": "Go",
+      "component": "github.com/go-git/go-git/v5",
+      "profile_id": "cve-2026-71557:go:github.com/go-git/go-git/v5",
+      "revision": 1,
+      "path": "revisions/d0a4e6a3e1a0ab24d1722877bffbbc3bc22e6661f69a598829041c4723863508/1.json",
+      "decision_sha256": "bca6be02b5599e3420ee1c56fe9681e864e2e2639538e73398b12c6a09d7da20"
+    },
+    {
+      "cve": "CVE-2026-81870",
+      "ecosystem": "Go",
+      "component": "go.opentelemetry.io/otel/sdk",
+      "profile_id": "cve-2026-81870:go:go.opentelemetry.io/otel/sdk",
+      "revision": 1,
+      "path": "revisions/28ee51e55174e74dd5235bc10fefb2327ad914c3be9f09f5c2fb32f6745cb933/1.json",
+      "decision_sha256": "f4e68f7d393c565ab185e00ea69f69f852c5a609bf4596e724a9d6127129a853"
+    },
+    {
+      "cve": "CVE-2026-84445",
+      "ecosystem": "Go",
+      "component": "google.golang.org/grpc",
+      "profile_id": "cve-2026-84445:go:google.golang.org/grpc",
+      "revision": 1,
+      "path": "revisions/1f5483d9d834a93d24909b660608878172ff8a6ec3b2885b20d20900dc85a0bc/1.json",
+      "decision_sha256": "bdf87204d3b12c0908c2730fec51731b786ffbc731953f6611cfac472092c634"
+    },
+    {
+      "cve": "CVE-2026-56864",
+      "ecosystem": "Go",
+      "component": "golang.org/x/mod",
+      "profile_id": "cve-2026-56864:go:golang.org/x/mod",
+      "revision": 2,
+      "path": "revisions/39648c6ba7aa476cbccdb99707d4ef1023c9f971ad0cf978c0face1e5434d85c/2.json",
+      "decision_sha256": "cbcc205ffbcf9bc44970b9f904448358457d6af1edf4a594e1fab3229f287d66"
+    },
+    {
+      "cve": "CVE-2026-24051",
+      "ecosystem": "Go",
+      "component": "go.opentelemetry.io/otel/sdk",
+      "profile_id": "cve-2026-24051:go:go.opentelemetry.io/otel/sdk",
+      "revision": 2,
+      "path": "revisions/385587e075c6e0996486022bd7c27962a9862f5304bd0e92900a1520e6562b2f/2.json",
+      "decision_sha256": "a9a0dfae6cfe77b4396f2a37bd8b20377eeca44be0926f5c996c0b95a9d28580"
+    },
+    {
+      "advisory_id": "GHSA-gcjh-h69q-9w9g",
+      "ecosystem": "Go",
+      "component": "github.com/google/cel-go",
+      "profile_id": "ghsa-gcjh-h69q-9w9g:go:github.com/google/cel-go",
+      "revision": 2,
+      "path": "revisions/f7441b1c78952f48164743c0c19cfa5bb89cb3eab34535c35dd0d9ab310d02d9/2.json",
+      "decision_sha256": "4f24e5b81608039a6f862c5e3916bdee9973968d79a2e7c070c74a37410c6a50"
+    },
+    {
+      "cve": "CVE-2026-116585",
+      "ecosystem": "Go",
+      "component": "github.com/go-jose/go-jose/v4",
+      "profile_id": "cve-2026-116585:go:github.com/go-jose/go-jose/v4",
+      "revision": 2,
+      "path": "revisions/5670095d2c4137d2790b24044b08a412403784e11499593858894ecaa90bf600/2.json",
+      "decision_sha256": "d5422da8b5659b7532af97418fc9fb111b37ed9849e79ff0c2cbc280dbcfa79b"
+    },
+    {
+      "cve": "CVE-2026-29181",
+      "ecosystem": "Go",
+      "component": "go.opentelemetry.io/otel",
+      "profile_id": "cve-2026-29181:go:go.opentelemetry.io/otel",
+      "revision": 2,
+      "path": "revisions/543920dcc22556137df3a42fa89d631d76e6c467db342a976ca4b927b8e53c1e/2.json",
+      "decision_sha256": "e8beff776e3fa83099a0a5cc73827b766b3c3ac274465d174c921e0fb3a350fa"
+    },
+    {
+      "cve": "CVE-2026-34986",
+      "ecosystem": "Go",
+      "component": "github.com/go-jose/go-jose/v4",
+      "profile_id": "cve-2026-34986:go:github.com/go-jose/go-jose/v4",
+      "revision": 2,
+      "path": "revisions/b8e0c74441c12c2113e88108cbbfc224272ebd110a6f913ad6169483eb238bf0/2.json",
+      "decision_sha256": "b19096a69c1d09f1a5f6bf59df524bec2552eb691679c58d6e7d8e9c9462119f"
+    },
+    {
+      "cve": "CVE-2026-39829",
+      "ecosystem": "Go",
+      "component": "golang.org/x/crypto",
+      "profile_id": "cve-2026-39829:go:golang.org/x/crypto",
+      "revision": 2,
+      "path": "revisions/878b419567e455f209df5099e1619e9323b577ba7c4014dd6fd91e0a55355a47/2.json",
+      "decision_sha256": "999a42053e7db638d2087b590232e6f176b14b942eb5e425cbd4550fc2e296bd"
+    },
+    {
+      "cve": "CVE-2026-97032",
+      "ecosystem": "Go",
+      "component": "golang.org/x/net",
+      "profile_id": "cve-2026-97032:go:golang.org/x/net",
+      "revision": 3,
+      "path": "revisions/8f86da81f7c4326611470c8b91ab6ac3d7917ca61f191875395e3d264bd2cf3b/3.json",
+      "decision_sha256": "aa818f62e18793ed1353b91137f4d57a3453ae30d311a5bb63b57b9819b6e771"
+    },
+    {
+      "cve": "CVE-2026-116585",
+      "ecosystem": "Go",
+      "component": "github.com/go-jose/go-jose/v3",
+      "profile_id": "cve-2026-116585:go:github.com/go-jose/go-jose/v3",
+      "revision": 2,
+      "path": "revisions/70ac79914a04841d55d70337acb4abad174e92344c1fab0bfe117ee897b8ea48/2.json",
+      "decision_sha256": "e80803cc47f75512f7091bada108095e9c116521c9b8b28d9405fa5fe15d25e6"
+    },
+    {
+      "cve": "CVE-2026-116586",
+      "ecosystem": "Go",
+      "component": "github.com/go-jose/go-jose/v3",
+      "profile_id": "cve-2026-116586:go:github.com/go-jose/go-jose/v3",
+      "revision": 2,
+      "path": "revisions/2a62fef8e0a38d0e75c668f100e7d8848dd37e6ce93965ca0f53b21c30143e85/2.json",
+      "decision_sha256": "4d936fb97cc6f8b00eb3325d84646f62d37e33e1d70153979406af98e5ccc8e2"
+    },
+    {
+      "cve": "CVE-2026-116587",
+      "ecosystem": "Go",
+      "component": "github.com/go-jose/go-jose/v3",
+      "profile_id": "cve-2026-116587:go:github.com/go-jose/go-jose/v3",
+      "revision": 3,
+      "path": "revisions/b5e75dd6f080666a90018964b07f84363351d41e740be7d1d73c6ab6fdc38e75/3.json",
+      "decision_sha256": "be9df56af7fb187e5c4768cd625007034fe7fa96bb5fd992d66698f9787a2ab5"
+    },
+    {
+      "cve": "CVE-2026-25934",
+      "ecosystem": "Go",
+      "component": "github.com/go-git/go-git/v5",
+      "profile_id": "cve-2026-25934:go:github.com/go-git/go-git/v5",
+      "revision": 2,
+      "path": "revisions/197f79033bbab5af180fbe551fc098397921014593839c3756bdabcdfc39962a/2.json",
+      "decision_sha256": "728d40b6ce17c16de459d753143b4c94ebaf5e7267f0e3508636014c7f0b2230"
+    },
+    {
+      "cve": "CVE-2026-33762",
+      "ecosystem": "Go",
+      "component": "github.com/go-git/go-git/v5",
+      "profile_id": "cve-2026-33762:go:github.com/go-git/go-git/v5",
+      "revision": 2,
+      "path": "revisions/7057137c560e6e85391b5cf19f95c586a42428cdbecb1907fade200250f34b8c/2.json",
+      "decision_sha256": "73f62b7a4fcc412f37e2aefe46926b010330fb21d5fd9caf9b223f698398b967"
+    },
+    {
+      "cve": "CVE-2026-34165",
+      "ecosystem": "Go",
+      "component": "github.com/go-git/go-git/v5",
+      "profile_id": "cve-2026-34165:go:github.com/go-git/go-git/v5",
+      "revision": 2,
+      "path": "revisions/81384e512be2b43bcdf64130344f7a05089b87b2cd42f595312b8a74149fa8f0/2.json",
+      "decision_sha256": "5615e649248ee5d1eee34ea6b40240767abea1274241ad841c97be68933db9c6"
+    },
+    {
+      "cve": "CVE-2026-34986",
+      "ecosystem": "Go",
+      "component": "github.com/go-jose/go-jose/v3",
+      "profile_id": "cve-2026-34986:go:github.com/go-jose/go-jose/v3",
+      "revision": 2,
+      "path": "revisions/d40b820ea805fa239a62f2e2fe49065d42927179ac7aa1c6d048440b5b2ed873/2.json",
+      "decision_sha256": "c96757122aa64284ab3460613a4a7ee92e3a55d3994e99be35704da8b187f865"
+    },
+    {
+      "cve": "CVE-2026-45022",
+      "ecosystem": "Go",
+      "component": "github.com/go-git/go-git/v5",
+      "profile_id": "cve-2026-45022:go:github.com/go-git/go-git/v5",
+      "revision": 2,
+      "path": "revisions/eb26a2b16e4338990a1b7beebc6282db58f4604b78ebc15b16ccc094164bbdbd/2.json",
+      "decision_sha256": "20232642b74413b1a092da44688fe6afaabb06a888f774f6219bfbf55cfe560e"
+    },
+    {
+      "cve": "CVE-2026-45570",
+      "ecosystem": "Go",
+      "component": "github.com/go-git/go-git/v5",
+      "profile_id": "cve-2026-45570:go:github.com/go-git/go-git/v5",
+      "revision": 2,
+      "path": "revisions/aa0d9530af159fd97d67e77a76fef1a23a7a4f14596aae4614aa1b28ef54e9ed/2.json",
+      "decision_sha256": "9334c1a75e60bea43fd21705113fb77b274750416233df51e878db5ac59fe2fc"
+    },
+    {
+      "advisory_id": "GHSA-w5pp-99ch-qj29",
+      "ecosystem": "Go",
+      "component": "github.com/go-git/go-git/v5",
+      "profile_id": "ghsa-w5pp-99ch-qj29:go:github.com/go-git/go-git/v5",
+      "revision": 2,
+      "path": "revisions/7ae5b21a5952e09cd23e041505d5e65c9504df29427e816112a114cccd79f745/2.json",
+      "decision_sha256": "15fc59642df515f3ec56a39d5df1599a329f88556b97136b760fc1b2b14c980e"
+    },
+    {
+      "cve": "CVE-2026-33186",
+      "ecosystem": "Go",
+      "component": "google.golang.org/grpc",
+      "profile_id": "cve-2026-33186:go:google.golang.org/grpc",
+      "revision": 3,
+      "path": "revisions/c743e2093530d0523438a4bec94031d85974468a8b966d5008fef916b38e3886/3.json",
+      "decision_sha256": "96db4041f8fd51b241b84a20840dc30b776c2bab48e1fd801ced67fab3166a0d"
+    },
+    {
+      "cve": "CVE-2026-33814",
+      "ecosystem": "Go",
+      "component": "golang.org/x/net",
+      "profile_id": "cve-2026-33814:go:golang.org/x/net",
+      "revision": 2,
+      "path": "revisions/260ec7727d0347730a351734ef3c7a230950f93a736786b7557b82244638444b/2.json",
+      "decision_sha256": "3365abf2321669cd2289976b8dfd5e1e0c1f01d32f7aa6e9ffe73516b124648d"
+    }
+  ]
+}

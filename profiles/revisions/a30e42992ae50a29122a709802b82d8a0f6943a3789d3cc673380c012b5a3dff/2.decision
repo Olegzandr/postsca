@@ -1,0 +1,51 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "dictionary_encoding_crash": {
+      "status": "passed",
+      "reason": "Assuming the affected version and all recorded premises jointly hold, the CNA explicitly links an attacker-supplied dictionary with a repeat value exceeding MaxInt64, accepted by NewDict and subsequently used for dictionary encoding, to out-of-bounds access and SIGSEGV process termination. The shared result binding preserves that relationship. The broader Go encoding description and fix message corroborate the component mechanism. Missing receiver declarations and regression hunks do not negate this published possibility; no guaranteed crash on every execution is asserted.",
+      "evidence": [
+        {
+          "source": "cve_2026_63209",
+          "locator": "fragment:cve_2026_63209.4"
+        },
+        {
+          "source": "go_2026_5841",
+          "locator": "fragment:go_2026_5841.4"
+        },
+        {
+          "source": "upstream_2",
+          "locator": "fragment:upstream_2.2"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "26457011d4a2d9d2d4bbc0f94fef4da3c1d7a1c0a64efdf9a772447b2f143c34",
+  "report_sha256": "d536cb2a81e8ee322553a9fc932e1f8becb897d25d63fff90a374aa119c28f3b",
+  "manifest_sha256": "390ac9fd3e2478b1debdb780c4f4e6747fa343d47c59cebaaf11769f2b11e543",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "dictionary_encoding_crash",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 30
+  },
+  "profile_id": "cve-2026-63209:go:github.com/klauspost/compress",
+  "revision": 2,
+  "profile_path": "revisions/a30e42992ae50a29122a709802b82d8a0f6943a3789d3cc673380c012b5a3dff/2.json",
+  "decision_path": "revisions/a30e42992ae50a29122a709802b82d8a0f6943a3789d3cc673380c012b5a3dff/2.decision"
+}

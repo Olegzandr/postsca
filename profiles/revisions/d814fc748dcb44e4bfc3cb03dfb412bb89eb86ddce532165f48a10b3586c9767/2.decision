@@ -1,0 +1,51 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "language_tag_parsing_panic": {
+      "status": "passed",
+      "reason": "Assuming the affected version, the Go advisory directly links Parse processing an incorrectly formatted tag to a possible out-of-bounds-read panic. The CVE independently supports the broader alternative of actual malformed BCP 47 parsing in the affected package. Each alternative binds action and malformed syntax to the same input. These are behavior predicates, not package membership alone. The sources establish possibility; identifying a guaranteed-triggering subset or proving downstream service harm is unnecessary for this component effect.",
+      "evidence": [
+        {
+          "source": "go_2021_0113",
+          "locator": "fragment:go_2021_0113.4"
+        },
+        {
+          "source": "cve_2021_38561",
+          "locator": "fragment:cve_2021_38561.3"
+        },
+        {
+          "source": "upstream_2",
+          "locator": "fragment:upstream_2.2"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "d05b59112b369228e07c94c4aa69935417e95fa6674c0b3635ff7fa82bad1d75",
+  "report_sha256": "bb34de3709cdee34920a7799e0a79ed8ab8406e888ac347e12edbf046bc14f47",
+  "manifest_sha256": "9b34ec1490ca5bebdc4db373c3665681edf8c544686cd8f873704c62bab67456",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "language_tag_parsing_panic",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 33
+  },
+  "profile_id": "cve-2021-38561:go:golang.org/x/text",
+  "revision": 2,
+  "profile_path": "revisions/d814fc748dcb44e4bfc3cb03dfb412bb89eb86ddce532165f48a10b3586c9767/2.json",
+  "decision_path": "revisions/d814fc748dcb44e4bfc3cb03dfb412bb89eb86ddce532165f48a10b3586c9767/2.decision"
+}

@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:postsca:analysis:http-case:1",
+  "description": "Negotiated http-joint/1 immutable typed HTTP observation. It is not a claim of execution or network exposure.",
+  "type": "object", "additionalProperties": false,
+  "required": ["model", "case_ref", "request_id", "snapshot_id", "kind", "argument_index", "seed"],
+  "properties": {
+    "model": {"const": "http-admitted-joint/1"},
+    "case_ref": {"$ref": "#/$defs/text"},
+    "request_id": {"$ref": "#/$defs/text"},
+    "snapshot_id": {"$ref": "#/$defs/text"},
+    "kind": {"enum": ["reachable", "control", "json_class", "parser_class"]},
+    "argument_index": {"type": ["integer", "null"], "minimum": 0},
+    "seed": {"$ref": "#/$defs/seed"}
+  },
+  "$defs": {
+    "text": {"type": "string", "minLength": 1},
+    "evidence": {"$ref": "urn:postsca:analysis:response:1.0.0#/$defs/evidence"},
+    "seed": {
+      "type": "object", "additionalProperties": false,
+      "required": ["model", "scope", "path_id", "operation", "declaration", "call", "chain", "frames", "receiver_id", "route", "arguments", "argument_sites", "domains"],
+      "properties": {
+        "model": {"enum": ["http-admitted-body/1", "http-request-input/1"]},
+        "scope": {"const": "admitted_request"},
+        "path_id": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "operation": {
+          "type": "object", "additionalProperties": false, "required": ["module", "package", "symbol"],
+          "properties": {"module": {"$ref": "#/$defs/text"}, "package": {"$ref": "#/$defs/text"}, "symbol": {"$ref": "#/$defs/text"}}
+        },
+        "declaration": {
+          "description": "Canonical actual Go declaration after go/types alias resolution, separate from the requested profile spelling.",
+          "type": "object", "additionalProperties": false, "required": ["module", "package", "symbol"],
+          "properties": {"module": {"$ref": "#/$defs/text"}, "package": {"$ref": "#/$defs/text"}, "symbol": {"$ref": "#/$defs/text"}}
+        },
+        "call": {"$ref": "#/$defs/evidence"},
+        "chain": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/evidence"}},
+        "frames": {"type": "array", "minItems": 1, "items": {
+          "type": "object", "additionalProperties": false, "required": ["function", "values"],
+          "properties": {"function": {"$ref": "#/$defs/text"}, "values": {"type": "array", "items": {
+            "type": "object", "additionalProperties": false, "required": ["name", "value"],
+            "properties": {"name": {"$ref": "#/$defs/text"}, "value": {"$ref": "#/$defs/text"}}
+          }}}
+        }},
+        "receiver_id": {"type": ["string", "null"], "minLength": 1},
+        "route": {
+          "type": "object", "additionalProperties": false,
+          "required": ["mux_id", "handler", "pattern", "request_id", "source_id", "serving"],
+          "properties": {
+            "mux_id": {"$ref": "#/$defs/text"}, "handler": {"$ref": "#/$defs/text"}, "pattern": {"$ref": "#/$defs/text"},
+            "request_id": {"$ref": "#/$defs/text"}, "source_id": {"$ref": "#/$defs/text"}, "serving": {"$ref": "#/$defs/evidence"}
+          }
+        },
+        "arguments": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false,
+          "required": ["kind", "source_id", "value_base64", "suffix_base64", "identity", "object_id"],
+          "properties": {
+            "kind": {"$ref": "#/$defs/text"}, "source_id": {"type": "string"}, "value_base64": {"type": "string"},
+            "suffix_base64": {"type": "string"}, "identity": {"type": "boolean"}, "object_id": {"type": "string"}
+          }
+        }},
+        "argument_sites": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+        "domains": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["source_id", "min_bytes", "max_bytes", "constraints"],
+          "properties": {
+            "source_id": {"$ref": "#/$defs/text"}, "min_bytes": {"type": "integer", "minimum": 0, "maximum": 2147483647},
+            "max_bytes": {"type": ["integer", "null"], "minimum": 0, "maximum": 2147483647},
+            "constraints": {"type": "array", "items": {"$ref": "#/$defs/evidence"}}
+          }
+        }}
+      }
+    }
+  }
+}

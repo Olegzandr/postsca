@@ -1,0 +1,70 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "jwe_decryption": {
+      "status": "passed",
+      "reason": "Assuming one applicable project candidate jointly satisfies the formula, each named branch establishes its parser's reachability and a continuation decrypting its own result with the published qualification still admissible. The broader branch explicitly establishes the same qualified decryption without enumerating parsers. Package membership and KeyUnwrap reachability accompany these premises. The CNA states that this decryption can panic, and the v3.0.4 allocation supports that component consequence. No additional service-wide failure or attacker-access conclusion follows.",
+      "evidence": [
+        {
+          "source": "cve_2026_34986",
+          "locator": "fragment:cve_2026_34986.4"
+        },
+        {
+          "source": "release_excerpt_2",
+          "locator": "fragment:release_excerpt_2.1"
+        },
+        {
+          "source": "go_2026_4945",
+          "locator": "fragment:go_2026_4945.4"
+        }
+      ]
+    },
+    "direct_key_unwrap": {
+      "status": "unverified",
+      "reason": "unwrap_reachable and unwrap_ciphertext_domain establish a reachable call accepting some input within the CNA's envelope before library validation. The v3.0.4 implementation expressly returns an error for a subset of that envelope, contradicting the CNA's universal wording. A caller domain confined to that rejected subset satisfies both leaves while admitting no passage to the reported failure site. What is missing is evidence that this same call's permitted domain includes a case reaching the panic-producing path; neither call reachability nor envelope overlap supplies it.",
+      "evidence": [
+        {
+          "source": "cve_2026_34986",
+          "locator": "fragment:cve_2026_34986.4"
+        },
+        {
+          "source": "release_excerpt_2",
+          "locator": "fragment:release_excerpt_2.1"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "e1d91cfb106621d804a3e2089536b1c75058fe04a31ad71d3ee17dd166cf6424",
+  "report_sha256": "288dfa8c4e03bf225692f700761f632df2f7801d7f229cdeb0185dc23e7063b4",
+  "manifest_sha256": "8fd82ec7bef8d7452d5c169b375312cac3326a2a206f7aaf9beae18316c3a0ae",
+  "recommendation": "eligible_complete",
+  "scenarios": [
+    {
+      "scenario_id": "jwe_decryption",
+      "status": "passed",
+      "blocking_check_ids": []
+    },
+    {
+      "scenario_id": "direct_key_unwrap",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "passed",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 51
+  },
+  "profile_id": "cve-2026-34986:go:github.com/go-jose/go-jose/v3",
+  "revision": 2,
+  "profile_path": "revisions/d40b820ea805fa239a62f2e2fe49065d42927179ac7aa1c6d048440b5b2ed873/2.json",
+  "decision_path": "revisions/d40b820ea805fa239a62f2e2fe49065d42927179ac7aa1c6d048440b5b2ed873/2.decision"
+}

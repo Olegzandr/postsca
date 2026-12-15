@@ -1,0 +1,127 @@
+{
+  "request_id": "wire-protection",
+  "protocol_version": "2.0.0",
+  "snapshot_id": "snapshot-17",
+  "project_ref": {
+    "directory": "tests/fixtures/bindings-operation",
+    "package": ".",
+    "tags": []
+  },
+  "query": "condition",
+  "components": [
+    {
+      "id": "control",
+      "ecosystem": "Go",
+      "name": "example.org/bindings-control"
+    }
+  ],
+  "bindings": [
+    {
+      "id": "target",
+      "kind": "operation",
+      "description": "A typed call to the selected top-level function.",
+      "selector": {
+        "kind": "symbol",
+        "component": "control",
+        "package": "example.org/bindings-control/lib",
+        "names": [
+          "Called"
+        ]
+      }
+    },
+    {
+      "id": "guard",
+      "kind": "operation",
+      "selector": {
+        "kind": "symbol",
+        "component": "control",
+        "package": "example.org/bindings-control/lib",
+        "names": [
+          "Validate"
+        ]
+      },
+      "description": "Synthetic binding guard"
+    },
+    {
+      "id": "payload",
+      "kind": "value",
+      "selector": {
+        "kind": "argument",
+        "of": "target",
+        "index": 0
+      },
+      "description": "Synthetic binding payload"
+    },
+    {
+      "id": "guard_result",
+      "kind": "value",
+      "selector": {
+        "kind": "result",
+        "of": "guard",
+        "index": 0
+      },
+      "description": "Synthetic binding guard_result"
+    }
+  ],
+  "condition": {
+    "id": "protected",
+    "kind": "protection",
+    "parameters": {
+      "mechanism": "input.rejection",
+      "subject": "payload",
+      "at": "target",
+      "protects": [
+        "payload"
+      ],
+      "effect": "excessive_cpu_consumption",
+      "check": "guard",
+      "predicate": {
+        "binding": "guard_result",
+        "feature": "value.boolean",
+        "operator": "eq",
+        "expected": {
+          "literal": true
+        }
+      },
+      "reject_when": false,
+      "protected_operation": "target",
+      "input_property": "property"
+    },
+    "support": {
+      "basis": "stated",
+      "rationale": "Only the operation is requested by this transport test.",
+      "evidence": [
+        {
+          "source": "fixture",
+          "locator": "tests/fixtures/bindings-operation/main.go"
+        }
+      ]
+    }
+  },
+  "related_conditions": [
+    {
+      "id": "property",
+      "kind": "data_property",
+      "parameters": {
+        "subject": "payload",
+        "feature": "value.length",
+        "operator": "gt",
+        "expected": {
+          "literal": 128
+        },
+        "at": "target",
+        "interpretation": "actual"
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "Only the operation is requested by this transport test.",
+        "evidence": [
+          {
+            "source": "fixture",
+            "locator": "tests/fixtures/bindings-operation/main.go"
+          }
+        ]
+      }
+    }
+  ]
+}

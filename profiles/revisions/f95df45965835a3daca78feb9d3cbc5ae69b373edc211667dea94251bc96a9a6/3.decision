@@ -1,0 +1,63 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "nonlinear_html_parsing": {
+      "status": "unverified",
+      "reason": "Every alternative establishes parsing and untrusted origin, but none establishes that the selected input or permitted input set admits the crafted content responsible for non-linear work. Restricted benign inputs can satisfy these observations. The advisory establishes that problematic inputs exist, not that they remain possible under every input restriction allowed by this formula. EqualFold implementation observations supply no missing input contract or regression assertion.",
+      "evidence": [
+        {
+          "source": "go_2024_3333",
+          "locator": "fragment:go_2024_3333.4"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.3"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.2"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.5"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.8"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.9"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "b8530a5ca03ecb0779bb4fc6b53630ccb5ff91ba3f35891f92e92d91b197cbab",
+  "report_sha256": "b40435ec704df4f2dc092b5ea15c46b82ebdcae188dba604e0d651ef1a654582",
+  "manifest_sha256": "e94d8965f3e1fe88855382466bc48036e5a6ea0dfe34a144a39a49cdc4185767",
+  "recommendation": "eligible_partial",
+  "scenarios": [
+    {
+      "scenario_id": "nonlinear_html_parsing",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "unverified",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 60
+  },
+  "profile_id": "cve-2024-45338:go:golang.org/x/net",
+  "revision": 3,
+  "profile_path": "revisions/f95df45965835a3daca78feb9d3cbc5ae69b373edc211667dea94251bc96a9a6/3.json",
+  "decision_path": "revisions/f95df45965835a3daca78feb9d3cbc5ae69b373edc211667dea94251bc96a9a6/3.decision"
+}

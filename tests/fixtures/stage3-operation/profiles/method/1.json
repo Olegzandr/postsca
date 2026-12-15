@@ -1,0 +1,161 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.0",
+  "schema_version": "0.4.0",
+  "catalog_version": "0.3.0",
+  "profile_id": "synthetic:stage3-operation-method",
+  "revision": 1,
+  "updated_on": "2026-11-19",
+  "vulnerability": {
+    "id": "CVE-2099-0102",
+    "aliases": []
+  },
+  "components": [
+    {
+      "id": "mod",
+      "ecosystem": "Go",
+      "name": "example.org/joint-device",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "lower": {
+              "value": "v1.0.0",
+              "inclusive": true
+            },
+            "upper": {
+              "value": "v1.0.0",
+              "inclusive": true
+            }
+          }
+        ],
+        "fixed_releases": [],
+        "support": {
+          "basis": "stated",
+          "rationale": "The synthetic control observes the selected typed call from a single executable entry point.",
+          "evidence": [
+            {
+              "source": "fixture",
+              "locator": "tests/fixtures/stage3-operation/app/bridge/bridge.go"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "fixture",
+      "kind": "test",
+      "url": "urn:postsca:fixture:stage3-operation",
+      "title": "Synthetic reachability controls",
+      "retrieved_on": "2026-11-19"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "component_refs": [
+      "mod"
+    ],
+    "description": "Selected call in one synthetic executable.",
+    "support": {
+      "basis": "stated",
+      "rationale": "The synthetic control observes the selected typed call from a single executable entry point.",
+      "evidence": [
+        {
+          "source": "fixture",
+          "locator": "tests/fixtures/stage3-operation/app/bridge/bridge.go"
+        }
+      ]
+    },
+    "known_gaps": [
+      "Only the profiled call and the selected build are in scope."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "reachable",
+      "title": "Reach the selected API",
+      "effect": "excessive_cpu_consumption",
+      "component_refs": [
+        "mod"
+      ],
+      "bindings": [
+        {
+          "id": "target",
+          "kind": "operation",
+          "description": "API selected by the profile.",
+          "selector": {
+            "kind": "symbol",
+            "component": "mod",
+            "package": "example.org/joint-device",
+            "names": [
+              "(*Device).Begin"
+            ]
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "id": "present",
+          "kind": "operation",
+          "parameters": {
+            "subject": "target",
+            "state": "present"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes the selected typed call from a single executable entry point.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage3-operation/app/bridge/bridge.go"
+              }
+            ]
+          }
+        },
+        {
+          "id": "reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "target",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The synthetic control observes the selected typed call from a single executable entry point.",
+            "evidence": [
+              {
+                "source": "fixture",
+                "locator": "tests/fixtures/stage3-operation/app/bridge/bridge.go"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "present"
+          },
+          {
+            "condition": "reachable"
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The synthetic control observes the selected typed call from a single executable entry point.",
+        "evidence": [
+          {
+            "source": "fixture",
+            "locator": "tests/fixtures/stage3-operation/app/bridge/bridge.go"
+          }
+        ]
+      },
+      "known_gaps": [
+        "This synthetic profile makes no coverage claims about other scenarios."
+      ]
+    }
+  ]
+}

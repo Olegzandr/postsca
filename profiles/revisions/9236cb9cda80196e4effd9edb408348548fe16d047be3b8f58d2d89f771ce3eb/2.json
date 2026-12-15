@@ -1,0 +1,608 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.7",
+  "schema_version": "0.4.7",
+  "catalog_version": "0.3.6",
+  "profile_id": "cve-2026-39832:go:golang.org/x/crypto",
+  "revision": 2,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "CVE-2026-39832",
+    "aliases": [
+      "GHSA-f5wc-c3c7-36mc",
+      "GO-2026-5006"
+    ]
+  },
+  "components": [
+    {
+      "id": "crypto",
+      "ecosystem": "Go",
+      "name": "golang.org/x/crypto",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.52.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.52.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go database identifies this module and an interval from the introduced sentinel 0 to fixed release 0.52.0. The sentinel supplies no lower bound. GHSA independently records the same upper bound and fixed release.",
+          "evidence": [
+            {
+              "source": "go_2026_5006",
+              "locator": "fragment:go_2026_5006.5"
+            },
+            {
+              "source": "go_2026_5006",
+              "locator": "fragment:go_2026_5006.6"
+            },
+            {
+              "source": "ghsa_f5wc_c3c7_36mc",
+              "locator": "fragment:ghsa_f5wc_c3c7_36mc.6"
+            },
+            {
+              "source": "ghsa_f5wc_c3c7_36mc",
+              "locator": "fragment:ghsa_f5wc_c3c7_36mc.7"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "go_2026_5006",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-5006.json",
+      "title": "GO-2026-5006",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "ghsa_f5wc_c3c7_36mc",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-f5wc-c3c7-36mc",
+      "title": "GHSA-f5wc-c3c7-36mc",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_3",
+      "kind": "advisory",
+      "url": "https://go.dev/issue/79435",
+      "title": "x/crypto/ssh/agent: remote agent constraint extensions dropped",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/golang/crypto/commit/a1ce0fee129597fdea8dfd58d71b6b607de6bdce",
+      "title": "Remote-agent constraint extension fix fragments",
+      "retrieved_on": "2026-11-23",
+      "revision": "a1ce0fee129597fdea8dfd58d71b6b607de6bdce"
+    },
+    {
+      "id": "fix_upstream_2",
+      "kind": "fix",
+      "url": "https://github.com/golang/crypto/commit/e3d1254f1e7e60baa086142c46174bf6d8d0fe50",
+      "title": "In-memory keyring constraint fix fragments",
+      "retrieved_on": "2026-11-23",
+      "revision": "e3d1254f1e7e60baa086142c46174bf6d8d0fe50"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "The two documented ssh/agent behaviors are covered separately: omission of constraint extensions from remote-agent key-addition requests and silent acceptance of unsupported constraint extensions by the in-memory keyring. Both inherit the full component range. Absence of golang.org/x/crypto/ssh/agent from a complete selected build graph excludes these scenarios.",
+    "support": {
+      "basis": "derived",
+      "rationale": "The upstream advisory describes both behaviors in ssh/agent; the database identifies the exact import path, and the fix fragments locate the implementations in that package. Package membership is necessary for these component behaviors without asserting an exhaustive public API inventory.",
+      "evidence": [
+        {
+          "source": "upstream_3",
+          "locator": "fragment:upstream_3.1"
+        },
+        {
+          "source": "upstream_3",
+          "locator": "fragment:upstream_3.2"
+        },
+        {
+          "source": "go_2026_5006",
+          "locator": "fragment:go_2026_5006.7"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.1"
+        },
+        {
+          "source": "fix_upstream_2",
+          "locator": "fragment:fix_upstream_2.1"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The supplied fragments do not provide a complete production-source inventory or release checksum for exclusion by an enumerated set of public entry points. Exclusion here does not depend on such enumeration.",
+      "The fix fragments supply file paths and hunk metadata, but not implementation changes or regression assertions from which a more detailed executable contract could be extracted.",
+      "Package inclusion establishes scope only. Both source_described effects retain an automated positive verdict of UNKNOWN."
+    ],
+    "component_refs": [
+      "crypto"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "remote_constraint_omission",
+      "title": "Constraint extensions omitted from a remote-agent key-addition request",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "When adding a key with constraint extensions to a remote agent, the client omits those extensions from the serialized request. Destination restrictions carried by such extensions are silently stripped at this output boundary. The published fix serializes all constraint extensions.",
+        "support": {
+          "basis": "stated",
+          "rationale": "The upstream advisory explicitly identifies missing serialization and its correction. This is the earliest documented component-boundary effect; subsequent unrestricted key use is not required to observe the omission.",
+          "evidence": [
+            {
+              "source": "upstream_3",
+              "locator": "fragment:upstream_3.2"
+            }
+          ]
+        }
+      },
+      "manual_question": "Which application paths add keys to remote agents through golang.org/x/crypto/ssh/agent, and do existing configuration or observations show constraint extensions on those additions? Inspect client.Add as a published implementation lead, including indirect callers.",
+      "component_refs": [
+        "crypto"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build and its complete package graph."
+        },
+        {
+          "id": "named_submission",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "ssh.agent_key_submission",
+            "context": "client_add"
+          },
+          "description": "One key addition by golang.org/x/crypto/ssh/agent. At an Add invocation the recipient is that invocation's receiver. At NewKeyring the recipient is that invocation's exact returned keyring. In a runtime context use the same submitted key and recipient for every property."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected application runtime."
+        },
+        {
+          "id": "submission",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "ssh.agent_key_submission",
+            "context": "runtime"
+          },
+          "description": "One key addition by golang.org/x/crypto/ssh/agent. At an Add invocation the recipient is that invocation's receiver. At NewKeyring the recipient is that invocation's exact returned keyring. In a runtime context use the same submitted key and recipient for every property."
+        },
+        {
+          "id": "client_add",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "crypto",
+            "package": "golang.org/x/crypto/ssh/agent",
+            "names": [
+              "(*client).Add"
+            ]
+          },
+          "description": "Invocation of the source-documented declaration in the selected Go module."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "agent_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/crypto/ssh/agent"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The documented remote-agent behavior belongs to ssh/agent, whose exact import path is identified by the database and whose client implementation is located by the primary fix fragment.",
+            "evidence": [
+              {
+                "source": "upstream_3",
+                "locator": "fragment:upstream_3.1"
+              },
+              {
+                "source": "go_2026_5006",
+                "locator": "fragment:go_2026_5006.7"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "remote_add_with_extensions",
+          "support": {
+            "basis": "stated",
+            "rationale": "A key carrying constraint extensions is added to a remote agent through the affected ssh/agent client. ",
+            "evidence": [
+              {
+                "source": "upstream_3",
+                "locator": "fragment:upstream_3.2"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.3"
+              }
+            ]
+          },
+          "kind": "operation",
+          "parameters": {
+            "subject": "client_add",
+            "state": "executed"
+          }
+        },
+        {
+          "id": "remote_add_with_extensions_2",
+          "support": {
+            "basis": "stated",
+            "rationale": "A key carrying constraint extensions is added to a remote agent through the affected ssh/agent client. ",
+            "evidence": [
+              {
+                "source": "upstream_3",
+                "locator": "fragment:upstream_3.2"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.3"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "named_submission",
+            "property": "ssh.agent_submission.destination",
+            "operator": "eq",
+            "expected": {
+              "literal": "remote_agent"
+            }
+          },
+          "manual_question": "For this exact named_submission observation, is ssh.agent_submission.destination eq \"remote_agent\"? Check the same object's state. Recipient of this exact submission."
+        },
+        {
+          "id": "remote_add_with_extensions_3",
+          "support": {
+            "basis": "stated",
+            "rationale": "A key carrying constraint extensions is added to a remote agent through the affected ssh/agent client. ",
+            "evidence": [
+              {
+                "source": "upstream_3",
+                "locator": "fragment:upstream_3.2"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.3"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "named_submission",
+            "property": "ssh.agent_submission.extension_count",
+            "operator": "gt",
+            "expected": {
+              "literal": 0
+            }
+          },
+          "manual_question": "For this exact named_submission observation, is ssh.agent_submission.extension_count gt 0? Check the same object's state. Number of supplied constraint extensions on this submitted key."
+        },
+        {
+          "id": "remote_add_with_extensions_4",
+          "support": {
+            "basis": "stated",
+            "rationale": "A key carrying constraint extensions is added to a remote agent through the affected ssh/agent client. ",
+            "evidence": [
+              {
+                "source": "upstream_3",
+                "locator": "fragment:upstream_3.2"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.3"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "submission",
+            "property": "ssh.agent_submission.destination",
+            "operator": "eq",
+            "expected": {
+              "literal": "remote_agent"
+            }
+          },
+          "manual_question": "For this exact submission observation, is ssh.agent_submission.destination eq \"remote_agent\"? Check the same object's state. Recipient of this exact submission."
+        },
+        {
+          "id": "remote_add_with_extensions_5",
+          "support": {
+            "basis": "stated",
+            "rationale": "A key carrying constraint extensions is added to a remote agent through the affected ssh/agent client. ",
+            "evidence": [
+              {
+                "source": "upstream_3",
+                "locator": "fragment:upstream_3.2"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.3"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "submission",
+            "property": "ssh.agent_submission.extension_count",
+            "operator": "gt",
+            "expected": {
+              "literal": 0
+            }
+          },
+          "manual_question": "For this exact submission observation, is ssh.agent_submission.extension_count gt 0? Check the same object's state. Number of supplied constraint extensions on this submitted key."
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "agent_package"
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "condition": "remote_add_with_extensions"
+                  },
+                  {
+                    "condition": "remote_add_with_extensions_2"
+                  },
+                  {
+                    "condition": "remote_add_with_extensions_3"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "condition": "remote_add_with_extensions_4"
+                  },
+                  {
+                    "condition": "remote_add_with_extensions_5"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The primary advisory documents remote key addition and omission of constraint extensions. The database names client.Add, and the fix hunk identifies Add on *client as an inspection lead; these fragments do not establish a complete public entry-point inventory across the affected range.",
+        "evidence": [
+          {
+            "source": "upstream_3",
+            "locator": "fragment:upstream_3.2"
+          },
+          {
+            "source": "go_2026_5006",
+            "locator": "fragment:go_2026_5006.7"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.3"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The conditions support exclusion and inspection priority but do not establish their joint sufficiency for an observed omission in a particular application.",
+        "The advisory reports unrestricted remote key use as a consequence. The profile stops at request serialization; it does not establish a particular remote action, application authorization decision, or disclosure of private key material.",
+        "The supplied fix metadata does not expose the serialized request fields or regression assertions. No argument positions, extension representation, or exhaustive wrapper list is inferred."
+      ]
+    },
+    {
+      "id": "keyring_ignores_extensions",
+      "title": "In-memory keyring silently accepts unsupported constraint extensions",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "The in-memory keyring returned by NewKeyring accepts keys with unsupported constraint extensions while silently ignoring those extensions. The published correction rejects such keys instead.",
+        "support": {
+          "basis": "stated",
+          "rationale": "The upstream advisory explicitly contrasts silent ignoring with rejection. This establishes the keyring acceptance contract violation without requiring a later key-use or application authorization claim.",
+          "evidence": [
+            {
+              "source": "upstream_3",
+              "locator": "fragment:upstream_3.2"
+            }
+          ]
+        }
+      },
+      "manual_question": "Which application paths add keys to the in-memory keyring returned by ssh/agent.NewKeyring, and what evidence shows unsupported constraint extensions on those keys? Inspect keyring.Add and its callers as published leads.",
+      "component_refs": [
+        "crypto"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build and its complete package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected application runtime."
+        },
+        {
+          "id": "submission",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "ssh.agent_key_submission",
+            "context": "runtime"
+          },
+          "description": "One key addition by golang.org/x/crypto/ssh/agent. At an Add invocation the recipient is that invocation's receiver. At NewKeyring the recipient is that invocation's exact returned keyring. In a runtime context use the same submitted key and recipient for every property."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "agent_package",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/crypto/ssh/agent"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The advisory identifies the ssh/agent in-memory keyring, the database supplies the exact import path, and the primary fix fragment locates keyring.go in that package.",
+            "evidence": [
+              {
+                "source": "upstream_3",
+                "locator": "fragment:upstream_3.2"
+              },
+              {
+                "source": "go_2026_5006",
+                "locator": "fragment:go_2026_5006.7"
+              },
+              {
+                "source": "fix_upstream_2",
+                "locator": "fragment:fix_upstream_2.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "keyring_add_unsupported_extensions",
+          "support": {
+            "basis": "stated",
+            "rationale": "A key with unsupported constraint extensions is submitted for addition to the in-memory keyring returned by ssh/agent.NewKeyring. ",
+            "evidence": [
+              {
+                "source": "upstream_3",
+                "locator": "fragment:upstream_3.2"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "submission",
+            "property": "ssh.agent_submission.destination",
+            "operator": "eq",
+            "expected": {
+              "literal": "newkeyring_instance"
+            }
+          },
+          "manual_question": "For this exact submission observation, is ssh.agent_submission.destination eq \"newkeyring_instance\"? Check the same object's state. Recipient of this exact submission."
+        },
+        {
+          "id": "keyring_add_unsupported_extensions_2",
+          "support": {
+            "basis": "stated",
+            "rationale": "A key with unsupported constraint extensions is submitted for addition to the in-memory keyring returned by ssh/agent.NewKeyring. ",
+            "evidence": [
+              {
+                "source": "upstream_3",
+                "locator": "fragment:upstream_3.2"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "submission",
+            "property": "ssh.agent_submission.unsupported_count",
+            "operator": "gt",
+            "expected": {
+              "literal": 0
+            }
+          },
+          "manual_question": "For this exact submission observation, is ssh.agent_submission.unsupported_count gt 0? Check the same object's state. Number of this submission's constraint extensions unsupported by the recipient keyring."
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "agent_package"
+          },
+          {
+            "all": [
+              {
+                "condition": "keyring_add_unsupported_extensions"
+              },
+              {
+                "condition": "keyring_add_unsupported_extensions_2"
+              }
+            ]
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The primary advisory documents the keyring behavior separately from remote serialization. Database metadata identifies keyring.Add as an inspection lead, and fix metadata reports a changed implementation call within Add. No constructor invocation at a particular application call site is asserted as mandatory.",
+        "evidence": [
+          {
+            "source": "upstream_3",
+            "locator": "fragment:upstream_3.2"
+          },
+          {
+            "source": "go_2026_5006",
+            "locator": "fragment:go_2026_5006.7"
+          },
+          {
+            "source": "fix_upstream_2",
+            "locator": "fragment:fix_upstream_2.2"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The conditions support exclusion and inspection priority but do not establish their joint sufficiency for an observed acceptance in a particular application.",
+        "The supplied fragments do not enumerate unsupported extensions or provide rejection assertions, error values, or the complete Add declaration. These details are not used as prerequisites.",
+        "Silent acceptance of unsupported extensions does not by itself establish a particular later authorization bypass or credential disclosure."
+      ]
+    }
+  ]
+}

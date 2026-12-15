@@ -1,0 +1,326 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.7",
+  "schema_version": "0.4.7",
+  "catalog_version": "0.3.6",
+  "profile_id": "cve-2021-44716:go:golang.org/x/net",
+  "revision": 3,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "CVE-2021-44716",
+    "aliases": [
+      "GHSA-vc3p-29h2-gpcp",
+      "GO-2022-0288"
+    ]
+  },
+  "components": [
+    {
+      "id": "golang_x_net",
+      "ecosystem": "Go",
+      "name": "golang.org/x/net",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.0.0-20211209124913-491a49abca63",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.0.0-20211209124913-491a49abca63"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go advisory identifies this module and records an interval from introduced sentinel 0 to the exclusive fixed pseudo-version. Sentinel 0 supplies no lower bound; Go tags are normalized with v. The standard-library release bounds in the CVE description do not describe this module.",
+          "evidence": [
+            {
+              "source": "go_2022_0288",
+              "locator": "fragment:go_2022_0288.5"
+            },
+            {
+              "source": "go_2022_0288",
+              "locator": "fragment:go_2022_0288.6"
+            },
+            {
+              "source": "cve_2021_44716",
+              "locator": "fragment:cve_2021_44716.3"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "cve_2021_44716",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2021-44716",
+      "title": "CVE-2021-44716",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_2022_0288",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2022-0288.json",
+      "title": "Unbounded memory growth in net/http and golang.org/x/net/http2",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://go.dev/cl/369794",
+      "title": "http2: cap the size of the server's canonical header cache",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/golang/net/commit/491a49abca63de5e07ef554052d180a1b5fe2d70",
+      "title": "HTTP/2 server canonical header cache fix fragments",
+      "retrieved_on": "2026-11-23",
+      "revision": "491a49abca63de5e07ef554052d180a1b5fe2d70"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "The documented HTTP/2 server memory-growth scenario in golang.org/x/net/http2, using package membership and acceptance of attacker HTTP/2 requests as necessary prerequisites.",
+    "component_refs": [
+      "golang_x_net"
+    ],
+    "support": {
+      "basis": "stated",
+      "rationale": "The advisory identifies unbounded memory growth in this package and servers accepting HTTP/2 requests; the upstream fix identifies the server canonical header cache.",
+      "evidence": [
+        {
+          "source": "go_2022_0288",
+          "locator": "fragment:go_2022_0288.3"
+        },
+        {
+          "source": "go_2022_0288",
+          "locator": "fragment:go_2022_0288.4"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.3"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The supplied fragments do not establish a complete inventory of public routes across the affected range. No exclusion depends on enumerating public entry points."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "http2_server_memory_growth",
+      "title": "Unbounded memory growth in the HTTP/2 server canonical header cache",
+      "effect": "resource_exhaustion",
+      "component_refs": [
+        "golang_x_net"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build and its complete package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected process or observation scope."
+        },
+        {
+          "id": "http_exchange",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.http.exchange",
+            "context": "runtime"
+          },
+          "description": "One transaction or stream on a specific HTTP connection, including its peer, handler and message. All observations on a binding refer to that transaction."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "http2_package_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/net/http2"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The advisory places this module's defect in golang.org/x/net/http2, and the fix locates the server cache change in http2/server.go. This module's documented behavior therefore requires that package in the selected build; inclusion alone does not establish execution.",
+            "evidence": [
+              {
+                "source": "go_2022_0288",
+                "locator": "fragment:go_2022_0288.3"
+              },
+              {
+                "source": "go_2022_0288",
+                "locator": "fragment:go_2022_0288.7"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.1"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.3"
+              }
+            ]
+          }
+        },
+        {
+          "id": "server_accepts_attacker_http2_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_exchange",
+            "property": "web.http.version",
+            "operator": "eq",
+            "expected": {
+              "literal": "http2"
+            }
+          },
+          "manual_question": "For http_exchange within runtime, what evidence establishes whether http.version equals \"http2\"? Inspect this fact: Negotiated major version of this observed HTTP connection or transaction.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The server accepts HTTP/2 requests from an attacker through golang.org/x/net/http2. Negotiated major version of this observed HTTP connection or transaction. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2022_0288",
+                "locator": "fragment:go_2022_0288.3"
+              },
+              {
+                "source": "go_2022_0288",
+                "locator": "fragment:go_2022_0288.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "server_accepts_attacker_http2_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_exchange",
+            "property": "web.http.endpoint_role",
+            "operator": "eq",
+            "expected": {
+              "literal": "server"
+            }
+          },
+          "manual_question": "For http_exchange within runtime, what evidence establishes whether http.endpoint_role equals \"server\"? Inspect this fact: Role actually exercised by the affected Go endpoint on this exchange or connection.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The server accepts HTTP/2 requests from an attacker through golang.org/x/net/http2. Role actually exercised by the affected Go endpoint on this exchange or connection. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2022_0288",
+                "locator": "fragment:go_2022_0288.3"
+              },
+              {
+                "source": "go_2022_0288",
+                "locator": "fragment:go_2022_0288.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "server_accepts_attacker_http2_3",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_exchange",
+            "property": "web.input.origin",
+            "operator": "eq",
+            "expected": {
+              "literal": "untrusted_peer"
+            }
+          },
+          "manual_question": "For http_exchange within runtime, what evidence establishes whether input.origin equals \"untrusted_peer\"? Inspect this fact: Who controls the data delivered to this observation, after preceding restrictions.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The server accepts HTTP/2 requests from an attacker through golang.org/x/net/http2. Who controls the data delivered to this observation, after preceding restrictions. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2022_0288",
+                "locator": "fragment:go_2022_0288.3"
+              },
+              {
+                "source": "go_2022_0288",
+                "locator": "fragment:go_2022_0288.4"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "http2_package_in_build"
+          },
+          {
+            "all": [
+              {
+                "condition": "server_accepts_attacker_http2_1"
+              },
+              {
+                "condition": "server_accepts_attacker_http2_2"
+              },
+              {
+                "condition": "server_accepts_attacker_http2_3"
+              }
+            ]
+          }
+        ]
+      },
+      "manual_question": "For an application accepting untrusted HTTP/2 requests, what existing call-path or memory observations connect its server handling to the canonical header cache? The advisory's Server.ServeConn and serverConn.canonicalHeader names are inspection leads, not an exhaustive list of required application calls.",
+      "support": {
+        "basis": "derived",
+        "rationale": "The published effect is unbounded server memory growth, classified as resource_exhaustion. The upstream fix identifies the server canonical header cache as the affected mechanism. The earliest supported effect is memory consumption inside HTTP/2 server handling; no whole-process crash or service outage is asserted.",
+        "evidence": [
+          {
+            "source": "go_2022_0288",
+            "locator": "fragment:go_2022_0288.3"
+          },
+          {
+            "source": "go_2022_0288",
+            "locator": "fragment:go_2022_0288.4"
+          },
+          {
+            "source": "go_2022_0288",
+            "locator": "fragment:go_2022_0288.7"
+          },
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.3"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.3"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The symbol metadata does not establish a mandatory public call. The fix hunk identifies canonicalHeader with receiver *serverConn, but does not supply Server.ServeConn's declaration or complete forwarding paths. The formula therefore imposes no symbol-operation prerequisite.",
+        "The fix metadata records maxCachedCanonicalHeaders as 32 inside canonicalHeader, but supplies neither the implementing control flow nor regression assertions. This constant is not treated as a triggering threshold or an application configuration prerequisite.",
+        "The sources do not establish process termination, service-wide unavailability, or a deployment-specific memory-consumption threshold."
+      ]
+    }
+  ]
+}

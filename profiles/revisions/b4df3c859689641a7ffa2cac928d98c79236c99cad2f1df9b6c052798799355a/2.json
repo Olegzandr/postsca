@@ -1,0 +1,315 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.7",
+  "schema_version": "0.4.7",
+  "catalog_version": "0.3.6",
+  "profile_id": "cve-2026-42508:go:golang.org/x/crypto",
+  "revision": 2,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "CVE-2026-42508",
+    "aliases": [
+      "GHSA-5cgq-3rg8-m6cv",
+      "GO-2026-5021"
+    ]
+  },
+  "components": [
+    {
+      "id": "crypto",
+      "ecosystem": "Go",
+      "name": "golang.org/x/crypto",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.52.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.52.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go advisory identifies this module and records introduction at the unbounded sentinel 0 and a fix in 0.52.0.",
+          "evidence": [
+            {
+              "source": "go_2026_5021",
+              "locator": "fragment:go_2026_5021.5"
+            },
+            {
+              "source": "go_2026_5021",
+              "locator": "fragment:go_2026_5021.6"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "cve_2026_42508",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-42508",
+      "title": "CVE-2026-42508",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_2026_5021",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-5021.json",
+      "title": "GO-2026-5021",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://go.dev/cl/781220",
+      "title": "ssh/knownhosts: respect @revoked CA keys",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/golang/crypto/commit/f717e29698a271c548239ed56bf5dd9516d6f7e8",
+      "title": "Fix observations for ssh/knownhosts CA revocation",
+      "retrieved_on": "2026-11-23",
+      "revision": "f717e29698a271c548239ed56bf5dd9516d6f7e8"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "The documented failure to check a CA's revoked SignatureKey in golang.org/x/crypto/ssh/knownhosts, across the advisory's full affected module range.",
+    "component_refs": [
+      "crypto"
+    ],
+    "support": {
+      "basis": "stated",
+      "rationale": "The advisory describes the CA SignatureKey revocation defect and identifies the affected package; the merged change explicitly concerns revoked CA keys.",
+      "evidence": [
+        {
+          "source": "go_2026_5021",
+          "locator": "fragment:go_2026_5021.4"
+        },
+        {
+          "source": "go_2026_5021",
+          "locator": "fragment:go_2026_5021.7"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.3"
+        },
+        {
+          "source": "upstream_1",
+          "locator": "fragment:upstream_1.4"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The supplied fragments do not establish a complete public entry-point inventory or release checksum. Exclusion relies on necessary package membership and the documented revocation condition, not an enumerated list of calls."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "revoked_ca_signature_key",
+      "title": "CA SignatureKey revocation is not correctly checked",
+      "effect": "source_described",
+      "effect_detail": {
+        "statement": "In ssh/knownhosts, a revoked SignatureKey belonging to a CA was not correctly checked for revocation. The documented fix checks both key and key.SignatureKey for @revoked. This establishes a failure of the component's revocation check, without establishing a particular application authorization decision or bypass of cryptographic signature verification.",
+        "support": {
+          "basis": "stated",
+          "rationale": "Both advisory descriptions explicitly state the missing CA SignatureKey revocation check and the corrected behavior. The implementation observations locate key.Marshal and SignatureKey.Marshal in IsRevoked but do not expose its return contract.",
+          "evidence": [
+            {
+              "source": "cve_2026_42508",
+              "locator": "fragment:cve_2026_42508.4"
+            },
+            {
+              "source": "go_2026_5021",
+              "locator": "fragment:go_2026_5021.4"
+            },
+            {
+              "source": "fix_upstream_1",
+              "locator": "fragment:fix_upstream_1.2"
+            },
+            {
+              "source": "fix_upstream_1",
+              "locator": "fragment:fix_upstream_1.3"
+            }
+          ]
+        }
+      },
+      "component_refs": [
+        "crypto"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build's complete package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected application runtime."
+        },
+        {
+          "id": "check",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "ssh.hostkey_check",
+            "context": "runtime"
+          },
+          "description": "One revocation check performed by golang.org/x/crypto/ssh/knownhosts on a presented server host key."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "knownhosts_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/crypto/ssh/knownhosts"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The advisory locates the defect in this exact package, and the fix changes ssh/knownhosts/knownhosts.go. The documented component behavior requires this package in the selected build, including indirect dependencies.",
+            "evidence": [
+              {
+                "source": "go_2026_5021",
+                "locator": "fragment:go_2026_5021.7"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.1"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.3"
+              }
+            ]
+          }
+        },
+        {
+          "id": "revoked_ca_key_checked",
+          "support": {
+            "basis": "stated",
+            "rationale": "The knownhosts revocation-checking path processes a key whose CA SignatureKey is marked @revoked. ",
+            "evidence": [
+              {
+                "source": "cve_2026_42508",
+                "locator": "fragment:cve_2026_42508.4"
+              },
+              {
+                "source": "go_2026_5021",
+                "locator": "fragment:go_2026_5021.4"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "check",
+            "property": "ssh.hostkey_check.key_kind",
+            "operator": "eq",
+            "expected": {
+              "literal": "certificate"
+            }
+          },
+          "manual_question": "For this exact check observation, is ssh.hostkey_check.key_kind eq \"certificate\"? Check the same object's state. Kind of the presented host key at this revocation check."
+        },
+        {
+          "id": "revoked_ca_key_checked_2",
+          "support": {
+            "basis": "stated",
+            "rationale": "The knownhosts revocation-checking path processes a key whose CA SignatureKey is marked @revoked. ",
+            "evidence": [
+              {
+                "source": "cve_2026_42508",
+                "locator": "fragment:cve_2026_42508.4"
+              },
+              {
+                "source": "go_2026_5021",
+                "locator": "fragment:go_2026_5021.4"
+              }
+            ]
+          },
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "check",
+            "property": "ssh.hostkey_check.ca_marker",
+            "operator": "eq",
+            "expected": {
+              "literal": "revoked"
+            }
+          },
+          "manual_question": "For this exact check observation, is ssh.hostkey_check.ca_marker eq \"revoked\"? Check the same object's state. Entry marker associated in the effective known_hosts database with this certificate's SignatureKey."
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "knownhosts_in_build"
+          },
+          {
+            "all": [
+              {
+                "condition": "revoked_ca_key_checked"
+              },
+              {
+                "condition": "revoked_ca_key_checked_2"
+              }
+            ]
+          }
+        ]
+      },
+      "manual_question": "Which application paths use knownhosts revocation checking, and what result does their caller observe for a revoked CA SignatureKey? Use the advisory's hostKeyDB.IsRevoked symbol and the fix's IsRevoked observations as inspection leads.",
+      "support": {
+        "basis": "stated",
+        "rationale": "The published descriptions establish the revocation-check defect. The affected-symbol metadata and implementation observations provide inspection leads, without establishing a mandatory public API call.",
+        "evidence": [
+          {
+            "source": "go_2026_5021",
+            "locator": "fragment:go_2026_5021.4"
+          },
+          {
+            "source": "go_2026_5021",
+            "locator": "fragment:go_2026_5021.7"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.2"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.3"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The formula expresses necessary conditions, not their joint sufficiency. Package inclusion alone establishes neither execution nor a positive outcome.",
+        "The titles call the issue an auth bypass, but the descriptions establish only the CA SignatureKey revocation-check failure. They do not establish an application authorization decision or bypass of signature verification.",
+        "The TestRevokedCA observations in fix_upstream_1.6 through fix_upstream_1.9 record err comparisons with nil without the corresponding calls or assertion context. They do not establish a specific caller-visible return value or rejection contract.",
+        "The hunk context in fix_upstream_1.4 names IsHostAuthority and its receiver; it does not establish an IsRevoked declaration. No receiver form or mandatory operation selector is inferred from that context.",
+        "For source_described, the automated positive verdict remains UNKNOWN."
+      ]
+    }
+  ]
+}

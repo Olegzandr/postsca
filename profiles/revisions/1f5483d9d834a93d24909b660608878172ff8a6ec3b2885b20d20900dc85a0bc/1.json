@@ -1,0 +1,456 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.25",
+  "schema_version": "0.4.25",
+  "catalog_version": "0.3.21",
+  "profile_id": "cve-2026-84445:go:google.golang.org/grpc",
+  "revision": 1,
+  "updated_on": "2026-12-09",
+  "vulnerability": {
+    "id": "CVE-2026-84445",
+    "aliases": [
+      "GHSA-2v4p-qf9q-27wj",
+      "GO-2026-6443"
+    ]
+  },
+  "components": [
+    {
+      "id": "grpc",
+      "ecosystem": "Go",
+      "name": "google.golang.org/grpc",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v1.82.2",
+              "inclusive": false
+            }
+          },
+          {
+            "lower": {
+              "value": "v1.83.0",
+              "inclusive": true
+            },
+            "upper": {
+              "value": "v1.83.2",
+              "inclusive": false
+            }
+          },
+          {
+            "lower": {
+              "value": "v1.84.0-dev",
+              "inclusive": true
+            },
+            "upper": {
+              "value": "v1.84.0-dev.0.20260825144003-d5a41119e0e3",
+              "inclusive": false
+            }
+          },
+          {
+            "lower": {
+              "value": "v1.85.0-dev",
+              "inclusive": true
+            },
+            "upper": {
+              "value": "v1.85.0-dev.0.20260825072537-93e31b48545e",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v1.82.2",
+          "v1.83.2",
+          "v1.84.0-dev.0.20260825144003-d5a41119e0e3",
+          "v1.84.0",
+          "v1.85.0-dev.0.20260825072537-93e31b48545e"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The exact-module Go Vulnerability Database record supplies all four intervals, with inclusive introductions and exclusive fixes; introduced 0 supplies no lower bound. GitHub's exact-module ranges agree. The CNA confirms the two stable backport fixes. GitHub's description additionally names v1.84.0 as patched; this release metadata does not replace the explicit development-line endpoint. No commit ancestry is inferred.",
+          "evidence": [
+            {
+              "source": "go_2026_6443",
+              "locator": "fragment:go_2026_6443.5"
+            },
+            {
+              "source": "go_2026_6443",
+              "locator": "fragment:go_2026_6443.6"
+            },
+            {
+              "source": "ghsa_2v4p_qf9q_27wj",
+              "locator": "fragment:ghsa_2v4p_qf9q_27wj.6"
+            },
+            {
+              "source": "ghsa_2v4p_qf9q_27wj",
+              "locator": "fragment:ghsa_2v4p_qf9q_27wj.9"
+            },
+            {
+              "source": "ghsa_2v4p_qf9q_27wj",
+              "locator": "fragment:ghsa_2v4p_qf9q_27wj.12"
+            },
+            {
+              "source": "ghsa_2v4p_qf9q_27wj",
+              "locator": "fragment:ghsa_2v4p_qf9q_27wj.15"
+            },
+            {
+              "source": "ghsa_2v4p_qf9q_27wj",
+              "locator": "fragment:ghsa_2v4p_qf9q_27wj.4"
+            },
+            {
+              "source": "cve_2026_84445",
+              "locator": "fragment:cve_2026_84445.4"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghsa_2v4p_qf9q_27wj",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-2v4p-qf9q-27wj",
+      "title": "gRPC-Go xDS servers: Denial of Service via missing authority and Host headers",
+      "retrieved_on": "2026-11-28"
+    },
+    {
+      "id": "go_2026_6443",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2026-6443.json",
+      "title": "GO-2026-6443",
+      "retrieved_on": "2026-11-28"
+    },
+    {
+      "id": "cve_2026_84445",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-84445",
+      "title": "CVE-2026-84445",
+      "retrieved_on": "2026-11-28"
+    },
+    {
+      "id": "upstream_5",
+      "kind": "advisory",
+      "url": "https://github.com/grpc/grpc-go/pull/9365",
+      "title": "transport: reject requests missing :authority and host headers",
+      "retrieved_on": "2026-11-28"
+    }
+  ],
+  "coverage": {
+    "mode": "complete_for_component_scope",
+    "description": "One documented HTTP/2 RPC route through an xDS server, covering the full component affected range. Plaintext, ordinary TLS, strict mTLS and ALTS are transport-admission alternatives for this same route. Their distinct credential requirements are retained in the same-connection admission condition.",
+    "support": {
+      "basis": "derived",
+      "rationale": "The GitHub description, CNA description and Go record describe the same server-process termination boundary. The upstream publication confirms early rejection of requests missing both headers and a defensive xDS check. The supplied publications establish no separate client route or additional effect boundary.",
+      "evidence": [
+        {
+          "source": "ghsa_2v4p_qf9q_27wj",
+          "locator": "fragment:ghsa_2v4p_qf9q_27wj.4"
+        },
+        {
+          "source": "cve_2026_84445",
+          "locator": "fragment:cve_2026_84445.4"
+        },
+        {
+          "source": "go_2026_6443",
+          "locator": "fragment:go_2026_6443.4"
+        },
+        {
+          "source": "upstream_5",
+          "locator": "fragment:upstream_5.2"
+        }
+      ]
+    },
+    "known_gaps": [],
+    "component_refs": [
+      "grpc"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "xds_rpc_server_crash",
+      "title": "An admitted RPC lacking both authority headers can terminate the xDS server process",
+      "effect": "panic_or_crash",
+      "component_refs": [
+        "grpc"
+      ],
+      "bindings": [
+        {
+          "id": "new_server",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "grpc",
+            "package": "google.golang.org/grpc/xds",
+            "names": [
+              "NewGRPCServer"
+            ]
+          },
+          "description": "The documented xDS server constructor call, including calls through dependencies."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "The selected server process."
+        },
+        {
+          "id": "rpc",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.http.exchange",
+            "context": "runtime"
+          },
+          "description": "One RPC stream and its associated connection, remote peer, receiving server and request-header processing."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "constructor_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "new_server",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The publication explicitly scopes the affected server route to servers configured with xds.NewGRPCServer. This is a call-path condition, not an import or declaration test.",
+            "evidence": [
+              {
+                "source": "ghsa_2v4p_qf9q_27wj",
+                "locator": "fragment:ghsa_2v4p_qf9q_27wj.4"
+              },
+              {
+                "source": "cve_2026_84445",
+                "locator": "fragment:cve_2026_84445.4"
+              }
+            ]
+          },
+          "manual_question": "Can a selected application entry point reach the bound xds.NewGRPCServer call, including through dependencies?"
+        },
+        {
+          "id": "grpc_implementation",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "rpc",
+            "property": "web.http.implementation_module",
+            "operator": "eq",
+            "expected": {
+              "literal": "google.golang.org/grpc"
+            }
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The affected receiving HTTP/2 transport is implemented by google.golang.org/grpc. Attribution must concern this exchange's receiving protocol layer.",
+            "evidence": [
+              {
+                "source": "go_2026_6443",
+                "locator": "fragment:go_2026_6443.4"
+              },
+              {
+                "source": "cve_2026_84445",
+                "locator": "fragment:cve_2026_84445.4"
+              }
+            ]
+          },
+          "manual_question": "Does google.golang.org/grpc implement the receiving HTTP/2 transport for this RPC?"
+        },
+        {
+          "id": "server_endpoint",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "rpc",
+            "property": "web.http.endpoint_role",
+            "operator": "eq",
+            "expected": {
+              "literal": "server"
+            }
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The documented failure occurs in the receiving gRPC server.",
+            "evidence": [
+              {
+                "source": "ghsa_2v4p_qf9q_27wj",
+                "locator": "fragment:ghsa_2v4p_qf9q_27wj.4"
+              }
+            ]
+          },
+          "manual_question": "Is the affected Go endpoint the server for this RPC?"
+        },
+        {
+          "id": "http2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "rpc",
+            "property": "web.http.version",
+            "operator": "eq",
+            "expected": {
+              "literal": "http2"
+            }
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The publication requires successful HTTP/2 connection establishment before the request reaches the interceptor.",
+            "evidence": [
+              {
+                "source": "ghsa_2v4p_qf9q_27wj",
+                "locator": "fragment:ghsa_2v4p_qf9q_27wj.4"
+              }
+            ]
+          },
+          "manual_question": "Does this RPC use HTTP/2 on its connection to the affected server?"
+        },
+        {
+          "id": "request_headers_processed",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "rpc",
+            "property": "web.http.message_part_processed",
+            "operator": "eq",
+            "expected": {
+              "literal": "request_headers"
+            }
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The transport consumes the RPC request headers before xDS routing looks up authority.",
+            "evidence": [
+              {
+                "source": "ghsa_2v4p_qf9q_27wj",
+                "locator": "fragment:ghsa_2v4p_qf9q_27wj.4"
+              }
+            ]
+          },
+          "manual_question": "Does the selected transport process this RPC's request headers?"
+        },
+        {
+          "id": "same_xds_server",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "rpc",
+            "fact": "The receiving server for this RPC was created by the bound new_server call and uses that server's xDS routing interceptor for this RPC."
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "NewGRPCServer installs an xDS routing interceptor on every RPC. The constructor and interceptor must belong to this receiving server; an unrelated constructor elsewhere supplies no evidence.",
+            "evidence": [
+              {
+                "source": "ghsa_2v4p_qf9q_27wj",
+                "locator": "fragment:ghsa_2v4p_qf9q_27wj.4"
+              }
+            ]
+          },
+          "manual_question": "Is this RPC handled by the server created at new_server, with that server's xDS routing interceptor on this RPC path?"
+        },
+        {
+          "id": "transport_admission",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "rpc",
+            "fact": "The remote peer supplying this RPC can complete this connection's transport establishment under the effective edge and transport authentication requirements."
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "Successful establishment precedes the interceptor. Plaintext or ordinary TLS permits an unauthenticated peer; strict mTLS or ALTS requires the same peer to possess valid transport credentials. Authentication mode alone does not establish or exclude admission.",
+            "evidence": [
+              {
+                "source": "ghsa_2v4p_qf9q_27wj",
+                "locator": "fragment:ghsa_2v4p_qf9q_27wj.4"
+              },
+              {
+                "source": "cve_2026_84445",
+                "locator": "fragment:cve_2026_84445.4"
+              }
+            ]
+          },
+          "manual_question": "Can this RPC's remote peer satisfy the effective connection-establishment requirements, including valid credentials when strict edge authentication, mTLS or ALTS requires them?"
+        },
+        {
+          "id": "admissible_header_omission",
+          "kind": "manual_observation",
+          "parameters": {
+            "subject": "rpc",
+            "fact": "The remote peer's allowed RPC input at this server's xDS routing interceptor, after preceding restrictions and transformations on this same path, includes requests lacking both :authority and Host headers."
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The publication identifies simultaneous absence of both headers as the relevant crafted-input qualifier. This condition checks the input domain at the affected interceptor, including delivery through the preceding transport. Unrestricted choice of the relevant request reaching this boundary covers the documented case; a restricted domain also qualifies if it retains that case. Neither control of unrelated data nor absence of unrestricted choice decides this condition.",
+            "evidence": [
+              {
+                "source": "ghsa_2v4p_qf9q_27wj",
+                "locator": "fragment:ghsa_2v4p_qf9q_27wj.4"
+              },
+              {
+                "source": "go_2026_6443",
+                "locator": "fragment:go_2026_6443.4"
+              },
+              {
+                "source": "cve_2026_84445",
+                "locator": "fragment:cve_2026_84445.4"
+              }
+            ]
+          },
+          "manual_question": "Do the effective input restrictions and transformations for this same RPC path allow requests with neither authority header to reach the xDS routing interceptor?"
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "constructor_reachable"
+          },
+          {
+            "condition": "grpc_implementation"
+          },
+          {
+            "condition": "server_endpoint"
+          },
+          {
+            "condition": "http2"
+          },
+          {
+            "condition": "request_headers_processed"
+          },
+          {
+            "condition": "same_xds_server"
+          },
+          {
+            "condition": "transport_admission"
+          },
+          {
+            "condition": "admissible_header_omission"
+          }
+        ]
+      },
+      "support": {
+        "basis": "derived",
+        "rationale": "Given an affected version and joint truth of these conditions for one RPC candidate, the documented xDS server can receive the published header-omission case after successful transport establishment. Its routing interceptor indexes an empty authority slice. The publication explicitly states that the per-RPC goroutine does not recover this panic, so the entire receiving server process terminates, interrupting service to its RPC callers. This establishes possibility of the process-level crash, rather than merely an incorrect return or a recoverable call failure. Every documented transport mode uses this same route; the transport-admission condition preserves the differing credential requirements. The same-server and admissible-input observations prevent unrelated constructor, connection and request facts from being combined. The upstream fix's early transport rejection and defensive xDS check corroborate this boundary.",
+        "evidence": [
+          {
+            "source": "ghsa_2v4p_qf9q_27wj",
+            "locator": "fragment:ghsa_2v4p_qf9q_27wj.4"
+          },
+          {
+            "source": "cve_2026_84445",
+            "locator": "fragment:cve_2026_84445.4"
+          },
+          {
+            "source": "go_2026_6443",
+            "locator": "fragment:go_2026_6443.4"
+          },
+          {
+            "source": "upstream_5",
+            "locator": "fragment:upstream_5.2"
+          }
+        ]
+      },
+      "known_gaps": [
+        "Project evidence must establish the same receiving server, connection, peer and admissible RPC input domain. A reachable constructor or module membership alone does not establish those observations; absent evidence remains UNKNOWN."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,313 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.9",
+  "schema_version": "0.4.9",
+  "catalog_version": "0.3.8",
+  "profile_id": "cve-2023-45288:go:golang.org/x/net",
+  "revision": 2,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "CVE-2023-45288",
+    "aliases": [
+      "GHSA-4v7x-pqxf-cx7m",
+      "GO-2024-2687"
+    ]
+  },
+  "components": [
+    {
+      "id": "x_net",
+      "ecosystem": "Go",
+      "name": "golang.org/x/net",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.23.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.23.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go advisory identifies golang.org/x/net and records an unbounded initial affected interval ending exclusively at fixed release v0.23.0. Introduced 0 is the no-lower-bound sentinel.",
+          "evidence": [
+            {
+              "source": "go_2024_2687",
+              "locator": "fragment:go_2024_2687.5"
+            },
+            {
+              "source": "go_2024_2687",
+              "locator": "fragment:go_2024_2687.6"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "cve_2023_45288",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2023-45288",
+      "title": "HTTP/2 CONTINUATION flood in net/http",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "go_2024_2687",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2024-2687.json",
+      "title": "HTTP/2 CONTINUATION flood in net/http",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://go.dev/cl/576155",
+      "title": "http2: close connections when receiving too many headers",
+      "retrieved_on": "2026-11-23"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "Excessive HTTP/2 header parsing in golang.org/x/net/http2, across the component's full recorded affected range.",
+    "component_refs": [
+      "x_net"
+    ],
+    "support": {
+      "basis": "stated",
+      "rationale": "The advisory describes continued processing of excess header frames and identifies the affected http2 import path.",
+      "evidence": [
+        {
+          "source": "go_2024_2687",
+          "locator": "fragment:go_2024_2687.4"
+        },
+        {
+          "source": "go_2024_2687",
+          "locator": "fragment:go_2024_2687.7"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The supplied symbol list is advisory affected-symbol metadata, not an exhaustive inventory of public entry points and forwarding paths in a reviewed release. No release checksum or production-source inventory supports exclusion by absence of selected API calls.",
+      "The supplied fix metadata establishes a merged change concerning excessive headers, but contains neither the implementation nor regression assertions establishing an exact processing threshold."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "excess_header_processing",
+      "title": "Excessive CPU consumption while parsing HTTP/2 headers beyond the rejection limit",
+      "effect": "excessive_cpu_consumption",
+      "component_refs": [
+        "x_net"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build's complete package graph."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Selected process or observation scope."
+        },
+        {
+          "id": "http_exchange",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.http.exchange",
+            "context": "runtime"
+          },
+          "description": "One transaction or stream on a specific HTTP connection, including its peer, handler and message. All observations on a binding refer to that transaction."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "http2_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/net/http2"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The Go advisory identifies golang.org/x/net/http2 as the affected package in this module.",
+            "evidence": [
+              {
+                "source": "go_2024_2687",
+                "locator": "fragment:go_2024_2687.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "peer_controls_input",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_exchange",
+            "property": "web.input.origin",
+            "operator": "eq",
+            "expected": {
+              "literal": "untrusted_peer"
+            }
+          },
+          "manual_question": "Can the untrusted peer choose the relevant input processed on this exchange after ingress restrictions?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The relevant peer supplies the header data consumed by this HTTP/2 endpoint.",
+            "evidence": [
+              {
+                "source": "go_2024_2687",
+                "locator": "fragment:go_2024_2687.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "excess_header_processing_unbounded",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_exchange",
+            "property": "web.http.excess_header_processing_bounded",
+            "operator": "eq",
+            "expected": {
+              "literal": false
+            }
+          },
+          "manual_question": "Does this HTTP/2 endpoint enforce a finite independent bound on processing header data beyond the selected request header budget?",
+          "support": {
+            "basis": "derived",
+            "rationale": "The old header storage limit discards excess values but permits arbitrarily much input to go through the decoder. The corrective change bounds additional processing on the connection. Merely seeing headers above the storage limit does not establish this property.",
+            "evidence": [
+              {
+                "source": "go_2024_2687",
+                "locator": "fragment:go_2024_2687.4"
+              },
+              {
+                "source": "upstream_1",
+                "locator": "fragment:upstream_1.3"
+              }
+            ]
+          }
+        },
+        {
+          "id": "headers_exceed_limit_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_exchange",
+            "property": "web.http.header_size_relative_to_limit",
+            "operator": "eq",
+            "expected": {
+              "literal": "above"
+            }
+          },
+          "manual_question": "For http_exchange within runtime, what evidence establishes whether http.header_size_relative_to_limit equals \"above\"? Inspect this fact: Size of the received header block compared with the effective MaxHeaderBytes setting on this exchange.",
+          "support": {
+            "basis": "stated",
+            "rationale": "On that connection, the request's headers exceed MaxHeaderBytes, but the endpoint continues parsing the excess headers to maintain HPACK state. Size of the received header block compared with the effective MaxHeaderBytes setting on this exchange. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2024_2687",
+                "locator": "fragment:go_2024_2687.4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "headers_exceed_limit_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "http_exchange",
+            "property": "web.http.parsing_after_limit",
+            "operator": "eq",
+            "expected": {
+              "literal": true
+            }
+          },
+          "manual_question": "For http_exchange within runtime, what evidence establishes whether http.parsing_after_limit equals true? Inspect this fact: Whether this decoder continues parsing header data beyond the same configured header size limit.",
+          "support": {
+            "basis": "stated",
+            "rationale": "On that connection, the request's headers exceed MaxHeaderBytes, but the endpoint continues parsing the excess headers to maintain HPACK state. Whether this decoder continues parsing header data beyond the same configured header size limit. The property is assessed for the identified observation; selecting its binding supplies no evidence by itself.",
+            "evidence": [
+              {
+                "source": "go_2024_2687",
+                "locator": "fragment:go_2024_2687.4"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "http2_in_build"
+          },
+          {
+            "all": [
+              {
+                "condition": "peer_controls_input"
+              },
+              {
+                "condition": "excess_header_processing_unbounded"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "condition": "headers_exceed_limit_1"
+              },
+              {
+                "condition": "headers_exceed_limit_2"
+              }
+            ]
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The endpoint reads and parses arbitrary amounts of header data for a request that will be rejected. This establishes excessive processing at the HTTP/2 parsing boundary. Huffman encoding can increase decoding cost but is described as optional. The documented fix limits excess header frames processed before closing the connection.",
+        "evidence": [
+          {
+            "source": "go_2024_2687",
+            "locator": "fragment:go_2024_2687.4"
+          },
+          {
+            "source": "cve_2023_45288",
+            "locator": "fragment:cve_2023_45288.4"
+          },
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.3"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The documented boundary effect is excessive header parsing and decoding work, not confirmed service-wide unavailability or allocation of memory to store excess headers.",
+        "The affected-symbol metadata does not establish any single listed public call as mandatory for this scenario, nor does it document distinct call-specific prerequisites.",
+        "Positive inference depends on whether the application and ingress restrictions allow the documented workload on this same connection. Do the effective ingress and connection controls allow enough excess header input to incur the published decoding cost on this request?"
+      ],
+      "manual_question": "Do the effective ingress and connection controls allow enough excess header input to incur the published decoding cost on this request?"
+    }
+  ]
+}

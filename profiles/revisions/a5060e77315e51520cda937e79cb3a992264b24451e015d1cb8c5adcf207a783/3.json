@@ -1,0 +1,588 @@
+{
+  "$schema": "urn:vkr:cve-profile:schema:0.4.8",
+  "schema_version": "0.4.8",
+  "catalog_version": "0.3.7",
+  "profile_id": "cve-2025-22868:go:golang.org/x/oauth2",
+  "revision": 3,
+  "updated_on": "2026-11-25",
+  "vulnerability": {
+    "id": "CVE-2025-22868",
+    "aliases": [
+      "GHSA-6v2p-p543-phr9",
+      "GO-2025-3488"
+    ]
+  },
+  "components": [
+    {
+      "id": "oauth2",
+      "ecosystem": "Go",
+      "name": "golang.org/x/oauth2",
+      "affected": {
+        "scheme": "go",
+        "mode": "ranges",
+        "intervals": [
+          {
+            "upper": {
+              "value": "v0.27.0",
+              "inclusive": false
+            }
+          }
+        ],
+        "fixed_releases": [
+          "v0.27.0"
+        ],
+        "support": {
+          "basis": "stated",
+          "rationale": "The Go record identifies this module and an interval from the no-lower-bound sentinel through versions before v0.27.0. GitHub independently records v0.27.0 as the first patched release.",
+          "evidence": [
+            {
+              "source": "go_2025_3488",
+              "locator": "fragment:go_2025_3488.5"
+            },
+            {
+              "source": "go_2025_3488",
+              "locator": "fragment:go_2025_3488.6"
+            },
+            {
+              "source": "ghsa_6v2p_p543_phr9",
+              "locator": "fragment:ghsa_6v2p_p543_phr9.7"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "go_2025_3488",
+      "kind": "database",
+      "url": "https://vuln.go.dev/ID/GO-2025-3488.json",
+      "title": "Unexpected memory consumption during token parsing in golang.org/x/oauth2",
+      "retrieved_on": "2026-11-22"
+    },
+    {
+      "id": "ghsa_6v2p_p543_phr9",
+      "kind": "database",
+      "url": "https://api.github.com/advisories/GHSA-6v2p-p543-phr9",
+      "title": "golang.org/x/oauth2 Improper Validation of Syntactic Correctness of Input vulnerability",
+      "retrieved_on": "2026-11-22"
+    },
+    {
+      "id": "upstream_1",
+      "kind": "fix",
+      "url": "https://go.dev/cl/652155",
+      "title": "jws: split token into fixed number of parts",
+      "retrieved_on": "2026-11-23"
+    },
+    {
+      "id": "fix_upstream_1",
+      "kind": "fix",
+      "url": "https://github.com/golang/oauth2/commit/681b4d8edca1bcfea5bce685d77ea7b82ed3e7b3",
+      "title": "OAuth2 JWS fix implementation observations",
+      "retrieved_on": "2026-11-23",
+      "revision": "681b4d8edca1bcfea5bce685d77ea7b82ed3e7b3"
+    },
+    {
+      "id": "cve_2025_22868",
+      "kind": "database",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2025-22868",
+      "retrieved_on": "2026-11-22",
+      "title": "CVE-2025-22868 CNA affected product, program routine and versions"
+    }
+  ],
+  "coverage": {
+    "mode": "selected_scenarios",
+    "description": "Malformed token parsing in jws, with the published Verify route identified separately.",
+    "component_refs": [
+      "oauth2"
+    ],
+    "support": {
+      "basis": "stated",
+      "rationale": "The advisory identifies unexpected memory use when the affected jws package parses untrusted malformed input. The package-wide necessary conditions also cover the named route. No additional vulnerable function is asserted. The Go record and CNA name Verify in jws. This branch covers its direct and indirect callers. Its absence excludes only this named route.",
+      "evidence": [
+        {
+          "source": "go_2025_3488",
+          "locator": "fragment:go_2025_3488.4"
+        },
+        {
+          "source": "go_2025_3488",
+          "locator": "fragment:go_2025_3488.7"
+        },
+        {
+          "source": "go_2025_3488",
+          "locator": "fragment:go_2025_3488.6"
+        },
+        {
+          "source": "cve_2025_22868",
+          "locator": "fragment:cve_2025_22868.4"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.2"
+        },
+        {
+          "source": "fix_upstream_1",
+          "locator": "fragment:fix_upstream_1.3"
+        },
+        {
+          "source": "cve_2025_22868",
+          "locator": "fragment:cve_2025_22868.5"
+        },
+        {
+          "source": "cve_2025_22868",
+          "locator": "fragment:cve_2025_22868.7"
+        },
+        {
+          "source": "cve_2025_22868",
+          "locator": "fragment:cve_2025_22868.8"
+        },
+        {
+          "source": "cve_2025_22868",
+          "locator": "fragment:cve_2025_22868.9"
+        }
+      ]
+    },
+    "known_gaps": [
+      "The publications do not establish all entry points, or whether the input class admitted by a particular application permits excessive memory use."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "malformed_token_memory_consumption",
+      "title": "Unexpected memory consumption in JWS Verify",
+      "effect": "resource_exhaustion",
+      "component_refs": [
+        "oauth2"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build."
+        },
+        {
+          "id": "verify",
+          "kind": "operation",
+          "selector": {
+            "kind": "symbol",
+            "component": "oauth2",
+            "package": "golang.org/x/oauth2/jws",
+            "names": [
+              "Verify"
+            ]
+          },
+          "description": "The advisory-listed JWS token verification operation."
+        },
+        {
+          "id": "token_parse",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.token.parse",
+            "context": "verify"
+          },
+          "description": "One token parsing observation in golang.org/x/oauth2/jws, including the input presented to the parser."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "jws_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/oauth2/jws"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The Go advisory identifies this exact affected import path. Package inclusion establishes scope, not execution.",
+            "evidence": [
+              {
+                "source": "go_2025_3488",
+                "locator": "fragment:go_2025_3488.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "verify_reachable",
+          "kind": "operation",
+          "parameters": {
+            "subject": "verify",
+            "state": "reachable"
+          },
+          "support": {
+            "basis": "derived",
+            "rationale": "The Go record and CNA name Verify in jws. This branch covers its direct and indirect callers. Its absence excludes only this named route.",
+            "evidence": [
+              {
+                "source": "go_2025_3488",
+                "locator": "fragment:go_2025_3488.7"
+              },
+              {
+                "source": "go_2025_3488",
+                "locator": "fragment:go_2025_3488.4"
+              },
+              {
+                "source": "go_2025_3488",
+                "locator": "fragment:go_2025_3488.6"
+              },
+              {
+                "source": "cve_2025_22868",
+                "locator": "fragment:cve_2025_22868.4"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.2"
+              },
+              {
+                "source": "fix_upstream_1",
+                "locator": "fragment:fix_upstream_1.3"
+              },
+              {
+                "source": "cve_2025_22868",
+                "locator": "fragment:cve_2025_22868.5"
+              },
+              {
+                "source": "cve_2025_22868",
+                "locator": "fragment:cve_2025_22868.7"
+              },
+              {
+                "source": "cve_2025_22868",
+                "locator": "fragment:cve_2025_22868.8"
+              },
+              {
+                "source": "cve_2025_22868",
+                "locator": "fragment:cve_2025_22868.9"
+              }
+            ]
+          }
+        },
+        {
+          "id": "token_at_verify_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "token_parse",
+            "property": "web.input.origin",
+            "operator": "eq",
+            "expected": {
+              "literal": "untrusted_peer"
+            }
+          },
+          "manual_question": "For token_parse within verify, what evidence establishes whether input.origin equals \"untrusted_peer\"? Inspect this fact: Who controls the data delivered to this observation, after preceding restrictions.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The advisory refers to externally supplied malformed tokens parsed in jws. The property captures one fact about that same parsing observation. Who controls the data delivered to this observation, after preceding restrictions.",
+            "evidence": [
+              {
+                "source": "go_2025_3488",
+                "locator": "fragment:go_2025_3488.4"
+              },
+              {
+                "source": "go_2025_3488",
+                "locator": "fragment:go_2025_3488.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "token_at_verify_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "token_parse",
+            "property": "web.jws.wellformed",
+            "operator": "eq",
+            "expected": {
+              "literal": false
+            }
+          },
+          "manual_question": "For token_parse within verify, what evidence establishes whether jws.wellformed equals false? Inspect this fact: Whether the token presented for parsing is well formed under the token syntax.",
+          "support": {
+            "basis": "stated",
+            "rationale": "The advisory refers to externally supplied malformed tokens parsed in jws. The property captures one fact about that same parsing observation. Whether the token presented for parsing is well formed under the token syntax.",
+            "evidence": [
+              {
+                "source": "go_2025_3488",
+                "locator": "fragment:go_2025_3488.4"
+              },
+              {
+                "source": "go_2025_3488",
+                "locator": "fragment:go_2025_3488.7"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "jws_in_build"
+          },
+          {
+            "condition": "verify_reachable"
+          },
+          {
+            "all": [
+              {
+                "condition": "token_at_verify_1"
+              },
+              {
+                "condition": "token_at_verify_2"
+              }
+            ]
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The Go record and CNA name Verify in jws. This branch covers its direct and indirect callers. Its absence excludes only this named route.",
+        "evidence": [
+          {
+            "source": "go_2025_3488",
+            "locator": "fragment:go_2025_3488.4"
+          },
+          {
+            "source": "go_2025_3488",
+            "locator": "fragment:go_2025_3488.7"
+          },
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.3"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.2"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.3"
+          },
+          {
+            "source": "go_2025_3488",
+            "locator": "fragment:go_2025_3488.6"
+          },
+          {
+            "source": "cve_2025_22868",
+            "locator": "fragment:cve_2025_22868.4"
+          },
+          {
+            "source": "cve_2025_22868",
+            "locator": "fragment:cve_2025_22868.5"
+          },
+          {
+            "source": "cve_2025_22868",
+            "locator": "fragment:cve_2025_22868.7"
+          },
+          {
+            "source": "cve_2025_22868",
+            "locator": "fragment:cve_2025_22868.8"
+          },
+          {
+            "source": "cve_2025_22868",
+            "locator": "fragment:cve_2025_22868.9"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The fragments do not characterize the relevant malformed-token class or quantify memory consumption.",
+        "The documented effect is unexpected memory consumption within parsing; process termination, exhausted host memory and service unavailability are not established.",
+        "The implementation observations concern the supplied fix revision and do not establish identical implementation details throughout the affected version interval."
+      ]
+    },
+    {
+      "id": "jws_package_parsing",
+      "title": "Malformed input parsed in the affected JWS package",
+      "effect": "resource_exhaustion",
+      "component_refs": [
+        "oauth2"
+      ],
+      "bindings": [
+        {
+          "id": "build",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "build"
+          },
+          "description": "The selected Go build."
+        },
+        {
+          "id": "runtime",
+          "kind": "context",
+          "selector": {
+            "kind": "root_context",
+            "name": "runtime"
+          },
+          "description": "Runtime of the selected application."
+        },
+        {
+          "id": "token_parse",
+          "kind": "object",
+          "selector": {
+            "kind": "domain_object",
+            "type": "web.token.parse",
+            "context": "runtime"
+          },
+          "description": "One token parsing observation in golang.org/x/oauth2/jws, including the input presented to the parser."
+        }
+      ],
+      "conditions": [
+        {
+          "id": "jws_in_build",
+          "kind": "environment",
+          "parameters": {
+            "subject": "build",
+            "feature": "go.build.packages",
+            "operator": "contains_any",
+            "expected": {
+              "literal": [
+                "golang.org/x/oauth2/jws"
+              ]
+            },
+            "at": "build"
+          },
+          "support": {
+            "basis": "stated",
+            "rationale": "The Go advisory identifies this exact affected import path. Package inclusion establishes scope, not execution.",
+            "evidence": [
+              {
+                "source": "go_2025_3488",
+                "locator": "fragment:go_2025_3488.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "parsed_token_1",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "token_parse",
+            "property": "web.input.origin",
+            "operator": "eq",
+            "expected": {
+              "literal": "untrusted_peer"
+            }
+          },
+          "manual_question": "Who controls the input of this jws parsing observation?",
+          "support": {
+            "basis": "stated",
+            "rationale": "The advisory refers to externally supplied malformed tokens parsed in jws. The property captures one fact about that same parsing observation. Who controls the data delivered to this observation, after preceding restrictions.",
+            "evidence": [
+              {
+                "source": "go_2025_3488",
+                "locator": "fragment:go_2025_3488.4"
+              },
+              {
+                "source": "go_2025_3488",
+                "locator": "fragment:go_2025_3488.7"
+              }
+            ]
+          }
+        },
+        {
+          "id": "parsed_token_2",
+          "kind": "domain_property",
+          "parameters": {
+            "subject": "token_parse",
+            "property": "web.jws.wellformed",
+            "operator": "eq",
+            "expected": {
+              "literal": false
+            }
+          },
+          "manual_question": "Is the input at that same jws parsing observation malformed?",
+          "support": {
+            "basis": "stated",
+            "rationale": "The advisory refers to externally supplied malformed tokens parsed in jws. The property captures one fact about that same parsing observation. Whether the token presented for parsing is well formed under the token syntax.",
+            "evidence": [
+              {
+                "source": "go_2025_3488",
+                "locator": "fragment:go_2025_3488.4"
+              },
+              {
+                "source": "go_2025_3488",
+                "locator": "fragment:go_2025_3488.7"
+              }
+            ]
+          }
+        }
+      ],
+      "logic": {
+        "all": [
+          {
+            "condition": "jws_in_build"
+          },
+          {
+            "condition": "parsed_token_1"
+          },
+          {
+            "condition": "parsed_token_2"
+          }
+        ]
+      },
+      "support": {
+        "basis": "stated",
+        "rationale": "The advisory identifies unexpected memory use when the affected jws package parses untrusted malformed input. The package-wide necessary conditions also cover the named route. No additional vulnerable function is asserted.",
+        "evidence": [
+          {
+            "source": "go_2025_3488",
+            "locator": "fragment:go_2025_3488.4"
+          },
+          {
+            "source": "go_2025_3488",
+            "locator": "fragment:go_2025_3488.7"
+          },
+          {
+            "source": "upstream_1",
+            "locator": "fragment:upstream_1.3"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.2"
+          },
+          {
+            "source": "fix_upstream_1",
+            "locator": "fragment:fix_upstream_1.3"
+          },
+          {
+            "source": "go_2025_3488",
+            "locator": "fragment:go_2025_3488.6"
+          },
+          {
+            "source": "cve_2025_22868",
+            "locator": "fragment:cve_2025_22868.4"
+          },
+          {
+            "source": "cve_2025_22868",
+            "locator": "fragment:cve_2025_22868.5"
+          },
+          {
+            "source": "cve_2025_22868",
+            "locator": "fragment:cve_2025_22868.7"
+          },
+          {
+            "source": "cve_2025_22868",
+            "locator": "fragment:cve_2025_22868.8"
+          },
+          {
+            "source": "cve_2025_22868",
+            "locator": "fragment:cve_2025_22868.9"
+          }
+        ]
+      },
+      "known_gaps": [
+        "The publications do not establish all entry points, or whether the input class admitted by a particular application permits excessive memory use."
+      ]
+    }
+  ]
+}

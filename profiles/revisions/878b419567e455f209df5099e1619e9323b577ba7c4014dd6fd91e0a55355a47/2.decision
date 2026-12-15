@@ -1,0 +1,47 @@
+{
+  "admission_version": 1,
+  "policy_version": 3,
+  "review_protocol": "postsca-go-scenario-review/2",
+  "positive_sufficiency": {
+    "oversized_public_key_verification": {
+      "status": "passed",
+      "reason": "Assuming an affected version and one jointly established candidate, ssh_in_build supplies scope and untrusted_key_verification supplies external parser provenance for a key used in verification. rsa_key with oversized_rsa_modulus, or dsa_key with oversized_dsa_parameter, preserves the publication's qualitative prerequisite after applicable restrictions. The advisory explicitly states that such verification can consume several minutes of CPU. Package inclusion or parser invocation alone would not suffice, but the written formula requires the additional verification and admissible parameter facts. No guaranteed outage or numerical threshold is needed.",
+      "evidence": [
+        {
+          "source": "upstream_3",
+          "locator": "fragment:upstream_3.2"
+        },
+        {
+          "source": "go_2026_5018",
+          "locator": "fragment:go_2026_5018.4"
+        }
+      ]
+    }
+  },
+  "decision_owner": "verifier",
+  "profile_sha256": "3cc80dea16c1e75d79b208d5c6f4e3b63b1fc572698828b32c2c92d98f8d17e9",
+  "report_sha256": "b9c8b305c2354f21c0a70758e1f87ff549de8b8dca48d98b15a4d931df2cfa9a",
+  "manifest_sha256": "76d137d97ed7a4a89f1ebc44e8eafeaed5d46ac51d3b19da9fe4ef1d7801c8d7",
+  "recommendation": "eligible_complete",
+  "scenarios": [
+    {
+      "scenario_id": "oversized_public_key_verification",
+      "status": "passed",
+      "blocking_check_ids": []
+    }
+  ],
+  "completeness": {
+    "status": "passed",
+    "blocking_check_ids": []
+  },
+  "reasons": [],
+  "checks_summary": {
+    "groups": 0,
+    "pointers": 0,
+    "checks": 32
+  },
+  "profile_id": "cve-2026-39829:go:golang.org/x/crypto",
+  "revision": 2,
+  "profile_path": "revisions/878b419567e455f209df5099e1619e9323b577ba7c4014dd6fd91e0a55355a47/2.json",
+  "decision_path": "revisions/878b419567e455f209df5099e1619e9323b577ba7c4014dd6fd91e0a55355a47/2.decision"
+}
