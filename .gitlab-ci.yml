@@ -1,4 +1,4 @@
-# Linux shell runner with Python 3.12 (venv) and Go 1.26 in PATH.
+# EXAMPLE
 stages:
   - test
 
